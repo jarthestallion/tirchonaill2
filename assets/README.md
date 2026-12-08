@@ -1,0 +1,1 @@
+Images, icons, and fonts used by the custom skin go here. Avoid uploading anything you do not have permission to use.

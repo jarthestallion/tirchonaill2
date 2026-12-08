@@ -1,0 +1,1 @@
+Custom JavaScript goes here only if the skin needs it. Test scripts carefully on a test skin.

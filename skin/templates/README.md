@@ -1,0 +1,1 @@
+Custom JCink templates go here. Keep template tags and required markup intact, and test changes on a test skin.

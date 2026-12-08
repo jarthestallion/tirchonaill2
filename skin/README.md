@@ -1,0 +1,1 @@
+Custom templates, stylesheets, and scripts for the JCink skin belong in this folder. Keep the original export under `original/` unchanged.
