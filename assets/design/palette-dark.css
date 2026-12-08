@@ -1,0 +1,26 @@
+:root {
+  /* Backgrounds */
+  --bg-page:        #505052;  /* outer page gray */
+  --bg-wrap:        #5a5a5c;  /* main forum wrapper */
+  --bg-panel:       #3b3b3e;  /* large section panels */
+  --bg-card:        #2f2f32;  /* thread cards, stat boxes */
+  --bg-card-deep:   #232325;  /* inner/darker chips, avatar wells */
+
+  /* Accents */
+  --accent-gold:    #b5a46b;  /* section header tabs, top bars */
+  --accent-rose:    #b8404f;  /* announcements, soul stream, wanted ads buttons */
+  --accent-blue:    #4a79a6;  /* member services, trade, exploration buttons */
+  --accent-sage:    #7d8c78;  /* link pills (families, occupations, etc.) */
+  --accent-teal:    #5f8f86;  /* icon tiles, small badges */
+
+  /* Text */
+  --text-main:      #f2efe6;  /* headings, titles */
+  --text-body:      #d8d5cc;  /* paragraph text */
+  --text-muted:     #9c9a94;  /* labels, meta text, counts */
+  --text-on-gold:   #2b2618;  /* text over gold areas */
+
+  /* Borders and overlays */
+  --border-soft:    rgba(255, 255, 255, 0.10);
+  --overlay-dark:   rgba(20, 20, 22, 0.55);
+  --shadow:         rgba(0, 0, 0, 0.35);
+}
