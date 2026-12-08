@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4e4e4e">
+  <title>Tir Chonaill — Header Experiment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    @font-face {
+      font-family: "Nightwatch";
+      src: url("https://files.jcink.net/uploads2/tirchonaillrp/TheNightWatch.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Old Standard Italic";
+      src: url("https://files.jcink.net/uploads2/tirchonaillrp/OldStandardTT_Italic.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bodoo";
+      src: url("https://files.jcink.net/uploads2/tirchonaillrp/bodooitc.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --ink: #f5f0e8;
+      --muted: #d0cbc3;
+      --soft: rgba(31, 32, 33, .77);
+      --panel: rgba(68, 68, 68, .90);
+      --line: rgba(241, 236, 224, .42);
+      --rose: #ac4f5f;
+      --blue: #507191;
+      --lemon: #cccc66;
+      --gold: #c4b47e;
+      --hero-image: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/indexbackgroundimage.png");
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: #4e4e4e; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #4e4e4e;
+      font: 15px/1.55 "Open Sans", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--lemon); outline-offset: 4px; }
+
+    /* Isolated preview shell. A domed top gives the banner its distinct curve. */
+    .guidebook-experiment {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 700px;
+      margin: 0 auto;
+      padding: clamp(42px, 5vw, 72px) clamp(18px, 4vw, 56px) 34px;
+      overflow: hidden;
+      border-radius: 50% 50% 0 0 / 8.5% 8.5% 0 0;
+      background: #5b5c5d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    /* Keep the source artwork's full width in frame: this avoids cutting off faces. */
+    .guidebook-experiment__image {
+      position: absolute;
+      z-index: -3;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center 42%;
+      background: #5b5c5d;
+    }
+    .guidebook-experiment::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(28,29,30,.20), rgba(28,29,30,.02) 48%, rgba(28,29,30,.24)),
+        linear-gradient(180deg, rgba(30,31,32,.16) 0%, rgba(35,36,37,.12) 36%, rgba(32,33,34,.72) 100%);
+      pointer-events: none;
+    }
+    .guidebook-experiment::after {
+      position: absolute;
+      z-index: -1;
+      inset: 9px 10px 0;
+      border: 1px solid rgba(255,255,255,.18);
+      border-bottom: 0;
+      border-radius: inherit;
+      content: "";
+      pointer-events: none;
+    }
+
+    .guidebook-experiment__inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .guidebook-experiment__title {
+      margin: 0;
+      color: #f5f0e5;
+      font: 400 clamp(3.1rem, 8.6vw, 7rem)/.94 "Old Standard Italic", "Old Standard TT", Georgia, serif;
+      letter-spacing: .025em;
+      text-align: center;
+      text-shadow: 0 3px 18px rgba(0,0,0,.7), 0 1px 2px #252525;
+    }
+    .guidebook-experiment__ornament {
+      display: inline-block;
+      margin: 0 .11em;
+      color: var(--gold);
+      font: 400 .82em "Bodoo", Georgia, serif;
+      text-shadow: 0 3px 16px rgba(0,0,0,.75);
+    }
+    .guidebook-experiment__subtitle {
+      margin: 13px 0 30px;
+      color: #f2eee7;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-align: center;
+      text-shadow: 0 2px 8px #222;
+      text-transform: uppercase;
+    }
+    .guidebook-experiment__subtitle span { color: var(--lemon); padding: 0 .35em; }
+
+    .guidebook-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, .92fr) minmax(360px, 1.38fr) minmax(230px, .92fr);
+      grid-template-areas: "left summary right";
+      gap: clamp(14px, 2vw, 24px);
+      align-items: stretch;
+    }
+    .guidebook-left, .guidebook-right {
+      display: grid;
+      gap: 15px;
+      align-content: stretch;
+    }
+    .guidebook-left { grid-area: left; grid-template-rows: minmax(154px, .9fr) minmax(170px, 1fr); }
+    .guidebook-right { grid-area: right; grid-template-rows: auto minmax(150px, 1fr); }
+
+    .gb-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 29px;
+      background: var(--panel);
+      box-shadow: 0 12px 30px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(3px);
+    }
+    .gb-card::after {
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 23px;
+      content: "";
+      pointer-events: none;
+    }
+    .gb-card__tab {
+      position: absolute;
+      z-index: 1;
+      right: 12%;
+      bottom: 0;
+      left: 12%;
+      display: grid;
+      min-height: 35px;
+      place-items: center;
+      border-radius: 24px 24px 0 0;
+      color: #fff;
+      font: italic 1.28rem/1 "Old Standard Italic", "Old Standard TT", Georgia, serif;
+      letter-spacing: .025em;
+    }
+    .gb-card__tab--rose { background: var(--rose); }
+    .gb-card__tab--blue { background: var(--blue); }
+
+    /* Announcement/profile card */
+    .announcement-card { min-height: 154px; padding: 25px 22px 47px; }
+    .announcement-card .gb-card__tab { right: 14%; left: 14%; }
+    .announcement-card__row { display: flex; align-items: center; gap: 15px; min-height: 77px; }
+    .announcement-card__avatar {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      border: 2px solid rgba(255,255,255,.78);
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 4px rgba(172,79,95,.35);
+    }
+    .announcement-card__title {
+      margin: 0 0 5px;
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .announcement-card__meta {
+      margin: 0;
+      color: #d4d0ca;
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .09em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .announcement-card__meta span { display: block; color: #bfb9b1; }
+
+    /* Member services card */
+    .member-card { min-height: 170px; padding: 25px 24px 48px; border-bottom: 4px solid var(--blue); }
+    .member-card__list { display: grid; gap: 9px; margin: 0; padding: 0 0 0 11px; list-style: none; }
+    .member-card__list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f1efec;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .065em;
+      line-height: 1.4;
+      transition: color .18s, transform .18s;
+    }
+    .member-card__list a:hover { color: #e6d396; transform: translateX(3px); }
+    .member-card__list i { width: 17px; color: #e3e1dc; text-align: center; }
+
+    /* Center summary */
+    .summary-card {
+      grid-area: summary;
+      min-height: 350px;
+      padding: 57px clamp(23px, 4vw, 43px) 30px;
+      border-bottom: 4px solid var(--lemon);
+      background: rgba(65,66,67,.94);
+    }
+    .summary-card__cap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 42px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(90deg, rgba(204,204,102,.75), rgba(204,204,102,.96) 12%, rgba(204,204,102,.72));
+    }
+    .summary-card__cap::before, .summary-card__cap::after {
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 100%;
+      content: "";
+      background: rgba(65,66,67,.48);
+    }
+    .summary-card__cap::before { left: 0; border-radius: 24px 0 0; }
+    .summary-card__cap::after { right: 0; border-radius: 0 24px 0 0; }
+    .summary-card__text {
+      position: relative;
+      max-height: 265px;
+      margin: 0;
+      overflow-y: auto;
+      padding-right: 13px;
+      color: #f0efed;
+      font-size: clamp(.85rem, 1.1vw, 1rem);
+      font-weight: 400;
+      line-height: 1.55;
+      text-align: justify;
+      scrollbar-color: var(--lemon) rgba(40,40,40,.5);
+      scrollbar-width: thin;
+    }
+    .summary-card__text::-webkit-scrollbar { width: 4px; }
+    .summary-card__text::-webkit-scrollbar-thumb { border-radius: 5px; background: var(--lemon); }
+    .summary-card__text::-webkit-scrollbar-track { background: rgba(40,40,40,.45); }
+    .summary-card__text strong { color: #e5d99e; font-weight: 600; }
+
+    /* Archive / advertisement / amendments / Discord quick links */
+    .quick-card { display: grid; gap: 8px; align-content: center; }
+    .quick-card__link {
+      display: flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 13px 7px 17px;
+      border: 1px solid rgba(255,255,255,.37);
+      border-radius: 999px;
+      background: rgba(72,73,74,.93);
+      color: #f2f0eb;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+      transition: background .2s, transform .2s;
+    }
+    .quick-card__link:hover { transform: translateX(-3px); background: var(--rose); color: #fff; }
+    .quick-card__link i { color: #e7dcb1; font-size: .78rem; }
+
+    /* Muse/social panel */
+    .muse-card { min-height: 150px; padding: 17px 18px 47px; border-bottom: 4px solid var(--blue); }
+    .muse-card__icons { display: flex; justify-content: space-around; gap: 12px; padding: 4px 8px 0; }
+    .muse-card__icon {
+      display: grid;
+      width: 51px;
+      height: 51px;
+      place-items: center;
+      border: 1px solid rgba(35,36,37,.7);
+      border-radius: 50%;
+      background: var(--rose);
+      color: #454545;
+      font-size: 1.25rem;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.12), 0 3px 8px rgba(0,0,0,.2);
+      transition: transform .18s, color .18s;
+    }
+    .muse-card__icon:hover { transform: translateY(-3px); color: white; }
+
+    .guidebook-ribbon {
+      position: relative;
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: center;
+      width: min(1120px, 96%);
+      margin: 24px auto 0;
+      padding: 15px 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50% / 65%;
+      background:
+        linear-gradient(90deg, rgba(66,67,68,.88), rgba(86,87,87,.9), rgba(66,67,68,.88)),
+        var(--hero-image) center 76% / cover;
+      color: #eee8dc;
+      font: italic 1.15rem "Old Standard Italic", "Old Standard TT", Georgia, serif;
+      letter-spacing: .045em;
+      text-align: center;
+      box-shadow: 0 9px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .guidebook-ribbon::before, .guidebook-ribbon::after {
+      position: absolute;
+      top: 50%;
+      width: clamp(25px, 9vw, 105px);
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .guidebook-ribbon::before { left: 7%; }
+    .guidebook-ribbon::after { right: 7%; transform: rotate(180deg); }
+
+    @media (min-width: 1500px) {
+      .guidebook-experiment { min-height: 740px; }
+      .guidebook-grid { gap: 25px; }
+      .guidebook-left { grid-template-rows: minmax(170px, .9fr) minmax(190px, 1fr); }
+      .summary-card { min-height: 380px; }
+    }
+    @media (max-width: 850px) {
+      .guidebook-experiment { min-height: 0; border-radius: 50% 50% 0 0 / 4% 4% 0 0; }
+      .guidebook-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "summary summary" "left right"; }
+      .summary-card { min-height: 300px; }
+      .guidebook-left { grid-template-rows: 1fr 1fr; }
+      .guidebook-right { grid-template-rows: auto 1fr; }
+    }
+    @media (max-width: 560px) {
+      .guidebook-experiment { padding: 38px 14px 24px; border-radius: 50% 50% 0 0 / 2.5% 2.5% 0 0; }
+      .guidebook-experiment__subtitle { max-width: 340px; margin: 13px auto 23px; font-size: .59rem; line-height: 1.9; }
+      .guidebook-grid { grid-template-columns: 1fr; grid-template-areas: "summary" "left" "right"; gap: 13px; }
+      .guidebook-left { grid-template-rows: auto auto; }
+      .guidebook-right { grid-template-rows: auto auto; }
+      .summary-card { min-height: 280px; padding: 55px 25px 25px; }
+      .summary-card__text { max-height: 205px; font-size: .9rem; }
+      .announcement-card { min-height: 145px; }
+      .member-card { min-height: 164px; }
+      .quick-card { padding: 16px; }
+      .muse-card { min-height: 145px; }
+      .guidebook-ribbon { min-height: 59px; width: 100%; font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="guidebook-experiment">
+    <img class="guidebook-experiment__image" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/indexbackgroundimage.png" alt="" aria-hidden="true">
+    <div class="guidebook-experiment__inner">
+      <h1 class="guidebook-experiment__title"><span class="guidebook-experiment__ornament">O</span> Tir Chonaill <span class="guidebook-experiment__ornament">P</span></h1>
+      <p class="guidebook-experiment__subtitle">Village-life animanga roleplay <span>·</span> Tales <span>×</span> Mabinogi <span>×</span> Rune Factory</p>
+
+      <div class="guidebook-grid">
+        <div class="guidebook-left">
+          <section class="gb-card announcement-card" aria-labelledby="announcement-heading">
+            <div class="announcement-card__row">
+              <img class="announcement-card__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="Nao profile">
+              <div>
+                <h2 class="announcement-card__title" id="announcement-heading">Long title goes here</h2>
+                <p class="announcement-card__meta">Nao <span>January 8th, 2023</span></p>
+              </div>
+            </div>
+            <div class="gb-card__tab gb-card__tab--rose">announcements</div>
+          </section>
+
+          <section class="gb-card member-card" aria-label="Member services">
+            <ul class="member-card__list">
+              <li><a href="#"><i class="fa-solid fa-code" aria-hidden="true"></i> Posting templates</a></li>
+              <li><a href="#"><i class="fa-solid fa-coins" aria-hidden="true"></i> Experience points</a></li>
+              <li><a href="#"><i class="fa-solid fa-store" aria-hidden="true"></i> Site store</a></li>
+            </ul>
+            <div class="gb-card__tab gb-card__tab--blue">member services</div>
+          </section>
+        </div>
+
+        <section class="gb-card summary-card" aria-label="Tir Chonaill introduction">
+          <div class="summary-card__cap" aria-hidden="true"></div>
+          <p class="summary-card__text"><strong>Welcome to Tir Chonaill.</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </section>
+
+        <div class="guidebook-right">
+          <nav class="quick-card" aria-label="Site links">
+            <a class="quick-card__link" href="#"><span>Advertisements</span><i class="fa-solid fa-signs-post" aria-hidden="true"></i></a>
+            <a class="quick-card__link" href="#"><span>Archives</span><i class="fa-solid fa-box-archive" aria-hidden="true"></i></a>
+            <a class="quick-card__link" href="#"><span>Site amendments</span><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></a>
+            <a class="quick-card__link" href="#"><span>Discord</span><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+          </nav>
+
+          <section class="gb-card muse-card" aria-label="Muse links">
+            <div class="muse-card__icons">
+              <a class="muse-card__icon" href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></a>
+              <a class="muse-card__icon" href="#" aria-label="Music"><i class="fa-solid fa-music" aria-hidden="true"></i></a>
+              <a class="muse-card__icon" href="#" aria-label="Wikipedia"><i class="fa-brands fa-wikipedia-w" aria-hidden="true"></i></a>
+            </div>
+            <div class="gb-card__tab gb-card__tab--blue">muse</div>
+          </section>
+        </div>
+      </div>
+
+      <div class="guidebook-ribbon">A village of stories, waiting to be written</div>
+    </div>
+  </header>
+</body>
+</html>
