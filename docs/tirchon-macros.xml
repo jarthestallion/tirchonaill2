@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<skin>
+
+<skinname>tirchon</skinname>
+
+<macros>
+ <item name='B_LOCKED'><img alt="Closed" title="Closed" src="https://files.jcink.net/themes/purple/closed.png" /></item>
+ <item name='B_MOVED'><img alt="Moved Topic" title="Moved Topic" src='https://files.jcink.net/themes/purple/purple-redirect.png' /></item>
+ <item name='B_NEW'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_NORM'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/default/white-cube-small.png" /></item>
+ <item name='B_PIN'><img alt="Pinned" title="Pinned" src="https://files.jcink.net/themes/default/white-cube-small.png" /></item>
+ <item name='B_POLL'><img alt="New Votes / Posts" title="New Votes / Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_POLL_NN'><img alt="No New Votes / Posts" title="No New Votes / Posts" src="https://files.jcink.net/themes/default/white-cube-small.png" /></item>
+ <item name='B_HOT_DOT'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_NEW_DOT'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_HOT_NN_DOT'><img alt="New Posts" title="New Posts"  src="https://files.jcink.net/themes/default/white-cube-small.png"></item>
+ <item name='B_NORM_DOT'><img alt="No New Posts" title="No New Posts"  src="https://files.jcink.net/themes/default/white-cube-small.png"></item>
+ <item name='B_POLL_DOT'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_POLL_NN_DOT'><img alt="No New Posts" alt="No New Posts" src="https://files.jcink.net/themes/default/white-cube-small.png"></item>
+ <item name='C_LOCKED'><img alt="Read Only" title="Read Only" src="https://files.jcink.net/themes/purple/purple-read-only.png" /></item>
+ <item name='C_OFF'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/default/white-cube-large.png" /></item>
+ <item name='C_OFF_CAT'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/default/white-cube-large.png" /></item>
+ <item name='C_OFF_RES'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/default/white-cube-large.png" /></item>
+ <item name='C_ON'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-large.png" /></item>
+ <item name='WARN_3'> <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> </item>
+ <item name='WARN_2'> <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> </item>
+ <item name='WARN_1'> <img src='https://files.jcink.net/themes/purple/purple-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> </item>
+ <item name='WARN_0'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> </item>
+ <item name='F_RULES'><img src='https://files.jcink.net/html/acp/rules.png' alt='Forum Rules'></item>
+ <item name='CAL_NEWEVENT'><div class='button-large'>Add Event</div></item>
+ <item name='T_QREPLY'><div class='button-large'>Fast Reply</div></item>
+ <item name='T_OPTS'><div class='button-large'>Topic Options</div></item>
+ <item name='ADDRESS_CARD'><span class='button-small'>Card</span></item>
+ <item name='INTEGRITY_MSGR'><span class='button-small'>Skype</span></item>
+ <item name='BR_REDIRECT'><img alt="Redirect" title="Redirect" src="https://files.jcink.net/themes/purple/purple-redirect.png" /></item>
+ <item name='LAST_POST'><img src="https://files.jcink.net/themes/default/double-arrow.gif" /></item>
+ <item name='CAT_IMG'></item>
+ <item name='NEW_POST'><img src="https://files.jcink.net/themes/default/double-arrow.gif" /></item>
+ <item name='P_REPORT'><span class='button-small'>Report</span></item>
+ <item name='P_MSN'><span class='button-small'>MSN</span></item>
+ <item name='P_YIM'><span class='button-small'>YIM</span></item>
+ <item name='P_QUOTE'><span class='button-small'>Quote</span></item>
+ <item name='P_WEBSITE'><span class='button-small'>Website</span></item>
+ <item name='P_ICQ'><span class='button-small'>GTalk</span></item>
+ <item name='P_MSG'><span class='button-small'>PM</span></item>
+ <item name='P_EMAIL'><span class='button-small'>Email</span></item>
+ <item name='P_EDIT'><span class='button-small'>Edit</span></item>
+ <item name='P_AOL'><span class='button-small'>AIM</span></item>
+ <item name='P_DELETE'><span class='button-small'>Delete</span></item>
+ <item name='M_UNREAD'><img alt="Unread Message" title="Unread Message" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='M_READ'><img alt="Read Message" title="Read Message" src="https://files.jcink.net/themes/default/white-cube-small.png" /></item>
+ <item name='CAMERA'>View</item>
+ <item name='NO_PHOTO'><img src='https://files.jcink.net/themes/default/active-users.png'></item>
+ <item name='F_NAV'> &raquo; </item>
+ <item name='F_STATS'><img alt="Statistics" title="Statistics" src="https://files.jcink.net/themes/default/statistics.png" /></item>
+ <item name='F_NAV_SEP'>&nbsp;&rarr;&nbsp;</item>
+ <item name='F_ACTIVE'><img alt="Users" title="Users" src="https://files.jcink.net/themes/default/active-users.png" /></item>
+ <item name='C_ON_RES'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-large.png" /></item>
+ <item name='C_ON_CAT'><img alt="New Posts" title="New Posts" src="https://files.jcink.net/themes/purple/purple-cube-large.png" /></item>
+ <item name='B_MINUS_HIDE'><img alt='Collapse' title='Collapse' src='https://files.jcink.net/themes/default/cat-collapse.png' /></item>
+ <item name='B_PLUS_SHOW'><img alt='Expand' title='Expand' src='https://files.jcink.net/themes/default/cat-expand.png' /></item>
+ <item name='WARN_ADD'><img src='https://files.jcink.net/themes/purple/purple-block-plus.png'></item>
+ <item name='WARN_MINUS'><img src='https://files.jcink.net/themes/purple/purple-block-minus.png'></item>
+ <item name='LOGO'><img width='207' height='57' src="style_images/1/spacer.gif" /><!-- You can insert a logo image here in place of the white spacer --></item>
+ <item name='CUST_PROF'><div class="postbit"><div align='center'><!-- |avatar| --><br><!-- |title| --><br></div></div><div class="postbit"><img src='https://files.jcink.net/themes/default/users.png'> Group: <!-- |member_group| --> </div><div class="postbit"><img src='https://files.jcink.net/themes/default/posts.png'> Posts: <!-- |posts| --></div><div class="postbit"><img src='https://files.jcink.net/themes/default/joined.png'> Joined: <!-- |member_joined| --></div><div class="postbit">Age: <!-- |age| --><br>Location: <!-- |location| --><br>Status: <!-- |status| --><br></div><br><div style="margin-left: 14px;"><!-- |warn_text| --> <!-- |warn_minus| --><!-- |warn_img| --><!-- |warn_add| --></div></item>
+ <item name='WARN_5'> <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'> </item>
+ <item name='A_LOCKED_B'><div class='button-large closed'>Closed</div></item>
+ <item name='A_POLLONLY_B'><div class='button-large closed'>Closed</div></item>
+ <item name='A_MOVED_B'><div class='button-large closed'>Moved</div></item>
+ <item name='A_POST'><div class='button-large'>New Topic</div></item>
+ <item name='A_POLL'><div class='button-large'>New Poll</div></item>
+ <item name='A_REPLY'><div class='button-large'>Add Reply</div></item>
+ <item name='A_STAR'><img src='https://files.jcink.net/themes/purple/purple-block.png' /></item>
+ <item name='B_HOT'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/purple/purple-cube-small.png" /></item>
+ <item name='B_HOT_NN'><img alt="No New Posts" title="No New Posts" src="https://files.jcink.net/themes/default/white-cube-small.png" /></item>
+ <item name='WARN_4'> <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'>  <img src='https://files.jcink.net/themes/purple/purple-block.png'> <img src='https://files.jcink.net/themes/default/gray-block.png'> </item>
+
+</macros>
+		
+</skin>
