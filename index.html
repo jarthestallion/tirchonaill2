@@ -1170,11 +1170,16 @@
       position: absolute;
       inset: var(--orange-padding-top) 0 0;
       background: #3e5b55;
-      mask-image: var(--panel-mask), var(--panel-mask);
-      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
-      mask-position: top, bottom;
+      mask-image: var(--panel-mask);
+      mask-size: 100% var(--orange-top-height);
+      mask-position: top;
       mask-repeat: no-repeat;
       pointer-events: none;
+    }
+
+    .orange-shared-art--development {
+      mask-size: 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
+      mask-position: bottom;
     }
 
     .orange-shared-art img {
@@ -1186,6 +1191,10 @@
       filter: grayscale(.75);
       transform: scale(1.2);
       transform-origin: center 30%;
+    }
+
+    .orange-shared-art--development img {
+      transform: scale(1.5);
     }
 
     .orange-top-container,
@@ -1303,7 +1312,7 @@
       padding: 3px 8px;
       border: 1px solid rgba(255, 255, 255, .5);
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 7.7px;
       line-height: 1.4;
       overflow-wrap: anywhere;
       text-transform: uppercase;
@@ -1314,10 +1323,6 @@
       background: var(--blue);
     }
 
-    .development-links--tracking a {
-      font-size: 7px;
-    }
-
     .development-links a:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
@@ -1326,7 +1331,7 @@
     .notice-board__layout {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 32px;
       align-items: stretch;
     }
 
@@ -1335,51 +1340,63 @@
       position: relative;
       overflow: hidden;
       border-radius: 28px;
-      background: linear-gradient(rgba(35, 40, 39, .82), rgba(35, 40, 39, .88)),
-        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
       outline: 1px solid #808080;
       outline-offset: -5px;
     }
 
     .notice-board__attributes {
       display: flex;
-      min-height: 270px;
+      min-height: 300px;
       flex-direction: column;
       justify-content: space-between;
       padding: 22px;
+      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
+        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
     }
 
     .notice-board__attributes dl {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 22px 12px;
       margin: 0;
     }
 
     .notice-board__attributes dl div {
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: rgba(57, 57, 57, .85);
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center;
+      gap: 2px 8px;
+    }
+
+    .notice-board__attributes i {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      grid-row: span 2;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: #393a3b;
     }
 
     .notice-board__attributes dt {
       font-size: 13px;
       font-weight: 700;
       overflow-wrap: anywhere;
-      text-transform: uppercase;
+      text-transform: lowercase;
     }
 
     .notice-board__attributes dd {
-      margin: 3px 0 0;
-      color: #e3d6af;
-      font-size: 14px;
+      margin: 0;
+      font: italic 14px/1 "Old Standard Italic", Georgia, serif;
     }
 
     .notice-board__attributes h3 {
       margin: 20px 0 0;
-      color: #fff8eb;
-      font: italic 24px/1.1 "Old Standard Italic", Georgia, serif;
+      color: rgba(255, 255, 255, .8);
+      font: 400 clamp(25px, 3vw, 42px)/1 "Nightwatch", Georgia, serif;
       text-align: center;
+      text-transform: uppercase;
     }
 
     .notice-board__weather {
@@ -1389,6 +1406,16 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 16px;
+    }
+
+    .notice-board__weather-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notice-board__weather-info i {
+      font-size: 32px;
     }
 
     .notice-board__weather p {
@@ -1418,31 +1445,269 @@
       margin: 0 0 18px;
       font-size: 14px;
       line-height: 1.55;
+      text-align: justify;
     }
 
     .notice-board__event {
       display: flex;
-      min-height: 220px;
+      min-height: 250px;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
-      padding: 20px;
+      padding: 0 20px 0;
+      background: linear-gradient(rgba(35, 40, 39, .48), rgba(35, 40, 39, .58)),
+        url("assets/images/backgrounds/gameplay_overview0010.jpg") center / cover;
     }
 
     .notice-board__event-label {
-      padding: 8px 18px;
-      border-radius: 999px;
+      padding: 12px 22px;
+      border-radius: 0 0 18px 18px;
       background: var(--rose);
       font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
-    .notice-board__event p {
+    .notice-board__event-details {
+      align-self: flex-end;
+      width: min(250px, 100%);
+      padding: 16px 16px 0;
+      border-radius: 20px 20px 0 0;
+      background: rgba(40, 42, 42, .85);
+    }
+
+    .notice-board__event-details p {
       margin: 0;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(40, 42, 42, .9);
       font-size: 13px;
       line-height: 1.5;
+    }
+
+    .notice-board__event-tab {
+      display: block;
+      margin-top: 16px;
+      padding: 8px;
+      border-radius: 16px 16px 0 0;
+      background: var(--yellow);
+      color: #393a3b;
+      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .notice-board .recent-threads {
+      row-gap: 42px;
+      padding-bottom: 28px;
+    }
+
+    .notice-board .recent-thread {
+      min-height: 140px;
+      padding: 18px 16px 0;
+      grid-template-rows: 1fr auto;
+    }
+
+    .notice-board .recent-thread__footer {
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 -26px;
+    }
+
+    .notice-board .recent-thread__tag {
+      width: 100%;
+      padding: 8px;
+      border-radius: 18px 18px 0 0;
+      background: var(--blue);
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .notice-board .recent-thread__count {
+      padding-bottom: 4px;
+    }
+
+    .locations__tabs {
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+      width: 58%;
+      margin: 0 0 16px auto;
+    }
+
+    .locations__tabs button {
+      padding: 6px 2px;
+      border: 0;
+      background: none;
+      color: #bfbfbd;
+      cursor: pointer;
+      font: 700 12px/1.2 "Open Sans", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .locations__tabs button[aria-selected="true"] {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .locations__tabs button:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .locations__panel[hidden] {
+      display: none;
+    }
+
+    .locations__panel {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .locations__info {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      container-type: inline-size;
+    }
+
+    .locations__info h3 {
+      margin: 0 0 18px;
+      font: 400 min(58px, 13cqw)/1 "Nightwatch", Georgia, serif;
+      text-shadow: 2px 2px 0 #858585;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .locations__subtitle {
+      position: relative;
+      width: calc(100% + 50px);
+      margin: 0 0 16px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: var(--rose);
+      font-size: clamp(13px, 1.3vw, 18px);
+      font-weight: 700;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .locations__description {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .locations__places {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 12px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+      font: italic 17px/1.25 "Old Standard Italic", Georgia, serif;
+    }
+
+    .locations__places li::before {
+      content: "▸";
+      margin-right: 7px;
+      font-style: normal;
+    }
+
+    .locations__map {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .locations__map i {
+      font-size: 30px;
+    }
+
+    .locations__art {
+      display: flex;
+      min-height: 360px;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 20px;
+      border-radius: 28px;
+      background-color: #3e5b55;
+      background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .38)), var(--location-art), url("assets/images/backgrounds/tirchonmainimg.png");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .locations__thread {
+      width: min(250px, 100%);
+      padding: 16px 16px 0;
+      border-radius: 20px 20px 0 0;
+      background: rgba(40, 42, 42, .85);
+    }
+
+    .locations__thread-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .locations__thread p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .locations__thread-tag {
+      display: block;
+      margin-top: 16px;
+      padding: 8px;
+      border-radius: 16px 16px 0 0;
+      background: var(--blue);
+      font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .locations__thread .locations__count {
+      padding: 7px 0;
+      color: #d3c18c;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .locations__banner {
+      width: 75%;
+      height: 85px;
+      margin: 24px auto 0;
+      border-radius: 40px;
+      background: linear-gradient(rgba(35, 40, 39, .7), rgba(35, 40, 39, .7)), url("assets/images/backgrounds/circlefigures.png") center 35% / cover;
+    }
+
+    @media (max-width: 950px) {
+      .locations__tabs {
+        width: 100%;
+      }
+
+      .locations__panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .locations__subtitle {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .locations__tabs {
+        flex-wrap: wrap;
+      }
+
+      .locations__art {
+        min-height: 260px;
+        padding: 12px;
+      }
     }
 
     @media (max-width: 950px) {
@@ -2045,6 +2310,9 @@
             <div class="orange-shared-art" aria-hidden="true">
               <img src="assets/images/backgrounds/--sun.png" alt="">
             </div>
+            <div class="orange-shared-art orange-shared-art--development" aria-hidden="true">
+              <img src="assets/images/backgrounds/--sun.png" alt="">
+            </div>
             <div class="orange-top-container">
               <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
             </div>
@@ -2156,26 +2424,32 @@
           <div>
             <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
               <dl>
-                <div><dt>Trade</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Morale</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Military</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
               </dl>
               <h3 id="village-attributes-title">village attributes</h3>
             </section>
             <div class="notice-board__weather">
-              <p><strong>DATE: TO BE ANNOUNCED</strong><br>Weather &amp; plot updates</p>
+              <div class="notice-board__weather-info">
+                <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                <p><strong>DATE: TO BE ANNOUNCED</strong><br>Weather &amp; plot updates</p>
+              </div>
               <span class="notice-board__quest">Village quests</span>
             </div>
           </div>
           <div class="notice-board__status">
             <h3>Village Status</h3>
-            <p>Village activities shape the community and its future events. Check here for updates on the village and its ongoing stories.</p>
+            <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
             <section class="notice-board__event" aria-label="Current event">
-              <span class="notice-board__event-label">current event</span>
-              <p>No current event announced.</p>
+              <span class="notice-board__event-label">Event name</span>
+              <div class="notice-board__event-details">
+                <p><strong>No current event announced</strong><br>Awaiting updates</p>
+                <span class="notice-board__event-tab">current event</span>
+              </div>
             </section>
           </div>
         </div>
@@ -2184,19 +2458,122 @@
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">trade &amp; agriculture</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">trade &amp; agriculture</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">infrastructure &amp; military</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">infrastructure &amp; military</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">exploration</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">exploration</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
       </section>
+    </section>
+    <section class="character-section locations" aria-labelledby="locations-title">
+      <h2 class="character-section__eyebrow" id="locations-title">Inside Tir Chonaill</h2>
+      <div class="character-catalog">
+        <div class="locations__tabs" role="tablist" aria-label="Village locations">
+          <button type="button" role="tab" id="location-tab-center" aria-controls="location-center" aria-selected="true">Center</button>
+          <button type="button" role="tab" id="location-tab-east" aria-controls="location-east" aria-selected="false" tabindex="-1">East</button>
+          <button type="button" role="tab" id="location-tab-west" aria-controls="location-west" aria-selected="false" tabindex="-1">West</button>
+          <button type="button" role="tab" id="location-tab-north" aria-controls="location-north" aria-selected="false" tabindex="-1">North</button>
+          <button type="button" role="tab" id="location-tab-south" aria-controls="location-south" aria-selected="false" tabindex="-1">South</button>
+        </div>
+        <div class="locations__panel" id="location-center" role="tabpanel" aria-labelledby="location-tab-center">
+          <div class="locations__info">
+            <h3>Canol</h3>
+            <p class="locations__subtitle">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></p>
+            <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area contains its own locations for in-character threads. A village map will be available here for more details.</p>
+            <ul class="locations__places">
+              <li>Village hall</li><li>Grocery store</li><li>Inn</li><li>General store</li><li>Tavern</li><li>Chief's house</li>
+            </ul>
+            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
+          </div>
+          <div class="locations__art" style="--location-art: url('https://i.ibb.co/SVMCmvW/centralimage.png')">
+            <div class="locations__thread">
+              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
+              <span class="locations__thread-tag">the village center</span>
+              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            </div>
+          </div>
+        </div>
+        <div class="locations__panel" id="location-east" role="tabpanel" aria-labelledby="location-tab-east" hidden>
+          <div class="locations__info">
+            <h3>Dwyrainol</h3>
+            <p class="locations__subtitle">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></p>
+            <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower. A village map will be available here for more details.</p>
+            <ul class="locations__places">
+              <li>East moon gate</li><li>Perygl Forest</li><li>Dirgel Forest</li><li>Graveyard</li><li>Pasture</li><li>Wooden watchtower</li>
+            </ul>
+            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
+          </div>
+          <div class="locations__art" style="--location-art: url('https://i.ibb.co/Hg3mx89/image.png')">
+            <div class="locations__thread">
+              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
+              <span class="locations__thread-tag">the eastern side</span>
+              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            </div>
+          </div>
+        </div>
+        <div class="locations__panel" id="location-west" role="tabpanel" aria-labelledby="location-tab-west" hidden>
+          <div class="locations__info">
+            <h3>Gorllewinol</h3>
+            <p class="locations__subtitle">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></p>
+            <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills. A village map will be available here for more details.</p>
+            <ul class="locations__places">
+              <li>Garrison</li><li>Training grounds</li><li>Academy</li><li>Farmlands</li><li>Church</li><li>Windmills</li>
+            </ul>
+            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
+          </div>
+          <div class="locations__art" style="--location-art: url('https://i.ibb.co/7Cmr49H/image.png')">
+            <div class="locations__thread">
+              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
+              <span class="locations__thread-tag">the western side</span>
+              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            </div>
+          </div>
+        </div>
+        <div class="locations__panel" id="location-north" role="tabpanel" aria-labelledby="location-tab-north" hidden>
+          <div class="locations__info">
+            <h3>Merventel</h3>
+            <p class="locations__subtitle">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></p>
+            <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon. A village map will be available here for more details.</p>
+            <ul class="locations__places">
+              <li>Healer's house</li><li>Harvest King side</li><li>Harvest Goddess Hill</li><li>Sidhe Sneachta</li><li>Alby Dungeon</li><li>North moon gate</li>
+            </ul>
+            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
+          </div>
+          <div class="locations__art" style="--location-art: url('https://i.ibb.co/ccmxBCT/image.png')">
+            <div class="locations__thread">
+              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
+              <span class="locations__thread-tag">the northern side</span>
+              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            </div>
+          </div>
+        </div>
+        <div class="locations__panel" id="location-south" role="tabpanel" aria-labelledby="location-tab-south" hidden>
+          <div class="locations__info">
+            <h3>Deheuol</h3>
+            <p class="locations__subtitle">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></p>
+            <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon. A village map will be available here for more details.</p>
+            <ul class="locations__places">
+              <li>Trading post</li><li>Log cabin</li><li>South moon gate</li><li>Artisan house</li><li>Ciar Dungeon</li><li>South fields &amp; forest</li>
+            </ul>
+            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
+          </div>
+          <div class="locations__art" style="--location-art: url('https://i.ibb.co/h9mF1Rp/image.png')">
+            <div class="locations__thread">
+              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
+              <span class="locations__thread-tag">the southern side</span>
+              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="locations__banner" aria-hidden="true"></div>
     </section>
     </div>
   </main>
@@ -2207,6 +2584,32 @@
     navToggle.addEventListener("click", () => {
       navItems.hidden = !navItems.hidden;
       navToggle.setAttribute("aria-expanded", String(!navItems.hidden));
+    });
+
+    const locationTabs = [...document.querySelectorAll(".locations__tabs [role='tab']")];
+
+    function selectLocationTab(selectedTab) {
+      locationTabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      });
+    }
+
+    locationTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectLocationTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % locationTabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + locationTabs.length) % locationTabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = locationTabs.length - 1;
+        else return;
+        event.preventDefault();
+        locationTabs[nextIndex].focus();
+        selectLocationTab(locationTabs[nextIndex]);
+      });
     });
   </script>
 </body>
