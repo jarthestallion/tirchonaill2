@@ -1388,13 +1388,34 @@
 
     .notice-board__attributes dd {
       margin: 0;
-      font: italic 14px/1 "Old Standard Italic", Georgia, serif;
+    }
+
+    .attribute-bar {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .38);
+      border-radius: 999px;
+      background: rgba(57, 57, 57, .78);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25);
+    }
+
+    .attribute-bar::before {
+      position: absolute;
+      inset: 1px;
+      width: var(--attribute-value, 0%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, #b5bd77, var(--yellow));
+      content: "";
+      filter: drop-shadow(0 0 2px rgba(204, 204, 102, .35));
     }
 
     .notice-board__attributes h3 {
       margin: 20px 0 0;
-      color: rgba(255, 255, 255, .8);
-      font: 400 clamp(25px, 3vw, 42px)/1 "Nightwatch", Georgia, serif;
+      color: #636566;
+      font: 700 clamp(25px, 3vw, 42px)/1 "Old Standard TT", Georgia, serif;
       text-align: center;
       text-transform: uppercase;
     }
@@ -1707,6 +1728,274 @@
       .locations__art {
         min-height: 260px;
         padding: 12px;
+      }
+    }
+
+    .outside__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(270px, .95fr);
+      gap: 24px;
+      align-items: stretch;
+      min-height: 260px;
+    }
+
+    .outside__art {
+      position: relative;
+      min-height: 210px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
+        url("assets/images/backgrounds/tirchonmainimg.png") center / cover;
+      outline: 1px solid #808080;
+      outline-offset: -5px;
+    }
+
+    .outside__art-label {
+      position: absolute;
+      right: 12%;
+      bottom: 10px;
+      left: 12%;
+      padding: 9px 12px;
+      border-radius: 20px 20px 0 0;
+      background: var(--rose);
+      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .outside__thread {
+      position: absolute;
+      right: 4%;
+      bottom: 72px;
+      width: 180px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(40, 42, 42, .88);
+    }
+
+    .outside__thread strong,
+    .outside__thread span {
+      display: block;
+      font-size: 9px;
+      line-height: 1.35;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .outside__thread i {
+      display: block;
+      margin: 10px auto 0;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .outside__copy h3 {
+      margin: 0 0 14px;
+      font: 400 clamp(38px, 5vw, 64px)/1 "Nightwatch", Georgia, serif;
+      text-shadow: 2px 2px 0 #858585;
+      text-transform: uppercase;
+    }
+
+    .outside__copy p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .outside__tabs {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(max-content, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+      overflow-x: auto;
+    }
+
+    .outside__tabs button {
+      min-width: 70px;
+      padding: 8px 4px;
+      border: 0;
+      background: none;
+      color: #f2f0ec;
+      cursor: pointer;
+      font: 800 12px/1.2 "Open Sans", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .outside__tabs button[aria-selected="true"] {
+      color: var(--yellow);
+    }
+
+    .outside__tabs button:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    .universe__layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(3, minmax(150px, .9fr));
+      grid-template-areas:
+        "title title community archives advertise"
+        "submissions submissions community archives advertise";
+      gap: 18px;
+      align-items: start;
+    }
+
+    .universe__title {
+      grid-area: title;
+      align-self: end;
+      margin: 0;
+      font: 400 clamp(38px, 5.3vw, 72px)/1 "Nightwatch", Georgia, serif;
+      text-shadow: 2px 2px 0 #858585;
+      text-transform: uppercase;
+    }
+
+    .universe__column {
+      position: relative;
+      min-height: 290px;
+      overflow: hidden;
+      border-radius: 26px;
+      background-position: center;
+      background-size: cover;
+      outline: 1px solid #808080;
+      outline-offset: -5px;
+    }
+
+    .universe__column--community {
+      grid-area: community;
+      background-image: linear-gradient(rgba(35, 40, 39, .45), rgba(35, 40, 39, .72)),
+        url("assets/images/backgrounds/indexbackgroundimage.png");
+    }
+
+    .universe__column--archives {
+      grid-area: archives;
+      background-image: linear-gradient(rgba(35, 40, 39, .45), rgba(35, 40, 39, .72)),
+        url("assets/images/backgrounds/circlefigures.png");
+    }
+
+    .universe__column--advertise {
+      grid-area: advertise;
+      background-image: linear-gradient(rgba(35, 40, 39, .45), rgba(35, 40, 39, .72)),
+        url("assets/images/backgrounds/people.png");
+    }
+
+    .universe__column h3 {
+      margin: 14px 0 22px;
+      font: italic 24px/1 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .universe__testing {
+      grid-area: testing;
+    }
+
+    .universe__links {
+      display: grid;
+      place-items: center;
+      gap: 18px;
+      padding: 0 14px;
+      font: italic 13px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .universe__links a,
+    .universe__archives a,
+    .universe__advertise a {
+      display: block;
+      padding: 4px 8px;
+    }
+
+    .universe__archives,
+    .universe__advertise {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      padding: 0 12px 76px;
+      font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .universe__footer {
+      position: absolute;
+      right: 8%;
+      bottom: 0;
+      left: 8%;
+      min-height: 58px;
+      padding: 10px 8px;
+      border-radius: 20px 20px 0 0;
+      background: var(--blue);
+      font: italic 16px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .universe__footer--yellow {
+      background: var(--yellow);
+      color: #393a3b;
+    }
+
+    .universe__submissions {
+      grid-area: submissions;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 82px);
+      gap: 12px;
+      margin-top: 46px;
+    }
+
+    .universe__submission {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34px;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(57, 57, 57, .92);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .universe__submission strong,
+    .universe__submission span {
+      display: block;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .universe__submission i {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: #393a3b;
+    }
+
+    @media (max-width: 950px) {
+      .outside__layout,
+      .universe__layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "title"
+          "submissions"
+          "community"
+          "archives"
+          "advertise";
+      }
+
+      .outside__layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .universe__title {
+        grid-area: title;
+      }
+
+      .universe__column {
+        min-height: 220px;
       }
     }
 
@@ -2311,7 +2600,7 @@
               <img src="assets/images/backgrounds/--sun.png" alt="">
             </div>
             <div class="orange-shared-art orange-shared-art--development" aria-hidden="true">
-              <img src="assets/images/backgrounds/--sun.png" alt="">
+              <img src="https://www.creativeuncut.com/gallery-15/art/to-tarot19-the-sun.jpg" alt="">
             </div>
             <div class="orange-top-container">
               <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
@@ -2424,12 +2713,12 @@
           <div>
             <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
               <dl>
-                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Exploration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
               </dl>
               <h3 id="village-attributes-title">village attributes</h3>
             </section>
@@ -2575,6 +2864,93 @@
       </div>
       <div class="locations__banner" aria-hidden="true"></div>
     </section>
+    <section class="character-section outside" aria-labelledby="outside-title">
+      <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
+      <div class="character-catalog">
+        <div class="outside__layout">
+          <div class="outside__art">
+            <div class="outside__thread">
+              <strong>Name of the long thread</strong>
+              <span>By <b>bettlejuice</b></span>
+              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+            </div>
+            <span class="outside__art-label">Dunbarton</span>
+          </div>
+          <div class="outside__copy">
+            <h3>Emain Macha</h3>
+            <p>The focus on this roleplay is inside of the village, so most thread-making will happen there. Each other location unlocks depending on the village exploration attribute stat. Dugald is represented by 10 points and Tara is 100. Characters can only post in those locations when it is unlocked by the village exploration stat.</p>
+          </div>
+        </div>
+        <nav class="outside__tabs" aria-label="Outside locations">
+          <button type="button" aria-selected="false">Dugald</button>
+          <button type="button" aria-selected="true">Dunbarton</button>
+          <button type="button" aria-selected="false">Cuilin</button>
+          <button type="button" aria-selected="false">Port Cobh</button>
+          <button type="button" aria-selected="false">Emain Macha</button>
+          <button type="button" aria-selected="false">Sen Mag</button>
+          <button type="button" aria-selected="false">Bangor</button>
+          <button type="button" aria-selected="false">Abb Neagh</button>
+          <button type="button" aria-selected="false">Tailteann</button>
+          <button type="button" aria-selected="false">Tara</button>
+        </nav>
+      </div>
+    </section>
+    <section class="character-section universe" aria-labelledby="universe-title">
+      <h2 class="character-section__eyebrow" id="universe-title">Out Of The Universe</h2>
+      <div class="character-catalog">
+        <div class="universe__layout">
+          <h3 class="universe__title">Miscellaneous</h3>
+          <div class="universe__submissions">
+            <article class="universe__submission">
+              <div><strong>Submit</strong><span>A site amendment</span></div>
+              <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+            </article>
+            <article class="universe__submission">
+              <div><strong>Name of the long thread</strong><span>By <b>Bettlejuice</b></span></div>
+              <i class="fa-solid fa-circle" aria-hidden="true"></i>
+            </article>
+            <article class="universe__submission">
+              <div><strong>Approved</strong><span>Site amendments</span></div>
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </article>
+            <article class="universe__submission">
+              <div><strong>Name of the long thread</strong><span>By <b>Bettlejuice</b></span></div>
+              <i class="fa-solid fa-circle" aria-hidden="true"></i>
+            </article>
+          </div>
+          <section class="universe__column universe__column--community" aria-label="Community">
+            <h3>Community</h3>
+            <div class="universe__links">
+              <a href="#">Member directory</a>
+              <a href="#">Affiliates</a>
+              <a href="#">Discord</a>
+            </div>
+            <div class="universe__footer universe__footer--yellow">testing</div>
+          </section>
+          <section class="universe__column universe__column--archives" aria-label="Archives">
+            <h3>Archives</h3>
+            <div class="universe__archives">
+              <a href="#">Missions</a>
+              <a href="#">Development</a>
+              <a href="#">Events</a>
+              <a href="#">Announcements</a>
+              <a href="#">Missives</a>
+              <a href="#">Amendments</a>
+            </div>
+            <div class="universe__footer">Incomplete // Complete</div>
+          </section>
+          <section class="universe__column universe__column--advertise" aria-label="Advertise">
+            <h3>Advertise</h3>
+            <div class="universe__advertise">
+              <a href="#">Name of the long thread</a>
+              <a href="#">Wanted ads</a>
+              <a href="#">Site links</a>
+            </div>
+            <div class="universe__footer">First link // Link back</div>
+          </section>
+        </div>
+      </div>
+    </section>
     </div>
   </main>
   <script>
@@ -2609,6 +2985,14 @@
         event.preventDefault();
         locationTabs[nextIndex].focus();
         selectLocationTab(locationTabs[nextIndex]);
+      });
+    });
+
+    const outsideTabs = [...document.querySelectorAll(".outside__tabs button")];
+    outsideTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        outsideTabs.forEach((item) => item.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
       });
     });
   </script>
