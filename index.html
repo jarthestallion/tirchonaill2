@@ -655,7 +655,7 @@
     }
 
     .character-section {
-      width: min(1012.5px, calc(75% - 32px));
+      width: min(1350px, calc(100% - 32px));
       margin: 28px auto 56px;
     }
 
@@ -678,9 +678,8 @@
     .character-catalog {
       position: relative;
       isolation: isolate;
-      width: 133.333333%;
-      margin-left: -16.666667%;
-      zoom: .75;
+      width: 75%;
+      margin-inline: auto;
       overflow: hidden;
       padding: 70px 36px 36px;
       border: 1px solid rgba(235, 226, 199, .16);
@@ -1389,6 +1388,12 @@
         gap: 6px;
       }
 
+      .recent-threads {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 1400px) {
       .character-catalog__layout {
         grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr);
         grid-template-areas:
@@ -1406,9 +1411,114 @@
       .purple-membergroups {
         min-height: 100px;
       }
+    }
 
-      .recent-threads {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    @media (max-width: 950px) {
+      .character-catalog {
+        padding: 64px 14px 28px;
+        border-radius: 30px;
+      }
+
+      .character-catalog::before {
+        height: 40px;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .character-catalog__layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "yellow"
+          "green"
+          "orange"
+          "purple";
+        gap: 22px;
+      }
+
+      .character-yellow-header {
+        font-size: clamp(36px, 11vw, 58px);
+        overflow-wrap: anywhere;
+      }
+
+      .chara-yellow-para {
+        margin: 12px 0 20px;
+        font-size: 13px;
+        text-align: left;
+      }
+
+      .character-green {
+        gap: 8px 12px;
+      }
+
+      .character-green-buttons {
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .green-character-claimbox {
+        min-height: 274px;
+      }
+
+      .character-orange {
+        gap: 14px;
+        padding-top: 0;
+      }
+
+      .orange-top-container {
+        height: 140px;
+      }
+
+      .orange-bottom-container {
+        min-height: 275px;
+      }
+
+      .character-purple {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .purple-membergroups {
+        min-height: 74px;
+        border-radius: 18px;
+      }
+
+      .purple-membergroups .animal-icon {
+        max-height: 48px;
+      }
+
+      .purple-membergroups span {
+        right: 4px;
+        bottom: 4px;
+        width: 25px;
+        height: 25px;
+        font-size: 8px;
+      }
+
+      .membergroup-name {
+        bottom: 8px;
+        left: 5px;
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .character-green {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .green-character-claimbox,
+      .character-green-face {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .character-purple {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .development-items {
+        right: 12px;
+        left: 12px;
       }
     }
 
@@ -1505,95 +1615,6 @@
 
       .character-section__eyebrow {
         font-size: 12px;
-      }
-
-      .character-catalog {
-        width: 100%;
-        margin-left: 0;
-        zoom: 1;
-        padding: 64px 14px 28px;
-        border-radius: 30px;
-      }
-
-      .character-catalog::before {
-        height: 40px;
-        border-radius: 30px 30px 0 0;
-      }
-
-      .character-catalog__layout {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-          "yellow"
-          "green"
-          "orange"
-          "purple";
-        gap: 22px;
-      }
-
-      .character-yellow-header {
-        font-size: clamp(36px, 11vw, 58px);
-        overflow-wrap: anywhere;
-      }
-
-      .chara-yellow-para {
-        margin: 12px 0 20px;
-        font-size: 13px;
-        text-align: left;
-      }
-
-      .character-green {
-        gap: 8px 12px;
-      }
-
-      .character-green-buttons {
-        min-height: 48px;
-        padding: 10px 12px;
-        font-size: 13px;
-      }
-
-      .green-character-claimbox {
-        min-height: 274px;
-      }
-
-      .character-orange {
-        gap: 14px;
-        padding-top: 0;
-      }
-
-      .orange-top-container {
-        height: 140px;
-      }
-
-      .orange-bottom-container {
-        min-height: 275px;
-      }
-
-      .character-purple {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .purple-membergroups {
-        min-height: 74px;
-        border-radius: 18px;
-      }
-
-      .purple-membergroups .animal-icon {
-        max-height: 48px;
-      }
-
-      .purple-membergroups span {
-        right: 4px;
-        bottom: 4px;
-        width: 25px;
-        height: 25px;
-        font-size: 8px;
-      }
-
-      .membergroup-name {
-        bottom: 8px;
-        left: 5px;
-        font-size: 9px;
       }
 
       .recent-threads {
