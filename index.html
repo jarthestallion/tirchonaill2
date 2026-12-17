@@ -81,9 +81,24 @@
       left: 0;
       width: 100%;
       height: 500px;
-      object-fit: cover;
-      opacity: .5;
+      opacity: .25;
+      mask-image: linear-gradient(to bottom, #000 40%, transparent);
       pointer-events: none;
+    }
+
+    .header-background img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: url("#tir-filter") saturate(.1) brightness(.45);
+    }
+
+    .header-background::after {
+      position: absolute;
+      inset: 0;
+      background: rgba(52, 53, 54, .55);
+      content: "";
     }
 
     .site-nav {
@@ -240,7 +255,7 @@
       position: absolute;
       z-index: 3;
       top: 65px;
-      right: max(179px, calc((100% - 1350px) / 2 + 195px));
+      right: min(calc(200vw - 2544px), max(429px, calc((100% - 1350px) / 2 + 445px)));
       width: 255px;
       padding-bottom: 35px;
       overflow: hidden;
@@ -1740,7 +1755,9 @@
     </button>
   </nav>
   <main class="scene">
-    <img class="header-background tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="" aria-hidden="true">
+    <div class="header-background" aria-hidden="true">
+      <img class="tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="">
+    </div>
     <div class="scene-wordmark" aria-hidden="true">Tir Chonaill</div>
     <section class="login-panel" aria-labelledby="login-heading">
       <div class="login-panel__guest">
