@@ -79,10 +79,11 @@
       min-height: 29px;
       align-items: center;
       justify-content: flex-end;
+      gap: 18px;
       padding: 2px clamp(16px, 4vw, 60px);
       border-bottom: 1px solid rgba(211, 193, 140, .42);
-      background: linear-gradient(110deg, rgba(53, 54, 55, .94), rgba(54, 53, 52, .9));
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.1);
+      background: linear-gradient(to bottom, #343536, #323334);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
       backdrop-filter: blur(8px);
     }
 
@@ -91,6 +92,39 @@
       align-items: center;
       justify-content: flex-end;
       gap: clamp(12px, 2vw, 30px);
+    }
+
+    .site-nav__items[hidden] {
+      display: none;
+    }
+
+    .site-nav__toggle {
+      display: grid;
+      width: 26px;
+      height: 24px;
+      flex: 0 0 26px;
+      place-content: center;
+      gap: 3px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #eee8dc;
+      cursor: pointer;
+    }
+
+    .site-nav__toggle span {
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .site-nav__toggle:hover {
+      color: #fff;
+    }
+
+    .site-nav__toggle:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
     }
 
     .site-nav__items a {
@@ -590,11 +624,13 @@
 
     @media (max-width: 620px) {
       .site-nav {
+        gap: 5px;
         padding: 3px 10px;
       }
 
       .site-nav__items {
         flex-wrap: wrap;
+        min-width: 0;
         gap: 1px 8px;
       }
 
@@ -694,7 +730,7 @@
 
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
-    <div class="site-nav__items">
+    <div class="site-nav__items" id="site-nav-items">
       <a href="#"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
       <a href="#"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Members</span></a>
       <a href="#"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Recent Topics</span></a>
@@ -702,6 +738,9 @@
       <a href="#"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span>Log in</span></a>
       <a href="#"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>Register</span></a>
     </div>
+    <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav-items" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
   <main class="scene">
     <img
@@ -825,5 +864,14 @@
       </div>
     </header>
   </main>
+  <script>
+    const navToggle = document.querySelector(".site-nav__toggle");
+    const navItems = document.getElementById("site-nav-items");
+
+    navToggle.addEventListener("click", () => {
+      navItems.hidden = !navItems.hidden;
+      navToggle.setAttribute("aria-expanded", String(!navItems.hidden));
+    });
+  </script>
 </body>
 </html>
