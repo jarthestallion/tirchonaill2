@@ -411,10 +411,26 @@
     }
 
     .panel-art {
+      position: relative;
       width: min(750px, 100%);
-      height: auto;
       justify-self: center;
       pointer-events: none;
+    }
+
+    .panel-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: saturate(.85);
+    }
+
+    .panel-art::after {
+      position: absolute;
+      inset: 0;
+      background: rgba(128, 128, 128, .5);
+      -webkit-mask: url("assets/images/backgrounds/image-removebg%20%281%29.png") center / 100% 100% no-repeat;
+      mask: url("assets/images/backgrounds/image-removebg%20%281%29.png") center / 100% 100% no-repeat;
+      content: "";
     }
 
     .grid {
@@ -820,7 +836,9 @@
         </p>
 
         <div class="panel-scene">
-          <img class="panel-art" src="assets/images/backgrounds/image-removebg%20%281%29.png" alt="" aria-hidden="true">
+          <div class="panel-art" aria-hidden="true">
+            <img src="assets/images/backgrounds/image-removebg%20%281%29.png" alt="">
+          </div>
           <div class="grid">
             <section class="card summary" aria-label="Tir Chonaill introduction">
               <h2>Get started</h2>
