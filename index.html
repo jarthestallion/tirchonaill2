@@ -1170,16 +1170,11 @@
       position: absolute;
       inset: var(--orange-padding-top) 0 0;
       background: #3e5b55;
-      mask-image: var(--panel-mask);
-      mask-size: 100% var(--orange-top-height);
-      mask-position: top;
+      mask-image: var(--panel-mask), var(--panel-mask);
+      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
+      mask-position: top, bottom;
       mask-repeat: no-repeat;
       pointer-events: none;
-    }
-
-    .orange-shared-art--development {
-      mask-size: 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
-      mask-position: bottom;
     }
 
     .orange-shared-art img {
@@ -1187,14 +1182,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 12%;
-      filter: grayscale(.75);
-      transform: scale(1.2);
-      transform-origin: center 30%;
-    }
-
-    .orange-shared-art--development img {
-      transform: scale(1.5);
+      object-position: center 20%;
     }
 
     .orange-top-container,
@@ -2839,10 +2827,7 @@
 
           <div class="character-orange">
             <div class="orange-shared-art" aria-hidden="true">
-              <img src="assets/images/backgrounds/--sun.png" alt="">
-            </div>
-            <div class="orange-shared-art orange-shared-art--development" aria-hidden="true">
-              <img src="https://www.creativeuncut.com/gallery-15/art/to-tarot19-the-sun.jpg" alt="">
+              <img class="tir-filter" src="assets/images/backgrounds/-purple%20gurl.png" alt="">
             </div>
             <div class="orange-top-container">
               <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
