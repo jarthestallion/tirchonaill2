@@ -657,15 +657,17 @@
     }
 
     .character-section__eyebrow {
-      width: min(280px, 70%);
-      margin: 0 auto 14px;
-      padding: 4px 18px;
-      border-radius: 20px;
-      background: #817d7a;
-      color: #393a3b;
-      font-size: 15px;
+      width: fit-content;
+      margin: 0 auto 16px;
+      padding: 7px 18px;
+      border: 1px solid rgba(211, 193, 140, .55);
+      border-radius: 999px;
+      background: rgba(57, 57, 57, .92);
+      color: #e3d6af;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.3;
+      letter-spacing: .14em;
+      line-height: 1;
       text-align: center;
       text-transform: uppercase;
     }
@@ -674,10 +676,11 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: 76px 34px 38px;
-      border-radius: 46px;
-      background: #4b4b4b;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+      padding: 70px 36px 36px;
+      border: 1px solid rgba(235, 226, 199, .16);
+      border-radius: 38px;
+      background: linear-gradient(135deg, #4c4d4b, #393d3b);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .24);
     }
 
     .character-catalog::before {
@@ -686,17 +689,17 @@
       top: 0;
       right: 0;
       left: 0;
-      height: 48px;
-      border-radius: 46px 46px 0 0;
+      height: 42px;
+      border-radius: 38px 38px 0 0;
       background: #b8aa78;
       content: "";
     }
 
     .character-catalog__layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr) 128px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr) 118px;
       align-items: start;
-      gap: 30px;
+      gap: 24px;
     }
 
     .character-catalog__intro h2 {
@@ -742,6 +745,13 @@
     .character-categories a:hover {
       transform: translateX(4px);
       background: #667366;
+    }
+
+    .character-categories a:focus-visible,
+    .character-green a:focus-visible,
+    .character-purple a:focus-visible {
+      outline: 3px solid #e8d69c;
+      outline-offset: 3px;
     }
 
     .character-categories a:first-child {
@@ -903,21 +913,30 @@
     .recent-thread {
       position: relative;
       display: grid;
-      min-height: 180px;
+      min-height: 174px;
       grid-template-columns: 58px minmax(0, 1fr);
       align-content: start;
-      gap: 14px;
-      padding: 24px 22px 50px;
-      border-radius: 34px;
-      background: #4b4b4b;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, .16);
+      column-gap: 14px;
+      row-gap: 7px;
+      padding: 22px;
+      border: 1px solid rgba(235, 226, 199, .13);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #4b4d4b, #3c403e);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
     }
 
     .recent-thread__avatar {
       width: 58px;
       height: 58px;
+      grid-row: 1 / span 3;
       border-radius: 50%;
       background: var(--blue);
+    }
+
+    .recent-thread > div {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
     }
 
     .recent-thread__title {
@@ -936,36 +955,33 @@
     }
 
     .recent-thread__tag {
-      position: absolute;
-      right: 9%;
-      bottom: 0;
-      left: 9%;
-      padding: 8px 10px;
-      border-radius: 25px 25px 0 0;
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+      padding: 5px 12px;
+      border-radius: 999px;
       background: var(--rose);
-      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
-      text-align: center;
+      color: #fff;
+      font: italic 16px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
     .recent-thread__count {
-      position: absolute;
-      right: 0;
-      bottom: -24px;
-      left: 0;
+      grid-column: 2;
+      grid-row: 3;
+      margin: 0;
       color: #d3c18c;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      text-align: center;
       text-transform: uppercase;
     }
 
     .character-catalog__layout {
-      grid-template-columns: minmax(0, 1fr) minmax(250px, .42fr) 128px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr) 118px;
       grid-template-areas:
         "yellow orange purple"
         "green orange purple";
       grid-template-rows: auto auto;
-      gap: 20px 30px;
+      gap: 24px;
     }
 
     .character-yellow {
@@ -992,81 +1008,107 @@
 
     .character-green {
       position: relative;
+      display: grid;
       grid-area: green;
-      min-height: 330px;
-      padding-top: 6px;
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      grid-template-rows: repeat(5, auto);
+      align-items: stretch;
+      gap: 10px 16px;
+      min-height: 0;
     }
 
     .character-green-face,
     .character-green-buttons {
       position: relative;
       z-index: 1;
-      width: 68%;
-      margin-left: 32%;
-      border-radius: 28px;
+      display: flex;
+      width: auto;
+      min-width: 0;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 0;
+      border-radius: 18px;
       text-align: right;
       text-transform: uppercase;
+      text-decoration: none;
+      box-sizing: border-box;
     }
 
     .character-green-face {
-      min-height: 30px;
-      margin-bottom: 15px;
-      padding: 4px 14px;
-      background: #9d9169;
-      color: #fff;
+      grid-column: 2;
+      min-height: 42px;
+      padding: 8px 14px;
+      background: #c1b27d;
+      color: #343734;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .character-green-face:hover {
+      transform: translateY(-2px);
+      background: #d0c28e;
     }
 
     .green-face-text {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       letter-spacing: .05em;
     }
 
     .character-green-buttons {
-      min-height: 52px;
-      margin-bottom: 16px;
-      padding: 12px 18px;
-      background: #778177;
+      min-height: 46px;
+      padding: 10px 14px;
+      background: #68766d;
       color: #fff;
-      font-size: clamp(14px, 1.6vw, 20px);
+      font-size: clamp(12px, 1.2vw, 16px);
       font-weight: 600;
-      letter-spacing: .04em;
+      letter-spacing: .025em;
       line-height: 1.3;
       transition: background .2s ease, transform .2s ease;
     }
 
     .character-green-buttons:hover {
-      transform: translateX(4px);
-      background: #667366;
+      transform: translateX(3px);
+      background: #75867b;
     }
 
     .green-character-claimbox {
-      position: absolute;
-      top: 50px;
-      left: 0;
-      z-index: 0;
-      width: 42%;
-      height: 245px;
+      position: relative;
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      min-height: 270px;
       overflow: hidden;
-      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 22px;
       background: linear-gradient(145deg, #ac4f5f, #b8aa78);
     }
 
     .missmama-claim-header {
       position: absolute;
       z-index: 2;
-      top: 50%;
-      left: 9px;
-      color: rgba(57, 58, 59, .78);
-      font: 700 33px/1 "Old Standard TT", Georgia, serif;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(37, 41, 39, .78);
+      color: #fff;
+      font: 700 18px/1.1 "Old Standard TT", Georgia, serif;
+      text-align: center;
       text-transform: uppercase;
-      transform: translateY(-50%) rotate(-90deg);
-      transform-origin: left center;
     }
 
     .missmama {
       width: 100%;
       height: 100%;
+    }
+
+    .missmama::after {
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(33, 37, 35, .58));
+      content: "";
+      pointer-events: none;
     }
 
     .missmama img {
@@ -1096,7 +1138,7 @@
     }
 
     .orange-top-container {
-      height: 155px;
+      height: 168px;
     }
 
     .missives-guy {
@@ -1136,7 +1178,7 @@
     }
 
     .orange-bottom-container {
-      min-height: 295px;
+      min-height: 318px;
       background: #3e5b55;
     }
 
@@ -1178,12 +1220,15 @@
     }
 
     .development-items {
-      position: relative;
+      position: absolute;
+      inset: 50px 22px 56px;
       z-index: 2;
-      display: grid;
-      gap: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
       color: #fff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.35;
       text-transform: uppercase;
@@ -1191,9 +1236,9 @@
 
     .development-items > div {
       display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
+      grid-template-columns: 34px minmax(0, 1fr);
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .development-items i {
@@ -1202,7 +1247,7 @@
     }
 
     .development-items span {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: .04em;
     }
@@ -1221,10 +1266,18 @@
       min-height: 112px;
       place-items: center;
       overflow: hidden;
-      border-radius: 24px;
+      border: 1px solid rgba(235, 226, 199, .2);
+      border-radius: 22px;
       background: #45665f;
       isolation: isolate;
       text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .purple-membergroups:hover {
+      transform: translateY(-3px);
+      border-color: rgba(232, 214, 156, .8);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .2);
     }
 
     .purple-membergroups::before {
@@ -1254,19 +1307,32 @@
       object-fit: contain;
     }
 
+    .membergroup-name {
+      position: absolute;
+      z-index: 2;
+      bottom: 10px;
+      left: 10px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, .8);
+      text-transform: uppercase;
+    }
+
     .purple-membergroups span {
       position: absolute;
       z-index: 2;
-      right: -8px;
-      bottom: -8px;
+      right: 7px;
+      bottom: 7px;
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 34px;
+      height: 34px;
       place-items: center;
       border-radius: 50%;
       background: var(--rose);
       color: #343536;
-      font-size: 14px;
+      font-size: 10px;
       font-weight: 700;
     }
 
@@ -1463,28 +1529,21 @@
       .chara-yellow-para {
         margin: 12px 0 20px;
         font-size: 13px;
+        text-align: left;
       }
 
       .character-green {
-        min-height: 350px;
-      }
-
-      .character-green-face,
-      .character-green-buttons {
-        width: 68%;
-        margin-left: 32%;
+        gap: 8px 12px;
       }
 
       .character-green-buttons {
         min-height: 48px;
-        margin-bottom: 12px;
         padding: 10px 12px;
         font-size: 13px;
       }
 
       .green-character-claimbox {
-        width: 42%;
-        height: 250px;
+        min-height: 274px;
       }
 
       .character-orange {
@@ -1515,11 +1574,17 @@
       }
 
       .purple-membergroups span {
-        right: -5px;
-        bottom: -5px;
-        width: 30px;
-        height: 30px;
-        font-size: 11px;
+        right: 4px;
+        bottom: 4px;
+        width: 25px;
+        height: 25px;
+        font-size: 8px;
+      }
+
+      .membergroup-name {
+        bottom: 8px;
+        left: 5px;
+        font-size: 9px;
       }
 
       .recent-threads {
@@ -1530,9 +1595,22 @@
 
       .recent-thread {
         min-height: 160px;
-        padding: 20px 16px 48px;
+        padding: 20px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .character-categories a,
+      .character-green a,
+      .purple-membergroups {
+        transition: none;
       }
 
+      .character-categories a:hover,
+      .character-green a:hover,
+      .purple-membergroups:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -1712,31 +1790,35 @@
           </div>
 
           <nav class="character-purple" aria-label="Character groups">
-            <a class="purple-membergroups" href="#" aria-label="Birds, 100 members">
+            <a class="purple-membergroups" href="#" aria-label="Bird group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
               <img class="animal-icon" src="https://i.ibb.co/w4tps5D/bird.png" alt="">
+              <strong class="membergroup-name">Birds</strong>
               <span>100</span>
             </a>
-            <a class="purple-membergroups" href="#" aria-label="Bears, 100 members">
+            <a class="purple-membergroups" href="#" aria-label="Bear group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/C56XPdf/image.png" alt="" aria-hidden="true">
               <img class="animal-icon" src="https://i.ibb.co/L19rgBG/polar-bear-1.png" alt="">
+              <strong class="membergroup-name">Bears</strong>
               <span>100</span>
             </a>
-            <a class="purple-membergroups" href="#" aria-label="Foxes, 100 members">
+            <a class="purple-membergroups" href="#" aria-label="Fox group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/ZzGZswW/image.png" alt="" aria-hidden="true">
               <img class="animal-icon" src="https://i.ibb.co/j3CqHJL/arctic-fox-1.png" alt="">
+              <strong class="membergroup-name">Foxes</strong>
               <span>100</span>
             </a>
-            <a class="purple-membergroups" href="#" aria-label="Eagles, 100 members">
+            <a class="purple-membergroups" href="#" aria-label="Eagle group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
               <img class="animal-icon" src="https://i.ibb.co/FXn7zCb/eagle-1.png" alt="">
+              <strong class="membergroup-name">Eagles</strong>
               <span>100</span>
             </a>
           </nav>
         </div>
       </div>
 
-      <div class="recent-threads" aria-label="Recent character threads">
+      <section class="recent-threads" aria-label="Recent character threads">
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
@@ -1764,7 +1846,7 @@
           <span class="recent-thread__tag">soul decks</span>
           <span class="recent-thread__count">100 posts, 100 threads</span>
         </article>
-      </div>
+      </section>
     </section>
   </main>
   <script>
