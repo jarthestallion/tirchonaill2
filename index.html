@@ -207,7 +207,7 @@
       left: max(191px, calc((100% - 1350px) / 2 + 203px));
       width: min(612.5px, 52.5vw);
       display: block;
-      transform: translate(-72px, 5px) rotate(-5deg) scale(.9522);
+      transform: translate(28px, 5px) rotate(-5deg) scale(.9522);
       transform-origin: center top;
       pointer-events: none;
     }
@@ -418,15 +418,6 @@
 
     .panel-scene > * {
       grid-area: 1 / 1;
-    }
-
-    /* Preserve section spacing after removing the foreground artwork. */
-    .panel-scene::before {
-      grid-area: 1 / 1;
-      width: min(750px, 100%);
-      aspect-ratio: 898 / 1024;
-      justify-self: center;
-      content: "";
     }
 
     .grid {
@@ -640,7 +631,7 @@
 
     .character-section {
       width: min(1350px, calc(100% - 32px));
-      margin: 28px auto 56px;
+      margin: 2.8px auto 56px;
     }
 
     .page-continuation {
@@ -994,15 +985,17 @@
     .character-yellow {
       grid-area: yellow;
       min-width: 0;
+      container-type: inline-size;
     }
 
     .character-yellow-header {
       margin: 0;
       color: #fff;
-      font: 400 clamp(44px, 5vw, 68px)/1 "Nightwatch", Georgia, serif;
+      font: 400 min(68px, 9cqw)/1 "Nightwatch", Georgia, serif;
       letter-spacing: -.025em;
       text-shadow: -2px -1px 0 #808080, 1px -1px 0 #808080, -1px 1px 0 #808080, 1px 1px 0 #808080;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .chara-yellow-para {
@@ -1020,7 +1013,7 @@
       grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
       grid-template-rows: repeat(5, auto);
       align-items: stretch;
-      gap: 10px 16px;
+      gap: 8px 16px;
       min-height: 0;
     }
 
@@ -1044,8 +1037,8 @@
 
     .character-green-face {
       grid-column: 2;
-      min-height: 42px;
-      padding: 8px 14px;
+      min-height: 36px;
+      padding: 6px 14px;
       background: #c1b27d;
       color: #343734;
       transition: background .2s ease, transform .2s ease;
@@ -1063,8 +1056,8 @@
     }
 
     .character-green-buttons {
-      min-height: 46px;
-      padding: 10px 14px;
+      min-height: 36px;
+      padding: 6px 14px;
       background: #68766d;
       color: #fff;
       font-size: clamp(12px, 1.2vw, 16px);
@@ -1083,7 +1076,7 @@
       position: relative;
       grid-column: 1;
       grid-row: 1 / span 5;
-      min-height: 270px;
+      min-height: 0;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .16);
       border-radius: 22px;
@@ -1248,6 +1241,11 @@
       gap: 12px;
     }
 
+    .development-items > div + div {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, .35);
+    }
+
     .development-items i {
       font-size: 25px;
       text-align: center;
@@ -1354,7 +1352,7 @@
 
       .header-figure {
         width: min(525px, 52.5vw);
-        transform: translate(calc(32px - 4.3vw), 5px) rotate(-5deg) scale(.9522);
+        transform: translate(calc(132px - 4.3vw), 5px) rotate(-5deg) scale(.9522);
       }
 
       .header-arc {
@@ -1436,11 +1434,6 @@
         gap: 22px;
       }
 
-      .character-yellow-header {
-        font-size: clamp(36px, 11vw, 58px);
-        overflow-wrap: anywhere;
-      }
-
       .chara-yellow-para {
         margin: 12px 0 20px;
         font-size: 13px;
@@ -1452,13 +1445,8 @@
       }
 
       .character-green-buttons {
-        min-height: 48px;
-        padding: 10px 12px;
+        padding: 6px 12px;
         font-size: 13px;
-      }
-
-      .green-character-claimbox {
-        min-height: 274px;
       }
 
       .character-orange {
@@ -1514,6 +1502,10 @@
         grid-row: auto;
       }
 
+      .green-character-claimbox {
+        min-height: 200px;
+      }
+
       .character-purple {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1521,6 +1513,7 @@
       .development-items {
         right: 12px;
         left: 12px;
+        gap: 8px;
       }
     }
 
@@ -1551,7 +1544,7 @@
         --figure-width: min(412.5px, 92.5vw, calc(125vw - 253.75px));
         left: min(191px, calc(100vw - 12px - var(--figure-width)));
         width: var(--figure-width);
-        transform: translate(calc(159px - 25.5vw), 5px) rotate(-5deg) scale(.9522);
+        transform: translate(calc(259px - 25.5vw), 5px) rotate(-5deg) scale(.9522);
       }
 
       .scene::before {
@@ -1612,7 +1605,7 @@
 
       .character-section {
         width: calc(100% - 20px);
-        margin-top: 24px;
+        margin-top: 2.4px;
       }
 
       .character-section__eyebrow {
