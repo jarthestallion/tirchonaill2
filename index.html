@@ -207,7 +207,7 @@
       left: max(191px, calc((100% - 1350px) / 2 + 203px));
       width: min(612.5px, 52.5vw);
       display: block;
-      transform: translate(-92px, 15px) rotate(-15deg) scale(.828);
+      transform: translate(-92px, 15px) rotate(-15deg) scale(.9522);
       transform-origin: center top;
       pointer-events: none;
     }
@@ -332,7 +332,7 @@
       overflow: hidden;
       border-radius: 50% 50% 0 0 / 16% 16% 0 0;
       background-color: #343536;
-      background-image: var(--arch-art);
+      background-image: linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art);
       background-position: center top;
       background-size: cover;
       background-repeat: no-repeat;
@@ -344,7 +344,7 @@
       z-index: 0;
       inset: 0;
       border-radius: inherit;
-      background: rgba(0, 0, 0, .5);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent);
       content: "";
       pointer-events: none;
     }
@@ -425,6 +425,7 @@
       width: min(750px, 100%);
       justify-self: center;
       filter: brightness(.5625);
+      mask-image: linear-gradient(to bottom, #000 70%, transparent);
       transform: translateY(-60px);
       pointer-events: none;
     }
@@ -440,8 +441,8 @@
       position: absolute;
       inset: 0;
       background: rgba(128, 128, 128, .5);
-      -webkit-mask: url("assets/images/backgrounds/image-removebg%20%281%29.png") center / 100% 100% no-repeat;
-      mask: url("assets/images/backgrounds/image-removebg%20%281%29.png") center / 100% 100% no-repeat;
+      -webkit-mask: url("assets/images/backgrounds/circlefigures.png") center / 100% 100% no-repeat;
+      mask: url("assets/images/backgrounds/circlefigures.png") center / 100% 100% no-repeat;
       content: "";
     }
 
@@ -659,6 +660,23 @@
       margin: 28px auto 56px;
     }
 
+    .page-continuation {
+      position: relative;
+      display: flow-root;
+      width: min(1350px, 100%);
+      margin: 0 auto;
+    }
+
+    .page-continuation::before {
+      position: absolute;
+      z-index: 2;
+      inset: 0 12px;
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      content: "";
+      pointer-events: none;
+    }
+
     .character-section__eyebrow {
       width: fit-content;
       margin: 0 auto 16px;
@@ -816,7 +834,7 @@
       justify-content: flex-start;
       gap: 18px;
       padding: 44px 20px 58px;
-      background-image: url("assets/images/backgrounds/image-removebg%20%281%29.png");
+      background-image: url("assets/images/backgrounds/circlefigures.png");
     }
 
     .catalog-feature__heading {
@@ -883,7 +901,7 @@
       min-height: 112px;
       place-items: center;
       border-radius: 24px;
-      background: linear-gradient(rgba(68, 105, 94, .72), rgba(49, 57, 57, .78)), url("assets/images/backgrounds/image-removebg%20%281%29.png") center / cover;
+      background: linear-gradient(rgba(68, 105, 94, .72), rgba(49, 57, 57, .78)), url("assets/images/backgrounds/circlefigures.png") center / cover;
       color: #f5f2e9;
       font-size: 54px;
       transition: transform .2s ease;
@@ -1353,7 +1371,7 @@
 
       .header-figure {
         width: min(525px, 52.5vw);
-        transform: translate(calc(12px - 4.3vw), 15px) rotate(-15deg) scale(.828);
+        transform: translate(calc(12px - 4.3vw), 15px) rotate(-15deg) scale(.9522);
       }
 
       .header-arc {
@@ -1550,7 +1568,7 @@
         --figure-width: min(412.5px, 92.5vw, calc(125vw - 253.75px));
         left: min(191px, calc(100vw - 12px - var(--figure-width)));
         width: var(--figure-width);
-        transform: translate(calc(139px - 25.5vw), 15px) rotate(-15deg) scale(.828);
+        transform: translate(calc(139px - 25.5vw), 15px) rotate(-15deg) scale(.9522);
       }
 
       .scene::before {
@@ -1710,7 +1728,7 @@
 
         <div class="panel-scene">
           <div class="panel-art" aria-hidden="true">
-            <img src="assets/images/backgrounds/image-removebg%20%281%29.png" alt="">
+            <img src="assets/images/backgrounds/circlefigures.png" alt="">
           </div>
           <div class="grid">
             <section class="card summary" aria-label="Tir Chonaill introduction">
@@ -1767,6 +1785,7 @@
         <div class="guidebook-banner" aria-hidden="true"></div>
       </div>
     </header>
+    <div class="page-continuation">
     <section class="character-section" aria-labelledby="character-section-title">
       <p class="character-section__eyebrow">Character Creation</p>
       <div class="character-catalog">
@@ -1876,6 +1895,7 @@
         </article>
       </section>
     </section>
+    </div>
   </main>
   <script>
     const navToggle = document.querySelector(".site-nav__toggle");
