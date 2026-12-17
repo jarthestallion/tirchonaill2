@@ -216,8 +216,9 @@
       position: absolute;
       z-index: 3;
       top: 65px;
-      right: max(104px, calc((100% - 1350px) / 2 + 120px));
+      right: max(154px, calc((100% - 1350px) / 2 + 170px));
       width: 255px;
+      padding-bottom: 35px;
       overflow: hidden;
       border-radius: 10px;
       outline: 1px solid #808080;
@@ -456,6 +457,11 @@
 
     .card-tab--blue {
       background: var(--blue);
+    }
+
+    .card-tab--yellow {
+      background: var(--yellow);
+      color: #343536;
     }
 
     .announcement {
@@ -710,7 +716,7 @@
 
       .header-arc {
         min-height: 615px;
-        margin-top: 840px;
+        margin-top: 875px;
         padding: 60px 16px 25px;
       }
 
@@ -770,7 +776,7 @@
       }
 
       .header-arc {
-        margin-top: calc(clamp(240px, 75vw, 445px) + 410px);
+        margin-top: calc(clamp(240px, 75vw, 445px) + 445px);
         padding: 53px 14px 24px;
         border-radius: 50% 50% 0 0 / 12% 12% 0 0;
       }
@@ -881,6 +887,7 @@
         <span>Magic</span><span>Discord</span>
       </div>
       <p class="login-panel__note" id="login-note">Sign-in and links are not connected in this preview.</p>
+      <div class="card-tab card-tab--yellow">guidebook</div>
     </section>
     <img
       class="header-figure"
