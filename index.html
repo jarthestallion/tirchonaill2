@@ -1184,6 +1184,8 @@
       object-fit: cover;
       object-position: center 12%;
       filter: grayscale(.75);
+      transform: scale(1.2);
+      transform-origin: center 30%;
     }
 
     .orange-top-container,
@@ -1309,13 +1311,150 @@
 
     .development-links a:hover,
     .development-links a:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      background: var(--blue);
+    }
+
+    .development-links--tracking a {
+      font-size: 7px;
     }
 
     .development-links a:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
+    }
+
+    .notice-board__layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .notice-board__attributes,
+    .notice-board__event {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(rgba(35, 40, 39, .82), rgba(35, 40, 39, .88)),
+        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
+      outline: 1px solid #808080;
+      outline-offset: -5px;
+    }
+
+    .notice-board__attributes {
+      display: flex;
+      min-height: 270px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+    }
+
+    .notice-board__attributes dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .notice-board__attributes dl div {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(57, 57, 57, .85);
+    }
+
+    .notice-board__attributes dt {
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      text-transform: uppercase;
+    }
+
+    .notice-board__attributes dd {
+      margin: 3px 0 0;
+      color: #e3d6af;
+      font-size: 14px;
+    }
+
+    .notice-board__attributes h3 {
+      margin: 20px 0 0;
+      color: #fff8eb;
+      font: italic 24px/1.1 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .notice-board__weather {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .notice-board__weather p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .notice-board__quest {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .notice-board__status h3 {
+      margin: 0 0 12px;
+      color: #fff;
+      font: 400 clamp(32px, 3.5vw, 52px)/1 "Nightwatch", Georgia, serif;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #858585;
+    }
+
+    .notice-board__status > p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .notice-board__event {
+      display: flex;
+      min-height: 220px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .notice-board__event-label {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--rose);
+      font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
+    }
+
+    .notice-board__event p {
+      margin: 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(40, 42, 42, .9);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 950px) {
+      .notice-board__layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .notice-board__attributes dl {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .character-purple {
@@ -1929,7 +2068,7 @@
                     <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
                     <div>
                       <h3>Tracking</h3>
-                      <nav class="development-links" aria-label="Tracking categories">
+                      <nav class="development-links development-links--tracking" aria-label="Tracking categories">
                         <a href="#">Relationships</a>
                         <a href="#">Timelines</a>
                       </nav>
@@ -2007,6 +2146,55 @@
             <span class="recent-thread__tag">tracking</span>
             <span class="recent-thread__count">100 posts, 100 threads</span>
           </div>
+        </article>
+      </section>
+    </section>
+    <section class="character-section notice-board" aria-labelledby="notice-board-title">
+      <h2 class="character-section__eyebrow" id="notice-board-title">Chonaill Notice Board</h2>
+      <div class="character-catalog notice-board__panel">
+        <div class="notice-board__layout">
+          <div>
+            <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
+              <dl>
+                <div><dt>Trade</dt><dd>&mdash; / 100</dd></div>
+                <div><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
+                <div><dt>Morale</dt><dd>&mdash; / 100</dd></div>
+                <div><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
+                <div><dt>Military</dt><dd>&mdash; / 100</dd></div>
+                <div><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
+              </dl>
+              <h3 id="village-attributes-title">village attributes</h3>
+            </section>
+            <div class="notice-board__weather">
+              <p><strong>DATE: TO BE ANNOUNCED</strong><br>Weather &amp; plot updates</p>
+              <span class="notice-board__quest">Village quests</span>
+            </div>
+          </div>
+          <div class="notice-board__status">
+            <h3>Village Status</h3>
+            <p>Village activities shape the community and its future events. Check here for updates on the village and its ongoing stories.</p>
+            <section class="notice-board__event" aria-label="Current event">
+              <span class="notice-board__event-label">current event</span>
+              <p>No current event announced.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <section class="recent-threads" aria-label="Recent notice board threads">
+        <article class="recent-thread">
+          <span class="recent-thread__avatar" aria-hidden="true"></span>
+          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">trade &amp; agriculture</span></div>
+        </article>
+        <article class="recent-thread">
+          <span class="recent-thread__avatar" aria-hidden="true"></span>
+          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">infrastructure &amp; military</span></div>
+        </article>
+        <article class="recent-thread">
+          <span class="recent-thread__avatar" aria-hidden="true"></span>
+          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">exploration</span></div>
         </article>
       </section>
     </section>
