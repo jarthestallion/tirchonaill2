@@ -172,9 +172,10 @@
       left: 0;
       color: rgba(238, 232, 220, .13);
       font: 400 clamp(42px, 15vw, 220px)/1 "Nightwatch", Georgia, serif;
-      letter-spacing: .01em;
+      letter-spacing: -.04em;
       text-align: center;
       text-transform: uppercase;
+      transform: scaleY(1.25);
       white-space: nowrap;
       pointer-events: none;
     }
@@ -208,9 +209,10 @@
       height: auto;
       object-fit: contain;
       object-position: center top;
-      filter: grayscale(.5) brightness(.75) drop-shadow(0 0 18px rgba(0, 0, 0, .9));
+      /* Match the panel shadow after scaling; drop-shadow blur is a standard deviation. */
+      filter: grayscale(.5) brightness(.75) drop-shadow(0 20px 23.75px rgba(0, 0, 0, .3));
       mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-      transform: scale(.8);
+      transform: translateX(-20px) scale(.8);
       transform-origin: center top;
       pointer-events: none;
     }
@@ -219,7 +221,7 @@
       position: absolute;
       z-index: 3;
       top: 65px;
-      right: max(154px, calc((100% - 1350px) / 2 + 170px));
+      right: max(179px, calc((100% - 1350px) / 2 + 195px));
       width: 255px;
       padding-bottom: 35px;
       overflow: hidden;
@@ -655,7 +657,7 @@
         right: auto;
         left: 50%;
         width: min(255px, calc(100% - 32px));
-        transform: translateX(-50%);
+        transform: translateX(calc(-50% - 25px));
       }
 
       .header-figure {
