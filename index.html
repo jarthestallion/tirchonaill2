@@ -1266,15 +1266,38 @@
     }
 
     .development-items h3 {
-      margin: 0 0 4px;
+      margin: 0 0 8px;
       font-size: 16px;
       line-height: 1.3;
+      text-transform: uppercase;
     }
 
-    .development-items p {
-      margin: 0;
+    .development-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .development-links a {
+      min-width: 0;
+      max-width: 100%;
+      padding: 3px 8px;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 999px;
       font-size: 14px;
       line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .development-links a:hover,
+    .development-links a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .development-links a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
     }
 
     .character-purple {
@@ -1327,20 +1350,13 @@
       opacity: .56;
     }
 
-    .purple-membergroups .animal-icon {
+    .purple-membergroups .membergroup-icon {
       position: relative;
       z-index: 1;
       width: 65%;
       max-height: 74px;
       object-fit: contain;
-    }
-
-    .purple-membergroups .fish-icon {
-      position: relative;
-      z-index: 1;
-      width: 40px;
-      height: 40px;
-      color: #eee8dc;
+      opacity: .25;
     }
 
     .membergroup-name {
@@ -1377,14 +1393,9 @@
     .login-panel__links span,
     .summary h2,
     .card-tab,
-    .quick-links a,
-    .character-section__eyebrow,
-    .character-green-face,
-    .character-green-buttons,
     .missmama-claim-header,
     .missives-header,
     .development-header,
-    .development-items h3,
     .membergroup-name {
       text-transform: lowercase;
     }
@@ -1512,7 +1523,7 @@
         border-radius: 18px;
       }
 
-      .purple-membergroups .animal-icon {
+      .purple-membergroups .membergroup-icon {
         max-height: 48px;
       }
 
@@ -1866,7 +1877,7 @@
             <div class="green-character-claimbox">
               <div class="missmama-claim-header">Claims</div>
               <div class="missmama">
-                <img src="assets/images/backgrounds/--sun.png" alt="">
+                <img src="assets/images/backgrounds/--judgement.png" alt="">
               </div>
             </div>
             <a class="character-green-face" href="#">
@@ -1888,15 +1899,29 @@
             <div class="orange-bottom-container">
               <div class="development-header">Development</div>
               <div class="orange-bucket">
-                <img src="assets/images/backgrounds/--judgement.png" alt="">
+                <img src="assets/images/backgrounds/--sun.png" alt="">
                 <div class="development-items">
                   <div>
                     <i class="fa-solid fa-scroll" aria-hidden="true"></i>
-                    <div><h3>Wanted ads</h3><p>Group. Familial. Romantic. Platonic.</p></div>
+                    <div>
+                      <h3>Wanted ads</h3>
+                      <nav class="development-links" aria-label="Wanted ad categories">
+                        <a href="#">Group</a>
+                        <a href="#">Familial</a>
+                        <a href="#">Romantic</a>
+                        <a href="#">Platonic</a>
+                      </nav>
+                    </div>
                   </div>
                   <div>
                     <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                    <div><h3>Tracking</h3><p>Relationships. Timelines.</p></div>
+                    <div>
+                      <h3>Tracking</h3>
+                      <nav class="development-links" aria-label="Tracking categories">
+                        <a href="#">Relationships</a>
+                        <a href="#">Timelines</a>
+                      </nav>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1906,33 +1931,30 @@
           <nav class="character-purple" aria-label="Character groups">
             <a class="purple-membergroups" href="#" aria-label="Bird group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
-              <img class="animal-icon" src="https://i.ibb.co/w4tps5D/bird.png" alt="">
+              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
               <strong class="membergroup-name">Birds</strong>
               <span>100</span>
             </a>
             <a class="purple-membergroups" href="#" aria-label="Bear group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/C56XPdf/image.png" alt="" aria-hidden="true">
-              <img class="animal-icon" src="https://i.ibb.co/L19rgBG/polar-bear-1.png" alt="">
+              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
               <strong class="membergroup-name">Bears</strong>
               <span>100</span>
             </a>
             <a class="purple-membergroups" href="#" aria-label="Fox group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/ZzGZswW/image.png" alt="" aria-hidden="true">
-              <img class="animal-icon" src="https://i.ibb.co/j3CqHJL/arctic-fox-1.png" alt="">
+              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
               <strong class="membergroup-name">Foxes</strong>
               <span>100</span>
             </a>
             <a class="purple-membergroups" href="#" aria-label="Eagle group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
-              <img class="animal-icon" src="https://i.ibb.co/FXn7zCb/eagle-1.png" alt="">
+              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
               <strong class="membergroup-name">Eagles</strong>
               <span>100</span>
             </a>
             <a class="purple-membergroups" href="#" aria-label="Fish group, 100 members">
-              <svg class="fish-icon" viewBox="0 0 48 32" aria-hidden="true">
-                <path fill="currentColor" d="M3 5v22l11-7c5 6 11 8 17 7 6-1 11-5 14-11-3-6-8-10-14-11-6-1-12 1-17 7L3 5z"/>
-                <circle cx="34" cy="13" r="2" fill="#45665f"/>
-              </svg>
+              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
               <strong class="membergroup-name">Fish</strong>
               <span>100</span>
             </a>
