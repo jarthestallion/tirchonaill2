@@ -651,6 +651,625 @@
         #444;
     }
 
+    .character-section {
+      width: min(1350px, calc(100% - 32px));
+      margin: 28px auto 56px;
+    }
+
+    .character-section__eyebrow {
+      width: min(280px, 70%);
+      margin: 0 auto 14px;
+      padding: 4px 18px;
+      border-radius: 20px;
+      background: #817d7a;
+      color: #393a3b;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .character-catalog {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 76px 34px 38px;
+      border-radius: 46px;
+      background: #4b4b4b;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+    }
+
+    .character-catalog::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 48px;
+      border-radius: 46px 46px 0 0;
+      background: #b8aa78;
+      content: "";
+    }
+
+    .character-catalog__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr) 128px;
+      align-items: start;
+      gap: 30px;
+    }
+
+    .character-catalog__intro h2 {
+      margin: 0;
+      color: #f0eee8;
+      font: 400 clamp(38px, 5.3vw, 72px)/1 "Nightwatch", Georgia, serif;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #858585;
+    }
+
+    .character-catalog__intro > p {
+      margin: 14px 0 26px;
+      color: #f2f0ec;
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .character-categories {
+      display: grid;
+      gap: 16px;
+    }
+
+    .character-categories a {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 40px;
+      background: #778177;
+      color: #fff;
+      font-size: clamp(14px, 2vw, 22px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: right;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .character-categories a:hover {
+      transform: translateX(4px);
+      background: #667366;
+    }
+
+    .character-categories a:first-child {
+      min-height: 36px;
+      margin: 0 0 4px 18%;
+      padding: 5px 20px;
+      border-radius: 24px;
+      background: #b8aa78;
+      font-size: 16px;
+      text-transform: lowercase;
+    }
+
+    .character-categories i {
+      flex: 0 0 auto;
+      font-size: 1em;
+    }
+
+    .catalog-features {
+      display: grid;
+      gap: 18px;
+      padding-top: 8px;
+    }
+
+    .catalog-feature {
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      border-radius: 26px;
+      background-color: #3e5b55;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
+      color: #fff;
+      isolation: isolate;
+    }
+
+    .catalog-feature::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(rgba(29, 34, 34, .52), rgba(29, 34, 34, .72));
+      content: "";
+    }
+
+    .catalog-feature--account {
+      min-height: 190px;
+      background-image: url("assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20%281%29.png");
+    }
+
+    .catalog-feature--development {
+      min-height: 290px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 18px;
+      padding: 44px 20px 58px;
+      background-image: url("assets/images/backgrounds/image-removebg%20%281%29.png");
+    }
+
+    .catalog-feature__heading {
+      position: absolute;
+      top: 14px;
+      right: 10px;
+      left: 10px;
+      z-index: 1;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(180, 177, 170, .8);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .catalog-feature__tab {
+      position: absolute;
+      right: 8%;
+      bottom: 0;
+      left: 8%;
+      z-index: 1;
+      display: block;
+      padding: 10px 8px;
+      border-radius: 24px 24px 0 0;
+      background: var(--blue);
+      font: italic 22px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .catalog-feature--development .catalog-feature__tab {
+      right: 8%;
+      left: 8%;
+      background: #b8aa78;
+      color: #393a3b;
+    }
+
+    .catalog-feature__item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .catalog-feature__item i {
+      flex: 0 0 42px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .catalog-creatures {
+      display: grid;
+      gap: 24px;
+      padding-top: 18px;
+    }
+
+    .catalog-creatures a {
+      position: relative;
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      border-radius: 24px;
+      background: linear-gradient(rgba(68, 105, 94, .72), rgba(49, 57, 57, .78)), url("assets/images/backgrounds/image-removebg%20%281%29.png") center / cover;
+      color: #f5f2e9;
+      font-size: 54px;
+      transition: transform .2s ease;
+    }
+
+    .catalog-creatures a:hover {
+      transform: translateY(-4px);
+    }
+
+    .catalog-creatures span {
+      position: absolute;
+      right: -9px;
+      bottom: -8px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #343536;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .recent-threads {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 24px auto 0;
+    }
+
+    .recent-thread {
+      position: relative;
+      display: grid;
+      min-height: 180px;
+      grid-template-columns: 58px minmax(0, 1fr);
+      align-content: start;
+      gap: 14px;
+      padding: 24px 22px 50px;
+      border-radius: 34px;
+      background: #4b4b4b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .16);
+    }
+
+    .recent-thread__avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .recent-thread__title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .recent-thread__meta {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .recent-thread__tag {
+      position: absolute;
+      right: 9%;
+      bottom: 0;
+      left: 9%;
+      padding: 8px 10px;
+      border-radius: 25px 25px 0 0;
+      background: var(--rose);
+      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .recent-thread__count {
+      position: absolute;
+      right: 0;
+      bottom: -24px;
+      left: 0;
+      color: #d3c18c;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .character-catalog__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(250px, .42fr) 128px;
+      grid-template-areas:
+        "yellow orange purple"
+        "green orange purple";
+      grid-template-rows: auto auto;
+      gap: 20px 30px;
+    }
+
+    .character-yellow {
+      grid-area: yellow;
+      min-width: 0;
+    }
+
+    .character-yellow-header {
+      margin: 0;
+      color: #fff;
+      font: 400 clamp(44px, 5vw, 68px)/1 "Nightwatch", Georgia, serif;
+      letter-spacing: -.025em;
+      text-shadow: -2px -1px 0 #808080, 1px -1px 0 #808080, -1px 1px 0 #808080, 1px 1px 0 #808080;
+      text-transform: uppercase;
+    }
+
+    .chara-yellow-para {
+      margin: 14px 0 0;
+      color: #f2f0ec;
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .character-green {
+      position: relative;
+      grid-area: green;
+      min-height: 330px;
+      padding-top: 6px;
+    }
+
+    .character-green-face,
+    .character-green-buttons {
+      position: relative;
+      z-index: 1;
+      width: 68%;
+      margin-left: 32%;
+      border-radius: 28px;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .character-green-face {
+      min-height: 30px;
+      margin-bottom: 15px;
+      padding: 4px 14px;
+      background: #9d9169;
+      color: #fff;
+    }
+
+    .green-face-text {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .character-green-buttons {
+      min-height: 52px;
+      margin-bottom: 16px;
+      padding: 12px 18px;
+      background: #778177;
+      color: #fff;
+      font-size: clamp(14px, 1.6vw, 20px);
+      font-weight: 600;
+      letter-spacing: .04em;
+      line-height: 1.3;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .character-green-buttons:hover {
+      transform: translateX(4px);
+      background: #667366;
+    }
+
+    .green-character-claimbox {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      z-index: 0;
+      width: 42%;
+      height: 245px;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ac4f5f, #b8aa78);
+    }
+
+    .missmama-claim-header {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 9px;
+      color: rgba(57, 58, 59, .78);
+      font: 700 33px/1 "Old Standard TT", Georgia, serif;
+      text-transform: uppercase;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+    }
+
+    .missmama {
+      width: 100%;
+      height: 100%;
+    }
+
+    .missmama img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .48;
+      transform: scaleX(-1);
+    }
+
+    .character-orange {
+      display: grid;
+      grid-area: orange;
+      align-content: start;
+      gap: 18px;
+      min-width: 0;
+      padding-top: 8px;
+    }
+
+    .orange-top-container,
+    .orange-bottom-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 28px;
+      background: #3e5b55;
+    }
+
+    .orange-top-container {
+      height: 155px;
+    }
+
+    .missives-guy {
+      width: 100%;
+      height: 100%;
+    }
+
+    .missives-guy img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .68;
+    }
+
+    .orange-top-container::after,
+    .orange-bottom-container::after {
+      position: absolute;
+      z-index: 1;
+      right: 8%;
+      bottom: 0;
+      left: 8%;
+      height: 36px;
+      border-radius: 24px 24px 0 0;
+      background: var(--blue);
+      content: "";
+    }
+
+    .missives-header {
+      position: absolute;
+      z-index: 2;
+      right: 10px;
+      bottom: 7px;
+      left: 10px;
+      color: #fff;
+      font: italic 22px/1 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .orange-bottom-container {
+      min-height: 295px;
+      background: #3e5b55;
+    }
+
+    .orange-bottom-container::after {
+      background: #b8aa78;
+    }
+
+    .orange-bucket {
+      position: absolute;
+      inset: 0;
+    }
+
+    .orange-bucket::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(40, 48, 47, .58), rgba(40, 48, 47, .72));
+      content: "";
+    }
+
+    .orange-bucket > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .8;
+    }
+
+    .development-header {
+      position: absolute;
+      z-index: 2;
+      right: 10px;
+      bottom: 5px;
+      left: 10px;
+      color: #393a3b;
+      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+      text-transform: lowercase;
+    }
+
+    .development-items {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 16px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .development-items > div {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+
+    .development-items i {
+      font-size: 25px;
+      text-align: center;
+    }
+
+    .development-items span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .character-purple {
+      display: grid;
+      grid-area: purple;
+      align-content: start;
+      gap: 20px;
+      padding-top: 18px;
+    }
+
+    .purple-membergroups {
+      position: relative;
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #45665f;
+      isolation: isolate;
+      text-decoration: none;
+    }
+
+    .purple-membergroups::before {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(51, 72, 67, .42);
+      content: "";
+    }
+
+    .purple-membergroups .membergroup-art {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      opacity: .56;
+    }
+
+    .purple-membergroups .animal-icon {
+      position: relative;
+      z-index: 1;
+      width: 65%;
+      max-height: 74px;
+      object-fit: contain;
+    }
+
+    .purple-membergroups span {
+      position: absolute;
+      z-index: 2;
+      right: -8px;
+      bottom: -8px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #343536;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     @media (max-width: 1050px) {
       .login-panel {
         top: 430px;
@@ -696,6 +1315,28 @@
 
       .quick-links {
         gap: 6px;
+      }
+
+      .character-catalog__layout {
+        grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr);
+        grid-template-areas:
+          "yellow orange"
+          "green orange"
+          "purple purple";
+      }
+
+      .character-purple {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding-top: 0;
+      }
+
+      .purple-membergroups {
+        min-height: 100px;
+      }
+
+      .recent-threads {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       }
     }
 
@@ -783,6 +1424,113 @@
 
       .guidebook-banner {
         width: 100%;
+      }
+
+      .character-section {
+        width: calc(100% - 20px);
+        margin-top: 24px;
+      }
+
+      .character-section__eyebrow {
+        font-size: 12px;
+      }
+
+      .character-catalog {
+        padding: 64px 14px 28px;
+        border-radius: 30px;
+      }
+
+      .character-catalog::before {
+        height: 40px;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .character-catalog__layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "yellow"
+          "green"
+          "orange"
+          "purple";
+        gap: 22px;
+      }
+
+      .character-yellow-header {
+        font-size: clamp(36px, 11vw, 58px);
+        overflow-wrap: anywhere;
+      }
+
+      .chara-yellow-para {
+        margin: 12px 0 20px;
+        font-size: 13px;
+      }
+
+      .character-green {
+        min-height: 350px;
+      }
+
+      .character-green-face,
+      .character-green-buttons {
+        width: 68%;
+        margin-left: 32%;
+      }
+
+      .character-green-buttons {
+        min-height: 48px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .green-character-claimbox {
+        width: 42%;
+        height: 250px;
+      }
+
+      .character-orange {
+        gap: 14px;
+        padding-top: 0;
+      }
+
+      .orange-top-container {
+        height: 140px;
+      }
+
+      .orange-bottom-container {
+        min-height: 275px;
+      }
+
+      .character-purple {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .purple-membergroups {
+        min-height: 74px;
+        border-radius: 18px;
+      }
+
+      .purple-membergroups .animal-icon {
+        max-height: 48px;
+      }
+
+      .purple-membergroups span {
+        right: -5px;
+        bottom: -5px;
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .recent-threads {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+
+      .recent-thread {
+        min-height: 160px;
+        padding: 20px 16px 48px;
       }
 
     }
@@ -913,6 +1661,111 @@
         <div class="guidebook-banner" aria-hidden="true"></div>
       </div>
     </header>
+    <section class="character-section" aria-labelledby="character-section-title">
+      <p class="character-section__eyebrow">Character Creation</p>
+      <div class="character-catalog">
+        <div class="character-catalog__layout">
+          <div class="character-yellow">
+            <h2 class="character-yellow-header" id="character-section-title">Character Corner</h2>
+            <p class="chara-yellow-para">
+              After reviewing the guidebook, use this section to brainstorm character plot ideas.
+              To build strong plots, maximize interactions with other characters through your
+              village role, neighborhood, and association(s). Consider a wanted ad or a canon
+              family for bonus experience points.
+            </p>
+          </div>
+
+          <div class="character-green">
+            <div class="green-character-claimbox">
+              <div class="missmama-claim-header">Claims</div>
+              <div class="missmama">
+                <img src="https://i.ibb.co/9sNNmFk/Bsil-FXT-mabinogi-wallpaper.jpg" alt="">
+              </div>
+            </div>
+            <a class="character-green-face" href="#">
+              <span class="green-face-text">Face claims <i class="fa-solid fa-face-smile" aria-hidden="true"></i></span>
+            </a>
+            <a class="character-green-buttons" href="#">Canon families <i class="fa-solid fa-people-group" aria-hidden="true"></i></a>
+            <a class="character-green-buttons" href="#">Village roles <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></a>
+            <a class="character-green-buttons" href="#">Neighborhoods <i class="fa-solid fa-house-chimney-user" aria-hidden="true"></i></a>
+            <a class="character-green-buttons" href="#">Associations <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="character-orange">
+            <div class="orange-top-container">
+              <div class="missives-guy">
+                <img src="https://i.ibb.co/3RmkPb3/image.png" alt="">
+              </div>
+              <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
+            </div>
+            <div class="orange-bottom-container">
+              <div class="development-header">Development</div>
+              <div class="orange-bucket">
+                <img src="https://i.ibb.co/SQ3t6GB/image.png" alt="">
+                <div class="development-items">
+                  <div><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>Wanted ads:<br>Group. Familial.<br>Romantic. Platonic.</span></div>
+                  <div><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Tracking:<br>Relationships.<br>Timelines.</span></div>
+                  <div><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i><span>Soul decks</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="character-purple" aria-label="Character groups">
+            <a class="purple-membergroups" href="#" aria-label="Birds, 100 members">
+              <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
+              <img class="animal-icon" src="https://i.ibb.co/w4tps5D/bird.png" alt="">
+              <span>100</span>
+            </a>
+            <a class="purple-membergroups" href="#" aria-label="Bears, 100 members">
+              <img class="membergroup-art" src="https://i.ibb.co/C56XPdf/image.png" alt="" aria-hidden="true">
+              <img class="animal-icon" src="https://i.ibb.co/L19rgBG/polar-bear-1.png" alt="">
+              <span>100</span>
+            </a>
+            <a class="purple-membergroups" href="#" aria-label="Foxes, 100 members">
+              <img class="membergroup-art" src="https://i.ibb.co/ZzGZswW/image.png" alt="" aria-hidden="true">
+              <img class="animal-icon" src="https://i.ibb.co/j3CqHJL/arctic-fox-1.png" alt="">
+              <span>100</span>
+            </a>
+            <a class="purple-membergroups" href="#" aria-label="Eagles, 100 members">
+              <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
+              <img class="animal-icon" src="https://i.ibb.co/FXn7zCb/eagle-1.png" alt="">
+              <span>100</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="recent-threads" aria-label="Recent character threads">
+        <article class="recent-thread">
+          <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
+          <div>
+            <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
+            <p class="recent-thread__meta">xxxx</p>
+          </div>
+          <span class="recent-thread__tag">wanted ads</span>
+          <span class="recent-thread__count">100 posts, 100 threads</span>
+        </article>
+        <article class="recent-thread">
+          <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
+          <div>
+            <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
+            <p class="recent-thread__meta">xxxx</p>
+          </div>
+          <span class="recent-thread__tag">tracking</span>
+          <span class="recent-thread__count">100 posts, 100 threads</span>
+        </article>
+        <article class="recent-thread">
+          <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
+          <div>
+            <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
+            <p class="recent-thread__meta">xxxx</p>
+          </div>
+          <span class="recent-thread__tag">soul decks</span>
+          <span class="recent-thread__count">100 posts, 100 threads</span>
+        </article>
+      </div>
+    </section>
   </main>
   <script>
     const navToggle = document.querySelector(".site-nav__toggle");
