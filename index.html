@@ -1206,20 +1206,13 @@
       height: 100%;
     }
 
-    .orange-bucket::after {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba(40, 48, 47, .8), rgba(40, 48, 47, .85));
-      content: "";
-    }
-
     .orange-bucket > img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: .8;
+      filter: url("#tir-filter") brightness(.25);
     }
 
     .development-header {
@@ -1875,7 +1868,7 @@
             <div class="orange-bottom-container">
               <div class="development-header">Development</div>
               <div class="orange-bucket">
-                <img src="https://i.ibb.co/SQ3t6GB/image.png" alt="">
+                <img src="assets/images/backgrounds/to-tarot20-judgement.jpg" alt="">
                 <div class="development-items">
                   <div>
                     <i class="fa-solid fa-scroll" aria-hidden="true"></i>
