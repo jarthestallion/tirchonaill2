@@ -1055,6 +1055,8 @@
       gap: 8px;
       margin: 0;
       border-radius: 18px;
+      outline: 1px solid rgba(238, 235, 225, .55);
+      outline-offset: -4px;
       text-align: right;
       text-transform: uppercase;
       text-decoration: none;
@@ -1083,7 +1085,6 @@
 
     .character-green-buttons {
       min-height: 36px;
-      margin-left: -24px;
       padding: 6px 14px;
       background: #68766d;
       color: #fff;
@@ -1217,7 +1218,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: url("#tir-filter") grayscale(.75) brightness(.25);
+      filter: grayscale(.75);
       transform: translateY(min(50px, 25%)) scale(1.5);
     }
 
@@ -1373,13 +1374,13 @@
 
     @media (max-width: 1280px) {
       .header-figure {
+        width: min(612.5px, 75vw);
         transform: translate(-42px, -30px) rotate(-5deg) scale(.9522);
       }
     }
 
     @media (max-width: 1050px) {
       .header-figure {
-        width: min(525px, 52.5vw);
         transform: translate(calc(82px - 4.3vw), -30px) rotate(-5deg) scale(.9522);
       }
 
@@ -1528,10 +1529,6 @@
         min-height: 200px;
       }
 
-      .character-green-buttons {
-        margin-left: 0;
-      }
-
       .character-purple {
         grid-template-columns: repeat(5, minmax(90px, 1fr));
         overflow-x: auto;
@@ -1560,6 +1557,12 @@
         display: none;
       }
 
+      .header-figure {
+        left: 50%;
+        width: min(612.5px, 95vw);
+        transform: translate(-50%, -30px) rotate(-5deg) scale(.9522);
+      }
+
       .header-background {
         height: clamp(200px, 70vw, 460px);
       }
@@ -1586,13 +1589,6 @@
         padding: 4px 2px;
         font-size: clamp(6px, 1.8vw, 7px);
         letter-spacing: .015em;
-      }
-
-      .header-figure {
-        --figure-width: min(412.5px, 92.5vw, calc(125vw - 253.75px));
-        left: min(191px, calc(100vw - 12px - var(--figure-width)));
-        width: var(--figure-width);
-        transform: translate(calc(209px - 25.5vw), -30px) rotate(-5deg) scale(.9522);
       }
 
       .scene::before {
