@@ -206,15 +206,32 @@
       top: 0;
       left: max(191px, calc((100% - 1350px) / 2 + 203px));
       width: min(612.5px, 52.5vw);
+      display: block;
+      transform: translate(-162px, 15px) rotate(-20deg) scale(.828);
+      transform-origin: center top;
+      pointer-events: none;
+    }
+
+    .header-figure img {
+      display: block;
+      width: 100%;
       height: auto;
       object-fit: contain;
       object-position: center top;
       /* Match the panel shadow after scaling; drop-shadow blur is a standard deviation. */
-      filter: grayscale(.5) brightness(.6375) drop-shadow(0 19.33px 22.95px rgba(0, 0, 0, .3));
+      filter: grayscale(.5) drop-shadow(0 19.33px 22.95px rgba(0, 0, 0, .3));
       mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-      transform: translate(-162px, 15px) rotate(-20deg) scale(.828);
-      transform-origin: center top;
+    }
+
+    .header-figure::after {
+      position: absolute;
+      inset: 0;
+      background: rgba(64, 64, 64, .75);
+      content: "";
       pointer-events: none;
+      mask-image: url("assets/images/backgrounds/tirchonmainimg.png");
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
     }
 
     .login-panel {
@@ -1655,12 +1672,9 @@
       <p class="login-panel__note" id="login-note">Sign-in and links are not connected in this preview.</p>
       <div class="card-tab card-tab--yellow">guidebook</div>
     </section>
-    <img
-      class="header-figure"
-      src="assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20%281%29.png"
-      alt=""
-      aria-hidden="true"
-    >
+    <span class="header-figure" aria-hidden="true">
+      <img src="assets/images/backgrounds/tirchonmainimg.png" alt="">
+    </span>
 
     <header class="header-arc">
       <div class="inner">
