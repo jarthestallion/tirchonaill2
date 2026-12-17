@@ -1170,11 +1170,16 @@
       position: absolute;
       inset: var(--orange-padding-top) 0 0;
       background: #3e5b55;
-      mask-image: var(--panel-mask), var(--panel-mask);
-      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
-      mask-position: top, bottom;
+      mask-image: var(--panel-mask);
+      mask-size: 100% var(--orange-top-height);
+      mask-position: top;
       mask-repeat: no-repeat;
       pointer-events: none;
+    }
+
+    .orange-shared-art--development {
+      mask-size: 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
+      mask-position: bottom;
     }
 
     .orange-shared-art img {
@@ -1186,6 +1191,10 @@
       filter: grayscale(.75);
       transform: scale(1.2);
       transform-origin: center 30%;
+    }
+
+    .orange-shared-art--development img {
+      transform: scale(1.5);
     }
 
     .orange-top-container,
@@ -1303,7 +1312,7 @@
       padding: 3px 8px;
       border: 1px solid rgba(255, 255, 255, .5);
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 7.7px;
       line-height: 1.4;
       overflow-wrap: anywhere;
       text-transform: uppercase;
@@ -1314,10 +1323,6 @@
       background: var(--blue);
     }
 
-    .development-links--tracking a {
-      font-size: 7px;
-    }
-
     .development-links a:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 2px;
@@ -1326,7 +1331,7 @@
     .notice-board__layout {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 32px;
       align-items: stretch;
     }
 
@@ -1335,51 +1340,63 @@
       position: relative;
       overflow: hidden;
       border-radius: 28px;
-      background: linear-gradient(rgba(35, 40, 39, .82), rgba(35, 40, 39, .88)),
-        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
       outline: 1px solid #808080;
       outline-offset: -5px;
     }
 
     .notice-board__attributes {
       display: flex;
-      min-height: 270px;
+      min-height: 300px;
       flex-direction: column;
       justify-content: space-between;
       padding: 22px;
+      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
+        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
     }
 
     .notice-board__attributes dl {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 22px 12px;
       margin: 0;
     }
 
     .notice-board__attributes dl div {
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: rgba(57, 57, 57, .85);
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center;
+      gap: 2px 8px;
+    }
+
+    .notice-board__attributes i {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      grid-row: span 2;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: #393a3b;
     }
 
     .notice-board__attributes dt {
       font-size: 13px;
       font-weight: 700;
       overflow-wrap: anywhere;
-      text-transform: uppercase;
+      text-transform: lowercase;
     }
 
     .notice-board__attributes dd {
-      margin: 3px 0 0;
-      color: #e3d6af;
-      font-size: 14px;
+      margin: 0;
+      font: italic 14px/1 "Old Standard Italic", Georgia, serif;
     }
 
     .notice-board__attributes h3 {
       margin: 20px 0 0;
-      color: #fff8eb;
-      font: italic 24px/1.1 "Old Standard Italic", Georgia, serif;
+      color: rgba(255, 255, 255, .8);
+      font: 400 clamp(25px, 3vw, 42px)/1 "Nightwatch", Georgia, serif;
       text-align: center;
+      text-transform: uppercase;
     }
 
     .notice-board__weather {
@@ -1389,6 +1406,16 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 16px;
+    }
+
+    .notice-board__weather-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notice-board__weather-info i {
+      font-size: 32px;
     }
 
     .notice-board__weather p {
@@ -1418,31 +1445,80 @@
       margin: 0 0 18px;
       font-size: 14px;
       line-height: 1.55;
+      text-align: justify;
     }
 
     .notice-board__event {
       display: flex;
-      min-height: 220px;
+      min-height: 250px;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
-      padding: 20px;
+      padding: 0 20px 0;
+      background: linear-gradient(rgba(35, 40, 39, .48), rgba(35, 40, 39, .58)),
+        url("assets/images/backgrounds/gameplay_overview0010.jpg") center / cover;
     }
 
     .notice-board__event-label {
-      padding: 8px 18px;
-      border-radius: 999px;
+      padding: 12px 22px;
+      border-radius: 0 0 18px 18px;
       background: var(--rose);
       font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
-    .notice-board__event p {
+    .notice-board__event-details {
+      align-self: flex-end;
+      width: min(250px, 100%);
+      padding: 16px 16px 0;
+      border-radius: 20px 20px 0 0;
+      background: rgba(40, 42, 42, .85);
+    }
+
+    .notice-board__event-details p {
       margin: 0;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(40, 42, 42, .9);
       font-size: 13px;
       line-height: 1.5;
+    }
+
+    .notice-board__event-tab {
+      display: block;
+      margin-top: 16px;
+      padding: 8px;
+      border-radius: 16px 16px 0 0;
+      background: var(--yellow);
+      color: #393a3b;
+      font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
+    }
+
+    .notice-board .recent-threads {
+      row-gap: 42px;
+      padding-bottom: 28px;
+    }
+
+    .notice-board .recent-thread {
+      min-height: 140px;
+      padding: 18px 16px 0;
+      grid-template-rows: 1fr auto;
+    }
+
+    .notice-board .recent-thread__footer {
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 -26px;
+    }
+
+    .notice-board .recent-thread__tag {
+      width: 100%;
+      padding: 8px;
+      border-radius: 18px 18px 0 0;
+      background: var(--blue);
+      font-size: 17px;
+      text-align: center;
+    }
+
+    .notice-board .recent-thread__count {
+      padding-bottom: 4px;
     }
 
     @media (max-width: 950px) {
@@ -2045,6 +2121,9 @@
             <div class="orange-shared-art" aria-hidden="true">
               <img src="assets/images/backgrounds/--sun.png" alt="">
             </div>
+            <div class="orange-shared-art orange-shared-art--development" aria-hidden="true">
+              <img src="assets/images/backgrounds/--sun.png" alt="">
+            </div>
             <div class="orange-top-container">
               <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
             </div>
@@ -2156,26 +2235,32 @@
           <div>
             <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
               <dl>
-                <div><dt>Trade</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Morale</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Military</dt><dd>&mdash; / 100</dd></div>
-                <div><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
               </dl>
               <h3 id="village-attributes-title">village attributes</h3>
             </section>
             <div class="notice-board__weather">
-              <p><strong>DATE: TO BE ANNOUNCED</strong><br>Weather &amp; plot updates</p>
+              <div class="notice-board__weather-info">
+                <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                <p><strong>DATE: TO BE ANNOUNCED</strong><br>Weather &amp; plot updates</p>
+              </div>
               <span class="notice-board__quest">Village quests</span>
             </div>
           </div>
           <div class="notice-board__status">
             <h3>Village Status</h3>
-            <p>Village activities shape the community and its future events. Check here for updates on the village and its ongoing stories.</p>
+            <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
             <section class="notice-board__event" aria-label="Current event">
-              <span class="notice-board__event-label">current event</span>
-              <p>No current event announced.</p>
+              <span class="notice-board__event-label">Event name</span>
+              <div class="notice-board__event-details">
+                <p><strong>No current event announced</strong><br>Awaiting updates</p>
+                <span class="notice-board__event-tab">current event</span>
+              </div>
             </section>
           </div>
         </div>
@@ -2184,17 +2269,17 @@
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">trade &amp; agriculture</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">trade &amp; agriculture</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">infrastructure &amp; military</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">infrastructure &amp; military</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">exploration</span></div>
+          <div class="recent-thread__footer"><span class="recent-thread__tag">exploration</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
         </article>
       </section>
     </section>
