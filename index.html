@@ -71,16 +71,33 @@
       background: #343536;
     }
 
+    .scene::before {
+      position: absolute;
+      z-index: 0;
+      top: 34px;
+      left: max(12px, calc((100% - 1350px) / 2 + 8px));
+      width: min(590px, 52vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse, rgba(204, 204, 102, .2), rgba(172, 79, 95, .13) 43%, transparent 72%),
+        repeating-radial-gradient(circle, transparent 0 36px, rgba(211, 193, 140, .18) 37px 38px, transparent 39px 72px),
+        repeating-conic-gradient(from -8deg, rgba(211, 193, 140, .12) 0deg 1deg, transparent 1deg 15deg);
+      content: "";
+      mask-image: radial-gradient(ellipse, #000 42%, transparent 74%);
+      pointer-events: none;
+    }
+
     .header-figure {
       position: absolute;
       z-index: 1;
       top: 0;
-      left: 50%;
-      width: min(500px, 82vw);
-      height: 500px;
-      object-fit: cover;
+      left: max(16px, calc((100% - 1350px) / 2 + 28px));
+      width: min(490px, 42vw);
+      height: auto;
+      object-fit: contain;
       object-position: center top;
-      transform: translateX(-50%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
       pointer-events: none;
     }
 
@@ -95,7 +112,7 @@
       width: min(1350px, 100%);
       min-height: 615px;
       margin: 500px auto 0;
-      padding: 45px 0 25px;
+      padding: 70px 0 25px;
       overflow: hidden;
       border-radius: 50% 50% 0 0 / 16% 16% 0 0;
       background-color: #343536;
@@ -140,7 +157,7 @@
       margin: 0;
       color: #fff8eb;
       font-family: "Nightwatch", Georgia, serif;
-      font-size: clamp(68px, 10vw, 124px);
+      font-size: clamp(48px, 7vw, 87px);
       font-weight: 400;
       letter-spacing: .035em;
       line-height: .96;
@@ -473,14 +490,13 @@
 
     @media (max-width: 1050px) {
       .header-figure {
-        width: min(500px, 62vw);
-        height: 420px;
+        width: min(420px, 42vw);
       }
 
       .header-arc {
         min-height: 615px;
         margin-top: 420px;
-        padding: 35px 16px 25px;
+        padding: 60px 16px 25px;
       }
 
       .grid {
@@ -508,18 +524,18 @@
 
     @media (max-width: 620px) {
       .header-figure {
-        width: min(500px, 82vw);
-        height: 350px;
+        left: 12px;
+        width: min(330px, 74vw);
       }
 
       .header-arc {
         margin-top: 350px;
-        padding: 28px 14px 24px;
+        padding: 53px 14px 24px;
         border-radius: 50% 50% 0 0 / 12% 12% 0 0;
       }
 
       .title {
-        font-size: clamp(54px, 13vw, 78px);
+        font-size: clamp(38px, 9.1vw, 55px);
       }
 
       .subtitle {
