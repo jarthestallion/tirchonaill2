@@ -201,10 +201,10 @@
       right: 0;
       left: 0;
       color: rgba(238, 232, 220, .13);
-      font: 400 clamp(42px, 15vw, 220px)/1 "Nightwatch", Georgia, serif;
+      font: italic 400 clamp(42px, 15vw, 220px)/1 "Old Standard Italic", Georgia, serif;
       letter-spacing: -.04em;
       text-align: center;
-      text-transform: uppercase;
+      text-transform: lowercase;
       transform: scaleY(1.25);
       white-space: nowrap;
       pointer-events: none;
@@ -403,23 +403,25 @@
       z-index: 5;
       margin: 0;
       color: #fff8eb;
-      font-family: "Nightwatch", Georgia, serif;
-      font-size: clamp(48px, 7vw, 87px);
-      font-weight: 400;
-      letter-spacing: .035em;
-      line-height: .96;
       text-align: center;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, .8);
     }
 
-    .ornament {
-      display: inline-block;
-      margin: 0 .08em;
-      color: #d3c18c;
+    .title svg {
+      display: block;
+      width: min(800px, 100%);
+      height: auto;
+      margin: 0 auto;
+      overflow: visible;
+      fill: currentColor;
+      font: 400 87px "Nightwatch", Georgia, serif;
+      letter-spacing: .035em;
+      filter: drop-shadow(0 4px 9px rgba(0, 0, 0, .8));
+    }
+
+    .title .ornament {
+      fill: #d3c18c;
       font-family: "Bodoo", Georgia, serif;
-      font-size: .68em;
-      vertical-align: .04em;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, .75);
+      font-size: 59px;
     }
 
     .subtitle {
@@ -922,7 +924,7 @@
     .recent-threads {
       display: grid;
       width: 75%;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
       margin: 24px auto 0;
     }
@@ -1134,7 +1136,7 @@
     .character-orange {
       display: grid;
       grid-area: orange;
-      grid-template-rows: 84px minmax(159px, 1fr);
+      grid-template-rows: 84px 1fr;
       align-content: start;
       gap: 9px;
       min-width: 0;
@@ -1192,8 +1194,6 @@
     }
 
     .orange-bottom-container {
-      height: 100%;
-      min-height: 159px;
       background: #3e5b55;
     }
 
@@ -1202,14 +1202,14 @@
     }
 
     .orange-bucket {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      height: 100%;
     }
 
     .orange-bucket::after {
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(40, 48, 47, .58), rgba(40, 48, 47, .72));
+      background: linear-gradient(rgba(40, 48, 47, .8), rgba(40, 48, 47, .85));
       content: "";
     }
 
@@ -1235,41 +1235,46 @@
     }
 
     .development-items {
-      position: absolute;
-      inset: 12px 12px 38px;
+      position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
+      justify-content: space-evenly;
+      gap: 12px;
+      min-height: 100%;
+      padding: 16px 16px 50px;
       color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.1;
-      text-transform: uppercase;
+      line-height: 1.4;
     }
 
     .development-items > div {
       display: grid;
-      grid-template-columns: 20px minmax(0, 1fr);
-      align-items: center;
-      gap: 6px;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
     }
 
     .development-items > div + div {
-      padding-top: 4px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, .35);
     }
 
     .development-items i {
-      font-size: 16px;
+      padding-top: 3px;
+      font-size: 18px;
       text-align: center;
     }
 
-    .development-items span {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: .04em;
+    .development-items h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .development-items p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
     }
 
     .character-purple {
@@ -1480,10 +1485,6 @@
         height: 70px;
       }
 
-      .orange-bottom-container {
-        min-height: 137.5px;
-      }
-
       .character-purple {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 10px;
@@ -1535,25 +1536,6 @@
       .character-purple {
         grid-template-columns: repeat(5, minmax(90px, 1fr));
         overflow-x: auto;
-      }
-
-      .development-items {
-        inset: 10px 12px 32px;
-        gap: 4px;
-      }
-
-      .development-items > div + div {
-        padding-top: 2px;
-      }
-
-      .development-items,
-      .development-items span {
-        font-size: 8px;
-        line-height: 1;
-      }
-
-      .development-items i {
-        font-size: 14px;
       }
     }
 
@@ -1620,10 +1602,6 @@
       .header-arc {
         padding: 53px 14px 24px;
         border-radius: 50% 50% 0 0 / 12% 12% 0 0;
-      }
-
-      .title {
-        font-size: clamp(38px, 9.1vw, 55px);
       }
 
       .subtitle {
@@ -1784,10 +1762,11 @@
 
     <header class="header-arc">
       <div class="inner">
-        <h1 class="title">
-          <span class="ornament">O</span>
-          Tir Chonaill
-          <span class="ornament">P</span>
+        <h1 class="title" aria-label="Tir Chonaill">
+          <svg viewBox="0 0 800 150" aria-hidden="true">
+            <defs><path id="title-curve" d="M 0 171 Q 400 -4 800 171"></path></defs>
+            <text text-anchor="middle"><textPath href="#title-curve" startOffset="50%"><tspan class="ornament">O</tspan> Tir Chonaill <tspan class="ornament">P</tspan></textPath></text>
+          </svg>
         </h1>
 
         <p class="subtitle">
@@ -1898,9 +1877,14 @@
               <div class="orange-bucket">
                 <img src="https://i.ibb.co/SQ3t6GB/image.png" alt="">
                 <div class="development-items">
-                  <div><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>Wanted ads:<br>Group. Familial.<br>Romantic. Platonic.</span></div>
-                  <div><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Tracking:<br>Relationships.<br>Timelines.</span></div>
-                  <div><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i><span>Soul decks</span></div>
+                  <div>
+                    <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                    <div><h3>Wanted ads</h3><p>Group. Familial. Romantic. Platonic.</p></div>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                    <div><h3>Tracking</h3><p>Relationships. Timelines.</p></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1963,17 +1947,6 @@
           </div>
           <div class="recent-thread__footer">
             <span class="recent-thread__tag">tracking</span>
-            <span class="recent-thread__count">100 posts, 100 threads</span>
-          </div>
-        </article>
-        <article class="recent-thread">
-          <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
-          <div>
-            <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
-            <p class="recent-thread__meta">xxxx</p>
-          </div>
-          <div class="recent-thread__footer">
-            <span class="recent-thread__tag">soul decks</span>
             <span class="recent-thread__count">100 posts, 100 threads</span>
           </div>
         </article>
