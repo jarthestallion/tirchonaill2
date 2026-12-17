@@ -208,8 +208,10 @@
       height: auto;
       object-fit: contain;
       object-position: center top;
-      filter: grayscale(.5) brightness(.75);
+      filter: grayscale(.5) brightness(.75) drop-shadow(0 0 18px rgba(0, 0, 0, .9));
       mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+      transform: scale(.8);
+      transform-origin: center top;
       pointer-events: none;
     }
 
