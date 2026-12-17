@@ -212,7 +212,7 @@
       /* Match the panel shadow after scaling; drop-shadow blur is a standard deviation. */
       filter: grayscale(.5) brightness(.6375) drop-shadow(0 19.33px 22.95px rgba(0, 0, 0, .3));
       mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-      transform: translate(-160px, 15px) rotate(-25deg) scale(.828);
+      transform: translate(-190px, 15px) rotate(-25deg) scale(.828);
       transform-origin: center top;
       pointer-events: none;
     }
@@ -662,6 +662,7 @@
 
       .header-figure {
         width: min(525px, 52.5vw);
+        transform: translate(calc(-58px - 7vw), 15px) rotate(-25deg) scale(.828);
       }
 
       .header-arc {
@@ -725,6 +726,7 @@
         --figure-width: min(412.5px, 92.5vw, calc(125vw - 253.75px));
         left: min(191px, calc(100vw - 12px - var(--figure-width)));
         width: var(--figure-width);
+        transform: translate(calc(69px - 27.6vw), 15px) rotate(-25deg) scale(.828);
       }
 
       .scene::before {
