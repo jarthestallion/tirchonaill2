@@ -78,7 +78,7 @@
       width: 100%;
       min-height: 29px;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       gap: 18px;
       padding: 2px clamp(16px, 4vw, 60px);
       border-bottom: 1px solid rgba(211, 193, 140, .42);
@@ -90,7 +90,7 @@
     .site-nav__items {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       gap: clamp(12px, 2vw, 30px);
     }
 
@@ -105,6 +105,7 @@
       flex: 0 0 26px;
       place-content: center;
       gap: 3px;
+      margin-left: auto;
       padding: 0;
       border: 0;
       background: transparent;
@@ -216,7 +217,7 @@
       z-index: 3;
       top: 65px;
       right: max(74px, calc((100% - 1350px) / 2 + 90px));
-      width: 340px;
+      width: 255px;
       overflow: hidden;
       border-radius: 10px;
       outline: 1px solid #808080;
@@ -228,7 +229,7 @@
     .login-panel__guest {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 8px;
       padding: 20px 24px;
       background: rgba(36, 37, 38, .55);
       border-bottom: 1px solid rgba(238, 235, 225, .12);
@@ -254,6 +255,7 @@
       font: 700 9px "Open Sans", sans-serif;
       letter-spacing: .1em;
       text-transform: uppercase;
+      white-space: nowrap;
       opacity: .7;
       cursor: not-allowed;
     }
@@ -698,7 +700,7 @@
         top: 430px;
         right: auto;
         left: 50%;
-        width: min(340px, calc(100% - 32px));
+        width: min(255px, calc(100% - 32px));
         transform: translateX(-50%);
       }
 
