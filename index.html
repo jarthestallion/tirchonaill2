@@ -924,7 +924,7 @@
     .recent-threads {
       display: grid;
       width: 75%;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       margin: 24px auto 0;
     }
@@ -1215,7 +1215,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: url("#tir-filter") brightness(.25);
+      filter: url("#tir-filter") grayscale(.75) brightness(.25);
+      transform: translateY(min(50px, 25%)) scale(1.5);
     }
 
     .development-header {
@@ -1928,6 +1929,17 @@
       </div>
 
       <section class="recent-threads" aria-label="Recent character threads">
+        <article class="recent-thread">
+          <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
+          <div>
+            <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
+            <p class="recent-thread__meta">xxxx</p>
+          </div>
+          <div class="recent-thread__footer">
+            <span class="recent-thread__tag">claims</span>
+            <span class="recent-thread__count">100 posts, 100 threads</span>
+          </div>
+        </article>
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
