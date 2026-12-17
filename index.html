@@ -385,6 +385,8 @@
     }
 
     .subtitle {
+      position: relative;
+      z-index: 1;
       margin: 12px 15px 28px;
       color: #fff;
       font-size: 11px;
@@ -414,7 +416,8 @@
       position: relative;
       width: min(750px, 100%);
       justify-self: center;
-      filter: brightness(.75);
+      filter: brightness(.5625);
+      transform: translateY(-150px);
       pointer-events: none;
     }
 
