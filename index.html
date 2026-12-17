@@ -401,12 +401,29 @@
       color: var(--yellow);
     }
 
-    .grid {
+    .panel-scene {
       display: grid;
-      width: min(605px, calc(100% - 32px));
+      align-items: center;
+    }
+
+    .panel-scene > * {
+      grid-area: 1 / 1;
+    }
+
+    .panel-art {
+      width: min(750px, 100%);
+      height: auto;
+      justify-self: center;
+      pointer-events: none;
+    }
+
+    .grid {
+      position: relative;
+      display: grid;
+      width: min(680px, calc(100% - 32px));
       max-width: calc(100% - 32px);
       margin: 0 auto;
-      grid-template-columns: minmax(0, 300px) minmax(0, 280px);
+      grid-template-columns: minmax(0, 375px) minmax(0, 280px);
       grid-template-areas: "summary right";
       justify-content: center;
       gap: 25px;
@@ -417,7 +434,7 @@
       grid-area: right;
       display: grid;
       width: 280px;
-      grid-template-rows: 154px 123px;
+      grid-template-rows: 154px 104.55px;
       gap: 10px;
     }
 
@@ -459,8 +476,8 @@
     .summary {
       position: relative;
       grid-area: summary;
-      width: 300px;
-      height: 300px;
+      width: 375px;
+      height: 255px;
       padding: 58px 35px 22px;
       overflow: hidden;
       border: 0;
@@ -500,7 +517,7 @@
     .summary p {
       position: relative;
       z-index: 1;
-      max-height: 220px;
+      max-height: 175px;
       margin: 0;
       overflow-y: auto;
       padding-right: 8px;
@@ -560,8 +577,8 @@
     }
 
     .muse {
-      width: 75%;
-      height: 123px;
+      width: 93.75%;
+      height: 104.55px;
       justify-self: center;
       padding: 12px 20px 38px;
     }
@@ -572,7 +589,6 @@
       justify-content: space-between;
       align-items: center;
       padding: 5px 0 0;
-      transform: translateY(6px);
     }
 
     .muse-icons a {
@@ -636,8 +652,8 @@
       }
 
       .summary {
-        width: min(300px, 75%);
-        height: 280px;
+        width: min(375px, 93.75%);
+        height: 238px;
         justify-self: center;
       }
 
@@ -646,7 +662,7 @@
       }
 
       .summary p {
-        max-height: 205px;
+        max-height: 160px;
       }
 
       .right {
@@ -715,19 +731,19 @@
       }
 
       .summary {
-        width: min(300px, 75%);
-        height: 280px;
+        width: min(375px, 93.75%);
+        height: 238px;
         padding: 58px 27px 20px;
       }
 
       .summary p {
-        max-height: 205px;
+        max-height: 160px;
         font-size: 13px;
       }
 
       .right {
         width: min(280px, 100%);
-        grid-template-rows: 154px 123px;
+        grid-template-rows: 154px 104.55px;
       }
 
       .guidebook-banner {
@@ -803,54 +819,57 @@
           Rune Factory
         </p>
 
-        <div class="grid">
-          <section class="card summary" aria-label="Tir Chonaill introduction">
-            <h2>Get started</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-              ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-              aliquip ex ea commodo consequat. Duis aute irure dolor in
-              reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-              pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-              culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-          </section>
-
-          <div class="right">
-            <nav class="quick-links" aria-label="Site links">
-              <a href="#">
-                <span>Advertisements</span>
-                <i class="fa-solid fa-signs-post" aria-hidden="true"></i>
-              </a>
-              <a href="#">
-                <span>Archives</span>
-                <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
-              </a>
-              <a href="#">
-                <span>Site amendments</span>
-                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-              </a>
-              <a href="#">
-                <span>Discord</span>
-                <i class="fa-brands fa-discord" aria-hidden="true"></i>
-              </a>
-            </nav>
-
-            <section class="card muse" aria-label="Muse links">
-              <div class="muse-icons">
-                <a href="#" aria-label="Pinterest">
-                  <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
-                </a>
-                <a href="#" aria-label="Music">
-                  <i class="fa-solid fa-music" aria-hidden="true"></i>
-                </a>
-                <a href="#" aria-label="Wikipedia">
-                  <i class="fa-brands fa-wikipedia-w" aria-hidden="true"></i>
-                </a>
-              </div>
-              <div class="card-tab card-tab--blue">muse</div>
+        <div class="panel-scene">
+          <img class="panel-art" src="assets/images/backgrounds/image-removebg%20%281%29.png" alt="" aria-hidden="true">
+          <div class="grid">
+            <section class="card summary" aria-label="Tir Chonaill introduction">
+              <h2>Get started</h2>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+                ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                aliquip ex ea commodo consequat. Duis aute irure dolor in
+                reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                culpa qui officia deserunt mollit anim id est laborum.
+              </p>
             </section>
+
+            <div class="right">
+              <nav class="quick-links" aria-label="Site links">
+                <a href="#">
+                  <span>Advertisements</span>
+                  <i class="fa-solid fa-signs-post" aria-hidden="true"></i>
+                </a>
+                <a href="#">
+                  <span>Archives</span>
+                  <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+                </a>
+                <a href="#">
+                  <span>Site amendments</span>
+                  <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                </a>
+                <a href="#">
+                  <span>Discord</span>
+                  <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                </a>
+              </nav>
+
+              <section class="card muse" aria-label="Muse links">
+                <div class="muse-icons">
+                  <a href="#" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
+                  </a>
+                  <a href="#" aria-label="Music">
+                    <i class="fa-solid fa-music" aria-hidden="true"></i>
+                  </a>
+                  <a href="#" aria-label="Wikipedia">
+                    <i class="fa-brands fa-wikipedia-w" aria-hidden="true"></i>
+                  </a>
+                </div>
+                <div class="card-tab card-tab--blue">muse</div>
+              </section>
+            </div>
           </div>
         </div>
 
