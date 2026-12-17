@@ -74,6 +74,18 @@
       background: #343536;
     }
 
+    .header-background {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      opacity: .5;
+      pointer-events: none;
+    }
+
     .site-nav {
       position: relative;
       z-index: 4;
@@ -398,7 +410,7 @@
     .subtitle {
       position: relative;
       z-index: 1;
-      margin: 12px 15px 28px;
+      margin: 9.6px 15px 22.4px;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -417,7 +429,7 @@
     .panel-scene {
       display: grid;
       align-items: center;
-      padding-bottom: 50px;
+      padding-bottom: 40px;
     }
 
     .panel-scene > * {
@@ -426,7 +438,7 @@
 
     .grid {
       position: relative;
-      top: 50px;
+      top: 40px;
       display: grid;
       width: min(775px, calc(100% - 32px));
       max-width: calc(100% - 32px);
@@ -686,7 +698,7 @@
 
     .character-catalog__layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr) 118px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr);
       align-items: start;
       gap: 24px;
     }
@@ -907,8 +919,8 @@
       grid-template-columns: 40px minmax(0, 1fr);
       align-content: start;
       column-gap: 10px;
-      row-gap: 3px;
-      padding: 8px 12px;
+      row-gap: 2px;
+      padding: 12px 16px;
       border: 1px solid rgba(235, 226, 199, .13);
       border-radius: 28px;
       background: linear-gradient(145deg, #4b4d4b, #3c403e);
@@ -931,9 +943,9 @@
 
     .recent-thread__title {
       margin: 0 0 2px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       text-transform: uppercase;
     }
 
@@ -965,17 +977,17 @@
     .recent-thread__count {
       margin: 0;
       color: #d3c18c;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
     }
 
     .character-catalog__layout {
-      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr) 118px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, .9fr);
       grid-template-areas:
-        "yellow orange purple"
-        "green orange purple";
-      grid-template-rows: auto auto;
+        "yellow orange"
+        "green orange"
+        "purple purple";
       gap: 24px;
     }
 
@@ -1054,6 +1066,7 @@
 
     .character-green-buttons {
       min-height: 36px;
+      margin-left: -24px;
       padding: 6px 14px;
       background: #68766d;
       color: #fff;
@@ -1074,10 +1087,6 @@
       grid-column: 1;
       grid-row: 1 / span 5;
       min-height: 0;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 22px;
-      background: linear-gradient(145deg, #ac4f5f, #b8aa78);
     }
 
     .missmama-claim-header {
@@ -1088,7 +1097,7 @@
       left: 10px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(37, 41, 39, .78);
+      background: #808080;
       color: #fff;
       font: 700 18px/1.1 "Old Standard TT", Georgia, serif;
       text-align: center;
@@ -1100,28 +1109,21 @@
       height: 100%;
     }
 
-    .missmama::after {
-      position: absolute;
-      inset: 30% 0 0;
-      background: linear-gradient(transparent, rgba(33, 37, 35, .58));
-      content: "";
-      pointer-events: none;
-    }
-
     .missmama img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      opacity: .48;
+      object-fit: contain;
       transform: scaleX(-1);
     }
 
     .character-orange {
       display: grid;
       grid-area: orange;
+      grid-template-rows: 84px minmax(159px, 1fr);
       align-content: start;
       gap: 9px;
       min-width: 0;
+      height: 100%;
       padding-top: 4px;
     }
 
@@ -1175,6 +1177,7 @@
     }
 
     .orange-bottom-container {
+      height: 100%;
       min-height: 159px;
       background: #3e5b55;
     }
@@ -1257,9 +1260,10 @@
     .character-purple {
       display: grid;
       grid-area: purple;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-content: start;
-      gap: 20px;
-      padding-top: 18px;
+      gap: 16px;
+      padding-top: 0;
     }
 
     .purple-membergroups {
@@ -1270,6 +1274,8 @@
       overflow: hidden;
       border: 1px solid rgba(235, 226, 199, .2);
       border-radius: 22px;
+      outline: 1px solid #808080;
+      outline-offset: -4px;
       background: #45665f;
       isolation: isolate;
       text-decoration: none;
@@ -1309,6 +1315,14 @@
       object-fit: contain;
     }
 
+    .purple-membergroups .fish-icon {
+      position: relative;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      color: #eee8dc;
+    }
+
     .membergroup-name {
       position: absolute;
       z-index: 2;
@@ -1340,7 +1354,12 @@
 
     @media (max-width: 1280px) {
       .login-panel {
-        display: none;
+        right: 16px;
+        width: 220px;
+      }
+
+      .header-figure {
+        transform: translate(-42px, -30px) rotate(-5deg) scale(.9522);
       }
     }
 
@@ -1394,7 +1413,7 @@
       }
 
       .character-purple {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 16px;
         padding-top: 0;
       }
@@ -1441,7 +1460,9 @@
       }
 
       .character-orange {
+        grid-template-rows: 70px auto;
         gap: 7px;
+        height: auto;
         padding-top: 0;
       }
 
@@ -1454,7 +1475,7 @@
       }
 
       .character-purple {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 10px;
       }
 
@@ -1497,8 +1518,13 @@
         min-height: 200px;
       }
 
+      .character-green-buttons {
+        margin-left: 0;
+      }
+
       .character-purple {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(90px, 1fr));
+        overflow-x: auto;
       }
 
       .development-items {
@@ -1521,7 +1547,31 @@
       }
     }
 
+    @media (min-width: 801px) and (max-width: 1280px) {
+      .header-background {
+        height: 525px;
+      }
+
+      .header-arc {
+        margin-top: 525px;
+      }
+    }
+
+    @media (min-width: 801px) and (max-width: 1050px) {
+      .header-figure {
+        transform: translate(calc(62px - 4.3vw - max(0px, 630px - 60vw)), -30px) rotate(-5deg) scale(.9522);
+      }
+    }
+
     @media (max-width: 800px) {
+      .login-panel {
+        display: none;
+      }
+
+      .header-background {
+        height: clamp(200px, 70vw, 460px);
+      }
+
       .header-arc {
         margin-top: clamp(200px, 70vw, 460px);
       }
@@ -1568,7 +1618,7 @@
 
       .subtitle {
         max-width: 350px;
-        margin: 12px auto 24px;
+        margin: 9.6px auto 19.2px;
         font-size: 9px;
         letter-spacing: .12em;
       }
@@ -1621,14 +1671,17 @@
 
       .recent-thread {
         min-height: 80px;
+        grid-template-columns: 34px minmax(0, 1fr);
+        padding: 9px 14px;
+      }
+
+      .recent-thread__avatar {
+        width: 34px;
+        height: 34px;
       }
 
       .recent-thread__title {
         font-size: 10px;
-      }
-
-      .recent-thread__count {
-        font-size: 9px;
       }
 
       .recent-thread__footer {
@@ -1687,6 +1740,7 @@
     </button>
   </nav>
   <main class="scene">
+    <img class="header-background tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="" aria-hidden="true">
     <div class="scene-wordmark" aria-hidden="true">Tir Chonaill</div>
     <section class="login-panel" aria-labelledby="login-heading">
       <div class="login-panel__guest">
@@ -1863,6 +1917,14 @@
               <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
               <img class="animal-icon" src="https://i.ibb.co/FXn7zCb/eagle-1.png" alt="">
               <strong class="membergroup-name">Eagles</strong>
+              <span>100</span>
+            </a>
+            <a class="purple-membergroups" href="#" aria-label="Fish group, 100 members">
+              <svg class="fish-icon" viewBox="0 0 48 32" aria-hidden="true">
+                <path fill="currentColor" d="M3 5v22l11-7c5 6 11 8 17 7 6-1 11-5 14-11-3-6-8-10-14-11-6-1-12 1-17 7L3 5z"/>
+                <circle cx="34" cy="13" r="2" fill="#45665f"/>
+              </svg>
+              <strong class="membergroup-name">Fish</strong>
               <span>100</span>
             </a>
           </nav>
