@@ -214,77 +214,94 @@
     .login-panel {
       position: absolute;
       z-index: 3;
-      top: 85px;
+      top: 65px;
       right: max(24px, calc((100% - 1350px) / 2 + 40px));
       width: 340px;
-      padding: 28px;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 28px;
       background: rgba(57, 57, 57, .95);
       box-shadow: 0 16px 38px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .08);
     }
 
-    .login-panel__eyebrow {
-      margin: 0 0 6px;
-      color: var(--yellow);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+    .login-panel__guest {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: rgba(36, 37, 38, .55);
+      border-bottom: 1px solid rgba(238, 235, 225, .12);
     }
 
-    .login-panel h2 {
-      margin: 0 0 20px;
-      color: #fff8eb;
-      font: 400 30px/1.1 "Old Standard Italic", Georgia, serif;
+    .login-panel__guest h2 {
+      margin: 0 0 10px;
+      color: #d3c18c;
+      font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
-    .login-panel fieldset {
-      display: grid;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      border: 0;
+    .login-panel__actions {
+      display: flex;
+      gap: 6px;
     }
 
-    .login-panel label {
-      display: grid;
-      gap: 5px;
-      color: #eee8dc;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .login-panel input {
-      width: 100%;
-      min-height: 38px;
-      padding: 8px 11px;
-      border: 1px solid rgba(238, 235, 225, .3);
-      border-radius: 8px;
-      background: #303132;
-      color: #eee8dc;
-      font: inherit;
-    }
-
-    .login-panel button {
-      min-height: 38px;
-      border: 0;
-      border-radius: 20px;
+    .login-panel__actions button {
+      padding: 7px 10px;
+      border: 1px solid rgba(238, 235, 225, .16);
+      border-radius: 14px;
       background: var(--rose);
       color: #fff;
-      font: 700 10px "Open Sans", sans-serif;
-      letter-spacing: .12em;
+      font: 700 9px "Open Sans", sans-serif;
+      letter-spacing: .1em;
       text-transform: uppercase;
       opacity: .7;
       cursor: not-allowed;
     }
 
+    .login-panel__portrait {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      place-items: center;
+      border: 1px solid rgba(211, 193, 140, .4);
+      border-radius: 50%;
+      color: #d3c18c;
+      font: italic 18px "Old Standard Italic", Georgia, serif;
+    }
+
+    .login-panel__intro {
+      padding: 19px 24px;
+      color: #eee8dc;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .login-panel__intro p {
+      margin: 0 0 10px;
+    }
+
+    .login-panel__intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .login-panel__links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      padding: 16px 24px;
+      border-top: 1px solid rgba(238, 235, 225, .12);
+      color: #d3c18c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
     .login-panel__note {
-      margin: 13px 0 0;
-      color: #d0cbc3;
-      font-size: 11px;
+      margin: 0;
+      padding: 0 24px 14px;
+      color: #bfb9b1;
+      font-size: 10px;
       line-height: 1.5;
     }
 
@@ -690,7 +707,7 @@
 
       .header-arc {
         min-height: 615px;
-        margin-top: 790px;
+        margin-top: 840px;
         padding: 60px 16px 25px;
       }
 
@@ -750,7 +767,7 @@
       }
 
       .header-arc {
-        margin-top: calc(clamp(240px, 75vw, 445px) + 360px);
+        margin-top: calc(clamp(240px, 75vw, 445px) + 410px);
         padding: 53px 14px 24px;
         border-radius: 50% 50% 0 0 / 12% 12% 0 0;
       }
@@ -840,14 +857,27 @@
   <main class="scene">
     <div class="scene-wordmark" aria-hidden="true">Tir Chonaill</div>
     <section class="login-panel" aria-labelledby="login-heading">
-      <p class="login-panel__eyebrow">Welcome back</p>
-      <h2 id="login-heading">Member login</h2>
-      <fieldset disabled aria-describedby="login-note">
-        <label>Username <input type="text" autocomplete="username"></label>
-        <label>Password <input type="password" autocomplete="current-password"></label>
-        <button type="button">Log in</button>
-      </fieldset>
-      <p class="login-panel__note" id="login-note">Login is not connected in this preview.</p>
+      <div class="login-panel__guest">
+        <div>
+          <h2 id="login-heading">Guest</h2>
+          <div class="login-panel__actions" aria-describedby="login-note">
+            <button type="button" disabled>Log in</button>
+            <button type="button" disabled>Register</button>
+          </div>
+        </div>
+        <div class="login-panel__portrait" aria-hidden="true">TC</div>
+      </div>
+      <div class="login-panel__intro">
+        <p>Welcome to Tir Chonaill, a village of stories waiting to be written.</p>
+        <p>Find adventure and friendship as you explore the setting and make a place of your own.</p>
+      </div>
+      <div class="login-panel__links" aria-label="Guidebook sections">
+        <span>Guidebook</span><span>Map</span>
+        <span>Face claims</span><span>Site codes</span>
+        <span>Factions</span><span>Shop</span>
+        <span>Magic</span><span>Discord</span>
+      </div>
+      <p class="login-panel__note" id="login-note">Sign-in and links are not connected in this preview.</p>
     </section>
     <img
       class="header-figure"
