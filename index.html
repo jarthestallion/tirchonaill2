@@ -63,6 +63,10 @@
       text-decoration: none;
     }
 
+    .tir-filter {
+      filter: url("#tir-filter");
+    }
+
     .scene {
       position: relative;
       isolation: isolate;
@@ -1655,6 +1659,26 @@
 </head>
 
 <body>
+  <svg aria-hidden="true" class="image-filter-definitions" xmlns="http://www.w3.org/2000/svg">
+    <filter id="tir-filter" color-interpolation-filters="sRGB">
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="
+          1.6776316 0 0 0 -0.6776316
+          0 1.6776316 0 0 -0.6776316
+          0 0 1.6776316 0 -0.6776316
+          0 0 0 1 0"
+        result="levels">
+      </feColorMatrix>
+      <feComponentTransfer in="levels" result="midtone-corrected">
+        <feFuncR type="gamma" amplitude="1" exponent="0.59" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent="0.59" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent="0.59" offset="0"/>
+      </feComponentTransfer>
+      <feColorMatrix in="midtone-corrected" type="saturate" values="1.45"/>
+    </filter>
+  </svg>
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="site-nav__items" id="site-nav-items">
       <a href="#">Home</a>
