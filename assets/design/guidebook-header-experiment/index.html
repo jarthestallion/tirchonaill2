@@ -204,7 +204,7 @@
       z-index: 2;
       top: 0;
       left: max(191px, calc((100% - 1350px) / 2 + 203px));
-      width: min(490px, 42vw);
+      width: min(612.5px, 52.5vw);
       height: auto;
       object-fit: contain;
       object-position: center top;
@@ -711,7 +711,7 @@
       }
 
       .header-figure {
-        width: min(420px, 42vw);
+        width: min(525px, 52.5vw);
       }
 
       .header-arc {
@@ -767,8 +767,9 @@
       }
 
       .header-figure {
-        left: 191px;
-        width: min(330px, 74vw, calc(100vw - 203px));
+        --figure-width: min(412.5px, 92.5vw, calc(125vw - 253.75px));
+        left: min(191px, calc(100vw - 12px - var(--figure-width)));
+        width: var(--figure-width);
       }
 
       .scene::before {
