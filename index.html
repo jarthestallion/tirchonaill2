@@ -385,8 +385,6 @@
     }
 
     .subtitle {
-      position: relative;
-      z-index: 1;
       margin: 12px 15px 28px;
       color: #fff;
       font-size: 11px;
@@ -404,48 +402,18 @@
     }
 
     .grid {
-      position: relative;
       display: grid;
-      width: min(938px, calc(100% - 32px));
+      width: min(605px, calc(100% - 32px));
       max-width: calc(100% - 32px);
       margin: 0 auto;
-      grid-template-columns: 208px minmax(0, 400px) minmax(0, 280px);
-      grid-template-areas: "figure summary right";
+      grid-template-columns: minmax(0, 300px) minmax(0, 280px);
+      grid-template-areas: "summary right";
       justify-content: center;
       gap: 25px;
       align-items: start;
     }
 
-    .grid-figure {
-      position: absolute;
-      z-index: 0;
-      bottom: 0;
-      left: 0;
-      grid-area: figure;
-      width: 150%;
-      filter: brightness(.5);
-      transform: translateX(-15%);
-      pointer-events: none;
-    }
-
-    .grid-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .grid-figure::after {
-      position: absolute;
-      inset: 0;
-      background: rgba(128, 128, 128, .5);
-      -webkit-mask: url("assets/images/backgrounds/image-removebg.png") center / 100% 100% no-repeat;
-      mask: url("assets/images/backgrounds/image-removebg.png") center / 100% 100% no-repeat;
-      content: "";
-    }
-
     .right {
-      position: relative;
-      z-index: 1;
       grid-area: right;
       display: grid;
       width: 280px;
@@ -490,9 +458,8 @@
 
     .summary {
       position: relative;
-      z-index: 1;
       grid-area: summary;
-      width: 400px;
+      width: 300px;
       height: 300px;
       padding: 58px 35px 22px;
       overflow: hidden;
@@ -593,7 +560,9 @@
     }
 
     .muse {
+      width: 75%;
       height: 123px;
+      justify-self: center;
       padding: 12px 20px 38px;
     }
 
@@ -602,7 +571,7 @@
       grid-template-columns: repeat(3, 50px);
       justify-content: space-between;
       align-items: center;
-      padding: 5px 16px 0;
+      padding: 5px 0 0;
       transform: translateY(6px);
     }
 
@@ -658,22 +627,22 @@
       }
 
       .grid {
-        width: min(620px, 100%);
-        max-width: 100%;
-        grid-template-columns: minmax(0, 195px) minmax(0, 400px);
+        width: min(700px, 100%);
+        grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
-          "figure summary"
-          ". right";
+          "summary"
+          "right";
         row-gap: 14px;
       }
 
       .summary {
-        width: 100%;
+        width: min(300px, 75%);
         height: 280px;
+        justify-self: center;
       }
 
       .guidebook-banner {
-        width: min(400px, 100%);
+        width: min(700px, 100%);
       }
 
       .summary p {
@@ -681,7 +650,8 @@
       }
 
       .right {
-        width: 100%;
+        width: min(280px, 100%);
+        justify-self: center;
       }
     }
 
@@ -737,16 +707,15 @@
 
       .grid {
         width: 100%;
-        grid-template-columns: minmax(0, 30%) minmax(0, 400px);
+        grid-template-columns: 1fr;
         grid-template-areas:
-          "figure summary"
-          "right right";
-        column-gap: 12px;
+          "summary"
+          "right";
         row-gap: 12px;
       }
 
       .summary {
-        width: 100%;
+        width: min(300px, 75%);
         height: 280px;
         padding: 58px 27px 20px;
       }
@@ -757,13 +726,12 @@
       }
 
       .right {
-        width: min(400px, 100%);
-        justify-self: center;
+        width: min(280px, 100%);
         grid-template-rows: 154px 123px;
       }
 
       .guidebook-banner {
-        width: min(400px, 100%);
+        width: 100%;
       }
 
     }
@@ -836,9 +804,6 @@
         </p>
 
         <div class="grid">
-          <div class="grid-figure" aria-hidden="true">
-            <img src="assets/images/backgrounds/image-removebg.png" alt="">
-          </div>
           <section class="card summary" aria-label="Tir Chonaill introduction">
             <h2>Get started</h2>
             <p>
