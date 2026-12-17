@@ -1388,7 +1388,28 @@
 
     .notice-board__attributes dd {
       margin: 0;
-      font: italic 14px/1 "Old Standard Italic", Georgia, serif;
+    }
+
+    .attribute-bar {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .38);
+      border-radius: 999px;
+      background: rgba(57, 57, 57, .78);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25);
+    }
+
+    .attribute-bar::before {
+      position: absolute;
+      inset: 1px;
+      width: var(--attribute-value, 0%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, #b5bd77, var(--yellow));
+      content: "";
+      filter: drop-shadow(0 0 2px rgba(204, 204, 102, .35));
     }
 
     .notice-board__attributes h3 {
@@ -2692,12 +2713,12 @@
           <div>
             <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
               <dl>
-                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd>&mdash; / 100</dd></div>
-                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd>&mdash; / 100</dd></div>
+                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                <div><i class="fa-solid fa-compass" aria-hidden="true"></i><dt>Exploration</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Exploration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
               </dl>
               <h3 id="village-attributes-title">village attributes</h3>
             </section>
