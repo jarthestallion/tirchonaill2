@@ -75,7 +75,7 @@
       position: absolute;
       z-index: 0;
       top: 34px;
-      left: max(37px, calc((100% - 1350px) / 2 + 33px));
+      left: max(187px, calc((100% - 1350px) / 2 + 183px));
       width: min(590px, 52vw);
       aspect-ratio: 1;
       border-radius: 50%;
@@ -92,7 +92,7 @@
       position: absolute;
       z-index: 1;
       top: 0;
-      left: max(41px, calc((100% - 1350px) / 2 + 53px));
+      left: max(191px, calc((100% - 1350px) / 2 + 203px));
       width: min(490px, 42vw);
       height: auto;
       object-fit: contain;
@@ -524,8 +524,12 @@
 
     @media (max-width: 620px) {
       .header-figure {
-        left: 37px;
-        width: min(330px, 74vw);
+        left: 191px;
+        width: min(330px, 74vw, calc(100vw - 203px));
+      }
+
+      .scene::before {
+        width: min(590px, calc(100vw - 187px));
       }
 
       .header-arc {
