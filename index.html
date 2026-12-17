@@ -448,7 +448,7 @@
       justify-content: center;
       gap: 25px;
       align-items: start;
-      transform: translateY(-100px);
+      align-self: start;
     }
 
     .right {
@@ -664,18 +664,13 @@
       }
 
       .grid {
-        width: min(700px, 100%);
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-          "summary"
-          "right";
-        row-gap: 14px;
+        width: min(775px, 100%);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .summary {
-        width: min(375px, 93.75%);
+        width: 100%;
         height: 238px;
-        justify-self: center;
       }
 
       .guidebook-banner {
@@ -687,8 +682,7 @@
       }
 
       .right {
-        width: min(375px, 93.75%);
-        justify-self: center;
+        width: 100%;
       }
     }
 
@@ -749,13 +743,13 @@
           "summary"
           "right";
         row-gap: 12px;
-        transform: translateY(-12px);
       }
 
       .summary {
         width: min(375px, 93.75%);
         height: 238px;
         padding: 58px 27px 20px;
+        justify-self: center;
       }
 
       .summary p {
@@ -766,6 +760,7 @@
       .right {
         width: min(375px, 93.75%);
         grid-template-rows: 154px 104.55px;
+        justify-self: center;
       }
 
       .guidebook-banner {
