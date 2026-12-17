@@ -215,6 +215,7 @@
     .login-panel {
       position: absolute;
       z-index: 3;
+      isolation: isolate;
       top: 65px;
       right: max(154px, calc((100% - 1350px) / 2 + 170px));
       width: 255px;
@@ -223,11 +224,20 @@
       border-radius: 10px;
       outline: 1px solid #808080;
       outline-offset: -8px;
-      background:
-        linear-gradient(rgba(29, 30, 31, .82), rgba(29, 30, 31, .88)),
-        url("../../images/backgrounds/bb89a5748c3edf9327bebd14230a7e35.jpg") center / cover no-repeat,
-        #393939;
+      background: #393939;
       box-shadow: 0 16px 38px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .08);
+    }
+
+    .login-panel::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(rgba(48, 49, 50, .82), rgba(48, 49, 50, .88)),
+        url("../../images/backgrounds/bb89a5748c3edf9327bebd14230a7e35.jpg") center / cover no-repeat;
+      filter: saturate(.2);
+      content: "";
+      pointer-events: none;
     }
 
     .login-panel__guest {
@@ -235,7 +245,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 20px 24px;
-      background: rgba(36, 37, 38, .55);
+      background: #303132;
       border-bottom: 1px solid rgba(238, 235, 225, .12);
     }
 
