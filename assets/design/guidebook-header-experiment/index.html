@@ -78,10 +78,10 @@
       left: 50%;
       display: flex;
       width: min(1200px, calc(100% - 40px));
-      min-height: 58px;
+      min-height: 29px;
       align-items: center;
       justify-content: center;
-      padding: 8px 24px;
+      padding: 2px 20px;
       transform: translateX(-50%);
       border: 1px solid rgba(211, 193, 140, .42);
       border-radius: 999px;
@@ -95,20 +95,29 @@
       width: 100%;
       align-items: center;
       justify-content: space-evenly;
-      gap: 18px;
+      gap: 12px;
     }
 
     .site-nav__items a {
       position: relative;
-      padding: 10px 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
       color: #eee8dc;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: .14em;
+      letter-spacing: .1em;
       text-align: center;
       text-transform: uppercase;
       transition: color .18s ease;
       white-space: nowrap;
+    }
+
+    .site-nav__items i {
+      color: var(--yellow);
+      font-size: 11px;
+      transition: color .18s ease;
     }
 
     .site-nav__items a::after {
@@ -123,6 +132,10 @@
     }
 
     .site-nav__items a:hover {
+      color: #fff;
+    }
+
+    .site-nav__items a:hover i {
       color: #fff;
     }
 
@@ -585,22 +598,27 @@
     @media (max-width: 620px) {
       .site-nav {
         top: 12px;
-        width: calc(100% - 24px);
+        width: calc(100% - 16px);
         min-height: 0;
-        padding: 8px 10px;
-        border-radius: 18px;
+        padding: 3px 5px;
+        border-radius: 999px;
       }
 
       .site-nav__items {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2px 13px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 1px;
       }
 
       .site-nav__items a {
-        padding: 7px 1px;
-        font-size: 8px;
-        letter-spacing: .08em;
+        gap: 3px;
+        padding: 4px 2px;
+        font-size: clamp(6px, 1.8vw, 7px);
+        letter-spacing: .015em;
+      }
+
+      .site-nav__items i {
+        font-size: 9px;
       }
 
       .header-figure {
@@ -690,12 +708,12 @@
   <main class="scene">
     <nav class="site-nav" aria-label="Primary navigation">
       <div class="site-nav__items">
-        <a href="#">Home</a>
-        <a href="#">Members</a>
-        <a href="#">Recent Topics</a>
-        <a href="#">Recent Clicks</a>
-        <a href="#">Log in</a>
-        <a href="#">Register</a>
+        <a href="#"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="#"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Members</span></a>
+        <a href="#"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Recent Topics</span></a>
+        <a href="#"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i><span>Recent Clicks</span></a>
+        <a href="#"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span>Log in</span></a>
+        <a href="#"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>Register</span></a>
       </div>
     </nav>
     <img
