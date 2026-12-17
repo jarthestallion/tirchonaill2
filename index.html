@@ -1323,6 +1323,13 @@
       align-items: stretch;
     }
 
+    .notice-board__village,
+    .notice-board__status {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+    }
+
     .notice-board__attributes,
     .notice-board__event {
       position: relative;
@@ -1335,6 +1342,7 @@
     .notice-board__attributes {
       display: flex;
       min-height: 300px;
+      flex: 1;
       flex-direction: column;
       justify-content: space-between;
       padding: 22px;
@@ -1410,7 +1418,7 @@
 
     .notice-board__weather {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
@@ -1459,7 +1467,8 @@
 
     .notice-board__event {
       display: flex;
-      min-height: 250px;
+      min-height: 180px;
+      flex: 1;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
@@ -2233,6 +2242,10 @@
       .notice-board__layout {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      .notice-board__event {
+        min-height: 220px;
+      }
     }
 
     @media (max-width: 500px) {
@@ -2827,7 +2840,7 @@
 
           <div class="character-orange">
             <div class="orange-shared-art" aria-hidden="true">
-              <img class="tir-filter" src="assets/images/backgrounds/-purple%20gurl.png" alt="">
+              <img class="tir-filter" src="assets/images/backgrounds/purple%282%29.png" alt="">
             </div>
             <div class="orange-top-container">
               <div class="missives-header"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Missives</div>
@@ -2937,7 +2950,7 @@
       <h2 class="character-section__eyebrow" id="notice-board-title">Chonaill Notice Board</h2>
       <div class="character-catalog notice-board__panel">
         <div class="notice-board__layout">
-          <div>
+          <div class="notice-board__village">
             <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
               <dl>
                 <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
