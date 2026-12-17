@@ -903,12 +903,12 @@
     .recent-thread {
       position: relative;
       display: grid;
-      min-height: 174px;
-      grid-template-columns: 58px minmax(0, 1fr);
+      min-height: 87px;
+      grid-template-columns: 40px minmax(0, 1fr);
       align-content: start;
-      column-gap: 14px;
-      row-gap: 7px;
-      padding: 22px;
+      column-gap: 10px;
+      row-gap: 3px;
+      padding: 8px 12px;
       border: 1px solid rgba(235, 226, 199, .13);
       border-radius: 28px;
       background: linear-gradient(145deg, #4b4d4b, #3c403e);
@@ -916,51 +916,56 @@
     }
 
     .recent-thread__avatar {
-      width: 58px;
-      height: 58px;
-      grid-row: 1 / span 3;
+      width: 40px;
+      height: 40px;
+      grid-row: 1;
       border-radius: 50%;
       background: var(--blue);
     }
 
-    .recent-thread > div {
+    .recent-thread > div:not(.recent-thread__footer) {
       grid-column: 2;
       grid-row: 1;
       min-width: 0;
     }
 
     .recent-thread__title {
-      margin: 0 0 8px;
-      font-size: 13px;
+      margin: 0 0 2px;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.2;
       text-transform: uppercase;
     }
 
     .recent-thread__meta {
       margin: 0;
-      font-size: 11px;
-      line-height: 1.6;
+      font-size: 10px;
+      line-height: 1.1;
       text-transform: uppercase;
     }
 
-    .recent-thread__tag {
-      grid-column: 2;
+    .recent-thread__footer {
+      display: flex;
+      grid-column: 1 / -1;
       grid-row: 2;
-      justify-self: start;
-      padding: 5px 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+    }
+
+    .recent-thread__tag {
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--rose);
       color: #fff;
-      font: italic 16px/1.2 "Old Standard Italic", Georgia, serif;
+      font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
     .recent-thread__count {
-      grid-column: 2;
-      grid-row: 3;
       margin: 0;
       color: #d3c18c;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
     }
@@ -1333,15 +1338,13 @@
       font-weight: 700;
     }
 
-    @media (max-width: 1050px) {
+    @media (max-width: 1280px) {
       .login-panel {
-        top: 430px;
-        right: auto;
-        left: 50%;
-        width: min(255px, calc(100% - 32px));
-        transform: translateX(calc(-50% - 25px));
+        display: none;
       }
+    }
 
+    @media (max-width: 1050px) {
       .header-figure {
         width: min(525px, 52.5vw);
         transform: translate(calc(82px - 4.3vw), -30px) rotate(-5deg) scale(.9522);
@@ -1349,7 +1352,7 @@
 
       .header-arc {
         min-height: 615px;
-        margin-top: 875px;
+        margin-top: 500px;
         padding: 60px 16px 25px;
       }
 
@@ -1519,10 +1522,6 @@
     }
 
     @media (max-width: 800px) {
-      .login-panel {
-        display: none;
-      }
-
       .header-arc {
         margin-top: clamp(200px, 70vw, 460px);
       }
@@ -1621,8 +1620,19 @@
       }
 
       .recent-thread {
-        min-height: 160px;
-        padding: 20px 16px;
+        min-height: 80px;
+      }
+
+      .recent-thread__title {
+        font-size: 10px;
+      }
+
+      .recent-thread__count {
+        font-size: 9px;
+      }
+
+      .recent-thread__footer {
+        column-gap: 4px;
       }
     }
 
@@ -1866,8 +1876,10 @@
             <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
             <p class="recent-thread__meta">xxxx</p>
           </div>
-          <span class="recent-thread__tag">wanted ads</span>
-          <span class="recent-thread__count">100 posts, 100 threads</span>
+          <div class="recent-thread__footer">
+            <span class="recent-thread__tag">wanted ads</span>
+            <span class="recent-thread__count">100 posts, 100 threads</span>
+          </div>
         </article>
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
@@ -1875,8 +1887,10 @@
             <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
             <p class="recent-thread__meta">xxxx</p>
           </div>
-          <span class="recent-thread__tag">tracking</span>
-          <span class="recent-thread__count">100 posts, 100 threads</span>
+          <div class="recent-thread__footer">
+            <span class="recent-thread__tag">tracking</span>
+            <span class="recent-thread__count">100 posts, 100 threads</span>
+          </div>
         </article>
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
@@ -1884,8 +1898,10 @@
             <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
             <p class="recent-thread__meta">xxxx</p>
           </div>
-          <span class="recent-thread__tag">soul decks</span>
-          <span class="recent-thread__count">100 posts, 100 threads</span>
+          <div class="recent-thread__footer">
+            <span class="recent-thread__tag">soul decks</span>
+            <span class="recent-thread__count">100 posts, 100 threads</span>
+          </div>
         </article>
       </section>
     </section>
