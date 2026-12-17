@@ -403,14 +403,22 @@
 
     .grid {
       display: grid;
-      width: min(705px, calc(100% - 32px));
+      width: min(938px, calc(100% - 32px));
       max-width: calc(100% - 32px);
       margin: 0 auto;
-      grid-template-columns: minmax(0, 400px) minmax(0, 280px);
-      grid-template-areas: "summary right";
+      grid-template-columns: 208px minmax(0, 400px) minmax(0, 280px);
+      grid-template-areas: "figure summary right";
       justify-content: center;
       gap: 25px;
       align-items: start;
+    }
+
+    .grid-figure {
+      grid-area: figure;
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      object-position: center bottom;
     }
 
     .right {
@@ -625,12 +633,17 @@
       }
 
       .grid {
-        width: min(700px, 100%);
-        grid-template-columns: minmax(0, 1fr);
+        width: min(620px, 100%);
+        max-width: 100%;
+        grid-template-columns: minmax(0, 195px) minmax(0, 400px);
         grid-template-areas:
-          "summary"
-          "right";
+          "figure summary"
+          ". right";
         row-gap: 14px;
+      }
+
+      .grid-figure {
+        height: 300px;
       }
 
       .summary {
@@ -639,7 +652,7 @@
       }
 
       .guidebook-banner {
-        width: min(700px, 100%);
+        width: min(400px, 100%);
       }
 
       .summary p {
@@ -703,10 +716,11 @@
 
       .grid {
         width: 100%;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 30%) minmax(0, 400px);
         grid-template-areas:
-          "summary"
-          "right";
+          "figure summary"
+          "right right";
+        column-gap: 12px;
         row-gap: 12px;
       }
 
@@ -722,12 +736,13 @@
       }
 
       .right {
-        width: 100%;
+        width: min(400px, 100%);
+        justify-self: center;
         grid-template-rows: 154px 123px;
       }
 
       .guidebook-banner {
-        width: 100%;
+        width: min(400px, 100%);
       }
 
     }
@@ -800,6 +815,7 @@
         </p>
 
         <div class="grid">
+          <img class="grid-figure" src="assets/images/backgrounds/image-removebg.png" alt="" aria-hidden="true">
           <section class="card summary" aria-label="Tir Chonaill introduction">
             <h2>Get started</h2>
             <p>
