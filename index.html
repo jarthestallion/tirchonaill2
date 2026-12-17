@@ -1731,6 +1731,248 @@
       }
     }
 
+    .board-footer {
+      position: relative;
+      width: calc(100% - 32px);
+      margin: 0 auto;
+      padding: 48px 28px 32px;
+      border: 1px solid var(--line);
+      background: #393939;
+    }
+
+    .board-footer__figure {
+      position: absolute;
+      z-index: 1;
+      top: -50px;
+      right: -12px;
+      width: min(31%, 350px);
+      height: 510px;
+      object-fit: contain;
+      object-position: top right;
+      pointer-events: none;
+    }
+
+    .board-footer__heading {
+      position: relative;
+      margin: 0 0 24px;
+      color: #777;
+      font: 400 clamp(38px, 8vw, 110px)/.95 "Nightwatch", Georgia, serif;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .board-footer__links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 12px 20px;
+      padding: 18px 24px;
+      border-radius: 28px 28px 0 0;
+      background: #5b5c5d;
+      color: #e3e1dc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .board-footer__content {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 20px;
+      border-top: 8px solid #393939;
+      border-radius: 0 0 28px 28px;
+      background: #5b5c5d;
+    }
+
+    .board-footer__content section {
+      min-width: 0;
+    }
+
+    .board-footer__caption {
+      min-height: 28px;
+      margin: 0 0 8px;
+      color: #f0eee8;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .board-footer__caption--welcome {
+      font: italic 18px/1.3 "Old Standard Italic", Georgia, serif;
+      text-transform: none;
+    }
+
+    .board-footer__box {
+      min-height: 180px;
+      padding: 16px;
+      border-radius: 22px;
+      background: #393939;
+    }
+
+    .board-footer__avatars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-content: start;
+      gap: 10px;
+    }
+
+    .board-footer__avatars span {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: #507191;
+      opacity: .7;
+    }
+
+    .board-footer__names {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      color: #e3d6af;
+      font: 15px/1.5 Georgia, serif;
+    }
+
+    .board-footer__names p {
+      margin: 0;
+    }
+
+    .board-footer__today {
+      color: #f0eee8;
+      font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
+    }
+
+    .board-footer__summary {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 8px;
+    }
+
+    .board-footer__latest {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 95px;
+      padding: 16px;
+      border-radius: 22px;
+      background: #393939;
+    }
+
+    .board-footer__latest p,
+    .board-footer__thread p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .board-footer__latest .recent-thread__avatar {
+      flex: 0 0 40px;
+    }
+
+    .board-footer__total {
+      margin: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #393939;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .board-footer__recent {
+      display: grid;
+      grid-template-columns: 110px repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding: 28px 20px 4px;
+    }
+
+    .board-footer__recent h3 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .board-footer__thread {
+      min-width: 0;
+      color: #dedbd4;
+    }
+
+    .board-footer__affiliates {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+
+    .board-footer__affiliates span {
+      flex: 0 0 88px;
+      height: 31px;
+      background: #808080;
+    }
+
+    .board-footer__credits {
+      margin: 0;
+      color: #bfb9b1;
+      font-size: 10px;
+      letter-spacing: .08em;
+      line-height: 1.6;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 950px) {
+      .board-footer__figure {
+        width: 30%;
+        opacity: .45;
+      }
+
+      .board-footer__content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .board-footer__summary {
+        grid-column: 1 / -1;
+      }
+
+      .board-footer__recent {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .board-footer__recent h3 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .board-footer {
+        padding: 32px 14px 24px;
+      }
+
+      .board-footer__figure {
+        display: none;
+      }
+
+      .board-footer__content {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+      }
+
+      .board-footer__summary {
+        grid-column: auto;
+      }
+
+      .board-footer__recent {
+        padding-inline: 4px;
+      }
+    }
+
     .outside__layout {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(270px, .95fr);
@@ -2951,6 +3193,55 @@
         </div>
       </div>
     </section>
+    <footer class="board-footer" aria-labelledby="board-footer-title">
+      <img class="board-footer__figure" src="assets/images/backgrounds/girl%20figure.png" alt="">
+      <h2 class="board-footer__heading" id="board-footer-title">Board Statistics</h2>
+      <div class="board-footer__links" aria-label="Board links">
+        <span>Last click</span>
+        <span>Member list</span>
+        <span>Active threads</span>
+        <span>Search</span>
+        <span>Top posters</span>
+        <span>Established: Jan 2024</span>
+      </div>
+      <div class="board-footer__content">
+        <section aria-label="Online now">
+          <p class="board-footer__caption">&mdash; online &nbsp; &mdash; members &nbsp; &mdash; guests</p>
+          <div class="board-footer__box board-footer__avatars" aria-label="Online member avatars will appear here">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </div>
+        </section>
+        <section aria-label="Online today">
+          <p class="board-footer__caption board-footer__caption--welcome">welcome to the village</p>
+          <div class="board-footer__box board-footer__names">
+            <p>Member activity will appear here.</p>
+            <span class="board-footer__today"><i class="fa-regular fa-eye" aria-hidden="true"></i> online today</span>
+          </div>
+        </section>
+        <section class="board-footer__summary" aria-label="Latest topic and board totals">
+          <div class="board-footer__latest">
+            <span class="recent-thread__avatar" aria-hidden="true"></span>
+            <p><strong>No recent thread yet</strong><br>Awaiting updates</p>
+          </div>
+          <p class="board-footer__total">&mdash; members</p>
+          <p class="board-footer__total">&mdash; threads</p>
+          <p class="board-footer__total">&mdash; posts</p>
+        </section>
+      </div>
+      <section class="board-footer__recent" aria-labelledby="board-footer-recent-title">
+        <h3 id="board-footer-recent-title">Recent threads</h3>
+        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
+        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
+        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
+        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
+      </section>
+      <div class="board-footer__affiliates" role="img" aria-label="Affiliate placeholders">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="board-footer__credits">Forum credits and hosting information</p>
+    </footer>
     </div>
   </main>
   <script>
