@@ -936,7 +936,7 @@
       grid-template-columns: 40px minmax(0, 1fr);
       align-content: start;
       column-gap: 10px;
-      row-gap: 2px;
+      row-gap: 8px;
       padding: 12px 16px;
       border: 1px solid rgba(235, 226, 199, .13);
       border-radius: 28px;
@@ -964,17 +964,17 @@
     }
 
     .recent-thread__title {
-      margin: 0 0 2px;
+      margin: 0 0 4px;
       font-size: 11px;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.3;
       text-transform: uppercase;
     }
 
     .recent-thread__meta {
       margin: 0;
       font-size: 10px;
-      line-height: 1.1;
+      line-height: 1.35;
       text-transform: uppercase;
     }
 
@@ -983,13 +983,13 @@
       grid-column: 1 / -1;
       grid-row: 2;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 3px 8px;
+      gap: 6px 12px;
+      padding-left: 10px;
     }
 
     .recent-thread__tag {
-      margin-left: 10px;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--rose);
@@ -1007,6 +1007,7 @@
       color: #d3c18c;
       font-size: 9px;
       font-weight: 700;
+      line-height: 1.35;
       text-transform: uppercase;
     }
 
@@ -1531,7 +1532,8 @@
       margin: 0 0 16px auto;
     }
 
-    .locations__tabs button {
+    .locations__tabs button,
+    .outside__tabs button {
       padding: 6px 12px;
       border: 0;
       border-radius: 999px;
@@ -1544,12 +1546,16 @@
 
     .locations__tabs button:hover,
     .locations__tabs button:active,
-    .locations__tabs button[aria-selected="true"] {
-      background: var(--rose);
+    .locations__tabs button[aria-selected="true"],
+    .outside__tabs button:hover,
+    .outside__tabs button:active,
+    .outside__tabs button[aria-selected="true"] {
+      background: var(--blue);
       color: #fff;
     }
 
-    .locations__tabs button:focus-visible {
+    .locations__tabs button:focus-visible,
+    .outside__tabs button:focus-visible {
       outline: 2px solid var(--yellow);
       outline-offset: 3px;
     }
@@ -1928,6 +1934,10 @@
       min-height: 260px;
     }
 
+    .outside__layout[hidden] {
+      display: none;
+    }
+
     .outside__art {
       position: relative;
       min-height: 210px;
@@ -1984,39 +1994,20 @@
       text-transform: uppercase;
     }
 
-    .outside__copy p {
-      margin: 0;
+    .outside__copy p,
+    .outside__intro {
+      margin: 0 0 18px;
       font-size: 14px;
       line-height: 1.5;
       text-align: justify;
     }
 
     .outside__tabs {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(max-content, 1fr));
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 18px;
-      overflow-x: auto;
-    }
-
-    .outside__tabs button {
-      min-width: 70px;
-      padding: 8px 4px;
-      border: 0;
-      background: none;
-      color: #f2f0ec;
-      cursor: pointer;
-      font: 800 12px/1.2 "Open Sans", sans-serif;
-      text-transform: uppercase;
-    }
-
-    .outside__tabs button[aria-selected="true"] {
-      color: var(--yellow);
-    }
-
-    .outside__tabs button:focus-visible {
-      outline: 2px solid var(--yellow);
-      outline-offset: 2px;
     }
 
     .universe__layout {
@@ -2595,9 +2586,6 @@
         font-size: 10px;
       }
 
-      .recent-thread__footer {
-        column-gap: 4px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2969,7 +2957,7 @@
             <p class="locations__subtitle">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area contains its own locations for in-character threads. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>Village hall</li><li>Grocery store</li><li>Inn</li><li>General store</li><li>Tavern</li><li>Chief's house</li>
+              <li>village hall</li><li>grocery store</li><li>inn</li><li>general store</li><li>tavern</li><li>chief's house</li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -2987,7 +2975,7 @@
             <p class="locations__subtitle">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>East moon gate</li><li>Perygl Forest</li><li>Dirgel Forest</li><li>Graveyard</li><li>Pasture</li><li>Wooden watchtower</li>
+              <li>east moon gate</li><li>perygl Forest</li><li>dirgel Forest</li><li>graveyard</li><li>pasture</li><li>wooden watchtower</li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -3005,7 +2993,7 @@
             <p class="locations__subtitle">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>Garrison</li><li>Training grounds</li><li>Academy</li><li>Farmlands</li><li>Church</li><li>Windmills</li>
+              <li>garrison</li><li>training grounds</li><li>academy</li><li>farmlands</li><li>church</li><li>windmills</li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -3023,7 +3011,7 @@
             <p class="locations__subtitle">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>Healer's house</li><li>Harvest King side</li><li>Harvest Goddess Hill</li><li>Sidhe Sneachta</li><li>Alby Dungeon</li><li>North moon gate</li>
+              <li>healer's house</li><li>harvest King side</li><li>harvest Goddess Hill</li><li>sidhe Sneachta</li><li>alby Dungeon</li><li>north moon gate</li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -3041,7 +3029,7 @@
             <p class="locations__subtitle">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>Trading post</li><li>Log cabin</li><li>South moon gate</li><li>Artisan house</li><li>Ciar Dungeon</li><li>South fields &amp; forest</li>
+              <li>trading post</li><li>log cabin</li><li>south moon gate</li><li>artisan house</li><li>ciar Dungeon</li><li>south fields &amp; forest</li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -3059,32 +3047,65 @@
     <section class="character-section outside" aria-labelledby="outside-title">
       <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
       <div class="character-catalog">
-        <div class="outside__layout">
+        <p class="outside__intro">The focus on this roleplay is inside of the village, so most thread-making will happen there. Each other location unlocks depending on the village exploration attribute stat. Dugald is represented by 10 points and Tara is 100. Characters can only post in those locations when it is unlocked by the village exploration stat.</p>
+        <div class="outside__layout" id="outside-dugald" role="tabpanel" aria-labelledby="outside-tab-dugald" hidden>
           <div class="outside__art">
-            <div class="outside__thread">
-              <strong>Name of the long thread</strong>
-              <span>By <b>bettlejuice</b></span>
-              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-            </div>
+            <div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+            <span class="outside__art-label">Dugald</span>
+          </div>
+          <div class="outside__copy"><h3>Dugald</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-dunbarton" role="tabpanel" aria-labelledby="outside-tab-dunbarton">
+          <div class="outside__art">
+            <div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
             <span class="outside__art-label">Dunbarton</span>
           </div>
-          <div class="outside__copy">
-            <h3>Emain Macha</h3>
-            <p>The focus on this roleplay is inside of the village, so most thread-making will happen there. Each other location unlocks depending on the village exploration attribute stat. Dugald is represented by 10 points and Tara is 100. Characters can only post in those locations when it is unlocked by the village exploration stat.</p>
-          </div>
+          <div class="outside__copy"><h3>Dunbarton</h3><p>Location details coming soon.</p></div>
         </div>
-        <nav class="outside__tabs" aria-label="Outside locations">
-          <button type="button" aria-selected="false">Dugald</button>
-          <button type="button" aria-selected="true">Dunbarton</button>
-          <button type="button" aria-selected="false">Cuilin</button>
-          <button type="button" aria-selected="false">Port Cobh</button>
-          <button type="button" aria-selected="false">Emain Macha</button>
-          <button type="button" aria-selected="false">Sen Mag</button>
-          <button type="button" aria-selected="false">Bangor</button>
-          <button type="button" aria-selected="false">Abb Neagh</button>
-          <button type="button" aria-selected="false">Tailteann</button>
-          <button type="button" aria-selected="false">Tara</button>
-        </nav>
+        <div class="outside__layout" id="outside-cuilin" role="tabpanel" aria-labelledby="outside-tab-cuilin" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Cuilin</span></div>
+          <div class="outside__copy"><h3>Cuilin</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-port-cobh" role="tabpanel" aria-labelledby="outside-tab-port-cobh" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Port Cobh</span></div>
+          <div class="outside__copy"><h3>Port Cobh</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-emain-macha" role="tabpanel" aria-labelledby="outside-tab-emain-macha" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Emain Macha</span></div>
+          <div class="outside__copy"><h3>Emain Macha</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-sen-mag" role="tabpanel" aria-labelledby="outside-tab-sen-mag" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Sen Mag</span></div>
+          <div class="outside__copy"><h3>Sen Mag</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-bangor" role="tabpanel" aria-labelledby="outside-tab-bangor" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Bangor</span></div>
+          <div class="outside__copy"><h3>Bangor</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-abb-neagh" role="tabpanel" aria-labelledby="outside-tab-abb-neagh" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Abb Neagh</span></div>
+          <div class="outside__copy"><h3>Abb Neagh</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-tailteann" role="tabpanel" aria-labelledby="outside-tab-tailteann" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Tailteann</span></div>
+          <div class="outside__copy"><h3>Tailteann</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__layout" id="outside-tara" role="tabpanel" aria-labelledby="outside-tab-tara" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Tara</span></div>
+          <div class="outside__copy"><h3>Tara</h3><p>Location details coming soon.</p></div>
+        </div>
+        <div class="outside__tabs" role="tablist" aria-label="Outside locations">
+          <button type="button" role="tab" id="outside-tab-dugald" aria-controls="outside-dugald" aria-selected="false" tabindex="-1">Dugald</button>
+          <button type="button" role="tab" id="outside-tab-dunbarton" aria-controls="outside-dunbarton" aria-selected="true">Dunbarton</button>
+          <button type="button" role="tab" id="outside-tab-cuilin" aria-controls="outside-cuilin" aria-selected="false" tabindex="-1">Cuilin</button>
+          <button type="button" role="tab" id="outside-tab-port-cobh" aria-controls="outside-port-cobh" aria-selected="false" tabindex="-1">Port Cobh</button>
+          <button type="button" role="tab" id="outside-tab-emain-macha" aria-controls="outside-emain-macha" aria-selected="false" tabindex="-1">Emain Macha</button>
+          <button type="button" role="tab" id="outside-tab-sen-mag" aria-controls="outside-sen-mag" aria-selected="false" tabindex="-1">Sen Mag</button>
+          <button type="button" role="tab" id="outside-tab-bangor" aria-controls="outside-bangor" aria-selected="false" tabindex="-1">Bangor</button>
+          <button type="button" role="tab" id="outside-tab-abb-neagh" aria-controls="outside-abb-neagh" aria-selected="false" tabindex="-1">Abb Neagh</button>
+          <button type="button" role="tab" id="outside-tab-tailteann" aria-controls="outside-tailteann" aria-selected="false" tabindex="-1">Tailteann</button>
+          <button type="button" role="tab" id="outside-tab-tara" aria-controls="outside-tara" aria-selected="false" tabindex="-1">Tara</button>
+        </div>
       </div>
     </section>
     <section class="character-section universe" aria-labelledby="universe-title">
@@ -3203,37 +3224,31 @@
       navToggle.setAttribute("aria-expanded", String(!navItems.hidden));
     });
 
-    const locationTabs = [...document.querySelectorAll(".locations__tabs [role='tab']")];
+    document.querySelectorAll(".locations__tabs, .outside__tabs").forEach((tablist) => {
+      const tabs = [...tablist.querySelectorAll("[role='tab']")];
 
-    function selectLocationTab(selectedTab) {
-      locationTabs.forEach((tab) => {
-        const selected = tab === selectedTab;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
-      });
-    }
+      function selectTab(selectedTab) {
+        tabs.forEach((tab) => {
+          const selected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+        });
+      }
 
-    locationTabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => selectLocationTab(tab));
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % locationTabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + locationTabs.length) % locationTabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = locationTabs.length - 1;
-        else return;
-        event.preventDefault();
-        locationTabs[nextIndex].focus();
-        selectLocationTab(locationTabs[nextIndex]);
-      });
-    });
-
-    const outsideTabs = [...document.querySelectorAll(".outside__tabs button")];
-    outsideTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        outsideTabs.forEach((item) => item.setAttribute("aria-selected", "false"));
-        tab.setAttribute("aria-selected", "true");
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          selectTab(tabs[nextIndex]);
+        });
       });
     });
   </script>
