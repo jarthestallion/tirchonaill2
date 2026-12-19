@@ -1665,6 +1665,8 @@
       justify-content: flex-end;
       padding: 20px 20px 0;
       border-radius: 28px;
+      outline: 1px solid #808080;
+      outline-offset: -5px;
       background-color: #3e5b55;
       background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .38)), var(--location-art), url("assets/images/backgrounds/tirchonmainimg.png");
       background-position: center;
@@ -2185,6 +2187,17 @@
       }
     }
 
+    @media (min-width: 951px) {
+      .notice-board__village {
+        gap: 16px;
+        padding-bottom: 20px;
+      }
+
+      .notice-board__weather {
+        margin-block: auto;
+      }
+    }
+
     @media (max-width: 950px) {
       .notice-board__layout {
         grid-template-columns: minmax(0, 1fr);
@@ -2192,6 +2205,7 @@
 
       .notice-board__event {
         min-height: 200px;
+        margin-bottom: 0;
       }
     }
 
