@@ -1355,10 +1355,10 @@
 
     .notice-board__attributes {
       display: flex;
-      min-height: 300px;
-      flex: 1;
+      min-height: 240px;
+      flex: 0 0 auto;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding: 22px;
       background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
         url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
@@ -1367,7 +1367,7 @@
     .notice-board__attributes dl {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 12px;
+      gap: 14px 12px;
       margin: 0;
     }
 
@@ -1423,11 +1423,12 @@
     }
 
     .notice-board__attributes h3 {
-      margin: 20px 0 0;
+      margin: 12px 0 0;
       color: #636566;
-      font: 700 clamp(25px, 3vw, 42px)/1 "Old Standard TT", Georgia, serif;
+      font: 700 clamp(23px, 2.4vw, 36px)/1 "Old Standard TT", Georgia, serif;
       text-align: center;
       text-transform: uppercase;
+      -webkit-text-stroke: 1px #b5b5b5;
     }
 
     .notice-board__weather {
@@ -1614,6 +1615,16 @@
       content: "▸";
       margin-right: 7px;
       font-style: normal;
+    }
+
+    .locations__places a:hover,
+    .locations__places a:focus-visible {
+      color: var(--yellow);
+    }
+
+    .locations__places a:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
     }
 
     .locations__map {
@@ -1956,11 +1967,21 @@
       text-transform: lowercase;
     }
 
+    .outside__copy {
+      min-width: 0;
+      container-type: inline-size;
+    }
+
     .outside__copy h3 {
       margin: 0 0 14px;
       font: 400 clamp(38px, 5vw, 64px)/1 "Nightwatch", Georgia, serif;
       text-shadow: 2px 2px 0 #858585;
       text-transform: uppercase;
+    }
+
+    #outside-emain-macha .outside__copy h3 {
+      font-size: min(64px, 9cqw);
+      white-space: nowrap;
     }
 
     .outside__copy p {
@@ -2928,7 +2949,7 @@
             <p class="locations__subtitle">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area contains its own locations for in-character threads. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>village hall</li><li>grocery store</li><li>inn</li><li>general store</li><li>tavern</li><li>chief's house</li>
+              <li><a href="#">village hall</a></li><li><a href="#">grocery store</a></li><li><a href="#">inn</a></li><li><a href="#">general store</a></li><li><a href="#">tavern</a></li><li><a href="#">chief's house</a></li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -2946,7 +2967,7 @@
             <p class="locations__subtitle">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>east moon gate</li><li>perygl Forest</li><li>dirgel Forest</li><li>graveyard</li><li>pasture</li><li>wooden watchtower</li>
+              <li><a href="#">east moon gate</a></li><li><a href="#">perygl Forest</a></li><li><a href="#">dirgel Forest</a></li><li><a href="#">graveyard</a></li><li><a href="#">pasture</a></li><li><a href="#">wooden watchtower</a></li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -2964,7 +2985,7 @@
             <p class="locations__subtitle">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>garrison</li><li>training grounds</li><li>academy</li><li>farmlands</li><li>church</li><li>windmills</li>
+              <li><a href="#">garrison</a></li><li><a href="#">training grounds</a></li><li><a href="#">academy</a></li><li><a href="#">farmlands</a></li><li><a href="#">church</a></li><li><a href="#">windmills</a></li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -2982,7 +3003,7 @@
             <p class="locations__subtitle">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>healer's house</li><li>harvest King side</li><li>harvest Goddess Hill</li><li>sidhe Sneachta</li><li>alby Dungeon</li><li>north moon gate</li>
+              <li><a href="#">healer's house</a></li><li><a href="#">harvest King side</a></li><li><a href="#">harvest Goddess Hill</a></li><li><a href="#">sidhe Sneachta</a></li><li><a href="#">alby Dungeon</a></li><li><a href="#">north moon gate</a></li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
@@ -3000,7 +3021,7 @@
             <p class="locations__subtitle">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></p>
             <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon. A village map will be available here for more details.</p>
             <ul class="locations__places">
-              <li>trading post</li><li>log cabin</li><li>south moon gate</li><li>artisan house</li><li>ciar Dungeon</li><li>south fields &amp; forest</li>
+              <li><a href="#">trading post</a></li><li><a href="#">log cabin</a></li><li><a href="#">south moon gate</a></li><li><a href="#">artisan house</a></li><li><a href="#">ciar Dungeon</a></li><li><a href="#">south fields &amp; forest</a></li>
             </ul>
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
