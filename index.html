@@ -1525,25 +1525,28 @@
     .locations__tabs {
       display: flex;
       justify-content: space-around;
+      flex-wrap: wrap;
       gap: 8px;
       width: 58%;
       margin: 0 0 16px auto;
     }
 
     .locations__tabs button {
-      padding: 6px 2px;
+      padding: 6px 12px;
       border: 0;
-      background: none;
-      color: #bfbfbd;
+      border-radius: 999px;
+      background: #505251;
+      color: #fff;
       cursor: pointer;
       font: 700 12px/1.2 "Open Sans", sans-serif;
       text-transform: uppercase;
     }
 
+    .locations__tabs button:hover,
+    .locations__tabs button:active,
     .locations__tabs button[aria-selected="true"] {
+      background: var(--rose);
       color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
 
     .locations__tabs button:focus-visible {
@@ -1632,7 +1635,7 @@
       min-height: 360px;
       align-items: flex-end;
       justify-content: flex-end;
-      padding: 20px;
+      padding: 20px 20px 0;
       border-radius: 28px;
       background-color: #3e5b55;
       background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .38)), var(--location-art), url("assets/images/backgrounds/tirchonmainimg.png");
@@ -1642,40 +1645,8 @@
 
     .locations__thread {
       width: min(250px, 100%);
-      padding: 16px 16px 0;
       border-radius: 20px 20px 0 0;
       background: rgba(40, 42, 42, .85);
-    }
-
-    .locations__thread-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .locations__thread p {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .locations__thread-tag {
-      display: block;
-      margin-top: 16px;
-      padding: 8px;
-      border-radius: 16px 16px 0 0;
-      background: var(--blue);
-      font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
-      text-align: center;
-    }
-
-    .locations__thread .locations__count {
-      padding: 7px 0;
-      color: #d3c18c;
-      font-size: 9px;
-      font-weight: 700;
-      text-align: center;
     }
 
     .locations__banner {
@@ -1701,13 +1672,9 @@
     }
 
     @media (max-width: 500px) {
-      .locations__tabs {
-        flex-wrap: wrap;
-      }
-
       .locations__art {
         min-height: 260px;
-        padding: 12px;
+        padding: 12px 12px 0;
       }
     }
 
@@ -3007,10 +2974,10 @@
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/SVMCmvW/centralimage.png')">
-            <div class="locations__thread">
-              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
-              <span class="locations__thread-tag">the village center</span>
-              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the village center</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
         </div>
@@ -3025,10 +2992,10 @@
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/Hg3mx89/image.png')">
-            <div class="locations__thread">
-              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
-              <span class="locations__thread-tag">the eastern side</span>
-              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the eastern side</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
         </div>
@@ -3043,10 +3010,10 @@
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/7Cmr49H/image.png')">
-            <div class="locations__thread">
-              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
-              <span class="locations__thread-tag">the western side</span>
-              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the western side</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
         </div>
@@ -3061,10 +3028,10 @@
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/ccmxBCT/image.png')">
-            <div class="locations__thread">
-              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
-              <span class="locations__thread-tag">the northern side</span>
-              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the northern side</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
         </div>
@@ -3079,10 +3046,10 @@
             <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/h9mF1Rp/image.png')">
-            <div class="locations__thread">
-              <div class="locations__thread-info"><span class="recent-thread__avatar" aria-hidden="true"></span><p><strong>No recent thread yet</strong><br>Awaiting updates</p></div>
-              <span class="locations__thread-tag">the southern side</span>
-              <p class="locations__count">&mdash; posts, &mdash; threads</p>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the southern side</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
         </div>
