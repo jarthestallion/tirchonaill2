@@ -2266,25 +2266,27 @@
       }
     }
 
+    .character-groups {
+      grid-area: purple;
+      min-width: 0;
+    }
+
     .character-purple {
       display: grid;
-      grid-area: purple;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       align-content: start;
       gap: 16px;
-      row-gap: 8px;
       padding-top: 0;
     }
 
     .character-purple__label {
-      grid-column: 1 / -1;
-      justify-self: start;
-      margin: 0;
+      margin: 0 0 8px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--rose);
+      background: var(--blue);
       color: #fff;
       font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
+      text-align: center;
     }
 
     .purple-membergroups {
@@ -2903,38 +2905,40 @@
             </div>
           </div>
 
-          <nav class="character-purple" aria-labelledby="character-groups-label">
+          <div class="character-groups">
             <p class="character-purple__label" id="character-groups-label">character groups</p>
-            <a class="purple-membergroups" href="#" aria-label="Canol group, 100 members">
-              <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
-              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
-              <strong class="membergroup-name">Canol</strong>
-              <span>100</span>
-            </a>
-            <a class="purple-membergroups" href="#" aria-label="Dwyrainol group, 100 members">
-              <img class="membergroup-art" src="https://i.ibb.co/C56XPdf/image.png" alt="" aria-hidden="true">
-              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
-              <strong class="membergroup-name">Dwyrainol</strong>
-              <span>100</span>
-            </a>
-            <a class="purple-membergroups" href="#" aria-label="Gorllewinol group, 100 members">
-              <img class="membergroup-art" src="https://i.ibb.co/ZzGZswW/image.png" alt="" aria-hidden="true">
-              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
-              <strong class="membergroup-name">Gorllewinol</strong>
-              <span>100</span>
-            </a>
-            <a class="purple-membergroups" href="#" aria-label="Merventel group, 100 members">
-              <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
-              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
-              <strong class="membergroup-name">Merventel</strong>
-              <span>100</span>
-            </a>
-            <a class="purple-membergroups" href="#" aria-label="Deheuol group, 100 members">
-              <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
-              <strong class="membergroup-name">Deheuol</strong>
-              <span>100</span>
-            </a>
-          </nav>
+            <nav class="character-purple" aria-labelledby="character-groups-label">
+              <a class="purple-membergroups" href="#" aria-label="Canol group, 100 members">
+                <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
+                <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
+                <strong class="membergroup-name">Canol</strong>
+                <span>100</span>
+              </a>
+              <a class="purple-membergroups" href="#" aria-label="Dwyrainol group, 100 members">
+                <img class="membergroup-art" src="https://i.ibb.co/C56XPdf/image.png" alt="" aria-hidden="true">
+                <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
+                <strong class="membergroup-name">Dwyrainol</strong>
+                <span>100</span>
+              </a>
+              <a class="purple-membergroups" href="#" aria-label="Gorllewinol group, 100 members">
+                <img class="membergroup-art" src="https://i.ibb.co/ZzGZswW/image.png" alt="" aria-hidden="true">
+                <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
+                <strong class="membergroup-name">Gorllewinol</strong>
+                <span>100</span>
+              </a>
+              <a class="purple-membergroups" href="#" aria-label="Merventel group, 100 members">
+                <img class="membergroup-art" src="https://i.ibb.co/LS3BWcC/image.png" alt="" aria-hidden="true">
+                <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
+                <strong class="membergroup-name">Merventel</strong>
+                <span>100</span>
+              </a>
+              <a class="purple-membergroups" href="#" aria-label="Deheuol group, 100 members">
+                <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
+                <strong class="membergroup-name">Deheuol</strong>
+                <span>100</span>
+              </a>
+            </nav>
+          </div>
         </div>
       </div>
 
