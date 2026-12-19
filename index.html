@@ -1455,22 +1455,15 @@
       display: block;
       padding: 7px 8px;
       border-radius: 24px 24px 0 0;
-      outline: 1px solid rgba(255, 255, 255, .6);
-      outline-offset: -4px;
       background: var(--blue);
       font: italic 22px/1 "Old Standard Italic", Georgia, serif;
       text-align: center;
       text-transform: lowercase;
-      transition: box-shadow .2s ease;
-    }
-
-    .notice-board__quest:hover,
-    .notice-board__quest:focus-visible {
-      box-shadow: 0 0 14px rgba(153, 203, 255, .75);
     }
 
     .notice-board__quest:focus-visible {
-      outline-color: #fff;
+      outline: 2px solid #fff;
+      outline-offset: -4px;
     }
 
     .notice-board__status h3 {
@@ -2608,8 +2601,7 @@
     @media (prefers-reduced-motion: reduce) {
       .character-categories a,
       .character-green a,
-      .purple-membergroups,
-      .notice-board__quest {
+      .purple-membergroups {
         transition: none;
       }
 
