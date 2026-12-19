@@ -997,6 +997,10 @@
       transition: background .2s ease;
     }
 
+    .recent-threads--character .recent-thread__tag {
+      margin-left: 10px;
+    }
+
     .recent-thread:is(.recent-thread--wanted, .recent-thread--journals):is(:hover, :focus-within) .recent-thread__tag {
       background: #d84b5d;
     }
@@ -1519,36 +1523,6 @@
       color: #393a3b;
       font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
       text-align: center;
-    }
-
-    .notice-board .recent-threads {
-      row-gap: 42px;
-      padding-bottom: 28px;
-    }
-
-    .notice-board .recent-thread {
-      min-height: 140px;
-      padding: 18px 16px 0;
-      grid-template-rows: 1fr auto;
-    }
-
-    .notice-board .recent-thread__footer {
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 -26px;
-    }
-
-    .notice-board .recent-thread__tag {
-      width: 100%;
-      padding: 8px;
-      border-radius: 18px 18px 0 0;
-      background: var(--blue);
-      font-size: 17px;
-      text-align: center;
-    }
-
-    .notice-board .recent-thread__count {
-      padding-bottom: 4px;
     }
 
     .locations__tabs {
@@ -2924,7 +2898,7 @@
         </div>
       </div>
 
-      <section class="recent-threads" aria-label="Recent character threads">
+      <section class="recent-threads recent-threads--character" aria-label="Recent character threads">
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
