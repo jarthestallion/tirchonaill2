@@ -953,7 +953,7 @@
       transition: box-shadow .2s ease;
     }
 
-    .recent-thread:is(.recent-thread--wanted, .recent-thread--journals):is(:hover, :focus-within) .recent-thread__avatar {
+    .recent-thread:is(:hover, :focus-within) .recent-thread__avatar {
       box-shadow: 0 0 0 3px #d84b5d;
     }
 
@@ -998,7 +998,7 @@
       transition: background .2s ease;
     }
 
-    .recent-thread:is(.recent-thread--wanted, .recent-thread--journals):is(:hover, :focus-within) .recent-thread__tag {
+    .recent-thread:is(:hover, :focus-within) .recent-thread__tag {
       background: #d84b5d;
     }
 
@@ -1332,6 +1332,10 @@
       outline-offset: 2px;
     }
 
+    .character-catalog.notice-board__panel {
+      padding-bottom: 20px;
+    }
+
     .notice-board__layout {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1447,26 +1451,17 @@
       filter: drop-shadow(0 0 2px rgba(204, 204, 102, .35));
     }
 
-    .notice-board__weather {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
     .notice-board__weather-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .notice-board__weather-info i {
-      font-size: 32px;
+      font-size: 22px;
     }
 
-    .notice-board__weather p {
+    .notice-board__weather-info p {
       margin: 0;
       font-size: 12px;
       line-height: 1.5;
@@ -1535,6 +1530,15 @@
       border-radius: 0 0 18px 18px;
       background: var(--rose);
       font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
+    }
+
+    .notice-board__event-header {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .notice-board__event-details {
@@ -2210,17 +2214,8 @@
     }
 
     @media (min-width: 951px) {
-      .notice-board__village {
-        gap: 16px;
-        padding-bottom: 20px;
-      }
-
-      .notice-board__weather {
-        margin-block: auto;
-      }
-
       .notice-board__event {
-        margin-block: auto;
+        margin-top: auto;
       }
     }
 
@@ -2237,6 +2232,37 @@
     @media (max-width: 500px) {
       .notice-board__attributes dl {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .notice-board__event {
+        padding-inline: 12px;
+      }
+
+      .notice-board__event-label {
+        padding-inline: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .notice-board__event-header {
+        gap: 4px;
+      }
+
+      .notice-board__event-label {
+        padding-inline: 8px;
+        font-size: 15px;
+      }
+
+      .notice-board__weather-info {
+        gap: 5px;
+      }
+
+      .notice-board__weather-info i {
+        font-size: 18px;
+      }
+
+      .notice-board__weather-info p {
+        font-size: 10px;
       }
     }
 
@@ -2968,18 +2994,18 @@
               </section>
               <a class="notice-board__quest" href="#"><span class="notice-board__panel-label">quests</span></a>
             </div>
-            <div class="notice-board__weather">
-              <div class="notice-board__weather-info">
-                <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
-                <p><strong>Winter 300</strong></p>
-              </div>
-            </div>
           </div>
           <div class="notice-board__status">
             <h3>Village Status</h3>
             <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
             <section class="notice-board__event" aria-label="Current event">
-              <span class="notice-board__event-label">event name</span>
+              <div class="notice-board__event-header">
+                <span class="notice-board__event-label">event name</span>
+                <div class="notice-board__weather-info">
+                  <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                  <p><strong>Winter 300</strong></p>
+                </div>
+              </div>
               <div class="notice-board__event-details">
                 <p><strong>No current event announced</strong><br>Awaiting updates</p>
               </div>
