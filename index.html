@@ -1458,13 +1458,15 @@
     }
 
     .notice-board__quest {
-      padding: 10px 16px;
+      min-width: 150px;
+      padding: 6px 24px;
       border-radius: 999px;
       outline: 1px solid rgba(255, 255, 255, .6);
       outline-offset: -4px;
       background: var(--blue);
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
       text-transform: uppercase;
       transition: box-shadow .2s ease;
     }
@@ -1495,11 +1497,12 @@
 
     .notice-board__event {
       display: flex;
-      min-height: 180px;
+      min-height: 160px;
       flex: 1;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
+      margin-bottom: 20px;
       padding: 0 20px 0;
       background: linear-gradient(rgba(35, 40, 39, .48), rgba(35, 40, 39, .58)),
         url("assets/images/backgrounds/gameplay_overview0010.jpg") center / cover;
@@ -2188,7 +2191,7 @@
       }
 
       .notice-board__event {
-        min-height: 220px;
+        min-height: 200px;
       }
     }
 
@@ -2915,14 +2918,14 @@
                 <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
                 <p><strong>Winter 300</strong></p>
               </div>
-              <a class="notice-board__quest" href="#">Village quests</a>
+              <a class="notice-board__quest" href="#">Quests</a>
             </div>
           </div>
           <div class="notice-board__status">
             <h3>Village Status</h3>
             <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
             <section class="notice-board__event" aria-label="Current event">
-              <span class="notice-board__event-label">Event name</span>
+              <span class="notice-board__event-label">event name</span>
               <div class="notice-board__event-details">
                 <p><strong>No current event announced</strong><br>Awaiting updates</p>
               </div>
