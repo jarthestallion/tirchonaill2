@@ -1160,7 +1160,7 @@
       object-fit: cover;
       object-position: center 35%;
       opacity: .8;
-      filter: grayscale(.35) brightness(.75) contrast(.8);
+      filter: grayscale(.315) brightness(.775) contrast(.82);
     }
 
     .character-orange {
@@ -2246,7 +2246,19 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       align-content: start;
       gap: 16px;
+      row-gap: 8px;
       padding-top: 0;
+    }
+
+    .character-purple__label {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
     .purple-membergroups {
@@ -2397,7 +2409,7 @@
 
       .character-purple {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 16px;
+        column-gap: 16px;
         padding-top: 0;
       }
 
@@ -2454,7 +2466,7 @@
 
       .character-purple {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 10px;
+        column-gap: 10px;
       }
 
       .purple-membergroups {
@@ -2865,7 +2877,8 @@
             </div>
           </div>
 
-          <nav class="character-purple" aria-label="Village location groups">
+          <nav class="character-purple" aria-labelledby="character-groups-label">
+            <p class="character-purple__label" id="character-groups-label">character groups</p>
             <a class="purple-membergroups" href="#" aria-label="Canol group, 100 members">
               <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
               <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
