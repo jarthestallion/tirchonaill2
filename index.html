@@ -1616,6 +1616,10 @@
       font: italic 17px/1.25 "Old Standard Italic", Georgia, serif;
     }
 
+    .locations__places li {
+      text-transform: lowercase;
+    }
+
     .locations__places li::before {
       content: "▸";
       margin-right: 7px;
@@ -1952,13 +1956,14 @@
     .outside__art-label {
       position: absolute;
       right: 12%;
-      bottom: 10px;
+      bottom: 0;
       left: 12%;
       padding: 9px 12px;
       border-radius: 20px 20px 0 0;
       background: var(--rose);
       font: italic 20px/1.2 "Old Standard Italic", Georgia, serif;
       text-align: center;
+      text-transform: lowercase;
     }
 
     .outside__thread {
@@ -1994,9 +1999,8 @@
       text-transform: uppercase;
     }
 
-    .outside__copy p,
-    .outside__intro {
-      margin: 0 0 18px;
+    .outside__copy p {
+      margin: 0;
       font-size: 14px;
       line-height: 1.5;
       text-align: justify;
@@ -3047,7 +3051,6 @@
     <section class="character-section outside" aria-labelledby="outside-title">
       <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
       <div class="character-catalog">
-        <p class="outside__intro">The focus on this roleplay is inside of the village, so most thread-making will happen there. Each other location unlocks depending on the village exploration attribute stat. Dugald is represented by 10 points and Tara is 100. Characters can only post in those locations when it is unlocked by the village exploration stat.</p>
         <div class="outside__layout" id="outside-dugald" role="tabpanel" aria-labelledby="outside-tab-dugald" hidden>
           <div class="outside__art">
             <div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
@@ -3094,6 +3097,10 @@
           <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Tara</span></div>
           <div class="outside__copy"><h3>Tara</h3><p>Location details coming soon.</p></div>
         </div>
+        <div class="outside__layout" id="outside-iria" role="tabpanel" aria-labelledby="outside-tab-iria" hidden>
+          <div class="outside__art"><div class="outside__thread"><strong>No recent thread yet</strong><span>Awaiting updates</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div><span class="outside__art-label">Iria</span></div>
+          <div class="outside__copy"><h3>Iria</h3><p>Location details coming soon.</p></div>
+        </div>
         <div class="outside__tabs" role="tablist" aria-label="Outside locations">
           <button type="button" role="tab" id="outside-tab-dugald" aria-controls="outside-dugald" aria-selected="false" tabindex="-1">Dugald</button>
           <button type="button" role="tab" id="outside-tab-dunbarton" aria-controls="outside-dunbarton" aria-selected="true">Dunbarton</button>
@@ -3105,6 +3112,7 @@
           <button type="button" role="tab" id="outside-tab-abb-neagh" aria-controls="outside-abb-neagh" aria-selected="false" tabindex="-1">Abb Neagh</button>
           <button type="button" role="tab" id="outside-tab-tailteann" aria-controls="outside-tailteann" aria-selected="false" tabindex="-1">Tailteann</button>
           <button type="button" role="tab" id="outside-tab-tara" aria-controls="outside-tara" aria-selected="false" tabindex="-1">Tara</button>
+          <button type="button" role="tab" id="outside-tab-iria" aria-controls="outside-iria" aria-selected="false" tabindex="-1">Iria</button>
         </div>
       </div>
     </section>
