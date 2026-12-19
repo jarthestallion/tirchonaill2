@@ -950,6 +950,11 @@
       grid-row: 1;
       border-radius: 50%;
       background: var(--blue);
+      transition: box-shadow .2s ease;
+    }
+
+    .recent-thread:is(.recent-thread--wanted, .recent-thread--journals):is(:hover, :focus-within) .recent-thread__avatar {
+      box-shadow: 0 0 0 3px #d84b5d;
     }
 
     .recent-thread > div:not(.recent-thread__footer) {
@@ -989,6 +994,11 @@
       background: var(--rose);
       color: #fff;
       font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
+      transition: background .2s ease;
+    }
+
+    .recent-thread:is(.recent-thread--wanted, .recent-thread--journals):is(:hover, :focus-within) .recent-thread__tag {
+      background: #d84b5d;
     }
 
     .recent-thread__count {
@@ -1309,7 +1319,7 @@
 
     .development-links a:hover,
     .development-links a:focus-visible {
-      background: var(--blue);
+      background: var(--rose);
     }
 
     .development-links a:focus-visible {
@@ -2843,7 +2853,7 @@
 
           <div class="character-orange">
             <div class="orange-shared-art" aria-hidden="true">
-              <img src="assets/images/backgrounds/image.png" alt="">
+              <img src="https://i.ibb.co/9sNNmFk/Bsil-FXT-mabinogi-wallpaper.jpg" alt="">
             </div>
             <div class="orange-top-container">
               <div class="missives-header">Missives</div>
@@ -2867,8 +2877,8 @@
                   <div>
                     <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
                     <div>
-                      <h3>Tracking</h3>
-                      <nav class="development-links development-links--tracking" aria-label="Tracking categories">
+                      <h3>Journals</h3>
+                      <nav class="development-links development-links--journals" aria-label="Journal categories">
                         <a href="#">Relationships</a>
                         <a href="#">Timelines</a>
                       </nav>
@@ -2925,7 +2935,7 @@
             <span class="recent-thread__count">100 posts, 100 threads</span>
           </div>
         </article>
-        <article class="recent-thread">
+        <article class="recent-thread recent-thread--wanted">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
             <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
@@ -2936,14 +2946,14 @@
             <span class="recent-thread__count">100 posts, 100 threads</span>
           </div>
         </article>
-        <article class="recent-thread">
+        <article class="recent-thread recent-thread--journals">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
             <h3 class="recent-thread__title">Long title goes here, something goes here</h3>
             <p class="recent-thread__meta">xxxx</p>
           </div>
           <div class="recent-thread__footer">
-            <span class="recent-thread__tag">tracking</span>
+            <span class="recent-thread__tag">journals</span>
             <span class="recent-thread__count">100 posts, 100 threads</span>
           </div>
         </article>
