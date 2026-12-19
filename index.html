@@ -1460,10 +1460,22 @@
     .notice-board__quest {
       padding: 10px 16px;
       border-radius: 999px;
+      outline: 1px solid rgba(255, 255, 255, .6);
+      outline-offset: -4px;
       background: var(--blue);
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
+      transition: box-shadow .2s ease;
+    }
+
+    .notice-board__quest:hover,
+    .notice-board__quest:focus-visible {
+      box-shadow: 0 0 14px rgba(153, 203, 255, .75);
+    }
+
+    .notice-board__quest:focus-visible {
+      outline-color: #fff;
     }
 
     .notice-board__status h3 {
@@ -2586,7 +2598,8 @@
     @media (prefers-reduced-motion: reduce) {
       .character-categories a,
       .character-green a,
-      .purple-membergroups {
+      .purple-membergroups,
+      .notice-board__quest {
         transition: none;
       }
 
@@ -2902,7 +2915,7 @@
                 <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
                 <p><strong>Winter 300</strong></p>
               </div>
-              <span class="notice-board__quest">Village quests</span>
+              <a class="notice-board__quest" href="#">Village quests</a>
             </div>
           </div>
           <div class="notice-board__status">
