@@ -1981,7 +1981,7 @@
     }
 
     #outside-emain-macha .outside__copy h3 {
-      font-size: min(64px, 9cqw);
+      font-size: min(64px, 12.4cqw);
       white-space: nowrap;
     }
 
@@ -3246,6 +3246,23 @@
         });
       });
     });
+
+    const emainCopy = document.querySelector("#outside-emain-macha .outside__copy");
+    const emainHeading = emainCopy.querySelector("h3");
+    const emainText = document.createRange();
+    emainText.selectNodeContents(emainHeading);
+
+    function fitEmainHeading() {
+      const availableWidth = emainCopy.clientWidth * .9;
+      const textWidth = emainText.getBoundingClientRect().width;
+      if (!availableWidth || !textWidth) return;
+      const fontSize = parseFloat(getComputedStyle(emainHeading).fontSize);
+      emainHeading.style.fontSize = `${Math.min(64, fontSize * availableWidth / textWidth)}px`;
+    }
+
+    new ResizeObserver(fitEmainHeading).observe(emainCopy);
+    document.fonts.ready.then(fitEmainHeading);
+    document.fonts.addEventListener("loadingdone", fitEmainHeading);
   </script>
 </body>
 </html>
