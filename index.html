@@ -1195,7 +1195,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: 80% 20%;
       filter: grayscale(.5) brightness(.55) contrast(.55);
     }
 
@@ -1344,7 +1344,31 @@
       flex-direction: column;
     }
 
+    .notice-board__village-panels {
+      --quest-height: 100px;
+      --panel-gap: 9px;
+      position: relative;
+      display: grid;
+      grid-template-rows: auto var(--quest-height);
+      gap: var(--panel-gap);
+      container-type: inline-size;
+    }
+
+    .notice-board__shared-art {
+      --panel-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='28' fill='white'/%3E%3C/svg%3E");
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
+        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
+      mask-image: var(--panel-mask), var(--panel-mask);
+      mask-size: 100% calc(100% - var(--quest-height) - var(--panel-gap)), 100% var(--quest-height);
+      mask-position: top, bottom;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+    }
+
     .notice-board__attributes,
+    .notice-board__quest,
     .notice-board__event {
       position: relative;
       overflow: hidden;
@@ -1360,8 +1384,7 @@
       flex-direction: column;
       justify-content: center;
       padding: 22px 22px 52px;
-      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
-        url("assets/images/backgrounds/indexbackgroundimage.png") center / cover;
+      background: transparent;
     }
 
     .notice-board__attributes dl {
@@ -1447,18 +1470,30 @@
       line-height: 1.5;
     }
 
-    .notice-board__quest {
+    .notice-board__panel-label {
       position: absolute;
       right: 8%;
       bottom: 0;
       left: 8%;
       display: block;
+      margin: 0;
       padding: 7px 8px;
       border-radius: 24px 24px 0 0;
-      background: var(--blue);
       font: italic 22px/1 "Old Standard Italic", Georgia, serif;
+      font-size: min(22px, 10cqw);
       text-align: center;
       text-transform: lowercase;
+      white-space: nowrap;
+    }
+
+    .notice-board__attributes .notice-board__panel-label {
+      background: var(--yellow);
+      color: #393a3b;
+    }
+
+    .notice-board__quest .notice-board__panel-label {
+      background: var(--blue);
+      color: #fff;
     }
 
     .notice-board__quest:focus-visible {
@@ -2181,6 +2216,10 @@
       .notice-board__weather {
         margin-block: auto;
       }
+
+      .notice-board__event {
+        margin-block: auto;
+      }
     }
 
     @media (max-width: 950px) {
@@ -2899,17 +2938,21 @@
       <div class="character-catalog notice-board__panel">
         <div class="notice-board__layout">
           <div class="notice-board__village">
-            <section class="notice-board__attributes" aria-label="Village attributes">
-              <dl>
-                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-book-open" aria-hidden="true"></i><dt>Knowledge</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Knowledge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-              </dl>
-              <a class="notice-board__quest" href="#">quests</a>
-            </section>
+            <div class="notice-board__village-panels">
+              <div class="notice-board__shared-art" aria-hidden="true"></div>
+              <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
+                <dl>
+                  <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-book-open" aria-hidden="true"></i><dt>Knowledge</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Knowledge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                </dl>
+                <h3 class="notice-board__panel-label" id="village-attributes-title">village attributes</h3>
+              </section>
+              <a class="notice-board__quest" href="#"><span class="notice-board__panel-label">quests</span></a>
+            </div>
             <div class="notice-board__weather">
               <div class="notice-board__weather-info">
                 <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
