@@ -231,7 +231,6 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      align-items: start;
     }
 
     .site-menu__column {
@@ -280,11 +279,19 @@
       display: flex;
       min-height: 24px;
       align-items: center;
-      padding: 3px 4px;
+      gap: 6px;
+      padding: 3px 4px 3px 10px;
       color: #e8e5dc;
       font-size: 12px;
       line-height: 1.35;
+      overflow-wrap: anywhere;
       text-decoration: none;
+    }
+
+    .site-menu__links a::before {
+      flex: none;
+      color: var(--yellow);
+      content: "\2192";
     }
 
     .site-menu__links a:hover,
