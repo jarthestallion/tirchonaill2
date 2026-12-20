@@ -473,6 +473,10 @@
         max-height: calc(100dvh - 50px);
       }
 
+      .site-menu__columns {
+        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      }
+
       .site-menu__columns .site-menu__links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -3109,10 +3113,6 @@
               </section>
               <section>
                 <h3><a href="#">Mechanics</a></h3>
-              </section>
-              <section>
-                <h3>AMENDUM</h3>
-                <div class="site-menu__links"><a href="#">Credits</a><a href="#">How to support the site</a></div>
               </section>
             </div>
           </section>
