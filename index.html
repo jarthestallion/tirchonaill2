@@ -202,7 +202,7 @@
       z-index: 10;
       max-height: calc(100dvh - 90px);
       overflow-y: auto;
-      padding: 14px 20px 20px;
+      padding: 10px 20px 12px;
       border: 1px solid rgba(238, 235, 225, .3);
       border-radius: 20px;
       background: #303939;
@@ -229,16 +229,27 @@
 
     .site-menu__columns {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
     }
 
     .site-menu__column {
+      display: grid;
       min-width: 0;
+      gap: 12px;
     }
 
     .site-menu__group {
-      border-top: 1px solid rgba(238, 235, 225, .18);
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid rgba(238, 235, 225, .2);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .site-menu__roleplay {
+      margin-top: 8px;
     }
 
     .site-menu__group > h2 {
@@ -281,7 +292,8 @@
       color: var(--yellow);
     }
 
-    .site-menu a:focus-visible {
+    .site-menu a:focus-visible,
+    .site-menu summary:focus-visible {
       outline: 2px solid var(--yellow);
       outline-offset: 2px;
     }
@@ -310,14 +322,98 @@
       align-items: center;
     }
 
-    @media (max-width: 800px) {
-      .site-menu__columns {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .site-menu__accordion {
+      margin-top: 8px;
+      border: 1px solid rgba(238, 235, 225, .2);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, .12);
+    }
+
+    .site-menu__accordion summary {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: #f2f0ec;
+      font-size: 12px;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .site-menu__accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .site-menu__accordion summary::after {
+      color: var(--yellow);
+      content: "+";
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .site-menu__accordion[open] > summary::after {
+      content: "-";
+    }
+
+    .site-menu__locations {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0 8px 8px;
+    }
+
+    .site-menu__region {
+      min-width: 0;
+      padding: 6px;
+      border: 1px solid rgba(238, 235, 225, .15);
+      border-radius: 8px;
+    }
+
+    .site-menu__region h3 {
+      margin: 0;
+      padding: 4px 8px;
+      color: #d3dddc;
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .site-menu__outside-links {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0 8px;
+      padding: 0 12px 10px;
+    }
+
+    @media (min-width: 1000px) {
+      .site-menu {
+        max-height: calc(100dvh - 50px);
+      }
+
+      .site-menu__columns .site-menu__links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .site-menu__character-groups {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .site-menu__columns .site-menu__character-groups .site-menu__links {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 800px) {
       .site-menu__columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .site-menu__locations,
+      .site-menu__outside-links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -2231,7 +2327,7 @@
 
     .universe__column h4 {
       margin: 18px 8px 14px;
-      font: italic clamp(19px, 2vw, 27px)/1.1 "Old Standard Italic", Georgia, serif;
+      font: italic clamp(16.15px, 1.7vw, 22.95px)/1.1 "Old Standard Italic", Georgia, serif;
     }
 
     .universe__card-body {
@@ -2242,26 +2338,6 @@
       justify-content: center;
       gap: 10px;
       padding: 0 10px 16px;
-    }
-
-    .universe__card-avatar {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
-      border-radius: 50%;
-      background: var(--blue);
-    }
-
-    .universe__card-thread {
-      font: 700 11px/1.35 "Open Sans", sans-serif;
-      text-transform: uppercase;
-    }
-
-    .universe__card-thread span {
-      display: block;
-      margin-top: 4px;
-      font-weight: 400;
-      font-size: 10px;
     }
 
     .universe__links a,
@@ -2276,7 +2352,7 @@
     .universe__advertise {
       display: grid;
       gap: 4px;
-      font: 700 11px/1.35 "Open Sans", sans-serif;
+      font: 700 9.35px/1.35 "Open Sans", sans-serif;
       text-transform: uppercase;
     }
 
@@ -2296,7 +2372,7 @@
       margin-top: auto;
       padding: 10px 6px;
       background: var(--blue);
-      font: italic 16px/1.2 "Old Standard Italic", Georgia, serif;
+      font: italic 13.6px/1.2 "Old Standard Italic", Georgia, serif;
     }
 
     .universe__submissions {
@@ -2894,106 +2970,109 @@
       <p class="site-menu__heading">Explore Tir Chonaill</p>
       <p class="site-menu__note">Some links are placeholders until their pages are connected.</p>
       <div class="site-menu__columns">
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2>
-        <div class="site-menu__links">
-          <a href="#">Story</a><a href="#">Site Rules &amp; Ethics</a>
-          <a href="#locations-title">Village of Tir Chonaill</a><a href="#">Lore of Erinn</a><a href="#">Site Mechanics</a>
+        <div class="site-menu__column">
+          <section class="site-menu__group">
+            <h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2>
+            <div class="site-menu__links">
+              <a href="#">Story</a><a href="#">Site Rules &amp; Ethics</a>
+              <a href="#locations-title">Village of Tir Chonaill</a><a href="#">Lore of Erinn</a><a href="#">Site Mechanics</a>
+            </div>
+          </section>
         </div>
-      </section>
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
-        <div class="site-menu__links">
-          <a href="#">Discord</a><a href="#">Advertisements</a><a href="#">Archives</a>
-          <a href="#">Site Amendments</a><a href="#">Site Codes</a>
+        <div class="site-menu__column">
+          <section class="site-menu__group">
+            <h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2>
+            <div class="site-menu__links"><a href="#">Missives</a><a href="#">All Members</a></div>
+            <div class="site-menu__subgroups site-menu__character-groups">
+              <section>
+                <h3><a href="#claims-panel">Claims</a></h3>
+                <div class="site-menu__links">
+                  <a href="#">Face claims</a><a href="#">Canon families</a><a href="#">Village roles</a>
+                  <a href="#">Neighborhoods</a><a href="#">Associations</a>
+                </div>
+              </section>
+              <section>
+                <h3><a href="#development-panel">Development</a></h3>
+                <div class="site-menu__links"><a href="#">Wanted Ads</a><a href="#">Journals</a></div>
+              </section>
+            </div>
+          </section>
         </div>
-      </section>
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Muse</h2>
-        <div class="site-menu__links"><a href="#">Pinterest</a><a href="#">Playlist</a><a href="#">Mabinogi Wikipedia</a></div>
-      </section>
+        <div class="site-menu__column">
+          <section class="site-menu__group">
+            <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2>
+            <div class="site-menu__links"><a href="#">Events</a><a href="#">Inventory &amp; Transactions</a></div>
+            <div class="site-menu__subgroups">
+              <h3>Quests</h3>
+              <div class="site-menu__links">
+                <a href="#">Bourg Quests</a><a href="#">Dungeon Quests</a><a href="#">Narrative Quests</a>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="site-menu__column">
+          <section class="site-menu__group">
+            <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
+            <div class="site-menu__links">
+              <a href="#">Discord</a><a href="#">Advertisements</a><a href="#">Archives</a>
+              <a href="#">Site Amendments</a><a href="#">Site Codes</a>
+            </div>
+          </section>
+          <section class="site-menu__group">
+            <h2><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Muse</h2>
+            <div class="site-menu__links"><a href="#">Pinterest</a><a href="#">Playlist</a><a href="#">Mabinogi Wikipedia</a></div>
+          </section>
+        </div>
       </div>
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2>
-        <div class="site-menu__links"><a href="#">Missives</a><a href="#">All Members</a></div>
-        <div class="site-menu__subgroups">
-          <h3><a href="#claims-panel">Claims</a></h3>
-          <div class="site-menu__links">
-            <a href="#">Face claims</a><a href="#">Canon families</a><a href="#">Village roles</a>
-            <a href="#">Neighborhoods</a><a href="#">Associations</a>
-          </div>
-          <h3><a href="#development-panel">Development</a></h3>
-          <div class="site-menu__links"><a href="#">Wanted Ads</a><a href="#">Journals</a></div>
-        </div>
-      </section>
-      </div>
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2>
-        <div class="site-menu__links">
-          <a href="#">Events</a>
-          <a href="#">Inventory &amp; Transactions</a>
-        </div>
-        <div class="site-menu__subgroups">
-          <h3>Quests</h3>
-          <div class="site-menu__links">
-            <a href="#">Bourg Quests</a><a href="#">Dungeon Quests</a><a href="#">Narrative Quests</a>
-          </div>
-        </div>
-      </section>
-      <section class="site-menu__group">
+      <section class="site-menu__group site-menu__roleplay">
         <h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Threads</h2>
-        <div class="site-menu__subgroups">
-          <h3>Inside Tir Chonaill</h3>
-          <h4>Village Center</h4>
-          <div class="site-menu__links">
-            <a href="#">village hall</a><a href="#">grocery store</a><a href="#">inn</a><a href="#">general store</a><a href="#">tavern</a><a href="#">chief's house</a>
+        <details class="site-menu__accordion">
+          <summary>Inside Tir Chonaill</summary>
+          <div class="site-menu__locations">
+            <section class="site-menu__region">
+              <h3>Village Center</h3>
+              <div class="site-menu__links">
+                <a href="#">village hall</a><a href="#">grocery store</a><a href="#">inn</a><a href="#">general store</a><a href="#">tavern</a><a href="#">chief's house</a>
+              </div>
+            </section>
+            <section class="site-menu__region">
+              <h3>The Eastern Side</h3>
+              <div class="site-menu__links">
+                <a href="#">east moon gate</a><a href="#">perygl Forest</a><a href="#">dirgel Forest</a><a href="#">graveyard</a><a href="#">pasture</a><a href="#">wooden watchtower</a>
+              </div>
+            </section>
+            <section class="site-menu__region">
+              <h3>The Western Side</h3>
+              <div class="site-menu__links">
+                <a href="#">garrison</a><a href="#">training grounds</a><a href="#">academy</a><a href="#">farmlands</a><a href="#">church</a><a href="#">windmills</a>
+              </div>
+            </section>
+            <section class="site-menu__region">
+              <h3>The Northern Side</h3>
+              <div class="site-menu__links">
+                <a href="#">healer's house</a><a href="#">harvest King side</a><a href="#">harvest Goddess Hill</a><a href="#">sidhe Sneachta</a><a href="#">alby Dungeon</a><a href="#">north moon gate</a>
+              </div>
+            </section>
+            <section class="site-menu__region">
+              <h3>The Southern Side</h3>
+              <div class="site-menu__links">
+                <a href="#">trading post</a><a href="#">log cabin</a><a href="#">south moon gate</a><a href="#">artisan house</a><a href="#">ciar Dungeon</a><a href="#">south fields &amp; forest</a>
+              </div>
+            </section>
           </div>
-        </div>
+        </details>
+        <details class="site-menu__accordion">
+          <summary>Outside Tir Chonaill</summary>
+          <div class="site-menu__links site-menu__outside-links">
+            <a href="#outside-title" data-tab="outside-tab-dugald">Dugald</a><a href="#outside-title" data-tab="outside-tab-dunbarton">Dunbarton</a>
+            <a href="#outside-title" data-tab="outside-tab-cuilin">Cuilin</a><a href="#outside-title" data-tab="outside-tab-port-cobh">Port Cobh</a>
+            <a href="#outside-title" data-tab="outside-tab-emain-macha">Emain Macha</a><a href="#outside-title" data-tab="outside-tab-sen-mag">Sen Mag</a>
+            <a href="#outside-title" data-tab="outside-tab-bangor">Bangor</a><a href="#outside-title" data-tab="outside-tab-abb-neagh">Abb Neagh</a>
+            <a href="#outside-title" data-tab="outside-tab-tailteann">Tailteann</a><a href="#outside-title" data-tab="outside-tab-tara">Tara</a>
+            <a href="#outside-title" data-tab="outside-tab-iria">Iria</a>
+          </div>
+        </details>
       </section>
-      </div>
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2>Inside Tir Chonaill</h2>
-        <div class="site-menu__subgroups">
-          <h3>The Eastern Side</h3><div class="site-menu__links">
-            <a href="#">east moon gate</a><a href="#">perygl Forest</a><a href="#">dirgel Forest</a><a href="#">graveyard</a><a href="#">pasture</a><a href="#">wooden watchtower</a>
-          </div>
-          <h3>The Western Side</h3><div class="site-menu__links">
-            <a href="#">garrison</a><a href="#">training grounds</a><a href="#">academy</a><a href="#">farmlands</a><a href="#">church</a><a href="#">windmills</a>
-          </div>
-        </div>
-      </section>
-      </div>
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2>Inside Tir Chonaill</h2>
-        <div class="site-menu__subgroups">
-          <h3>The Northern Side</h3><div class="site-menu__links">
-            <a href="#">healer's house</a><a href="#">harvest King side</a><a href="#">harvest Goddess Hill</a><a href="#">sidhe Sneachta</a><a href="#">alby Dungeon</a><a href="#">north moon gate</a>
-          </div>
-          <h3>The Southern Side</h3><div class="site-menu__links">
-            <a href="#">trading post</a><a href="#">log cabin</a><a href="#">south moon gate</a><a href="#">artisan house</a><a href="#">ciar Dungeon</a><a href="#">south fields &amp; forest</a>
-          </div>
-        </div>
-      </section>
-      </div>
-      <div class="site-menu__column">
-      <section class="site-menu__group">
-        <h2><i class="fa-solid fa-map" aria-hidden="true"></i> Outside Tir Chonaill</h2>
-        <div class="site-menu__links">
-          <a href="#outside-title" data-tab="outside-tab-dugald">Dugald</a><a href="#outside-title" data-tab="outside-tab-dunbarton">Dunbarton</a>
-          <a href="#outside-title" data-tab="outside-tab-cuilin">Cuilin</a><a href="#outside-title" data-tab="outside-tab-port-cobh">Port Cobh</a>
-          <a href="#outside-title" data-tab="outside-tab-emain-macha">Emain Macha</a><a href="#outside-title" data-tab="outside-tab-sen-mag">Sen Mag</a>
-          <a href="#outside-title" data-tab="outside-tab-bangor">Bangor</a><a href="#outside-title" data-tab="outside-tab-abb-neagh">Abb Neagh</a>
-          <a href="#outside-title" data-tab="outside-tab-tailteann">Tailteann</a><a href="#outside-title" data-tab="outside-tab-tara">Tara</a>
-          <a href="#outside-title" data-tab="outside-tab-iria">Iria</a>
-        </div>
-      </section>
-      </div>
-      </div>
     </div>
   </nav>
   <main class="scene">
@@ -3502,8 +3581,6 @@
           <section class="universe__column universe__column--community" aria-label="Community">
             <h4>Community</h4>
             <div class="universe__card-body">
-              <span class="universe__card-avatar" aria-hidden="true"></span>
-              <div class="universe__card-thread">No recent thread yet<span>Awaiting updates</span></div>
               <div class="universe__links">
                 <a href="#">Member directory</a>
                 <a href="#">Affiliates</a>
@@ -3516,7 +3593,7 @@
             <h4>Archives</h4>
             <div class="universe__card-body">
               <div class="universe__archives">
-                <a href="#">Missions</a>
+                <a href="#">Quests</a>
                 <a href="#">Development</a>
                 <a href="#">Events</a>
                 <a href="#">Announcements</a>
@@ -3529,7 +3606,6 @@
           <section class="universe__column universe__column--advertise" aria-label="Advertise">
             <h4>Advertise</h4>
             <div class="universe__card-body">
-              <span class="universe__card-avatar" aria-hidden="true"></span>
               <div class="universe__advertise">
                 <a href="#">Name of the long thread</a>
                 <a href="#">Wanted ads</a>
