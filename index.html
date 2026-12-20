@@ -224,25 +224,27 @@
       top: 0;
       z-index: 1;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      padding-bottom: 4px;
+      gap: 12px;
+      padding: 8px 0 20px;
       background: #343434;
     }
 
     .site-menu__account {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .site-menu__account a,
     .site-menu__account button {
       display: grid;
-      min-width: 38px;
-      height: 38px;
+      min-width: 90px;
+      height: 30px;
       place-items: center;
-      padding: 0 10px;
+      padding: 0 18px;
       border: 1px solid rgba(238, 235, 225, .2);
       border-radius: 19px;
       background: transparent;
@@ -278,6 +280,7 @@
       display: grid;
       width: 36px;
       height: 36px;
+      flex: 0 0 36px;
       place-items: center;
       padding: 0;
       border: 1px solid rgba(238, 235, 225, .3);
@@ -3057,10 +3060,10 @@
         <div class="site-menu__account" aria-label="Account controls">
           <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
           <a href="#" aria-label="Notifications" title="Notifications">
-            N
+            Notifications
           </a>
           <a href="#" aria-label="Messages" title="Messages">
-            M
+            Messages
           </a>
           <button class="site-menu__account-action" type="button" disabled>Log in</button>
           <button class="site-menu__account-action" type="button" disabled>Register</button>
@@ -3080,7 +3083,6 @@
         <div class="site-menu__column">
           <section class="site-menu__group">
             <h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2>
-            <div class="site-menu__links"><a href="#">Missives</a><a href="#">All Members</a></div>
             <div class="site-menu__subgroups site-menu__character-groups">
               <section>
                 <h3><a href="#claims-panel">Claims</a></h3>
@@ -3091,7 +3093,7 @@
               </section>
               <section>
                 <h3><a href="#development-panel">Development</a></h3>
-                <div class="site-menu__links"><a href="#">Wanted Ads</a><a href="#">Journals</a></div>
+                <div class="site-menu__links"><a href="#">Missives</a><a href="#">Wanted Ads</a><a href="#">Journals</a></div>
               </section>
             </div>
           </section>
@@ -3179,7 +3181,17 @@
       <img class="tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="">
     </div>
     <div class="scene-wordmark" aria-hidden="true">Tir Chonaill</div>
-    <section class="login-panel" aria-label="Guidebook">
+    <section class="login-panel" aria-labelledby="login-heading">
+      <div class="login-panel__guest">
+        <div>
+          <h2 id="login-heading">Guest</h2>
+          <div class="login-panel__actions" aria-describedby="login-note">
+            <button type="button" disabled>Log in</button>
+            <button type="button" disabled>Register</button>
+          </div>
+        </div>
+        <div class="login-panel__portrait" aria-hidden="true">TC</div>
+      </div>
       <div class="login-panel__intro">
         <p>Welcome to Tir Chonaill, a village of stories waiting to be written.</p>
         <p>Find adventure and friendship as you explore the setting and make a place of your own.</p>
