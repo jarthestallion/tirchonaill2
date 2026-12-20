@@ -2363,13 +2363,58 @@
       outline-offset: -5px;
     }
 
+    #outside-cuilin .outside__art {
+      background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
+        url("assets/images/backgrounds/cuilin.jpg");
+    }
+
+    #outside-emain-macha .outside__art {
+      background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
+        url("assets/images/backgrounds/emain%20macha.jpg");
+    }
+
     .outside__thread {
       position: absolute;
       right: 4%;
       bottom: 0;
-      width: min(250px, 92%);
+      width: min(250px, calc(96% - 100px));
       border-radius: 20px 20px 0 0;
       background: rgba(40, 42, 42, .88);
+    }
+
+    .outside__markers {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #eee8dc;
+    }
+
+    .outside__marker {
+      display: flex;
+      min-width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid rgba(238, 235, 225, .3);
+      border-radius: 10px;
+      background: rgba(40, 42, 42, .88);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .outside__marker svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
     }
 
     .outside__thread .recent-thread__tag {
@@ -2438,22 +2483,6 @@
       gap: 12px;
     }
 
-    .universe__cards::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      background: url("assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20(1).png") center / cover no-repeat;
-      opacity: .5;
-      mask-image: linear-gradient(to right,
-        #000 0 calc(33.333333% - 8px),
-        transparent calc(33.333333% - 8px) calc(33.333333% + 4px),
-        #000 calc(33.333333% + 4px) calc(66.666667% - 4px),
-        transparent calc(66.666667% - 4px) calc(66.666667% + 8px),
-        #000 calc(66.666667% + 8px) 100%);
-      content: "";
-      pointer-events: none;
-    }
-
     .universe__column {
       position: relative;
       display: flex;
@@ -2468,6 +2497,27 @@
       text-align: center;
     }
 
+    .universe__column::after {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      width: calc(300% + 24px);
+      height: 100%;
+      background: url("assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20(1).png") center / cover no-repeat;
+      opacity: .5;
+      content: "";
+      pointer-events: none;
+    }
+
+    .universe__column:nth-child(2)::after {
+      left: calc(-100% - 12px);
+    }
+
+    .universe__column:nth-child(3)::after {
+      left: calc(-200% - 24px);
+    }
+
     .universe__column > * {
       position: relative;
       z-index: 2;
@@ -2475,11 +2525,11 @@
 
     .universe__column h4 {
       display: grid;
-      width: 70%;
+      width: 85%;
       min-height: 35px;
       place-items: center;
       margin: 0 auto 14px;
-      border-radius: 0 0 30px 30px;
+      border-radius: 0 0 22.5px 22.5px;
       background: var(--blue);
       font: italic clamp(16.15px, 1.7vw, 22.95px)/1.1 "Old Standard Italic", Georgia, serif;
       text-transform: lowercase;
@@ -2586,13 +2636,20 @@
         grid-auto-rows: 1fr;
       }
 
-      .universe__cards::after {
-        mask-image: linear-gradient(to bottom,
-          #000 0 calc(33.333333% - 8px),
-          transparent calc(33.333333% - 8px) calc(33.333333% + 4px),
-          #000 calc(33.333333% + 4px) calc(66.666667% - 4px),
-          transparent calc(66.666667% - 4px) calc(66.666667% + 8px),
-          #000 calc(66.666667% + 8px) 100%);
+      .universe__column::after {
+        left: 0;
+        width: 100%;
+        height: calc(300% + 24px);
+      }
+
+      .universe__column:nth-child(2)::after {
+        top: calc(-100% - 12px);
+        left: 0;
+      }
+
+      .universe__column:nth-child(3)::after {
+        top: calc(-200% - 24px);
+        left: 0;
       }
 
       .universe__column {
@@ -3673,50 +3730,50 @@
       <div class="character-catalog">
         <div class="outside__layout" id="outside-dugald" role="tabpanel" aria-labelledby="outside-tab-dugald" hidden>
           <div class="outside__art">
-            <div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dugald</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
+            <div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dugald</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
           </div>
           <div class="outside__copy"><h3>Dugald</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-dunbarton" role="tabpanel" aria-labelledby="outside-tab-dunbarton">
           <div class="outside__art">
-            <div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dunbarton</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
+            <div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dunbarton</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
           </div>
           <div class="outside__copy"><h3>Dunbarton</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-cuilin" role="tabpanel" aria-labelledby="outside-tab-cuilin" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Cuilin</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Cuilin</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Cuilin</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-port-cobh" role="tabpanel" aria-labelledby="outside-tab-port-cobh" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Port Cobh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Port Cobh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Port Cobh</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-emain-macha" role="tabpanel" aria-labelledby="outside-tab-emain-macha" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Emain Macha</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Emain Macha</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Emain Macha</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-sen-mag" role="tabpanel" aria-labelledby="outside-tab-sen-mag" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Sen Mag</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Sen Mag</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Sen Mag</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-bangor" role="tabpanel" aria-labelledby="outside-tab-bangor" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Bangor</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Bangor</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Bangor</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-abb-neagh" role="tabpanel" aria-labelledby="outside-tab-abb-neagh" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Abb Neagh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Abb Neagh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Abb Neagh</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-tailteann" role="tabpanel" aria-labelledby="outside-tab-tailteann" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tailteann</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tailteann</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Tailteann</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-tara" role="tabpanel" aria-labelledby="outside-tab-tara" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tara</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tara</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Tara</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__layout" id="outside-iria" role="tabpanel" aria-labelledby="outside-tab-iria" hidden>
-          <div class="outside__art"><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Iria</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r=".8"></circle><circle cx="16" cy="16" r=".8"></circle><circle cx="12" cy="12" r=".8"></circle></svg><span aria-hidden="true">&mdash;</span></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Iria</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Iria</h3><p>Location details coming soon.</p></div>
         </div>
         <div class="outside__tabs" role="tablist" aria-label="Outside locations">
