@@ -2444,6 +2444,12 @@
       inset: 0;
       background: url("assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20(1).png") center / cover no-repeat;
       opacity: .5;
+      mask-image: linear-gradient(to right,
+        #000 0 calc(33.333333% - 8px),
+        transparent calc(33.333333% - 8px) calc(33.333333% + 4px),
+        #000 calc(33.333333% + 4px) calc(66.666667% - 4px),
+        transparent calc(66.666667% - 4px) calc(66.666667% + 8px),
+        #000 calc(66.666667% + 8px) 100%);
       content: "";
       pointer-events: none;
     }
@@ -2468,20 +2474,15 @@
     }
 
     .universe__column h4 {
-      margin: 42px 8px 14px;
+      display: grid;
+      width: 70%;
+      min-height: 35px;
+      place-items: center;
+      margin: 0 auto 14px;
+      border-radius: 0 0 30px 30px;
+      background: var(--blue);
       font: italic clamp(16.15px, 1.7vw, 22.95px)/1.1 "Old Standard Italic", Georgia, serif;
       text-transform: lowercase;
-    }
-
-    .universe__feature-label {
-      position: absolute;
-      z-index: 3;
-      top: 0;
-      left: 15%;
-      width: 70%;
-      height: 24px;
-      border-radius: 0 0 24px 24px;
-      background: var(--blue);
     }
 
     .universe__card-body {
@@ -2582,6 +2583,16 @@
     @media (max-width: 600px) {
       .universe__cards {
         grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 1fr;
+      }
+
+      .universe__cards::after {
+        mask-image: linear-gradient(to bottom,
+          #000 0 calc(33.333333% - 8px),
+          transparent calc(33.333333% - 8px) calc(33.333333% + 4px),
+          #000 calc(33.333333% + 4px) calc(66.666667% - 4px),
+          transparent calc(66.666667% - 4px) calc(66.666667% + 8px),
+          #000 calc(66.666667% + 8px) 100%);
       }
 
       .universe__column {
@@ -3181,7 +3192,7 @@
             <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
             <div class="site-menu__links">
               <a href="#">Member Directory</a><a href="#">Discord</a><a href="#">Advertisements</a><a href="#">Archives</a>
-              <a href="#">Site Amendments</a><a href="#">Site Codes</a>
+              <a href="#">Site Amendments</a><a href="#">Site Codes</a><a href="#">Site Shop</a>
             </div>
           </section>
           <section class="site-menu__group">
@@ -3744,7 +3755,6 @@
           </div>
           <div class="universe__cards">
           <section class="universe__column universe__column--community" aria-label="Community">
-            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Community</h4>
             <div class="universe__card-body">
               <div class="universe__links">
@@ -3755,21 +3765,20 @@
             </div>
           </section>
           <section class="universe__column universe__column--archives" aria-label="Archives">
-            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Archives</h4>
             <div class="universe__card-body">
               <div class="universe__archives">
-                <a href="#">Quests</a>
+                <a href="#">Amendments</a>
+                <a href="#">Announcements</a>
                 <a href="#">Development</a>
                 <a href="#">Events</a>
-                <a href="#">Announcements</a>
                 <a href="#">Missives</a>
-                <a href="#">Amendments</a>
+                <a href="#">Quests</a>
+                <a href="#">Role-play threads</a>
               </div>
             </div>
           </section>
           <section class="universe__column universe__column--advertise" aria-label="Advertise">
-            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Advertise</h4>
             <div class="universe__card-body">
               <div class="universe__advertise">
