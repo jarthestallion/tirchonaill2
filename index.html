@@ -362,6 +362,11 @@
       text-decoration: none;
     }
 
+    .site-menu__links .site-menu__nowrap {
+      overflow-wrap: normal;
+      white-space: nowrap;
+    }
+
     .site-menu__links a::before {
       flex: none;
       color: var(--yellow);
@@ -487,12 +492,12 @@
       }
 
       .site-menu__column:first-child > .site-menu__group {
-        width: calc(100% - 10px);
+        width: calc(100% - 15px);
       }
 
       .site-menu__column:nth-child(2) > .site-menu__group {
-        width: calc(100% + 10px);
-        margin-left: -10px;
+        width: calc(100% + 15px);
+        margin-left: -15px;
       }
 
       .site-menu__columns .site-menu__links {
@@ -2426,67 +2431,57 @@
     }
 
     .universe__cards {
+      position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .universe__column {
-      position: relative;
-      display: flex;
-      isolation: isolate;
-      min-width: 0;
-      min-height: 320px;
-      flex-direction: column;
-      overflow: hidden;
-      border-radius: 26px;
-      background-image: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .78)),
-        url("assets/images/backgrounds/indexbackgroundimage.png");
-      background-size: 100% 100%, 300% 100%;
-      outline: 1px solid #808080;
-      outline-offset: -5px;
-      text-align: center;
-    }
-
-    .universe__column::after {
+    .universe__cards::after {
       position: absolute;
-      z-index: 0;
+      z-index: 1;
       inset: 0;
-      background: url("assets/images/backgrounds/circlefigures.png") center / contain no-repeat;
+      background: url("assets/images/backgrounds/to-tarot10-wheel-of-fortune-removebg%20(1).png") center / cover no-repeat;
       opacity: .5;
       content: "";
       pointer-events: none;
     }
 
+    .universe__column {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 320px;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 26px;
+      background: rgba(35, 40, 39, .7);
+      outline: 1px solid #808080;
+      outline-offset: -5px;
+      text-align: center;
+    }
+
     .universe__column > * {
       position: relative;
-      z-index: 1;
-    }
-
-    .universe__column--community {
-      background-position: center, left center;
-    }
-
-    .universe__column--archives {
-      background-position: center, center;
-    }
-
-    .universe__column--advertise {
-      background-position: center, right center;
+      z-index: 2;
     }
 
     .universe__column h4 {
-      margin: 18px 8px 14px;
+      margin: 42px 8px 14px;
       font: italic clamp(16.15px, 1.7vw, 22.95px)/1.1 "Old Standard Italic", Georgia, serif;
       text-transform: lowercase;
     }
 
     .universe__feature-label {
-      margin: -8px 8px 10px;
-      color: #d3c18c;
-      font: 700 8px/1 "Open Sans", sans-serif;
-      letter-spacing: .12em;
-      text-transform: lowercase;
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 15%;
+      width: 70%;
+      height: 24px;
+      border-radius: 0 0 24px 24px;
+      background: var(--blue);
     }
 
     .universe__card-body {
@@ -3158,7 +3153,7 @@
                 <h3><a href="#claims-panel">Claims</a></h3>
                 <div class="site-menu__links">
                   <a href="#">Face claims</a><a href="#">Canon families</a><a href="#">Village roles</a>
-                  <a href="#">Neighborhoods</a><a href="#">Associations</a>
+                  <a class="site-menu__nowrap" href="#">Neighborhoods</a><a href="#">Associations</a>
                 </div>
               </section>
               <section>
@@ -3185,7 +3180,7 @@
           <section class="site-menu__group">
             <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
             <div class="site-menu__links">
-              <a href="#">Member directory</a><a href="#">Discord</a><a href="#">Advertisements</a><a href="#">Archives</a>
+              <a href="#">Member Directory</a><a href="#">Discord</a><a href="#">Advertisements</a><a href="#">Archives</a>
               <a href="#">Site Amendments</a><a href="#">Site Codes</a>
             </div>
           </section>
@@ -3749,8 +3744,8 @@
           </div>
           <div class="universe__cards">
           <section class="universe__column universe__column--community" aria-label="Community">
+            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Community</h4>
-            <p class="universe__feature-label">Feature</p>
             <div class="universe__card-body">
               <div class="universe__links">
                 <a href="#">Member directory</a>
@@ -3760,8 +3755,8 @@
             </div>
           </section>
           <section class="universe__column universe__column--archives" aria-label="Archives">
+            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Archives</h4>
-            <p class="universe__feature-label">Feature</p>
             <div class="universe__card-body">
               <div class="universe__archives">
                 <a href="#">Quests</a>
@@ -3774,8 +3769,8 @@
             </div>
           </section>
           <section class="universe__column universe__column--advertise" aria-label="Advertise">
+            <span class="universe__feature-label" aria-hidden="true"></span>
             <h4>Advertise</h4>
-            <p class="universe__feature-label">Feature</p>
             <div class="universe__card-body">
               <div class="universe__advertise">
                 <a href="#">First link</a>
