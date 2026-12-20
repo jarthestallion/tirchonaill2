@@ -1234,11 +1234,15 @@
       content: "";
     }
 
+    .orange-top-container::after {
+      bottom: -1px;
+    }
+
     .missives-header {
       position: absolute;
       z-index: 2;
       right: 10px;
-      bottom: 7px;
+      bottom: 6px;
       left: 10px;
       color: #fff;
       font: italic 22px/1 "Old Standard Italic", Georgia, serif;
@@ -1297,7 +1301,8 @@
       text-align: center;
     }
 
-    .development-items h3 {
+    .development-items h3,
+    .development-items h4 {
       margin: 0 0 8px;
       font-size: 16px;
       line-height: 1.3;
@@ -1351,7 +1356,7 @@
     }
 
     .notice-board__village-panels {
-      --quest-height: 80px;
+      --quest-height: 300px;
       --panel-gap: 16px;
       position: relative;
       display: grid;
@@ -1493,9 +1498,13 @@
       color: #fff;
     }
 
-    .notice-board__quest:focus-visible {
+    .notice-board__quest .development-items h4 {
+      margin: 0;
+    }
+
+    .notice-board__quest a:focus-visible {
       outline: 2px solid #fff;
-      outline-offset: -4px;
+      outline-offset: 3px;
     }
 
     .notice-board__status h3 {
@@ -2279,16 +2288,6 @@
       padding-top: 0;
     }
 
-    .character-purple__label {
-      margin: 0 0 8px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--blue);
-      color: #fff;
-      font: italic 12px/1.2 "Old Standard Italic", Georgia, serif;
-      text-align: center;
-    }
-
     .purple-membergroups {
       position: relative;
       display: grid;
@@ -2490,6 +2489,10 @@
 
       .development-items {
         padding-block: 34.75px 68.75px;
+      }
+
+      .notice-board__village-panels {
+        --quest-height: 380px;
       }
 
       .character-purple {
@@ -2906,8 +2909,7 @@
           </div>
 
           <div class="character-groups">
-            <p class="character-purple__label" id="character-groups-label">character groups</p>
-            <nav class="character-purple" aria-labelledby="character-groups-label">
+            <nav class="character-purple" aria-label="Character groups">
               <a class="purple-membergroups" href="#" aria-label="Canol group, 100 members">
                 <img class="membergroup-art" src="https://i.ibb.co/Wv1DvBz/image.png" alt="" aria-hidden="true">
                 <img class="membergroup-icon" src="assets/images/backgrounds/mabinogi%20symbol.png" alt="">
@@ -2996,7 +2998,27 @@
                 </dl>
                 <h3 class="notice-board__panel-label" id="village-attributes-title">village attributes</h3>
               </section>
-              <a class="notice-board__quest" href="#"><span class="notice-board__panel-label">quests</span></a>
+              <section class="notice-board__quest" aria-labelledby="quests-title">
+                <div class="development-items">
+                  <div>
+                    <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+                    <h4><a href="#">Bourg Quests</a></h4>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-dungeon" aria-hidden="true"></i>
+                    <h4><a href="#">Dungeon Quests</a></h4>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <h4><a href="#">Narrative Quests</a></h4>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-coins" aria-hidden="true"></i>
+                    <h4><a href="#">Inventory &amp; Transactions</a></h4>
+                  </div>
+                </div>
+                <h3 class="notice-board__panel-label" id="quests-title">quests</h3>
+              </section>
             </div>
           </div>
           <div class="notice-board__status">
