@@ -532,6 +532,61 @@
       border-bottom: 1px solid rgba(238, 235, 225, .12);
     }
 
+    .login-panel__account {
+      display: grid;
+      grid-template-columns: 44px 32px 32px 54px 54px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      min-height: 68px;
+      padding: 10px 12px;
+      background: #303132;
+      border-bottom: 1px solid rgba(238, 235, 225, .12);
+    }
+
+    .login-panel__account a,
+    .login-panel__account button {
+      display: grid;
+      min-width: 0;
+      height: 38px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(238, 235, 225, .16);
+      border-radius: 19px;
+      background: transparent;
+      color: #eee8dc;
+      cursor: pointer;
+    }
+
+    .login-panel__account a:hover,
+    .login-panel__account button:hover {
+      border-color: rgba(211, 193, 140, .55);
+      color: var(--yellow);
+    }
+
+    .login-panel__account-action {
+      background: rgba(172, 79, 95, .9) !important;
+      color: #fff !important;
+      font: 700 8px "Open Sans", sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    .login-panel__profile {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(211, 193, 140, .4);
+      border-radius: 50%;
+      color: #d3c18c !important;
+      font: italic 16px "Old Standard Italic", Georgia, serif;
+    }
+
+    .login-panel__icon {
+      font: 700 8px "Open Sans", sans-serif;
+      letter-spacing: .02em;
+    }
+
     .login-panel__guest h2 {
       margin: 0 0 10px;
       color: #d3c18c;
@@ -3125,16 +3180,17 @@
       <img class="tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="">
     </div>
     <div class="scene-wordmark" aria-hidden="true">Tir Chonaill</div>
-    <section class="login-panel" aria-labelledby="login-heading">
-      <div class="login-panel__guest">
-        <div>
-          <h2 id="login-heading">Guest</h2>
-          <div class="login-panel__actions" aria-describedby="login-note">
-            <button type="button" disabled>Log in</button>
-            <button type="button" disabled>Register</button>
-          </div>
-        </div>
-        <div class="login-panel__portrait" aria-hidden="true">TC</div>
+    <section class="login-panel" aria-label="Guest account and guidebook">
+      <div class="login-panel__account" aria-label="Account controls">
+        <a class="login-panel__profile" href="#" aria-label="Profile">TC</a>
+        <a class="login-panel__icon" href="#" aria-label="Notifications" title="Notifications">
+          N
+        </a>
+        <a class="login-panel__icon" href="#" aria-label="Messages" title="Messages">
+          M
+        </a>
+        <button class="login-panel__account-action" type="button" disabled>Log in</button>
+        <button class="login-panel__account-action" type="button" disabled>Register</button>
       </div>
       <div class="login-panel__intro">
         <p>Welcome to Tir Chonaill, a village of stories waiting to be written.</p>
