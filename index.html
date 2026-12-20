@@ -2421,6 +2421,11 @@
         url("assets/images/backgrounds/rural.jpg");
     }
 
+    #outside-dunbarton .outside__art {
+      background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
+        url("assets/images/backgrounds/dunbarton.jpg");
+    }
+
     #outside-cuilin .outside__art {
       background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
         url("assets/images/backgrounds/cuilin.jpg");
@@ -2444,6 +2449,11 @@
     #outside-bangor .outside__art {
       background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
         url("assets/images/backgrounds/bangor.jpg");
+    }
+
+    #outside-tailteann .outside__art {
+      background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55)),
+        url("assets/images/backgrounds/tlelerioan.jpg");
     }
 
     .outside__thread {
@@ -2485,6 +2495,22 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-width: 1.7;
+    }
+
+    .outside__marker:hover svg {
+      animation: outside-marker-shake .4s ease-in-out;
+    }
+
+    @keyframes outside-marker-shake {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-12deg); }
+      75% { transform: rotate(12deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .outside__marker:hover svg {
+        animation: none;
+      }
     }
 
     .outside__thread .recent-thread__tag {
