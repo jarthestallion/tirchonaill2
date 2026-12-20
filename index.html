@@ -2405,6 +2405,21 @@
       align-items: stretch;
     }
 
+    .universe .character-catalog::after {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: url("assets/images/backgrounds/circlefigures.png") center / contain no-repeat;
+      opacity: .5;
+      content: "";
+      pointer-events: none;
+    }
+
+    .universe .universe__layout {
+      position: relative;
+      z-index: 1;
+    }
+
     .universe__overview {
       min-width: 0;
       display: flex;
@@ -2457,6 +2472,7 @@
     .universe__column h4 {
       margin: 18px 8px 14px;
       font: italic clamp(16.15px, 1.7vw, 22.95px)/1.1 "Old Standard Italic", Georgia, serif;
+      text-transform: lowercase;
     }
 
     .universe__card-body {
@@ -2494,16 +2510,6 @@
       outline-offset: 3px;
     }
 
-    .universe__footer {
-      display: grid;
-      min-height: 48px;
-      place-items: center;
-      margin-top: auto;
-      padding: 10px 6px;
-      background: var(--blue);
-      font: italic 13.6px/1.2 "Old Standard Italic", Georgia, serif;
-    }
-
     .universe__submissions {
       display: grid;
       flex: 1;
@@ -2526,7 +2532,7 @@
 
     .universe__submission h4 {
       margin: 0;
-      font: 400 17px/1.3 "Old Standard Italic", Georgia, serif;
+      font: 400 14.45px/1.3 "Old Standard Italic", Georgia, serif;
     }
 
     .universe__thread strong,
@@ -3737,7 +3743,6 @@
                 <a href="#">Discord</a>
               </div>
             </div>
-            <div class="universe__footer">testing</div>
           </section>
           <section class="universe__column universe__column--archives" aria-label="Archives">
             <h4>Archives</h4>
@@ -3751,18 +3756,15 @@
                 <a href="#">Amendments</a>
               </div>
             </div>
-            <div class="universe__footer">Incomplete // Complete</div>
           </section>
           <section class="universe__column universe__column--advertise" aria-label="Advertise">
             <h4>Advertise</h4>
             <div class="universe__card-body">
               <div class="universe__advertise">
-                <a href="#">Name of the long thread</a>
-                <a href="#">Wanted ads</a>
-                <a href="#">Site links</a>
+                <a href="#">First link</a>
+                <a href="#">Link back</a>
               </div>
             </div>
-            <div class="universe__footer">First link // Link back</div>
           </section>
           </div>
         </div>
