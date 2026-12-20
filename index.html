@@ -477,6 +477,10 @@
         grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
       }
 
+      .site-menu__column:first-child > .site-menu__group {
+        width: calc(100% - 10px);
+      }
+
       .site-menu__columns .site-menu__links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
