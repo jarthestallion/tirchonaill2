@@ -942,8 +942,26 @@
     }
 
     .character-section {
+      position: relative;
       width: min(1350px, calc(100% - 32px));
-      margin: 2.8px auto 56px;
+      margin: 2.8px auto 81px;
+    }
+
+    .page-continuation > .character-section:first-child {
+      margin-top: 52.8px;
+    }
+
+    .character-section::before {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 80px;
+      height: 80px;
+      background: url("assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+      opacity: .5;
+      transform: translateX(-50%);
+      content: "";
+      pointer-events: none;
     }
 
     .page-continuation {
@@ -964,8 +982,9 @@
     }
 
     .character-section__eyebrow {
+      position: relative;
       width: fit-content;
-      margin: 0 auto 16px;
+      margin: 0 auto 22px;
       padding: 7px 18px;
       border: 1px solid rgba(211, 193, 140, .55);
       border-radius: 999px;
@@ -3198,7 +3217,7 @@
         <p>Find adventure and friendship as you explore the setting and make a place of your own.</p>
       </div>
       <div class="login-panel__links" aria-label="Guidebook sections">
-        <span>Site rules &amp; ethics</span><span>Claims</span>
+        <span>Site rules</span><span>Claims</span>
         <span>Site codes</span><span>Wanted ads</span>
         <span>Site shop</span><span>Discord</span>
       </div>
