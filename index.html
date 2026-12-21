@@ -564,6 +564,10 @@
         grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
       }
 
+      .site-menu__column {
+        align-content: stretch;
+      }
+
       .site-menu__column:first-child > .site-menu__group {
         width: calc(100% - 15px);
       }
@@ -2133,21 +2137,8 @@
       outline-offset: 3px;
     }
 
-    .locations__map {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .locations__map i {
-      font-size: 30px;
-    }
-
     .locations__art {
+      position: relative;
       display: flex;
       min-height: 360px;
       align-items: flex-end;
@@ -2163,7 +2154,7 @@
     }
 
     .locations__thread {
-      width: min(250px, 100%);
+      width: min(250px, calc(100% - 44px));
       border-radius: 20px 20px 0 0;
       background: rgba(40, 42, 42, .85);
     }
@@ -3185,13 +3176,6 @@
         gap: 1px 8px;
       }
 
-      .site-nav__items a {
-        gap: 3px;
-        padding: 4px 2px;
-        font-size: clamp(6px, 1.8vw, 7px);
-        letter-spacing: .015em;
-      }
-
       .scene::before {
         width: min(590px, calc(100vw - 187px));
       }
@@ -3792,13 +3776,13 @@
           <div class="locations__info">
             <h3>Canol</h3>
             <p class="locations__subtitle">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></p>
-            <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area contains its own locations for in-character threads. A village map will be available here for more details.</p>
+            <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area contains its own locations for in-character threads.</p>
             <ul class="locations__places">
               <li><a href="#">village hall</a></li><li><a href="#">grocery store</a></li><li><a href="#">inn</a></li><li><a href="#">general store</a></li><li><a href="#">tavern</a></li><li><a href="#">chief's house</a></li>
             </ul>
-            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/SVMCmvW/centralimage.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Village map coming soon" title="Village map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -3810,13 +3794,13 @@
           <div class="locations__info">
             <h3>Dwyrainol</h3>
             <p class="locations__subtitle">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></p>
-            <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower. A village map will be available here for more details.</p>
+            <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower.</p>
             <ul class="locations__places">
               <li><a href="#">east moon gate</a></li><li><a href="#">perygl Forest</a></li><li><a href="#">dirgel Forest</a></li><li><a href="#">graveyard</a></li><li><a href="#">pasture</a></li><li><a href="#">wooden watchtower</a></li>
             </ul>
-            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/Hg3mx89/image.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Village map coming soon" title="Village map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -3828,13 +3812,13 @@
           <div class="locations__info">
             <h3>Gorllewinol</h3>
             <p class="locations__subtitle">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></p>
-            <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills. A village map will be available here for more details.</p>
+            <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills.</p>
             <ul class="locations__places">
               <li><a href="#">garrison</a></li><li><a href="#">training grounds</a></li><li><a href="#">academy</a></li><li><a href="#">farmlands</a></li><li><a href="#">church</a></li><li><a href="#">windmills</a></li>
             </ul>
-            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/7Cmr49H/image.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Village map coming soon" title="Village map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -3846,13 +3830,13 @@
           <div class="locations__info">
             <h3>Merventel</h3>
             <p class="locations__subtitle">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></p>
-            <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon. A village map will be available here for more details.</p>
+            <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon.</p>
             <ul class="locations__places">
               <li><a href="#">healer's house</a></li><li><a href="#">harvest King side</a></li><li><a href="#">harvest Goddess Hill</a></li><li><a href="#">sidhe Sneachta</a></li><li><a href="#">alby Dungeon</a></li><li><a href="#">north moon gate</a></li>
             </ul>
-            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/ccmxBCT/image.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Village map coming soon" title="Village map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -3864,13 +3848,13 @@
           <div class="locations__info">
             <h3>Deheuol</h3>
             <p class="locations__subtitle">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></p>
-            <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon. A village map will be available here for more details.</p>
+            <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon.</p>
             <ul class="locations__places">
               <li><a href="#">trading post</a></li><li><a href="#">log cabin</a></li><li><a href="#">south moon gate</a></li><li><a href="#">artisan house</a></li><li><a href="#">ciar Dungeon</a></li><li><a href="#">south fields &amp; forest</a></li>
             </ul>
-            <p class="locations__map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Village map coming soon</p>
           </div>
           <div class="locations__art" style="--location-art: url('https://i.ibb.co/h9mF1Rp/image.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Village map coming soon" title="Village map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
