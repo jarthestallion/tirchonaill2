@@ -565,7 +565,12 @@
       }
 
       .site-menu__column {
-        align-content: stretch;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .site-menu__column > .site-menu__group {
+        flex: 1;
       }
 
       .site-menu__column:first-child > .site-menu__group {
