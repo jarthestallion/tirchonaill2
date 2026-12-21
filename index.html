@@ -2558,6 +2558,7 @@
     }
 
     .outside__marker {
+      position: relative;
       display: flex;
       min-width: 34px;
       height: 34px;
@@ -2567,6 +2568,27 @@
       padding: 4px;
       font-size: 11px;
       font-weight: 700;
+    }
+
+    .outside__marker::after {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d65b57;
+      content: "";
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .outside__marker:hover::after,
+    .outside__marker:focus-visible::after,
+    .outside__marker:focus-within::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
 
     .outside__marker svg {
@@ -2592,6 +2614,10 @@
     @media (prefers-reduced-motion: reduce) {
       .outside__marker:hover svg {
         animation: none;
+      }
+
+      .outside__marker::after {
+        transition: none;
       }
     }
 
