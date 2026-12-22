@@ -1,0 +1,388 @@
+<!-- JCINK SECTION: Webpage Maker. Use the board wrapper for the header and footer. -->
+<!-- Edit the text inside each guidebook__page; the sidebar links use its id. -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:wght@400;700&display=swap");
+
+  .guidebook-page {
+    --guidebook-gold: #b6a671;
+    --guidebook-sidebar: #a39f99;
+    --guidebook-dark: #4a4a4a;
+    --guidebook-ink: #303030;
+    max-width: 1180px;
+    margin: 40px auto;
+    border-radius: 48px;
+    overflow: hidden;
+    background: var(--guidebook-dark);
+    color: #fff;
+    font-family: "Open Sans", Arial, sans-serif;
+    text-align: left;
+  }
+
+  .guidebook-page,
+  .guidebook-page * {
+    box-sizing: border-box;
+  }
+
+  .guidebook-page__top {
+    height: 46px;
+    background: var(--guidebook-gold);
+  }
+
+  .guidebook-page__layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 28%) minmax(0, 1fr);
+  }
+
+  .guidebook-page__sidebar {
+    padding: 38px 34px 80px;
+    background: var(--guidebook-sidebar);
+  }
+
+  .guidebook-page__brand {
+    margin: 0 0 44px;
+    color: #fff;
+    font: italic 700 clamp(25px, 3vw, 40px)/.9 "Old Standard TT", Georgia, serif;
+  }
+
+  .guidebook-page__brand span {
+    display: block;
+    font: normal 700 .76em/1 Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__group + .guidebook-page__group {
+    margin-top: 40px;
+  }
+
+  .guidebook-page__group h2 {
+    margin: 0 0 12px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--guidebook-dark);
+    color: #fff;
+    font: 700 20px/1.1 Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__group ul {
+    margin: 0;
+    padding: 0 12px;
+    list-style: none;
+  }
+
+  .guidebook-page__group li + li {
+    margin-top: 8px;
+  }
+
+  .guidebook-page__group a {
+    color: var(--guidebook-ink);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.35;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__group a:hover,
+  .guidebook-page__group a[aria-current="page"] {
+    color: #252525;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .guidebook-page__group a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .guidebook-page__content {
+    min-width: 0;
+    min-height: 1050px;
+    padding: 38px clamp(32px, 5vw, 76px) 80px;
+  }
+
+  .guidebook-page__article[hidden] {
+    display: none;
+  }
+
+  .guidebook-page__article h1 {
+    margin: 0 0 24px;
+    color: #fff;
+    font: italic 400 clamp(38px, 5vw, 58px)/1.1 "Old Standard TT", Georgia, serif;
+    text-transform: lowercase;
+  }
+
+  .guidebook-page__article h2 {
+    margin: 50px 0 10px;
+    color: #fff;
+    font: 700 20px/1.2 Georgia, serif;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__article p {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: justify;
+  }
+
+  @media (max-width: 700px) {
+    .guidebook-page {
+      margin: 24px 12px;
+      border-radius: 28px;
+    }
+
+    .guidebook-page__top {
+      height: 28px;
+    }
+
+    .guidebook-page__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guidebook-page__sidebar {
+      padding: 28px 24px;
+    }
+
+    .guidebook-page__brand {
+      margin-bottom: 28px;
+    }
+
+    .guidebook-page__group + .guidebook-page__group {
+      margin-top: 24px;
+    }
+
+    .guidebook-page__content {
+      min-height: 0;
+      padding: 32px 24px 48px;
+    }
+
+    .guidebook-page__article p {
+      text-align: left;
+    }
+  }
+</style>
+
+<div class="guidebook-page" id="guidebook">
+  <div class="guidebook-page__top" aria-hidden="true"></div>
+  <div class="guidebook-page__layout">
+    <nav class="guidebook-page__sidebar" aria-label="Guidebook sections">
+      <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
+
+      <section class="guidebook-page__group">
+        <h2>01. Essentials</h2>
+        <ul>
+          <li><a href="#guide-introduction">Introduction &amp; Credits</a></li>
+          <li><a href="#guide-premise">Premise &amp; Plots</a></li>
+          <li><a href="#guide-rules">Rules &amp; Guidelines</a></li>
+          <li><a href="#guide-join">How-to-join</a></li>
+          <li><a href="#guide-mechanics">Mechanics</a></li>
+        </ul>
+      </section>
+
+      <section class="guidebook-page__group">
+        <h2>02. Lore</h2>
+        <ul>
+          <li><a href="#guide-setting">Setting &amp; Zodiac</a></li>
+          <li><a href="#guide-people">People of Erinn</a></li>
+          <li><a href="#guide-timeline">Timeline</a></li>
+          <li><a href="#guide-religion">Religion</a></li>
+          <li><a href="#guide-settlements">Uladh Settlements</a></li>
+        </ul>
+      </section>
+
+      <section class="guidebook-page__group">
+        <h2>03. Techniques</h2>
+        <ul>
+          <li><a href="#guide-bourg">Bourg Techniques</a></li>
+          <li><a href="#guide-fighting">Fighting Techniques</a></li>
+          <li><a href="#guide-magic">Magic Techniques</a></li>
+        </ul>
+      </section>
+
+      <section class="guidebook-page__group">
+        <h2>04. Village</h2>
+        <ul>
+          <li><a href="#guide-festivals">Festivals</a></li>
+          <li><a href="#guide-north">North</a></li>
+          <li><a href="#guide-south">South</a></li>
+          <li><a href="#guide-east">East</a></li>
+          <li><a href="#guide-west">West</a></li>
+          <li><a href="#guide-central">Central</a></li>
+        </ul>
+      </section>
+    </nav>
+
+    <div class="guidebook-page__content">
+      <article class="guidebook-page__article" id="guide-introduction">
+        <h1>Introduction &amp; Credits</h1>
+        <p>Placeholder text for the introduction and credits. Replace this with your guidebook content.</p>
+        <h2>The Subheader</h2>
+        <p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2>
+        <p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-premise">
+        <h1>The Premise &amp; Plots</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+        <h2>The Subheader</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+        <h2>The Subheader</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-rules">
+        <h1>Rules &amp; Guidelines</h1>
+        <p>Placeholder text for rules and guidelines.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-join">
+        <h1>How-to-join</h1>
+        <p>Placeholder text for joining the site.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-mechanics">
+        <h1>Mechanics</h1>
+        <p>Placeholder text for mechanics.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-setting">
+        <h1>Setting &amp; Zodiac</h1>
+        <p>Placeholder text for the setting and zodiac.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-people">
+        <h1>People of Erinn</h1>
+        <p>Placeholder text for the people of Erinn.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-timeline">
+        <h1>Timeline</h1>
+        <p>Placeholder text for the timeline.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-religion">
+        <h1>Religion</h1>
+        <p>Placeholder text for religion.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-settlements">
+        <h1>Uladh Settlements</h1>
+        <p>Placeholder text for the settlements of Uladh.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-bourg">
+        <h1>Bourg Techniques</h1>
+        <p>Placeholder text for bourg techniques.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-fighting">
+        <h1>Fighting Techniques</h1>
+        <p>Placeholder text for fighting techniques.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-magic">
+        <h1>Magic Techniques</h1>
+        <p>Placeholder text for magic techniques.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-festivals">
+        <h1>Festivals</h1>
+        <p>Placeholder text for festivals.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-north">
+        <h1>North</h1>
+        <p>Placeholder text for the northern side of the village.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-south">
+        <h1>South</h1>
+        <p>Placeholder text for the southern side of the village.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-east">
+        <h1>East</h1>
+        <p>Placeholder text for the eastern side of the village.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-west">
+        <h1>West</h1>
+        <p>Placeholder text for the western side of the village.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+      <article class="guidebook-page__article" id="guide-central">
+        <h1>Central</h1>
+        <p>Placeholder text for the village center.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const guidebook = document.getElementById("guidebook");
+    if (!guidebook) return;
+
+    const articles = [...guidebook.querySelectorAll(".guidebook-page__article")];
+    const links = [...guidebook.querySelectorAll(".guidebook-page__group a")];
+    const defaultArticle = "guide-premise";
+
+    function showArticle(id, focus) {
+      const selected = articles.find((article) => article.id === id);
+      if (!selected) return false;
+
+      articles.forEach((article) => {
+        article.hidden = article !== selected;
+      });
+      links.forEach((link) => {
+        if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+
+      if (focus) {
+        const heading = selected.querySelector("h1");
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+      return true;
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const id = link.getAttribute("href").slice(1);
+        if (!showArticle(id, true)) return;
+        event.preventDefault();
+        if (window.location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      showArticle(window.location.hash.slice(1) || defaultArticle, false);
+    });
+    window.addEventListener("hashchange", () => {
+      showArticle(window.location.hash.slice(1), false);
+    });
+    if (!showArticle(window.location.hash.slice(1), false)) showArticle(defaultArticle, false);
+  })();
+</script>
