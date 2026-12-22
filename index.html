@@ -1626,7 +1626,7 @@
       object-fit: cover;
       object-position: center 35%;
       opacity: .8;
-      filter: grayscale(.315) brightness(.775) contrast(.82);
+      filter: grayscale(.315) brightness(.775) contrast(.82) blur(.35px);
     }
 
     .character-orange {
@@ -2639,6 +2639,11 @@
     .outside .outside__markers {
       display: grid;
       grid-template-columns: repeat(2, 34px);
+    }
+
+    .outside .outside__marker[aria-label="Dice value not yet available"] {
+      grid-column: 2;
+      grid-row: 2;
     }
 
     .outside__marker {
