@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guidebook preview</title>
+</head>
+<body>
+  <p id="preview-status">Loading the guidebook preview...</p>
+  <script>
+    (async () => {
+      try {
+        const responses = await Promise.all([
+          fetch("index.html"),
+          fetch("skin/webpages/guidebook.html")
+        ]);
+        if (responses.some((response) => !response.ok)) {
+          throw new Error("Could not load the homepage or guidebook.");
+        }
+
+        const [homepage, guidebook] = await Promise.all(responses.map((response) => response.text()));
+        const parser = new DOMParser();
+        const home = parser.parseFromString(homepage, "text/html");
+        const guide = parser.parseFromString(guidebook, "text/html");
+        const header = home.querySelector(".header-arc");
+        const continuation = home.querySelector(".page-continuation");
+        const footer = continuation && continuation.querySelector(".board-footer");
+        const content = guide.querySelector("#guidebook");
+        const guideStyle = guide.querySelector("style");
+        const guideScript = guide.querySelector("script");
+        if (!header || !continuation || !footer || !content || !guideStyle || !guideScript) {
+          throw new Error("The preview could not find the required page elements.");
+        }
+
+        const preview = home.createElement("div");
+        preview.id = "guidebook-preview-content";
+        preview.append(content);
+        header.replaceWith(preview);
+        continuation.replaceChildren(footer);
+
+        home.querySelectorAll(".site-menu a[href^='#']:not([href='#'])").forEach((link) => {
+          link.href = "index.html" + link.getAttribute("href");
+          link.removeAttribute("data-tab");
+        });
+        const homeLink = home.querySelector(".site-nav__items a");
+        if (homeLink) homeLink.href = "index.html";
+
+        home.title = "Guidebook - Tir Chonaill";
+        home.head.append(guideStyle);
+        const previewStyle = home.createElement("style");
+        previewStyle.textContent = `
+          #guidebook-preview-content { position: relative; z-index: 3; margin-top: 720px; }
+          @media (min-width: 801px) and (max-width: 1280px) {
+            #guidebook-preview-content { margin-top: 745px; }
+          }
+          @media (max-width: 800px) {
+            #guidebook-preview-content { margin-top: calc(clamp(200px, 70vw, 460px) + 170px); }
+          }
+        `;
+        home.head.append(previewStyle);
+        const scripts = [...home.body.querySelectorAll("script")].map((script) => script.textContent);
+        home.body.querySelectorAll("script").forEach((script) => script.remove());
+
+        document.head.replaceChildren(...[...home.head.childNodes].map((node) => document.importNode(node, true)));
+        document.body.replaceChildren(...[...home.body.childNodes].map((node) => document.importNode(node, true)));
+        scripts.push(guideScript.textContent);
+        scripts.forEach((source) => {
+          const script = document.createElement("script");
+          script.textContent = source;
+          document.body.append(script);
+        });
+      } catch (error) {
+        document.getElementById("preview-status").textContent = "Could not load the guidebook preview. Please try again.";
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
