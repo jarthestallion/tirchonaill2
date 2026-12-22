@@ -1,15 +1,58 @@
 <!-- JCINK SECTION: Webpage Maker. Use the board wrapper for the header and footer. -->
-<!-- Edit the text inside each guidebook__page; the sidebar links use its id. -->
+<!-- Edit the text inside each guidebook-page__article; the sidebar links use its id. -->
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:wght@400;700&display=swap");
+
+  .guidebook-shell {
+    position: relative;
+    isolation: isolate;
+    width: min(1350px, 100%);
+    margin: 0 auto;
+    padding: 70px 0 81px;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 98px 98px 0 0;
+    background-color: #343536;
+    background-image: linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art, none);
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .guidebook-shell::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent);
+    content: "";
+    pointer-events: none;
+  }
+
+  .guidebook-shell::after {
+    position: absolute;
+    z-index: 5;
+    inset: 11px 12px 0;
+    border: 1px solid rgba(238, 235, 225, .55);
+    border-bottom: 0;
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+  }
+
+  .guidebook-shell__body {
+    position: relative;
+    z-index: 1;
+    width: min(1350px, calc(100% - 32px));
+    margin: 0 auto;
+  }
 
   .guidebook-page {
     --guidebook-gold: #cccc66;
     --guidebook-sidebar: #a39f99;
     --guidebook-dark: #4a4a4a;
     --guidebook-ink: #303030;
-    max-width: 1180px;
-    margin: 40px auto;
+    width: 75%;
+    margin: 0 auto;
     border-radius: 48px;
     overflow: hidden;
     background: var(--guidebook-dark);
@@ -131,7 +174,7 @@
 
   @media (max-width: 700px) {
     .guidebook-page {
-      margin: 24px 12px;
+      width: 100%;
       border-radius: 28px;
     }
 
@@ -164,8 +207,21 @@
       text-align: left;
     }
   }
+
+  @media (max-width: 620px) {
+    .guidebook-shell {
+      padding-top: 53px;
+      border-radius: 50% 50% 0 0 / 74px 74px 0 0;
+    }
+
+    .guidebook-shell__body {
+      width: calc(100% - 20px);
+    }
+  }
 </style>
 
+<div class="guidebook-shell" id="guidebook-shell">
+  <div class="guidebook-shell__body">
 <div class="guidebook-page" id="guidebook">
   <div class="guidebook-page__top" aria-hidden="true"></div>
   <div class="guidebook-page__layout">
@@ -338,6 +394,8 @@
     </div>
   </div>
 </div>
+  </div>
+</div>
 
 <script>
   (() => {
@@ -348,7 +406,7 @@
     const links = [...guidebook.querySelectorAll(".guidebook-page__group a")];
     const defaultArticle = "guide-premise";
 
-    function showArticle(id, focus) {
+    function showArticle(id) {
       const selected = articles.find((article) => article.id === id);
       if (!selected) return false;
 
@@ -360,29 +418,24 @@
         else link.removeAttribute("aria-current");
       });
 
-      if (focus) {
-        const heading = selected.querySelector("h1");
-        heading.tabIndex = -1;
-        heading.focus();
-      }
       return true;
     }
 
     links.forEach((link) => {
       link.addEventListener("click", (event) => {
         const id = link.getAttribute("href").slice(1);
-        if (!showArticle(id, true)) return;
+        if (!showArticle(id)) return;
         event.preventDefault();
         if (window.location.hash !== "#" + id) history.pushState(null, "", "#" + id);
       });
     });
 
     window.addEventListener("popstate", () => {
-      showArticle(window.location.hash.slice(1) || defaultArticle, false);
+      showArticle(window.location.hash.slice(1) || defaultArticle);
     });
     window.addEventListener("hashchange", () => {
-      showArticle(window.location.hash.slice(1), false);
+      showArticle(window.location.hash.slice(1));
     });
-    if (!showArticle(window.location.hash.slice(1), false)) showArticle(defaultArticle, false);
+    if (!showArticle(window.location.hash.slice(1))) showArticle(defaultArticle);
   })();
 </script>

@@ -25,7 +25,7 @@
         const header = home.querySelector(".header-arc");
         const continuation = home.querySelector(".page-continuation");
         const footer = continuation && continuation.querySelector(".board-footer");
-        const content = guide.querySelector("#guidebook");
+        const content = guide.querySelector("#guidebook-shell");
         const guideStyle = guide.querySelector("style");
         const guideScript = guide.querySelector("script");
         if (!header || !continuation || !footer || !content || !guideStyle || !guideScript) {
@@ -49,12 +49,12 @@
         home.head.append(guideStyle);
         const previewStyle = home.createElement("style");
         previewStyle.textContent = `
-          #guidebook-preview-content { position: relative; z-index: 3; margin-top: 720px; }
+          #guidebook-preview-content { position: relative; z-index: 3; margin-top: 590px; }
           @media (min-width: 801px) and (max-width: 1280px) {
-            #guidebook-preview-content { margin-top: 745px; }
+            #guidebook-preview-content { margin-top: 615px; }
           }
           @media (max-width: 800px) {
-            #guidebook-preview-content { margin-top: calc(clamp(200px, 70vw, 460px) + 170px); }
+            #guidebook-preview-content { margin-top: calc(clamp(200px, 70vw, 460px) + 50px); }
           }
         `;
         home.head.append(previewStyle);
