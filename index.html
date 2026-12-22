@@ -2009,6 +2009,43 @@
       text-align: justify;
     }
 
+    .notice-board__dice {
+      display: flex;
+      width: 100%;
+      height: 26px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 10px;
+      padding: 3px 10px;
+      border-radius: 15px;
+      outline: 1px solid #808080;
+      outline-offset: -4px;
+      background: #414243;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+      box-sizing: border-box;
+    }
+
+    .notice-board__dice i {
+      color: #f0eee8;
+      font-size: 13px;
+    }
+
+    .notice-board__dice:hover {
+      background: #292a2b;
+      transform: translateX(3px);
+    }
+
+    .notice-board__dice:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
     .notice-board__event {
       display: flex;
       min-height: 140px;
@@ -3877,6 +3914,10 @@
           <div class="notice-board__status">
             <h3>Village Status</h3>
             <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
+            <a class="notice-board__dice" href="#">
+              <span>Dice Rolls</span>
+              <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
+            </a>
             <section class="notice-board__event" aria-label="Current event">
               <div class="notice-board__event-header">
                 <span class="notice-board__event-label">event name</span>
