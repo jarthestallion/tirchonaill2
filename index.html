@@ -615,20 +615,17 @@
 
       .site-menu__controls {
         position: static;
-        flex-direction: column;
         flex-wrap: wrap;
+        align-items: center;
       }
 
       .site-menu__extras {
-        order: -1;
-        width: 100%;
         flex-wrap: wrap;
-        justify-content: flex-end;
-        margin-left: 0;
+        justify-content: flex-start;
+        margin-left: auto;
       }
 
       .site-menu__account {
-        width: 100%;
         gap: 8px;
         margin-left: 0;
       }
@@ -2015,12 +2012,12 @@
       height: 26px;
       align-items: center;
       justify-content: space-between;
-      margin: 0 0 10px;
+      margin: 10px 0 0;
       padding: 3px 10px;
       border-radius: 15px;
       outline: 1px solid #808080;
       outline-offset: -4px;
-      background: #414243;
+      background: #68766d;
       color: #fff;
       font-size: 11px;
       font-weight: 600;
@@ -2037,7 +2034,7 @@
     }
 
     .notice-board__dice:hover {
-      background: #292a2b;
+      background: #75867b;
       transform: translateX(3px);
     }
 
@@ -3315,15 +3312,20 @@
       .site-menu__controls {
         gap: 8px;
         padding-bottom: 12px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
       }
 
       .site-menu__extras {
         gap: 6px;
+        flex-wrap: nowrap;
+        flex: 0 0 auto;
       }
 
       .site-menu__muse {
         gap: 4px;
         padding: 2px 4px 2px 8px;
+        flex: 0 0 auto;
       }
 
       .site-menu__icon-link {
@@ -3340,6 +3342,8 @@
 
       .site-menu__account {
         gap: 6px;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
       }
 
       .site-menu__account a,
@@ -3914,10 +3918,6 @@
           <div class="notice-board__status">
             <h3>Village Status</h3>
             <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
-            <a class="notice-board__dice" href="#">
-              <span>Dice Rolls</span>
-              <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
-            </a>
             <section class="notice-board__event" aria-label="Current event">
               <div class="notice-board__event-header">
                 <span class="notice-board__event-label">event name</span>
@@ -3930,6 +3930,10 @@
                 <p><strong>No current event announced</strong><br>Awaiting updates</p>
               </div>
             </section>
+            <a class="notice-board__dice" href="#">
+              <span>Dice Rolls</span>
+              <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </div>
