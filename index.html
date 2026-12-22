@@ -224,11 +224,21 @@
       top: 0;
       z-index: 1;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap-reverse;
       gap: 12px;
       padding: 8px 0 20px;
       background: #343434;
+    }
+
+    .site-menu__account-muse {
+      display: flex;
+      min-width: 0;
+      max-width: 100%;
+      flex: 1 0 max-content;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .site-menu__account {
@@ -279,6 +289,7 @@
 
     .site-menu__extras {
       display: flex;
+      flex: none;
       align-items: center;
       gap: 12px;
       margin-left: auto;
@@ -286,6 +297,7 @@
 
     .site-menu__muse {
       display: flex;
+      flex: none;
       align-items: center;
       gap: 6px;
       padding: 4px 6px 4px 12px;
@@ -615,14 +627,6 @@
 
       .site-menu__controls {
         position: static;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      .site-menu__extras {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        margin-left: auto;
       }
 
       .site-menu__account {
@@ -3308,14 +3312,14 @@
       .site-menu__controls {
         gap: 8px;
         padding-bottom: 12px;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+      }
+
+      .site-menu__account-muse {
+        gap: 6px;
       }
 
       .site-menu__extras {
         gap: 6px;
-        flex-wrap: nowrap;
-        flex: 0 0 auto;
       }
 
       .site-menu__muse {
@@ -3337,9 +3341,9 @@
       }
 
       .site-menu__account {
+        min-width: 0;
+        flex: 1 1 auto;
         gap: 6px;
-        flex: 0 0 auto;
-        flex-wrap: nowrap;
       }
 
       .site-menu__account a,
@@ -3490,18 +3494,18 @@
     </button>
     <div class="site-menu" id="site-menu" hidden>
       <div class="site-menu__controls">
-        <div class="site-menu__account" aria-label="Account controls">
-          <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
-          <button class="site-menu__account-action" type="button" disabled>Log in</button>
-          <button class="site-menu__account-action" type="button" disabled>Register</button>
-          <a href="#" aria-label="Messages" title="Messages">
-            Messages
-          </a>
-          <a href="#" aria-label="Notifications" title="Notifications">
-            Notifications
-          </a>
-        </div>
-        <div class="site-menu__extras">
+        <div class="site-menu__account-muse">
+          <div class="site-menu__account" aria-label="Account controls">
+            <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
+            <button class="site-menu__account-action" type="button" disabled>Log in</button>
+            <button class="site-menu__account-action" type="button" disabled>Register</button>
+            <a href="#" aria-label="Messages" title="Messages">
+              Messages
+            </a>
+            <a href="#" aria-label="Notifications" title="Notifications">
+              Notifications
+            </a>
+          </div>
           <nav class="site-menu__muse" aria-label="Muse links">
             <span>Muse</span>
             <a class="site-menu__icon-link" href="#" aria-label="Pinterest" title="Pinterest">P</a>
@@ -3513,6 +3517,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14h6M9 17h4"></path></svg>
             </a>
           </nav>
+        </div>
+        <div class="site-menu__extras">
           <a class="site-menu__icon-link" href="#" aria-label="Site Shop" title="Site Shop">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"></path></svg>
           </a>
