@@ -437,7 +437,7 @@
     }
 
     .site-menu__links .site-menu__nowrap {
-      overflow-wrap: anywhere;
+      white-space: nowrap;
     }
 
     .site-menu__links a::before {
@@ -615,12 +615,36 @@
 
       .site-menu__controls {
         position: static;
+        flex-direction: column;
         flex-wrap: wrap;
       }
 
       .site-menu__extras {
+        order: -1;
+        width: 100%;
         flex-wrap: wrap;
         justify-content: flex-end;
+        margin-left: 0;
+      }
+
+      .site-menu__account {
+        width: 100%;
+        gap: 8px;
+        margin-left: 0;
+      }
+
+      .site-menu__account a,
+      .site-menu__account button {
+        min-width: 72px;
+        height: 26px;
+        padding: 0 10px;
+        font-size: 8px;
+      }
+
+      .site-menu__profile {
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
       }
 
       .site-menu__locations,
@@ -3251,6 +3275,50 @@
         padding: 3px 10px;
       }
 
+      .site-menu__controls {
+        gap: 8px;
+        padding-bottom: 12px;
+      }
+
+      .site-menu__extras {
+        gap: 6px;
+      }
+
+      .site-menu__muse {
+        gap: 4px;
+        padding: 2px 4px 2px 8px;
+      }
+
+      .site-menu__icon-link {
+        width: 26px;
+        height: 26px;
+        flex-basis: 26px;
+      }
+
+      .site-menu__close {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+      }
+
+      .site-menu__account {
+        gap: 6px;
+      }
+
+      .site-menu__account a,
+      .site-menu__account button {
+        min-width: 58px;
+        height: 24px;
+        padding: 0 7px;
+        font-size: 7px;
+      }
+
+      .site-menu__profile {
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+      }
+
       .site-nav__items {
         flex-wrap: wrap;
         min-width: 0;
@@ -3465,7 +3533,7 @@
               <h3><a href="#">Quests</a></h3>
               <div class="site-menu__links">
                 <a href="#">Bourg Quests</a><a href="#">Dungeon Quests</a><a href="#">Narrative Quests</a>
-                <a href="#">Inventory &amp; Transactions</a>
+                <a href="#">Dice Rolls</a><a href="#">Inventory &amp; Transactions</a>
               </div>
             </div>
           </details>
@@ -3525,7 +3593,7 @@
             <a href="#outside-title" data-tab="outside-tab-emain-macha">Emain Macha</a><a href="#outside-title" data-tab="outside-tab-sen-mag">Sen Mag</a>
             <a href="#outside-title" data-tab="outside-tab-bangor">Bangor</a><a href="#outside-title" data-tab="outside-tab-abb-neagh">Abb Neagh</a>
             <a href="#outside-title" data-tab="outside-tab-tailteann">Tailteann</a><a href="#outside-title" data-tab="outside-tab-tara">Tara</a>
-            <a href="#outside-title" data-tab="outside-tab-iria">Iria</a>
+            <a href="#outside-title" data-tab="outside-tab-iria">Iria</a><a href="#outside-title" data-tab="outside-tab-belfast">Belfast</a>
           </div>
         </details>
       </details>
@@ -4020,6 +4088,10 @@
           <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Blago Prairie</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
           <div class="outside__copy"><h3>Blago Prairie</h3><p>Location details coming soon.</p></div>
         </div>
+        <div class="outside__layout" id="outside-belfast" role="tabpanel" aria-labelledby="outside-tab-belfast" hidden>
+          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Belfast</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
+          <div class="outside__copy"><h3>Belfast</h3><p>Location details coming soon.</p></div>
+        </div>
         <div class="outside__tabs" role="tablist" aria-label="Outside locations">
           <button type="button" role="tab" id="outside-tab-dugald" aria-controls="outside-dugald" aria-selected="false" tabindex="-1">Dugald</button>
           <button type="button" role="tab" id="outside-tab-cuilin" aria-controls="outside-cuilin" aria-selected="false" tabindex="-1">Cuilin</button>
@@ -4038,6 +4110,7 @@
           <button type="button" role="tab" id="outside-tab-morva-aisle" aria-controls="outside-morva-aisle" aria-selected="false" tabindex="-1">Morva Aisle</button>
           <button type="button" role="tab" id="outside-tab-port-ceann" aria-controls="outside-port-ceann" aria-selected="false" tabindex="-1">Port Ceann</button>
           <button type="button" role="tab" id="outside-tab-iria" aria-controls="outside-iria" aria-selected="false" tabindex="-1">Iria</button>
+          <button type="button" role="tab" id="outside-tab-belfast" aria-controls="outside-belfast" aria-selected="false" tabindex="-1">Belfast</button>
         </div>
       </div>
     </section>
