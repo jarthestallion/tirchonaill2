@@ -4977,7 +4977,11 @@
         verticalTimeline.replaceChildren();
         verticalTimeline.hidden = true;
         const list = document.createElement("ol");
-        subheadings.forEach((subheading) => {
+        const visibleSubheadings = selected.id === "guide-chapters"
+          ? subheadings.filter((subheading) =>
+              subheading.textContent !== "The Irinid War — Before Recorded History")
+          : subheadings;
+        visibleSubheadings.forEach((subheading) => {
           const item = document.createElement("li");
           if (selected.id === "guide-chapters" &&
               subheading.textContent === "The Irinid War — Before Recorded History") {
