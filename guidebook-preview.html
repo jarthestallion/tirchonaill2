@@ -3659,6 +3659,7 @@
 
   .guidebook-page__sidebar {
     container-type: inline-size;
+    counter-reset: guidebook-group;
     padding: 38px clamp(14px, 2.5vw, 34px) 80px;
     background: var(--guidebook-sidebar);
   }
@@ -3681,13 +3682,18 @@
 
   .guidebook-page__group h2 {
     margin: 0 0 12px;
-    padding: 8px 10px;
+    padding: 8px 6px;
     border-radius: 999px;
     background: var(--guidebook-dark);
     color: #fff;
-    font: 700 clamp(8px, 5cqi, 13px)/1.1 Georgia, serif;
+    font: 700 clamp(8px, 5.2cqi, 14px)/1.1 Georgia, serif;
     text-transform: uppercase;
     white-space: nowrap;
+  }
+
+  .guidebook-page__group h2::before {
+    counter-increment: guidebook-group;
+    content: counter(guidebook-group, decimal-leading-zero) ". ";
   }
 
   .guidebook-page__group ul {
@@ -3772,6 +3778,7 @@
   .guidebook-page__article h1::before {
     content: "THE GUIDEBOOK";
     color: #d3c18c;
+    order: -2;
     font: normal 400 11px/1.3 "Old Standard TT", Georgia, serif;
     letter-spacing: .18em;
     text-transform: uppercase;
@@ -3783,16 +3790,73 @@
 
   .guidebook-page__article h1::after {
     flex: 0 0 71px;
+    order: -1;
     width: 71px;
     background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
     opacity: .3;
     content: "";
   }
 
+  .guidebook-page__timeline {
+    margin: 0 0 32px;
+    padding: 4px 2px 6px;
+    overflow-x: auto;
+  }
+
+  .guidebook-page__timeline ol {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center 5px / 100% 1px no-repeat;
+    list-style: none;
+  }
+
+  .guidebook-page__timeline li {
+    flex: 1 0 110px;
+  }
+
+  .guidebook-page__timeline a {
+    display: flex;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 0 8px 4px;
+    color: #e3d6af;
+    font: 400 10px/1.3 "Open Sans", Arial, sans-serif;
+    letter-spacing: .08em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__timeline a::before {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+    border: 1px solid #d3c18c;
+    border-radius: 50%;
+    background: var(--guidebook-dark);
+    content: "";
+  }
+
+  .guidebook-page__timeline a:hover::before,
+  .guidebook-page__timeline a:focus-visible::before {
+    background: #d3c18c;
+  }
+
+  .guidebook-page__timeline a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+
   .guidebook-page__article h2 {
     margin: 50px 0 10px;
     color: #fff;
     font: 700 12.5px/1.2 Georgia, serif;
+    scroll-margin-top: 20px;
     text-align: right;
     text-transform: uppercase;
   }
@@ -4108,7 +4172,7 @@
       </section>
 
       <section class="guidebook-page__group">
-        <h2>The Village of Tir Chonaill</h2>
+        <h2>Tir Chonaill</h2>
         <ul>
           <li><a href="#guide-map-village">Map of Tir Chonaill</a></li>
           <li><a href="#guide-families">Families</a></li>
@@ -4461,6 +4525,33 @@
       const link = links.find((item) => item.getAttribute("href") === "#" + article.id);
       const heading = article.querySelector("h1");
       if (heading) heading.dataset.section = link?.closest(".guidebook-page__group").querySelector("h2").textContent || "Guidebook";
+
+      const subheadings = [...article.querySelectorAll("h2")];
+      if (!heading || !subheadings.length) return;
+
+      const timeline = document.createElement("nav");
+      timeline.className = "guidebook-page__timeline";
+      timeline.setAttribute("aria-label", "On this page");
+      const list = document.createElement("ol");
+
+      subheadings.forEach((subheading, index) => {
+        if (!subheading.id) {
+          const base = article.id + "-section-" + (index + 1);
+          let id = base;
+          let suffix = 2;
+          while (document.getElementById(id)) id = base + "-" + suffix++;
+          subheading.id = id;
+        }
+        const item = document.createElement("li");
+        const sectionLink = document.createElement("a");
+        sectionLink.href = "#" + subheading.id;
+        sectionLink.textContent = subheading.textContent;
+        item.append(sectionLink);
+        list.append(item);
+      });
+
+      timeline.append(list);
+      heading.after(timeline);
     });
 
     function showArticle(id) {
@@ -4487,13 +4578,19 @@
       });
     });
 
-    window.addEventListener("popstate", () => {
-      showArticle(window.location.hash.slice(1) || defaultArticle);
-    });
-    window.addEventListener("hashchange", () => {
-      showArticle(window.location.hash.slice(1));
-    });
-    if (!showArticle(window.location.hash.slice(1))) showArticle(defaultArticle);
+    function showFromHash() {
+      const id = window.location.hash.slice(1);
+      if (!id) return showArticle(defaultArticle);
+      const target = document.getElementById(id);
+      const article = target?.closest(".guidebook-page__article");
+      if (!article || !articles.includes(article) || !showArticle(article.id)) return false;
+      if (target !== article) target.scrollIntoView();
+      return true;
+    }
+
+    window.addEventListener("popstate", showFromHash);
+    window.addEventListener("hashchange", showFromHash);
+    if (!showFromHash()) showArticle(defaultArticle);
   })();
 </script>
 
