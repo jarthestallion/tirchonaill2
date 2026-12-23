@@ -265,7 +265,8 @@
     order: -1;
     width: 36px;
     border-radius: 50%;
-    background: linear-gradient(rgba(172, 79, 95, .7), rgba(172, 79, 95, .7)),
+    background: radial-gradient(circle at center, #626466 0 2px, transparent 2.5px),
+      linear-gradient(rgba(172, 79, 95, .7), rgba(172, 79, 95, .7)),
       url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat,
       #ac4f5f;
     content: "";
@@ -308,6 +309,53 @@
     font-weight: 400;
     line-height: 1.7;
     text-align: justify;
+  }
+
+  .guidebook-rules__intro,
+  .guidebook-rules__callout {
+    padding: 16px 20px;
+    border-left: 4px solid #78a5b9;
+    border-radius: 0 14px 14px 0;
+    background: rgba(32, 34, 35, .58);
+  }
+
+  .guidebook-rules__intro {
+    border-left-color: #ac4f5f;
+    font-weight: 600 !important;
+  }
+
+  .guidebook-rules__callout {
+    color: #f0e2d2 !important;
+  }
+
+  .guidebook-rules__list {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 1.8em;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guidebook-rules__list li {
+    position: relative;
+    padding: 0 0 0 22px;
+    color: #fff;
+    font: 400 16px/1.7 "Open Sans", Arial, sans-serif;
+  }
+
+  .guidebook-rules__list li::before {
+    position: absolute;
+    top: .7em;
+    left: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #78a5b9;
+    content: "";
+  }
+
+  .guidebook-rules__list strong {
+    color: #e5c7c7;
   }
 
   @media (max-width: 700px) {
@@ -458,50 +506,58 @@
       </article>
       <article class="guidebook-page__article" id="guide-rules">
         <h1>Rules &amp; Site Ethics</h1>
-        <p>All rules are in alignment with the Tos of JCink Premium and Discord.</p>
+        <p class="guidebook-rules__intro">All rules are in alignment with the Tos of JCink Premium and Discord.</p>
 
         <h2>Conduct</h2>
         <p>This is a site where everyone should feel welcome, respected, and comfortable participating. We do not tolerate bigotry or discrimination of any kind, including racism, sexism, homophobia, transphobia, ableism, religious discrimination, xenophobia, or prejudice based on someone's identity or background. Respect identities. This includes names, pronouns, and backgrounds.</p>
         <p>Our members do not have to agree with one another, be friends, or share the same opinions. However, basic respect is expected of everyone.</p>
-        <p>By joining the site, you are agreeing to these rules:</p>
-        <p>Respect boundaries. No means no, and it does not require further explanation. Writers and staff are welcome to set reasonable boundaries around their personal limits, interactions, and engagement, provided they align with site rules and best RP practices. These boundaries should be respected without pressure, repeated requests, or attempts to negotiate around them. Likewise, boundaries should not be used to unfairly exclude, shame, control, or mistreat other members.</p>
-        <p>No slurs, discriminatory remarks, degrading language, hateful stereotypes, or “punching down” jokes.</p>
-        <p>No harassment. Do not bully, intimidate, mock, or deliberately target other members.</p>
-        <p>Keep criticism constructive. Avoid malicious gossip, badmouthing, or deliberately putting down other writers or the quality of their writing. Disagreements and criticism are fine, but personal attacks and attempts to create hostility/drama are not.</p>
-        <p>Separate characters from players. We encourage characters with major flawed beliefs and terrible morals, but in-character behavior should not become an excuse for out-of-character harassment or bigotry.</p>
-        <p>You are not expected to befriend or write with every writer, but avoid exclusionary behaviour and bubble roleplaying. It is often apparent when writers are being singled out, excluded, or treated differently without a reasonable explanation. This kind of role-playing practice is not acceptable within this site.</p>
-        <p>Staff will address conduct that violates the site’s ethics. Warnings or removal from the site will be based on observable behavior and documented circumstances on the site or Discord – not based on gossip, rumors, or past personal disagreements. We believe in fairness, second chances, and we understand that everyone has bad days – but repeated or serious misconduct may result in removal from the community at the admin’s discretion.</p>
+        <p class="guidebook-rules__callout">By joining the site, you are agreeing to these rules:</p>
+        <ul class="guidebook-rules__list">
+          <li><strong>Respect boundaries.</strong> No means no, and it does not require further explanation. Writers and staff are welcome to set reasonable boundaries around their personal limits, interactions, and engagement, provided they align with site rules and best RP practices. These boundaries should be respected without pressure, repeated requests, or attempts to negotiate around them. Likewise, boundaries should not be used to unfairly exclude, shame, control, or mistreat other members.</li>
+          <li>No slurs, discriminatory remarks, degrading language, hateful stereotypes, or “punching down” jokes.</li>
+          <li><strong>No harassment.</strong> Do not bully, intimidate, mock, or deliberately target other members.</li>
+          <li><strong>Keep criticism constructive.</strong> Avoid malicious gossip, badmouthing, or deliberately putting down other writers or the quality of their writing. Disagreements and criticism are fine, but personal attacks and attempts to create hostility/drama are not.</li>
+          <li><strong>Separate characters from players.</strong> We encourage characters with major flawed beliefs and terrible morals, but in-character behavior should not become an excuse for out-of-character harassment or bigotry.</li>
+          <li>You are not expected to befriend or write with every writer, but avoid exclusionary behaviour and bubble roleplaying. It is often apparent when writers are being singled out, excluded, or treated differently without a reasonable explanation. This kind of role-playing practice is not acceptable within this site.</li>
+        </ul>
+        <p class="guidebook-rules__callout">Staff will address conduct that violates the site’s ethics. Warnings or removal from the site will be based on observable behavior and documented circumstances on the site or Discord – not based on gossip, rumors, or past personal disagreements. We believe in fairness, second chances, and we understand that everyone has bad days – but repeated or serious misconduct may result in removal from the community at the admin’s discretion.</p>
 
         <h2>Mature Content</h2>
-        <p>This is a 21+ roleplay community, all members must be at least 21 years old. Characters must be at least 16 years old, and characters under 21 may not participate in mature or sexually explicit themes, regardless of their writer's age. Face claims must be appropriate to the character's established age.</p>
-        <p>Our roleplay follows a 3/3/3 rating, permitting mature content, including profanity, sexual themes (smut), and graphic violence. These elements should be handled thoughtfully and serve a meaningful purpose in the narrative or character development rather than being included solely for shock value.</p>
-        <p>Please be respectful of others who wish to explore mature themes. Sexual plots and creative preferences shouldn’t be a source of shame or judgment in out-of-character (OOC) conversations.</p>
-        <p>All participants are expected to respect one another's content boundaries, communicate expectations before engaging in mature scenes, and obtain clear consent before introducing potentially sensitive material into a shared thread. Mutual respect and communication are essential.</p>
-        <p>NSFW content and potentially triggering themes must be clearly labeled on character profiles and individual threads. Please use appropriate content warnings so members can make informed decisions about their participation.</p>
-        <p>The depiction or romanticization of pedophilia, incest, grooming, sexual exploitation, or similar prohibited themes is not permitted under any circumstances. Pushing the boundaries of these themes will result in a removal from the community.</p>
+        <ul class="guidebook-rules__list">
+          <li><strong>21+ community.</strong> All members must be at least 21 years old. Characters must be at least 16 years old, and characters under 21 may not participate in mature or sexually explicit themes, regardless of their writer's age. Face claims must be appropriate to the character's established age.</li>
+          <li>Our roleplay follows a 3/3/3 rating, permitting mature content, including profanity, sexual themes (smut), and graphic violence. These elements should be handled thoughtfully and serve a meaningful purpose in the narrative or character development rather than being included solely for shock value.</li>
+          <li>Please be respectful of others who wish to explore mature themes. Sexual plots and creative preferences shouldn’t be a source of shame or judgment in out-of-character (OOC) conversations.</li>
+          <li><strong>Consent and boundaries.</strong> All participants are expected to respect one another's content boundaries, communicate expectations before engaging in mature scenes, and obtain clear consent before introducing potentially sensitive material into a shared thread. Mutual respect and communication are essential.</li>
+          <li><strong>Content warnings.</strong> NSFW content and potentially triggering themes must be clearly labeled on character profiles and individual threads. Please use appropriate content warnings so members can make informed decisions about their participation.</li>
+        </ul>
+        <p class="guidebook-rules__callout"><strong>Prohibited themes:</strong> The depiction or romanticization of pedophilia, incest, grooming, sexual exploitation, or similar prohibited themes is not permitted under any circumstances. Pushing the boundaries of these themes will result in a removal from the community.</p>
 
         <h2>Writing Expectations</h2>
-        <p>Basic role-play etiquette: Please follow standard forum roleplaying etiquette: Avoid godmodding, powerplaying, or metagaming. Respect character agency, established lore, continuity, and posting order, and never dictate another writer's character or use out-of-character knowledge to influence in-character decisions. Communicate with your writing partners when necessary and allow everyone room to contribute to the story.</p>
-        <p>High-Effort, Fully Immersive Role-play: This is a lore-rich, story-driven role-play inspired by grand fantasy animanga media, embracing its tropes, themes, and narrative conventions. Smaller, self-contained plots are always welcome, but writers are encouraged to weave their stories into the wider narrative, shape the world's unfolding events, and leave a lasting mark on its history. Creative initiative, thoughtful choices, and a genuine commitment to seeing those choices through are valued by the admin. We encourage writers to engage wholeheartedly with their ideas rather than settling for lukewarm choice-making.</p>
-        <p>Room for different kinds of stories. Plots can revolve around slice of life, adventure, interpersonal drama, regional fantasy politics, family life, romance, or anything in between. You can devote yourself entirely to your favorite types of plot and thrive just fine. The experience is designed to be flexible, allowing different storytelling interests to coexist and intersect.</p>
+        <ul class="guidebook-rules__list">
+          <li><strong>Basic role-play etiquette.</strong> Please follow standard forum roleplaying etiquette: Avoid godmodding, powerplaying, or metagaming. Respect character agency, established lore, continuity, and posting order, and never dictate another writer's character or use out-of-character knowledge to influence in-character decisions. Communicate with your writing partners when necessary and allow everyone room to contribute to the story.</li>
+          <li><strong>High-effort, fully immersive role-play.</strong> This is a lore-rich, story-driven role-play inspired by grand fantasy animanga media, embracing its tropes, themes, and narrative conventions. Smaller, self-contained plots are always welcome, but writers are encouraged to weave their stories into the wider narrative, shape the world's unfolding events, and leave a lasting mark on its history. Creative initiative, thoughtful choices, and a genuine commitment to seeing those choices through are valued by the admin. We encourage writers to engage wholeheartedly with their ideas rather than settling for lukewarm choice-making.</li>
+          <li><strong>Room for different kinds of stories.</strong> Plots can revolve around slice of life, adventure, interpersonal drama, regional fantasy politics, family life, romance, or anything in between. You can devote yourself entirely to your favorite types of plot and thrive just fine. The experience is designed to be flexible, allowing different storytelling interests to coexist and intersect.</li>
+        </ul>
 
         <h2>Site Systems</h2>
-        <p>Conflicting Narrative / Lore Ideas. Staff strive to provide a range of plot opportunities and foster a creative, welcoming environment for everyone. However, not every narrative / site decision will satisfy every writer. Please approach disagreements with maturity, respect, and a willingness to compromise.</p>
-        <p>Personal 1x1 plots and interpersonal character dynamics are the responsibility of the writers involved. Staff will not mediate these disagreements as long as site rules are followed.</p>
-        <p>Major actions affecting the wider site must go through established mechanics and/or Site Proposals, providing a structured way to resolve disagreements and shape the shared narrative. Disagreements over plot direction or site rules should be addressed through these processes, not prolonged debates on Discord.</p>
-        <p>Mechanics are optional. The site's mechanics and rolling systems are entirely optional and will never limit your ability to participate in threads, develop your character, or engage with the community. Writers who prefer to focus solely on collaborative storytelling are just as welcome as those who enjoy the mechanical RP systems. However, writers are restricted to plots inside of the village if no mechanics are used, as other locations require travel mechanics.</p>
+        <ul class="guidebook-rules__list">
+          <li><strong>Conflicting narrative / lore ideas.</strong> Staff strive to provide a range of plot opportunities and foster a creative, welcoming environment for everyone. However, not every narrative / site decision will satisfy every writer. Please approach disagreements with maturity, respect, and a willingness to compromise.</li>
+          <li>Personal 1x1 plots and interpersonal character dynamics are the responsibility of the writers involved. Staff will not mediate these disagreements as long as site rules are followed.</li>
+          <li><strong>Major actions affecting the wider site</strong> must go through established mechanics and/or Site Proposals, providing a structured way to resolve disagreements and shape the shared narrative. Disagreements over plot direction or site rules should be addressed through these processes, not prolonged debates on Discord.</li>
+          <li><strong>Mechanics are optional.</strong> The site's mechanics and rolling systems are entirely optional and will never limit your ability to participate in threads, develop your character, or engage with the community. Writers who prefer to focus solely on collaborative storytelling are just as welcome as those who enjoy the mechanical RP systems. However, writers are restricted to plots inside of the village if no mechanics are used, as other locations require travel mechanics.</li>
+        </ul>
 
         <h2>Activity &amp; Hiatus</h2>
         <p>Linear Time &amp; Shared Continuity: Each chapter covers three in-game months (one in-game season), which unfolds over approximately 30 real-life days. When a chapter ends, the in-game calendar advances to the next season. Admin may extend a chapter when needed to allow important events or the main storyline to reach a meaningful conclusion. The current in-game season is the focus of active roleplay; backdated and future-dated threads are welcome but are not the focus of the site. Major events affecting the village follow a shared timeline, so please date your threads. Chapter updates, activity checks, and other important timelines are published on a set calendar on the site so everyone knows when to expect them.</p>
-
-        <p>Monthly activity requirement. Each character must make at least three posts per chapter (within 30 days) to remain unarchived. Writers may space these posts out as they prefer, provided they meet this requirement.</p>
-        <p>Activity Checks. At the end of each chapter, a one-week (IRL) activity check takes place. Writers must provide links to three posts made for each character during that chapter. Characters that do not meet the requirement will be archived.</p>
-        <p>Archived characters. Archived characters may be reapplied for at any time, but reapplications will only be accepted after 15 days of the application being posted. Please note that there may be new feedback on profile, based on updated lore or rules. Staff may respectfully write characters out of ongoing plots when necessary to maintain continuity and move the overarching story forward.</p>
-
-        <p>Hiatuses can only last for one site chapter (~30 days IRL). Writers may skip up to three non-consecutive chapters per calendar year. A hiatus notice submitted before an activity check begins protects the character from being archived for that activity check. No explanation or personal details are required, and members should not be asked to provide them. Hiatuses submitted during or after an activity check do not protect characters from being archived. On the fourth hiatus within a year, staff will ask the role-player to pause and come back when they have more time.</p>
+        <ul class="guidebook-rules__list">
+          <li><strong>Monthly activity requirement.</strong> Each character must make at least three posts per chapter (within 30 days) to remain unarchived. Writers may space these posts out as they prefer, provided they meet this requirement.</li>
+          <li><strong>Activity checks.</strong> At the end of each chapter, a one-week (IRL) activity check takes place. Writers must provide links to three posts made for each character during that chapter. Characters that do not meet the requirement will be archived.</li>
+          <li><strong>Archived characters.</strong> Archived characters may be reapplied for at any time, but reapplications will only be accepted after 15 days of the application being posted. Please note that there may be new feedback on profile, based on updated lore or rules. Staff may respectfully write characters out of ongoing plots when necessary to maintain continuity and move the overarching story forward.</li>
+          <li><strong>Hiatuses.</strong> Hiatuses can only last for one site chapter (~30 days IRL). Writers may skip up to three non-consecutive chapters per calendar year. A hiatus notice submitted before an activity check begins protects the character from being archived for that activity check. No explanation or personal details are required, and members should not be asked to provide them. Hiatuses submitted during or after an activity check do not protect characters from being archived. On the fourth hiatus within a year, staff will ask the role-player to pause and come back when they have more time.</li>
+        </ul>
 
         <h2>AI Policy</h2>
-        <p>AI-generated images are not permitted on the site, nor may writers use AI to generate their roleplay posts or written contributions. We understand that AI can be a useful tool for editing, and organizing ideas – and these uses are permitted. However, using AI to generate creative content in place of your own writing is discouraged. We want the stories, characters, and creative contributions on the site to remain the work of the people who bring our community to life.</p>
+        <p class="guidebook-rules__callout"><strong>AI-generated images</strong> are not permitted on the site, nor may writers use AI to generate their roleplay posts or written contributions. We understand that AI can be a useful tool for editing, and organizing ideas – and these uses are permitted. However, using AI to generate creative content in place of your own writing is discouraged. We want the stories, characters, and creative contributions on the site to remain the work of the people who bring our community to life.</p>
       </article>
       <article class="guidebook-page__article" id="guide-join">
         <h1>Application Guide</h1>
