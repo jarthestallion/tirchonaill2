@@ -45,11 +45,12 @@ def row(number, name, description, card=False, new=False, empty=False, guest=Fal
     return result
 
 
-def thread(number, title, description, starter, latest, date, replies, views, icon=None, new=False):
-    target = f"#thread-{number}"
+def thread(number, title, description, starter, latest, date, replies, views, icon=None, new=False, target=None):
+    target = target or f"#thread-{number}"
     new_class = " forum-display__thread--new" if new else ""
     marker = f'<i class="fa-solid fa-{icon}"></i>' if icon else ""
     unread = '<span class="forum-display__unread">New posts</span> &nbsp; ' if new else ""
+    reply_label = "reply" if replies == 1 else "replies"
     return f'''<article class="forum-display__thread{new_class}" id="thread-{number}">
   <div class="forum-display__thread-marker" aria-hidden="true">{marker}</div>
   <div class="forum-display__thread-main">
@@ -61,7 +62,7 @@ def thread(number, title, description, starter, latest, date, replies, views, ic
     <span class="forum-display__thread-avatar" aria-hidden="true"></span>
   </div>
   <div class="forum-display__thread-footer">
-    <span>{unread}{replies} replies &nbsp; {views} views</span>
+    <span>{unread}{replies} {reply_label} &nbsp; {views} views</span>
     <span>Started by <strong>{escape(starter)}</strong></span>
   </div>
 </article>'''
@@ -79,7 +80,7 @@ rows = [
     thread(201, "A morning at the market", "A chance encounter among the stalls.", "Maeve", "Rowan", "Today, 10:24 am", 8, 126, new=True),
     thread(202, "A notice for the village", "A gathering is planned for the weekend.", "Aisling", "Aisling", "Yesterday, 3:15 pm", 2, 84, "bullhorn"),
     thread(203, "Community gathering plans", "A place to share ideas and lend a hand.", "Niall", "Guest", "Monday, 6:42 pm", 14, 215, "thumbtack"),
-    thread(204, "A little room for another story", "A quiet afternoon in the village square.", "Rowan", "Maeve", "Sunday, 11:10 am", 5, 97),
+    thread(204, "A little room for another story", "A quiet afternoon in the village square.", "Rowan", "Maeve", "Sunday, 11:10 am", 1, 97, target="thread-preview.html"),
 ]
 content = content.replace("<!-- PREVIEW SUBFORUM ROWS -->", "\n".join(cards))
 content = content.replace("<!-- PREVIEW THREADS -->", "\n".join(rows))

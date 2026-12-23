@@ -3,6 +3,7 @@
 Open `forum-preview.html` on GitHub Pages to view the test design. It shares the
 index header and footer, with breadcrumbs below the Mabinogi emblem and pill,
 a two-column subforum grid, and user-created thread examples underneath.
+The “A little room for another story” example links to the thread design preview.
 
 ## Reusable JCink pieces
 
