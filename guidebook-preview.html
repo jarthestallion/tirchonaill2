@@ -3741,7 +3741,8 @@
   }
 
   .guidebook-page__group a,
-  .guidebook-page__timeline--vertical a {
+  .guidebook-page__timeline--vertical a,
+  .guidebook-page__timeline--vertical span {
     color: var(--guidebook-ink);
     font-size: 13px;
     font-weight: 700;
@@ -4905,8 +4906,8 @@
     let timelineUpdatePending = false;
 
     const prologueLabels = {
-      "The Age of Creation — Before Recorded History": "???",
-      "The Irinid War — Before Recorded History": "???",
+      "The Age of Creation — Before Recorded History": "Before Recorded History",
+      "The Irinid War — Before Recorded History": "Before Recorded History",
       "The Beginning — 650 Years Ago": "650 Years Ago",
       "The Founding of Tir Chonaill — 590 Years Ago": "590 Years Ago",
       "The Fomorian War — 295 Years Ago": "295 Years Ago",
@@ -4978,12 +4979,19 @@
         const list = document.createElement("ol");
         subheadings.forEach((subheading) => {
           const item = document.createElement("li");
-          const sectionLink = document.createElement("a");
-          sectionLink.href = "#" + subheading.id;
-          sectionLink.textContent = selected.id === "guide-chapters"
-            ? (prologueLabels[subheading.textContent] || subheading.textContent)
-            : subheading.textContent;
-          item.append(sectionLink);
+          if (selected.id === "guide-chapters" &&
+              subheading.textContent === "The Irinid War — Before Recorded History") {
+            const label = document.createElement("span");
+            label.textContent = "Before Recorded History";
+            item.append(label);
+          } else {
+            const sectionLink = document.createElement("a");
+            sectionLink.href = "#" + subheading.id;
+            sectionLink.textContent = selected.id === "guide-chapters"
+              ? (prologueLabels[subheading.textContent] || subheading.textContent)
+              : subheading.textContent;
+            item.append(sectionLink);
+          }
           list.append(item);
         });
         if (subheadings.length) verticalTimeline.append(list);
