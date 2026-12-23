@@ -3746,7 +3746,6 @@
     aspect-ratio: 1;
     border: 1px solid rgba(211, 193, 140, .3);
     border-radius: 50%;
-    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 38% no-repeat;
     opacity: .3;
     transform: translateX(-50%);
     content: "";
@@ -3758,10 +3757,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 8px;
     min-height: 244px;
     margin: 0 0 24px;
-    padding: 28px 0 74px;
+    padding: 44px 0 48px;
     background: linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center 35px / 100px 1px no-repeat,
       linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center 209px / 100px 1px no-repeat;
     color: #fff;
@@ -3780,6 +3779,14 @@
 
   .guidebook-page__article h1[data-section]::before {
     content: attr(data-section);
+  }
+
+  .guidebook-page__article h1::after {
+    flex: 0 0 71px;
+    width: 71px;
+    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+    opacity: .3;
+    content: "";
   }
 
   .guidebook-page__article h2 {
@@ -3930,7 +3937,7 @@
             <div class="site-menu__subgroups">
               <section>
                 <h3><a href="#">The Story</a></h3>
-                <div class="site-menu__links"><a href="#">Subplots</a><a href="#">Chapters &amp; History</a></div>
+                <div class="site-menu__links"><a href="#">Subplots</a><a href="#">Prologue &amp; Chapters</a></div>
               </section>
               <section>
                 <h3><a href="#">Rules &amp; Site Ethics</a></h3>
@@ -4086,7 +4093,7 @@
         <ul>
           <li><a href="#guide-premise">Premise</a></li>
           <li><a href="#guide-subplots">Subplots</a></li>
-          <li><a href="#guide-chapters">Chapters &amp; History</a></li>
+          <li><a href="#guide-chapters">Prologue &amp; Chapters</a></li>
         </ul>
       </section>
 
@@ -4259,7 +4266,7 @@
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-subplots"><h1>Subplots</h1><p>Placeholder text for subplots.</p></article>
-      <article class="guidebook-page__article" id="guide-chapters"><h1>Chapters &amp; History</h1><p>Placeholder text for chapters and history.</p></article>
+      <article class="guidebook-page__article" id="guide-chapters"><h1>Prologue &amp; Chapters</h1><p>Placeholder text for the prologue and chapters.</p></article>
       <article class="guidebook-page__article" id="guide-amendments"><h1>Site Amendments</h1><p>Placeholder text for site amendments.</p></article>
       <article class="guidebook-page__article" id="guide-community-roles"><h1>Community Roles</h1><p>Placeholder text for community roles.</p></article>
       <article class="guidebook-page__article" id="guide-map-village"><h1>Map of Tir Chonaill</h1><p>Placeholder text for the village map.</p></article>
