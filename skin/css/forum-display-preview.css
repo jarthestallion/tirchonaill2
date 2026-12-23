@@ -1,0 +1,38 @@
+/* DESIGN PREVIEW ONLY: wrapper, breadcrumbs, and forum grid. */
+.forum-display { position: relative; z-index: 3; isolation: isolate; width: min(1350px, 100%); margin: 590px auto 0; padding: 70px 0 81px; border-radius: 50% 50% 0 0 / 98px 98px 0 0; overflow: hidden; background: linear-gradient(to bottom, transparent, #343536 75%), var(--arch-art); background-position: center top; background-size: cover; color: #f2f0ec; font: 13px/1.5 "Open Sans", Arial, sans-serif; }
+.forum-display::after { position: absolute; z-index: -1; inset: 11px 12px 0; border: 1px solid var(--line); border-bottom: 0; border-radius: inherit; content: ""; pointer-events: none; }
+.forum-display .forum-display__inner { position: relative; width: 75%; margin: 0 auto; }
+.forum-display .forum-display__inner::before { position: absolute; top: -26px; left: 50%; width: 80px; height: 80px; background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; opacity: .3; transform: translateX(-50%); content: ""; pointer-events: none; }
+.forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid rgba(211,193,140,.55); border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
+.forum-display .forum-display__breadcrumbs { padding: 14px 0; border-top: 1px solid #737570; border-bottom: 1px solid #737570; color: #e3d6af; }
+.forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2192"; }
+.forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
+.forum-display .forum-display__breadcrumbs a:hover { color: #cccc66; text-decoration: underline; }
+.forum-display a:focus-visible { outline: 2px solid #cccc66; outline-offset: 4px; }
+.forum-display .forum-display__intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; padding: 36px 0 40px; }
+.forum-display .forum-display__intro h1 { margin: 0; font: 400 clamp(36px, 4vw, 56px)/1.1 "Nightwatch", Georgia, serif; text-transform: uppercase; color: #f2f0ec; }
+.forum-display .forum-display__intro > p { margin: 0; color: #e4e0d6; }
+.forum-display .forum-display__eyebrow { margin: 0 0 12px; color: #cccc66; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.forum-display .forum-display__section + .forum-display__section { margin-top: 42px; }
+.forum-display .forum-display__section-title { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.forum-display .forum-display__section-title h2 { margin: 0; color: #f2f0ec; font: italic 400 28px/1.2 "Old Standard Italic", Georgia, serif; }
+.forum-display .forum-display__section-title > span { color: #e3d6af; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.forum-display .forum-display__rows { display: grid; gap: 20px; }
+.forum-display .forum-display__board { padding: 32px 24px; border-radius: 30px; border-top: 12px solid #cccc66; background: #393d3b; }
+.forum-display .forum-display__legend { margin: -4px 0 20px; color: #e3d6af; font-size: 11px; }
+.forum-display .forum-display__return { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
+@media (min-width: 801px) and (max-width: 1280px) { .forum-display { margin-top: 615px; } }
+@media (max-width: 800px) { .forum-display { margin-top: calc(clamp(200px, 70vw, 460px) + 50px); } }
+@media (max-width: 950px) {
+  .forum-display .forum-display__inner { width: calc(100% - 48px); }
+  .forum-display .forum-display__intro { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .forum-display { padding-top: 53px; border-radius: 50% 50% 0 0 / 74px 74px 0 0; }
+  .forum-display .forum-display__inner { width: calc(100% - 40px); }
+  .forum-display .forum-display__grid { grid-template-columns: minmax(0, 1fr); }
+  .forum-display .forum-display__section-title { align-items: start; flex-direction: column; }
+  .forum-display .forum-display__board { padding: 24px 12px; }
+}
