@@ -276,7 +276,6 @@
     min-width: 100%;
     margin: 0;
     padding: 0;
-    background: linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center 2.5px / 100% 1px no-repeat;
     list-style: none;
   }
 
@@ -320,16 +319,18 @@
   }
 
   .guidebook-page__timeline--vertical {
-    margin: 34px 0 0;
+    position: fixed;
+    z-index: 4;
+    top: 80px;
+    margin: 0;
     padding: 0 8px;
-    overflow: visible;
+    overflow-y: auto;
   }
 
   .guidebook-page__timeline--vertical ol {
     width: 100%;
     min-width: 0;
     flex-direction: column;
-    background: linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) 4px top / 1px 100% no-repeat;
   }
 
   .guidebook-page__timeline--vertical li {
@@ -343,6 +344,7 @@
     justify-content: flex-start;
     gap: 9px;
     padding: 6px 0;
+    color: #303030;
     font-size: 10px;
     text-align: left;
   }
@@ -352,6 +354,13 @@
     height: 9px;
     flex: 0 0 9px;
     margin-top: 1px;
+    border-color: #4a4a4a;
+    background: #d3d3d3;
+  }
+
+  .guidebook-page__timeline--vertical a:hover::before,
+  .guidebook-page__timeline--vertical a:focus-visible::before {
+    background: #4a4a4a;
   }
 
   .guidebook-page__article h2 {
@@ -701,7 +710,36 @@
     const articles = [...guidebook.querySelectorAll(".guidebook-page__article")];
     const links = [...guidebook.querySelectorAll(".guidebook-page__group a")];
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
+    const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
+    const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
+    let timelineArticle = "";
+    let timelineUpdatePending = false;
+
+    function updateVerticalTimeline() {
+      timelineUpdatePending = false;
+      const bounds = sidebar.getBoundingClientRect();
+      const availableHeight = Math.min(window.innerHeight - 80, bounds.bottom - 80);
+      verticalTimeline.hidden = !verticalTimeline.hasChildNodes() || window.innerWidth <= 700 ||
+        lastGroup.getBoundingClientRect().bottom > 80 || availableHeight <= 0;
+      if (!verticalTimeline.hidden) {
+        const style = getComputedStyle(sidebar);
+        const left = parseFloat(style.paddingLeft);
+        const right = parseFloat(style.paddingRight);
+        verticalTimeline.style.left = (bounds.left + left) + "px";
+        verticalTimeline.style.width = (bounds.width - left - right) + "px";
+        verticalTimeline.style.maxHeight = availableHeight + "px";
+      }
+    }
+
+    function scheduleTimelineUpdate() {
+      if (timelineUpdatePending) return;
+      timelineUpdatePending = true;
+      requestAnimationFrame(updateVerticalTimeline);
+    }
+
+    window.addEventListener("scroll", scheduleTimelineUpdate, { passive: true });
+    window.addEventListener("resize", scheduleTimelineUpdate);
 
     articles.forEach((article) => {
       const link = links.find((item) => item.getAttribute("href") === "#" + article.id);
@@ -747,9 +785,10 @@
       if (!selected) return false;
 
       const subheadings = [...selected.querySelectorAll("h2")];
-      verticalTimeline.replaceChildren();
-      verticalTimeline.hidden = subheadings.length === 0;
-      if (subheadings.length) {
+      if (timelineArticle !== selected.id) {
+        timelineArticle = selected.id;
+        verticalTimeline.replaceChildren();
+        verticalTimeline.hidden = true;
         const list = document.createElement("ol");
         subheadings.forEach((subheading) => {
           const item = document.createElement("li");
@@ -759,7 +798,7 @@
           item.append(sectionLink);
           list.append(item);
         });
-        verticalTimeline.append(list);
+        if (subheadings.length) verticalTimeline.append(list);
       }
 
       articles.forEach((article) => {
@@ -770,6 +809,7 @@
         else link.removeAttribute("aria-current");
       });
 
+      scheduleTimelineUpdate();
       return true;
     }
 
