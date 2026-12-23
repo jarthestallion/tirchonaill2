@@ -3605,7 +3605,7 @@
     --guidebook-sidebar: #a39f99;
     --guidebook-dark: #4a4a4a;
     --guidebook-ink: #303030;
-    width: 75%;
+    width: min(100%, calc(75% + 150px));
     margin: 0 auto;
     border-radius: 48px;
     overflow: hidden;
@@ -3627,7 +3627,7 @@
 
   .guidebook-page__layout {
     display: grid;
-    grid-template-columns: minmax(230px, 28%) minmax(0, 1fr);
+    grid-template-columns: minmax(230px, calc(28% - 42px)) minmax(0, 1fr);
   }
 
   .guidebook-page__sidebar {
