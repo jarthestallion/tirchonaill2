@@ -433,6 +433,26 @@
     color: #d3c18c;
   }
 
+  .guidebook-timeline__era--fomorian .guidebook-timeline__media {
+    position: relative;
+    isolation: isolate;
+    filter: saturate(.75);
+  }
+
+  .guidebook-timeline__era--fomorian .guidebook-timeline__media::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background-image:
+      repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .12) 0 1px, transparent 1px 4px),
+      repeating-radial-gradient(circle at 70% 60%, rgba(35, 31, 25, .14) 0 1px, transparent 1px 5px);
+    background-size: 7px 7px, 9px 9px;
+    mix-blend-mode: overlay;
+    opacity: .38;
+    content: "";
+    pointer-events: none;
+  }
+
   @media (max-width: 700px) {
     .guidebook-timeline::before {
       left: 10px;
@@ -882,7 +902,7 @@
             </div>
           </section>
 
-          <section class="guidebook-timeline__era">
+          <section class="guidebook-timeline__era guidebook-timeline__era--fomorian">
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/fomorianwar.gif')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
