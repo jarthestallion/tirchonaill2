@@ -3946,23 +3946,35 @@
     display: grid;
     grid-template-columns: 38px minmax(0, 1fr);
     align-items: center;
+    min-height: 80px;
   }
 
   .guidebook-timeline__divider::before {
+    grid-column: 1 / -1;
+    grid-row: 1;
     height: 1px;
+    margin-left: 18px;
     background: rgba(211, 193, 140, .38);
     content: "";
   }
 
-  .guidebook-timeline__divider::before {
-    width: 19px;
+  .guidebook-timeline__divider::after {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 80px;
+    height: 80px;
+    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+    opacity: .3;
+    content: "";
+    pointer-events: none;
   }
 
   .guidebook-timeline__divider span {
     grid-column: 2;
     grid-row: 1;
-    justify-self: start;
-    margin-left: 14px;
+    z-index: 1;
+    justify-self: center;
     padding: 6px 12px;
     border: 1px solid rgba(211, 193, 140, .55);
     border-radius: 999px;
@@ -4013,6 +4025,14 @@
 
     .guidebook-timeline__era {
       grid-template-columns: 22px minmax(0, 1fr);
+    }
+
+    .guidebook-timeline__divider {
+      grid-template-columns: 22px minmax(0, 1fr);
+    }
+
+    .guidebook-timeline__divider::before {
+      margin-left: 10px;
     }
 
     .guidebook-timeline__era::before {
