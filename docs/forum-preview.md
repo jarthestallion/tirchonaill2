@@ -2,12 +2,10 @@
 
 Open `forum-preview.html` on GitHub Pages to view the test design. It shares the
 index header and footer, with breadcrumbs below the Mabinogi emblem and pill,
-a two-column subforum grid, and full-width forum rows underneath. All displayed
-names, counts, dates, and links inside the sample rows are demonstration data.
-Sample forum links stay within the preview rather than claiming real board IDs.
-The four foreground marker icons are Font Awesome design experiments: the live
-row continues to display JCink's configured new-post marker over the Mabinogi
-emblem. The gold border indicates the sample new-post state.
+a two-column subforum grid, and user-created threads underneath. All displayed
+names, counts, dates, and links are demonstration data; sample links stay within
+the preview rather than claiming real board or topic IDs. Thread marker icons
+are Font Awesome design experiments. The gold border indicates sample new posts.
 
 ## Reusable JCink pieces
 
@@ -18,14 +16,14 @@ emblem. The gold border indicates the sample new-post state.
   presentation and put repeated cards in a grid container. The emblem uses a
   public image URL; replace it if the image is hosted elsewhere. Load Old
   Standard TT in regular and bold italic in the board wrapper for the titles.
-  Full-width row variants are centered at 92% of their container, or 100% on
-  small screens.
 - `skin/templates/forum-preview-content.html` and
   `skin/css/forum-display-preview.css`: design-only page scaffolding. They are
   **not** a drop-in Forum Display template: the actual forum-display/subforum
   container template and its insertion placeholders must be supplied before
-  integration. Use JCink's existing navigation output for live breadcrumbs;
-  never hard-code the preview's Village Center trail site-wide.
+  integration. The sample threads are not JCink Forum Rows and are not a
+  paste-ready topic template; their real template variables must be confirmed
+  before integration. Use JCink's existing navigation output for live
+  breadcrumbs; never hard-code the preview's Village Center trail site-wide.
 
 The row uses linked forum/topic/poster output without nesting links. The avatar
 is a neutral blue circle when absent; guests remain unlinked text. An empty

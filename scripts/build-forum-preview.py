@@ -13,19 +13,13 @@ row_template = (root / "skin/templates/forum-row.html").read_text(encoding="utf-
 row_template = row_template[row_template.index('<div class="forum-row '):]
 
 
-def row(number, name, description, card=False, new=False, empty=False, guest=False, icon="folder"):
+def row(number, name, description, card=False, new=False, empty=False, guest=False):
     forum_id = str(number)
     target = "#f_" + forum_id
-    icons = {
-        "folder": "fa-folder-open",
-        "notice": "fa-bullhorn",
-        "pin": "fa-thumbtack",
-        "chat": "fa-comment",
-    }
     values = {
         "forum_id": forum_id, "cat_id": "1",
         "class_new_post": "forum-new-post" if new else "",
-        "img_new_post": f'<i class="fa-solid {icons[icon]}" aria-hidden="true"></i>',
+        "img_new_post": '<i class="fa-solid fa-folder-open" aria-hidden="true"></i>',
         "name": f'<a href="{target}">{escape(name)}</a>',
         "description": escape(description),
         "viewing": "(2 viewing)" if new else "",
@@ -49,6 +43,26 @@ def row(number, name, description, card=False, new=False, empty=False, guest=Fal
     return result
 
 
+def thread(number, title, description, starter, latest, date, replies, views, icon, new=False):
+    target = f"#thread-{number}"
+    new_class = " forum-display__thread--new" if new else ""
+    return f'''<article class="forum-display__thread{new_class}" id="thread-{number}">
+  <div class="forum-display__thread-marker" aria-hidden="true"><i class="fa-solid fa-{icon}"></i></div>
+  <div class="forum-display__thread-main">
+    <h3><a href="{target}">{escape(title)}</a></h3>
+    <p>{escape(description)}</p>
+  </div>
+  <div class="forum-display__thread-latest">
+    <div><strong>Most recent post by {escape(latest)}</strong><br><span>{escape(date)}</span></div>
+    <span class="forum-display__thread-avatar" aria-hidden="true"></span>
+  </div>
+  <div class="forum-display__thread-footer">
+    <span>{replies} replies &nbsp; {views} views</span>
+    <span>Started by <strong>{escape(starter)}</strong></span>
+  </div>
+</article>'''
+
+
 cards = [
     row(101, "Village Hall", "Notices, neighbors, and the everyday business of village life.", True, True),
     row(102, "Grocery Store", "Fresh provisions, familiar faces, and conversations between the shelves.", True),
@@ -58,13 +72,13 @@ cards = [
     row(106, "Chief's House", "An open door for village matters, both great and small.", True, empty=True),
 ]
 rows = [
-    row(201, "Around the square", "Everyday encounters in the heart of the village.", new=True),
-    row(202, "Market days", "Stalls, seasonal produce, and the bustle of a trading day.", icon="notice"),
-    row(203, "Community gatherings", "Make room for celebrations and stories shared together.", guest=True, icon="pin"),
-    row(204, "A new beginning", "A quiet corner waiting for its first story.", empty=True, icon="chat"),
+    thread(201, "A morning at the market", "A chance encounter among the stalls.", "Maeve", "Rowan", "Today, 10:24 am", 8, 126, "folder-open", new=True),
+    thread(202, "A notice for the village", "A gathering is planned for the weekend.", "Aisling", "Aisling", "Yesterday, 3:15 pm", 2, 84, "bullhorn"),
+    thread(203, "Community gathering plans", "A place to share ideas and lend a hand.", "Niall", "Guest", "Monday, 6:42 pm", 14, 215, "thumbtack"),
+    thread(204, "A little room for another story", "A quiet afternoon in the village square.", "Rowan", "Maeve", "Sunday, 11:10 am", 5, 97, "comment"),
 ]
 content = content.replace("<!-- PREVIEW SUBFORUM ROWS -->", "\n".join(cards))
-content = content.replace("<!-- PREVIEW FORUM ROWS -->", "\n".join(rows))
+content = content.replace("<!-- PREVIEW THREADS -->", "\n".join(rows))
 
 start = home.index('    <header class="header-arc">')
 end = home.index('    <footer class="board-footer"', start)
