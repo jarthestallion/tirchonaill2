@@ -2,7 +2,6 @@
 
 The Map of Uladh guidebook tab uses the supplied map with percentage-positioned
 location buttons. Each button opens a native dialog, closed with Close or Escape.
-The sidebar toggle expands the map without changing the selected tab.
 
 Edit `mapLocations` in `skin/webpages/guidebook.html` to update descriptions,
 coordinates, and associated forum links. The optional fifth value is a forum

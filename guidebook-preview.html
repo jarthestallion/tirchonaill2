@@ -4276,12 +4276,6 @@
       height: 615px;
     }
   }
-  .guidebook-page--sidebar-collapsed .guidebook-page__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .guidebook-page--sidebar-collapsed .guidebook-page__sidebar {
-    display: none;
-  }
   .guidebook-map__toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -4289,7 +4283,6 @@
     gap: 12px;
     margin-bottom: 16px;
   }
-  .guidebook-map__toolbar button,
   .guidebook-map__dialog button,
   .guidebook-map__forum {
     padding: 10px 16px;
@@ -4594,7 +4587,7 @@
 <div class="guidebook-page" id="guidebook">
   <div class="guidebook-page__top" aria-hidden="true"></div>
   <div class="guidebook-page__layout">
-    <nav class="guidebook-page__sidebar" id="guidebook-sidebar" aria-label="Guidebook sections">
+    <nav class="guidebook-page__sidebar" aria-label="Guidebook sections">
       <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
 
       <section class="guidebook-page__group">
@@ -5775,7 +5768,6 @@
       <article class="guidebook-page__article" id="guide-map-uladh">
         <h1>Map of Uladh</h1>
         <div class="guidebook-map__toolbar">
-          <button type="button" id="guidebook-map-sidebar" aria-controls="guidebook-sidebar" aria-expanded="true">Hide guidebook sidebar</button>
           <span>Select a dot to explore a location.</span>
         </div>
         <div class="guidebook-map" id="uladh-map">
@@ -6023,14 +6015,6 @@
     }
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
     const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
-    const sidebarToggle = document.getElementById("guidebook-map-sidebar");
-    sidebarToggle.addEventListener("click", () => {
-      const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
-      sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
-      sidebarToggle.textContent = collapsed ? "Show guidebook sidebar" : "Hide guidebook sidebar";
-      scheduleTimelineUpdate();
-    });
-
     const map = document.getElementById("uladh-map");
     const locationDialog = document.createElement("dialog");
     locationDialog.className = "guidebook-map__dialog";
@@ -6100,8 +6084,7 @@
       timelineUpdatePending = false;
       const bounds = sidebar.getBoundingClientRect();
       const availableHeight = Math.min(window.innerHeight - 80, bounds.bottom - 80);
-      verticalTimeline.hidden = guidebook.classList.contains("guidebook-page--sidebar-collapsed") ||
-        !verticalTimeline.hasChildNodes() || window.innerWidth <= 700 ||
+      verticalTimeline.hidden = !verticalTimeline.hasChildNodes() || window.innerWidth <= 700 ||
         lastGroup.getBoundingClientRect().bottom > 80 || availableHeight <= 0;
       if (!verticalTimeline.hidden) {
         const style = getComputedStyle(sidebar);
