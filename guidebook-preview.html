@@ -3822,60 +3822,6 @@
     content: "";
   }
 
-  .guidebook-page__timeline {
-    margin: 0 0 16px;
-    padding: 2px 1px 3px;
-    overflow-x: auto;
-  }
-
-  .guidebook-page__timeline ol {
-    display: flex;
-    width: max-content;
-    min-width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .guidebook-page__timeline li {
-    flex: 1 0 55px;
-  }
-
-  .guidebook-page__timeline a {
-    display: flex;
-    min-height: 22px;
-    flex-direction: column;
-    align-items: center;
-    gap: 4.5px;
-    padding: 0 4px 2px;
-    color: #e3d6af;
-    font: 400 8px/1.3 "Open Sans", Arial, sans-serif;
-    letter-spacing: .08em;
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .guidebook-page__timeline a::before {
-    width: 5.5px;
-    height: 5.5px;
-    flex: 0 0 5.5px;
-    border: 1px solid #d3c18c;
-    border-radius: 50%;
-    background: var(--guidebook-dark);
-    content: "";
-  }
-
-  .guidebook-page__timeline a:hover::before,
-  .guidebook-page__timeline a:focus-visible::before {
-    background: #d3c18c;
-  }
-
-  .guidebook-page__timeline a:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -2px;
-  }
-
   .guidebook-page__timeline--vertical {
     position: fixed;
     z-index: 4;
@@ -4666,11 +4612,6 @@
       const subheadings = [...article.querySelectorAll("h2")];
       if (!heading || !subheadings.length) return;
 
-      const timeline = document.createElement("nav");
-      timeline.className = "guidebook-page__timeline";
-      timeline.setAttribute("aria-label", "On this page");
-      const list = document.createElement("ol");
-
       subheadings.forEach((subheading, index) => {
         if (!subheading.id) {
           const base = article.id + "-section-" + (index + 1);
@@ -4679,16 +4620,7 @@
           while (document.getElementById(id)) id = base + "-" + suffix++;
           subheading.id = id;
         }
-        const item = document.createElement("li");
-        const sectionLink = document.createElement("a");
-        sectionLink.href = "#" + subheading.id;
-        sectionLink.textContent = subheading.textContent;
-        item.append(sectionLink);
-        list.append(item);
       });
-
-      timeline.append(list);
-      heading.after(timeline);
     });
 
     function showArticle(id) {
