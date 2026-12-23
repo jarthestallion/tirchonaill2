@@ -46,6 +46,34 @@
     margin: 0 auto;
   }
 
+  .guidebook-shell__body::before {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+    opacity: .3;
+    transform: translateX(-50%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .guidebook-shell__heading {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 46px;
+    padding: 7px 18px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: rgba(57, 57, 57, .92);
+    color: #e3d6af;
+    font: 700 12px/1 "Open Sans", Arial, sans-serif;
+    letter-spacing: .14em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
   .guidebook-page {
     --guidebook-gold: #cccc66;
     --guidebook-sidebar: #a39f99;
@@ -152,14 +180,14 @@
   .guidebook-page__article h1 {
     margin: 0 0 24px;
     color: #fff;
-    font: italic 400 clamp(38px, 5vw, 58px)/1.1 "Old Standard TT", Georgia, serif;
+    font: italic 400 clamp(19px, 2.5vw, 29px)/1.1 "Old Standard TT", Georgia, serif;
     text-transform: lowercase;
   }
 
   .guidebook-page__article h2 {
     margin: 50px 0 10px;
     color: #fff;
-    font: 700 20px/1.2 Georgia, serif;
+    font: 700 10px/1.2 Georgia, serif;
     text-align: right;
     text-transform: uppercase;
   }
@@ -222,6 +250,7 @@
 
 <div class="guidebook-shell" id="guidebook-shell">
   <div class="guidebook-shell__body">
+    <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
   <div class="guidebook-page__top" aria-hidden="true"></div>
   <div class="guidebook-page__layout">
