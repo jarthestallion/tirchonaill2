@@ -3565,19 +3565,31 @@
     overflow: hidden;
     border-radius: 50% 50% 0 0 / 98px 98px 0 0;
     background-color: #343536;
-    background-image: linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art, none);
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-image: none;
   }
 
   .guidebook-shell::before {
     position: absolute;
-    z-index: 0;
-    inset: 0;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 617px;
     border-radius: inherit;
     background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent);
     content: "";
+    pointer-events: none;
+  }
+
+  .guidebook-shell__art {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto;
+    height: 617px;
+    border-radius: inherit;
+    background-color: #343536;
+    background-image: linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art, none);
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
     pointer-events: none;
   }
 
@@ -3594,7 +3606,7 @@
 
   .guidebook-shell__body {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: min(1350px, calc(100% - 32px));
     margin: 0 auto;
   }
@@ -3603,8 +3615,8 @@
     position: absolute;
     top: -26px;
     left: 50%;
-    width: 50px;
-    height: 50px;
+    width: 80px;
+    height: 80px;
     background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
     opacity: .3;
     transform: translateX(-50%);
@@ -3623,6 +3635,7 @@
     color: #e3d6af;
     font: 700 12px/1 "Open Sans", Arial, sans-serif;
     letter-spacing: .14em;
+    line-height: 1;
     text-align: center;
     text-transform: uppercase;
   }
@@ -3966,8 +3979,20 @@
       border-radius: 50% 50% 0 0 / 74px 74px 0 0;
     }
 
+    .guidebook-shell::before,
+    .guidebook-shell__art {
+      height: clamp(774px, calc(718px + 14.35vw), 807px);
+    }
+
     .guidebook-shell__body {
       width: calc(100% - 20px);
+    }
+  }
+
+  @media (min-width: 621px) and (max-width: 800px) {
+    .guidebook-shell::before,
+    .guidebook-shell__art {
+      height: 615px;
     }
   }
 </style>
@@ -4199,6 +4224,7 @@
 
     <div id="guidebook-preview-content">
 <div class="guidebook-shell" id="guidebook-shell">
+  <div class="guidebook-shell__art" aria-hidden="true"></div>
   <div class="guidebook-shell__body">
     <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
