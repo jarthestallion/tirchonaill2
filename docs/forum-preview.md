@@ -5,9 +5,9 @@ index header and footer, with breadcrumbs below the Mabinogi emblem and pill,
 a two-column subforum grid, and full-width forum rows underneath. All displayed
 names, counts, dates, and links inside the sample rows are demonstration data.
 Sample forum links stay within the preview rather than claiming real board IDs.
-The four foreground marker icons are design experiments: the live row continues
-to display JCink's configured new-post marker over the Mabinogi emblem. The
-gold border indicates the sample new-post state.
+The four foreground marker icons are Font Awesome design experiments: the live
+row continues to display JCink's configured new-post marker over the Mabinogi
+emblem. The gold border indicates the sample new-post state.
 
 ## Reusable JCink pieces
 
@@ -16,7 +16,8 @@ gold border indicates the sample new-post state.
 - `skin/css/forum-row.css`: paste into the skin stylesheet. All rules are scoped
   to `.forum-row`. Add `forum-row--card` to the row's outer class for the card
   presentation and put repeated cards in a grid container. The emblem uses a
-  public image URL; replace it if the image is hosted elsewhere.
+  public image URL; replace it if the image is hosted elsewhere. Load Old
+  Standard TT in bold italic in the board wrapper for the row titles.
 - `skin/templates/forum-preview-content.html` and
   `skin/css/forum-display-preview.css`: design-only page scaffolding. They are
   **not** a drop-in Forum Display template: the actual forum-display/subforum
@@ -40,6 +41,7 @@ Unused alternatives remain in `docs/forum-row-reference.md`: `name_text`,
 ## Updating the preview
 
 Run `python3 scripts/build-forum-preview.py` from the repository root after
-changing the index, row template, or preview scaffolding. This generates a static
-page; no runtime fetching or JavaScript rendering is needed for forum content.
+changing the index, row template, preview scaffolding, or linked preview CSS.
+This generates a static page and versioned stylesheet links; no runtime fetching
+or JavaScript rendering is needed for forum content.
 The existing index script still handles the hamburger menu.

@@ -21,8 +21,10 @@
 .forum-display .forum-display__section-title > span { color: #e3d6af; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 20px; }
+.forum-display .forum-row__marker::before { background-image: url("../../assets/images/backgrounds/mabinogi%20symbol.png"); }
 .forum-display .forum-display__board { position: relative; overflow: hidden; padding: 70px 24px 32px; border-radius: 38px; background: #454746; }
 .forum-display .forum-display__board::before { position: absolute; top: 0; left: 0; right: 0; height: 42px; border-radius: 38px 38px 0 0; background: #cccc66; content: ""; }
+.forum-display .forum-display__board .forum-display__section-title h2 { font: 700 clamp(30px, 3.5vw, 46px)/1.1 "Old Standard TT", Georgia, serif; text-transform: uppercase; }
 .forum-display .forum-display__legend { margin: -4px 0 20px; color: #e3d6af; font-size: 11px; }
 .forum-display .forum-display__return { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
 @media (min-width: 801px) and (max-width: 1280px) { .forum-display { margin-top: 615px; } }
