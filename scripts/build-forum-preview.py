@@ -76,7 +76,7 @@ style_links = "\n".join(
     f'<link rel="stylesheet" href="{path}?v={sha256((root / path).read_bytes()).hexdigest()[:12]}">'
     for path in stylesheets
 )
-font_link = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,700&amp;display=swap">'
+font_link = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,400;1,700&amp;display=swap">'
 home = home.replace("</head>", font_link + "\n" + style_links + "\n</head>", 1)
 menu_start = home.index('    <div class="site-menu" id="site-menu" hidden>')
 menu_end = home.index("\n  </nav>\n  <main", menu_start)

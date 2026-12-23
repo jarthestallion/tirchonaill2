@@ -7,7 +7,7 @@
 .forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid rgba(211,193,140,.55); border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 14px 0; border-top: 1px solid #737570; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2192"; }
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2727"; }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #cccc66; text-decoration: underline; }
 .forum-display a:focus-visible { outline: 2px solid #cccc66; outline-offset: 4px; }

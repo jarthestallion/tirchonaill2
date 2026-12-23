@@ -73,22 +73,27 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-content: start;
-  padding: 70px 24px 24px;
+  padding: 0 24px 24px;
   overflow: hidden;
   border-color: rgba(235, 226, 199, .16);
   border-radius: 38px;
   background: linear-gradient(135deg, #4c4d4b, #393d3b);
   box-shadow: 0 18px 42px rgba(0, 0, 0, .24);
 }
-.forum-row.forum-row--card::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 42px;
-  border-radius: 38px 38px 0 0;
-  background: var(--row-gold);
-  content: "";
+.forum-row.forum-row--card .forum-row__name {
+  display: flex;
+  width: 95%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  padding: 10px 16px;
+  border-radius: 0 0 38px 38px;
+  background: var(--row-blue);
+  color: #fff;
+  font: italic 400 30px/1.2 "Old Standard TT", Georgia, serif;
+  text-align: center;
+  text-transform: lowercase;
 }
 .forum-row.forum-row--card.forum-new-post { border-color: var(--row-gold); }
 .forum-row.forum-row--card .forum-row__marker { display: none; }

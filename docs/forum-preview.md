@@ -17,7 +17,7 @@ emblem. The gold border indicates the sample new-post state.
   to `.forum-row`. Add `forum-row--card` to the row's outer class for the card
   presentation and put repeated cards in a grid container. The emblem uses a
   public image URL; replace it if the image is hosted elsewhere. Load Old
-  Standard TT in bold italic in the board wrapper for the row titles.
+  Standard TT in regular and bold italic in the board wrapper for the titles.
 - `skin/templates/forum-preview-content.html` and
   `skin/css/forum-display-preview.css`: design-only page scaffolding. They are
   **not** a drop-in Forum Display template: the actual forum-display/subforum
