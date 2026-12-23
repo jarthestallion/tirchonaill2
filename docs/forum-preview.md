@@ -18,6 +18,8 @@ emblem. The gold border indicates the sample new-post state.
   presentation and put repeated cards in a grid container. The emblem uses a
   public image URL; replace it if the image is hosted elsewhere. Load Old
   Standard TT in regular and bold italic in the board wrapper for the titles.
+  Full-width row variants are centered at 92% of their container, or 100% on
+  small screens.
 - `skin/templates/forum-preview-content.html` and
   `skin/css/forum-display-preview.css`: design-only page scaffolding. They are
   **not** a drop-in Forum Display template: the actual forum-display/subforum
