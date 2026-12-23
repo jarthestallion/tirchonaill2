@@ -3790,6 +3790,11 @@
     content: attr(data-section);
   }
 
+  .guidebook-page__title {
+    position: relative;
+    top: 15px;
+  }
+
   .guidebook-page__article h1::after {
     flex: 0 0 36px;
     order: -1;
@@ -4580,7 +4585,13 @@
     articles.forEach((article) => {
       const link = links.find((item) => item.getAttribute("href") === "#" + article.id);
       const heading = article.querySelector("h1");
-      if (heading) heading.dataset.section = link?.closest(".guidebook-page__group").querySelector("h2").textContent || "Guidebook";
+      if (heading) {
+        heading.dataset.section = link?.closest(".guidebook-page__group").querySelector("h2").textContent || "Guidebook";
+        const title = document.createElement("span");
+        title.className = "guidebook-page__title";
+        title.textContent = heading.textContent;
+        heading.replaceChildren(title);
+      }
 
       const subheadings = [...article.querySelectorAll("h2")];
       if (!heading || !subheadings.length) return;
