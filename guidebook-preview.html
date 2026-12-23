@@ -3942,6 +3942,50 @@
     margin-bottom: 1em;
   }
 
+  .guidebook-timeline__divider {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .guidebook-timeline__divider::before {
+    height: 1px;
+    background: rgba(211, 193, 140, .38);
+    content: "";
+  }
+
+  .guidebook-timeline__divider::before {
+    width: 19px;
+  }
+
+  .guidebook-timeline__divider span {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    margin-left: 14px;
+    padding: 6px 12px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: #343536;
+    color: #d3c18c;
+    font: 700 11px/1 "Old Standard TT", Georgia, serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .guidebook-timeline__era--chapter .guidebook-timeline__panel {
+    border: 1px solid rgba(211, 193, 140, .72);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+  }
+
+  .guidebook-timeline__era--chapter .guidebook-timeline__media {
+    min-height: 210px;
+  }
+
+  .guidebook-timeline__era--chapter h2 {
+    color: #d3c18c;
+  }
+
   @media (max-width: 700px) {
     .guidebook-timeline::before {
       left: 10px;
@@ -4659,7 +4703,7 @@
 
           <section class="guidebook-timeline__era">
             <div class="guidebook-timeline__panel">
-              <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/hearth.png')" aria-hidden="true"></div>
+              <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/hearth.gif')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
                 <h2>The Years of Hearth — 150 Years Ago</h2>
                 <p>Statues of Morrighan stand within the raths in her honor. Dungeoneers offer sacrifices to gain entry, venturing into monster-filled depths in search of the knowledge and treasures of the past.</p>
@@ -4684,6 +4728,20 @@
                 <p>Primarily in Tir Chonaill, stories of the ancient primordial spirit—the Harvest Goddess—persist through regional folklore, old customs, and the beliefs of those who still honor her.</p>
                 <p>The Kavalleri family arrives in Tir Chonaill, taking lodging at the local Inn.</p>
                 <p>After more than two centuries without a single sighting, Milletians have begun appearing in Tir Chonaill once more, their sudden arrival stirring both wonder and unease. Whispers tell of a mysterious woman guiding these otherworldly souls, with some claiming she bears a striking resemblance to Mari, the first Milletian, who vanished following her ascension.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="guidebook-timeline__divider" aria-label="Role-play chapter divider">
+            <span>Role-play Timeline</span>
+          </div>
+
+          <section class="guidebook-timeline__era guidebook-timeline__era--chapter">
+            <div class="guidebook-timeline__panel">
+              <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/tirchonmainimg.png')" aria-hidden="true"></div>
+              <div class="guidebook-timeline__copy">
+                <h2>Chapter One — Year 300</h2>
+                <p>The first chapter of the role-play begins in the present day. Members shape the shared story of Tir Chonaill through their threads, events, and character developments.</p>
               </div>
             </div>
           </section>
@@ -4914,7 +4972,8 @@
       "Morrighan's Sacrifice — 300 Years Ago": "300 Years Ago",
       "The New Age — 275 Years Ago": "275 Years Ago",
       "The Years of Hearth — 150 Years Ago": "150 Years Ago",
-      "Present Day — Year 300": "Present Day"
+      "Present Day — Year 300": "Present Day",
+      "Chapter One — Year 300": "Chapter One"
     };
 
     function updateVerticalTimeline() {
