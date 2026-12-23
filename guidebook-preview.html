@@ -3923,8 +3923,53 @@
     margin: 0;
   }
 
+  .guidebook-family__heading {
+    min-width: 0;
+  }
+
+  .guidebook-family__kind {
+    margin: 4px 0 0;
+    color: #d3c18c;
+    font: italic 400 14px/1.2 "Old Standard TT", Georgia, serif;
+    text-align: left;
+  }
+
   .guidebook-family p:last-child {
     margin-bottom: 0;
+  }
+
+  .guidebook-family mark {
+    padding: 0 .12em;
+    background: rgba(204, 204, 102, .88);
+    color: #343536;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .guidebook-customs {
+    display: grid;
+    gap: 24px;
+  }
+
+  .guidebook-custom {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid rgba(235, 226, 199, .2);
+    border-radius: 20px;
+    background: rgba(57, 57, 57, .78);
+  }
+
+  .guidebook-custom h2 {
+    margin: 0 0 18px;
+  }
+
+  .guidebook-custom__intro {
+    margin-bottom: 18px;
+  }
+
+  .guidebook-custom h3 {
+    margin: 24px 0 10px;
+    color: #d3c18c;
+    font: 700 16px/1.3 "Old Standard TT", Georgia, serif;
   }
 
   .guidebook-timeline {
@@ -4868,25 +4913,34 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17M8 7h8M5 14c0 4 3 7 7 7s7-3 7-7M3 16l2-2 2 2m10 0 2-2 2 2"/><circle cx="12" cy="3" r="1.5"/></svg></span>
-              <h2>Kavalleri</h2>
+              <div class="guidebook-family__heading">
+                <h2>Kavalleri</h2>
+                <p class="guidebook-family__kind">Elf Family</p>
+              </div>
             </div>
-            <p>Despite their wildly varying appearances, the Elves of the Kavalleri family share a common trait: they tend to be rather short. This small, adventurous family, recently arrived from Belvast, has spent much of their lives at sea and now stays at the Inn. Known for their cheerful, impish, and light-hearted nature, the Kavalleri Elves have no buildings of their own but are commonly found working as tailors and fishers. Their theme song, "We'll Be Fine," echoes their optimistic spirit. Equipped with highly effective fishing poles, they are well-prepared for their seafaring lifestyle.</p>
+            <p>Despite their wildly varying appearances, the Elves of the Kavalleri family share a common trait: they tend to be rather short. This small, adventurous family, recently arrived from Belvast, has spent much of their lives at sea and now stays at the <mark>Inn</mark>. Known for their cheerful, impish, and light-hearted nature, the Kavalleri Elves have no buildings of their own but are commonly found working as tailors and fishers. Their theme song, "We'll Be Fine," echoes their optimistic spirit. Equipped with highly effective fishing poles, they are well-prepared for their seafaring lifestyle.</p>
           </section>
 
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v5h5v6h-5v7H9v-7H4V8h5z"/></svg></span>
-              <h2>Byrne</h2>
+              <div class="guidebook-family__heading">
+                <h2>Byrne</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
             <p>“One cannot take care of others without first having cared for themselves.” This family mantra defines the Byrne family as mindful individuals who carefully consider their actions, ensuring they do not put the cart before the horse.</p>
-            <p>The Byrne family, known for their short stature and distinctive pink or cool-colored hair, are pragmatic, dutiful, and good-hearted. Along with the Ciar and Alby families, the Byrnes have deep roots in Tir Chonaill, having lived in the quiet region before the village even had a name. As the originators of the graveyard, they have since passed on the responsibility of tending to the site to another family, the Graves.</p>
-            <p>Like many others in the region, their primary interest has always been the land. While farmers tend to fields and ranchers to livestock, the Byrnes have focused on the wild herbs that grow in the mountain soil. Using their extensive knowledge of plants and succor arts, they have cared for the village for generations, often working as potion-makers and healers. They have found good business selling their unique potions throughout Uladh. While many in the family attribute their success to the fine soil blessed by the Harvest Goddess and her gifts during the Formorian war, others in the Bryne greatly revere Morrighan for her intervention during the Fomorian War. The Byrnes own the Healers House, where they continue their traditions and uphold their reputation as meticulous caretakers.</p>
+            <p>The Byrne family, known for their short stature and distinctive pink or cool-colored hair, are pragmatic, dutiful, and good-hearted. Along with the Ciar and Alby families, the Byrnes have deep roots in Tir Chonaill, having lived in the quiet region before the village even had a name. As the originators of the <mark>graveyard</mark>, they have since passed on the responsibility of tending to the site to another family, the Graves.</p>
+            <p>Like many others in the region, their primary interest has always been the land. While farmers tend to fields and ranchers to livestock, the Byrnes have focused on the wild herbs that grow in the mountain soil. Using their extensive knowledge of plants and succor arts, they have cared for the village for generations, often working as potion-makers and healers. They have found good business selling their unique potions throughout Uladh. While many in the family attribute their success to the fine soil blessed by the Harvest Goddess and her gifts during the Formorian war, others in the Bryne greatly revere Morrighan for her intervention during the Fomorian War. The Byrnes own the <mark>Healers House</mark>, where they continue their traditions and uphold their reputation as meticulous caretakers.</p>
           </section>
 
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2m0-14c2-2 5-3 9-2v14c-4-1-7 0-9 2m0-14v14"/></svg></span>
-              <h2>Dunne</h2>
+              <div class="guidebook-family__heading">
+                <h2>Dunne</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
             <p>The Dunne family are distant cousins of a noble lineage from Emain Macha. They arrived to Tir Chonaill a few generations ago. They chose to reject the life of aristocracy, deciding to carve out a simpler, more grounded existence in northern Uladh. Recently, they inherited a substantial amount of gold from the will of the last Dunne noble in Emain Macha, catapulting them to one of the richest families in the region.</p>
             <p>Despite their newfound wealth, the Dunnes remain humble and are widely praised for their ongoing financial contributions to Tir Chonaill. Their generosity has significantly improved the quality of academics within the humble village, fostering an environment of learning and growth. The book-bound family tends to isolate themselves from other families in many political affairs, preferring to wander fields and cast their worries aside.</p>
@@ -4896,9 +4950,12 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14l-2 7a5 5 0 0 1-10 0L5 3zm7 12v5m-4 1h8M7 8h10"/></svg></span>
-              <h2>Gallagher</h2>
+              <div class="guidebook-family__heading">
+                <h2>Gallagher</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
-            <p>Owners of the Taven and Inn - The Gallaghar family is devoted to the art of hospitality, embodying inclusivity, charisma, and wit. Known for their dark hair and warm features, they are great conversationalists with an innate ability to run any food business with exceptional skill. This talent has made their ventures remarkably successful, positioning them as the foremost welcomers of travelers in the region.</p>
+            <p>Owners of the <mark>Tavern</mark> and <mark>Inn</mark> - The Gallaghar family is devoted to the art of hospitality, embodying inclusivity, charisma, and wit. Known for their dark hair and warm features, they are great conversationalists with an innate ability to run any food business with exceptional skill. This talent has made their ventures remarkably successful, positioning them as the foremost welcomers of travelers in the region.</p>
             <p>Their natural charisma allows the Gallaghars to integrate seamlessly into almost any culture, earning them the reputation of social butterflies in Tir Chonaill. They have an uncanny ability to make guests feel at home, effortlessly bridging cultural gaps and creating a warm, welcoming atmosphere wherever they go. Their inclusive nature ensures that everyone feels valued and appreciated, fostering a sense of community and belonging.</p>
             <p>In addition to their charm, the Gallaghars are known to be witty and persuasive, rarely taking no for an answer. Their ambition drives them to continually expand and innovate their business endeavors, always seeking new opportunities to delight and serve their patrons. Whether running a bustling inn or a lively tavern, the Gallaghar family's establishments are renowned for their exceptional hospitality and vibrant social scenes.</p>
             <p>The Gallaghars are often seen in roles such as maids and cooks, reflecting their dedication to service and their meticulous attention to detail. Their persuasive nature extends beyond their business dealings, as they frequently play pivotal roles in local events and gatherings. Their ability to bring people together and create memorable experiences is unmatched, making them a beloved and integral part of the community. Their ambition, combined with their inclusive and charismatic approach, ensures that the Gallaghar family will continue to thrive and be celebrated for generations to come.</p>
@@ -4907,11 +4964,14 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3 8-8 11-5-3-8-6-8-11V5l8-3zm0 4v11m-4-7h8"/></svg></span>
-              <h2>Shield</h2>
+              <div class="guidebook-family__heading">
+                <h2>Shield</h2>
+                <p class="guidebook-family__kind">Fomor Family</p>
+              </div>
             </div>
             <p>After being controlled by the god of Fomors, Cichol, the Shield family wreaked havoc on the lives of many villagers, leaving a trail of destruction and fear in their wake. Their actions, driven by the malevolent influence of Cichol, brought immense suffering to Tir Chonaill. However, in an extraordinary act of kindness and forgiveness, the village Elders chose to spare the Shield family, seeing the potential for redemption within them.</p>
             <p>Grateful for this second chance, the Shield family, known for their vulpine and canine features, has since devoted their lives to protecting the village of Tir Chonaill. As Fomors, they possess a distinct appearance that sets them apart, but it is their loyalty, honor, and reliability that truly define them. They have become the village's staunchest defenders, driven by a profound sense of duty and a desire to atone for their past misdeeds. The Shields have transformed their skills and strengths, once used for destruction, into formidable tools for safeguarding their community.</p>
-            <p>Owning and operating the village Garrison, the Shield family has established a stronghold and training ground for those dedicated to the defense of Tir Chonaill. Each member of the family trains rigorously, mastering various forms of combat and defense to ensure the village's safety. They patrol the village borders, ready to repel any threat that may arise, and have built strong fortifications to shield the villagers from harm. Their presence is a constant reassurance to the people of Tir Chonaill, symbolizing protection and resilience.</p>
+            <p>Owning and operating the village <mark>Garrison</mark>, the Shield family has established a stronghold and training ground for those dedicated to the defense of Tir Chonaill. Each member of the family trains rigorously, mastering various forms of combat and defense to ensure the village's safety. They patrol the village borders, ready to repel any threat that may arise, and have built strong fortifications to shield the villagers from harm. Their presence is a constant reassurance to the people of Tir Chonaill, symbolizing protection and resilience.</p>
             <p>Beyond their martial prowess, the Shields also engage in community service, helping to rebuild what was once destroyed. They have established programs to teach self-defense and resilience to the villagers, empowering them to protect themselves and their loved ones. Often taking on professions as guards and adventurers, they use their abilities to serve and safeguard their community.</p>
             <p>The Shield family's dedication has earned them the respect and trust of the villagers. While their past can never be erased, their unwavering commitment to Tir Chonaill's safety has paved the way for a new legacy—one of guardianship and redemption.</p>
           </section>
@@ -4919,10 +4979,13 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h16M6 21V10l6-4 6 4v11M12 3v5M10 5h4M10 21v-5a2 2 0 0 1 4 0v5"/></svg></span>
-              <h2>Graves</h2>
+              <div class="guidebook-family__heading">
+                <h2>Graves</h2>
+                <p class="guidebook-family__kind">Fomor Family</p>
+              </div>
             </div>
             <p>The Grave family, spared by the villagers during the Fomorian war, has since devoted themselves to the church to prove their faith and repent for their wrongdoings. This act of forgiveness by the villagers deeply impacted the Graves, leading them to dedicate their lives to demonstrating their devotion not only to Tir Chonaill but also to the gods of the church.</p>
-            <p>Known for their feline features, the Grave family members are Fomors who possess a distinct and recognizable appearance. They are thoughtful, perceptive, and modest, traits that have guided their path of redemption. Owning and maintaining the village church and graveyard, the Graves have become integral to the spiritual and communal life of Tir Chonaill.</p>
+            <p>Known for their feline features, the Grave family members are Fomors who possess a distinct and recognizable appearance. They are thoughtful, perceptive, and modest, traits that have guided their path of redemption. Owning and maintaining the village <mark>church</mark> and <mark>graveyard</mark>, the Graves have become integral to the spiritual and communal life of Tir Chonaill.</p>
             <p>Their commitment to the church is evident in their everyday lives. Many family members serve as churchmen, providing spiritual guidance and support to the villagers. Others work as silk-weavers, using the silk from the graveyard spiders, a profession that reflects their meticulous nature and dedication to their craft. Their reclusive tendencies often lead them to seek solace and reflection within the church and the graveyard, where they find peace in their devotion and duties.</p>
             <p>The Grave family's reputation for modesty and perceptiveness has earned them the respect of the community. Their presence is a constant reminder of the village's mercy during the Fomorian war and the enduring strength of faith and repentance.</p>
             <p>The Grave family's unwavering commitment to the church and their humble service to the community ensure that their legacy is one of piety, redemption, and devotion. They continue to honor the mercy shown to them by the villagers, striving to live lives of quiet devotion and service.</p>
@@ -4931,7 +4994,10 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 7 4h10l4 5-9 11L3 9zm0 0h18M7 4l5 16L17 4"/></svg></span>
-              <h2>Flanagan</h2>
+              <div class="guidebook-family__heading">
+                <h2>Flanagan</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
             <p>Born from Dunbarton merchants who had ambitious hopes of striking it rich by discovering an untapped market in Tir Chonaill, the Flanagan family faced initial financial setbacks that might have deterred others. However, rather than leaving in defeat, they found themselves captivated by the rugged allure and promise of the village, forging a deep and enduring bond that transcended mere business aspirations.</p>
             <p>The Flanagan family members are characterized by their distinctive red and ginger hair, a trait that reflects their courageous, strong-willed, and determined nature. Despite their early challenges, they persevered and adapted, finding new ways to contribute meaningfully to the village.</p>
@@ -4942,29 +5008,38 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 13h4l-3 4h5v4m1-18 7 10h-4l3 4h-5v4M8 21h8"/></svg></span>
-              <h2>Stewart</h2>
+              <div class="guidebook-family__heading">
+                <h2>Stewart</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
             <p>The Stewart family of Tir Chonaill epitomizes dedication to their craft, renowned throughout the village for their nimble fingers and sharp minds adept at tackling the most intricate tasks in carpentry, woodcarving, and lumberjacking. Passed down through generations, their specialization in these arts has made them pillars of expertise in their trade.</p>
             <p>Physically imposing with muscular, tall frames, the Stewarts stand out as burly craftsmen who handle large materials with ease, reflecting their robust appearance and strength. Despite their formidable stature, they possess a surprisingly shy and introspective nature, often blushing at the slightest hint of embarrassment, which endears them to their fellow villagers.</p>
-            <p>Owning the log cabin, the Stewarts are integral to the village's daily life. Their craftsmanship extends beyond mere profession, embodying a passion that manifests in every meticulously crafted piece they produce, whether it's a finely carved furniture piece or a sturdy structural support. As seasoned lumberjacks, they skillfully harvest the timber that fuels their carpentry and woodworking endeavors.</p>
+            <p>Owning the <mark>log cabin</mark>, the Stewarts are integral to the village's daily life. Their craftsmanship extends beyond mere profession, embodying a passion that manifests in every meticulously crafted piece they produce, whether it's a finely carved furniture piece or a sturdy structural support. As seasoned lumberjacks, they skillfully harvest the timber that fuels their carpentry and woodworking endeavors.</p>
             <p>Known for their helpful nature, the Stewarts are always willing to lend a hand with village projects and offer expert guidance on woodworking techniques. Despite predominantly comprising men, the Stewart family's influence is deeply felt throughout Tir Chonaill, enriching the village with their skill, kindness, and quiet strength. They are respected not only for their craftsmanship but also for their unwavering dedication to their community, making them cherished members of Tir Chonaill's tight-knit fabric.</p>
           </section>
 
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 4 3-2 5 5-3 3-3-2-2 2 2 2-9 9-3-3 9-9 2 2 2-2-3-3z"/></svg></span>
-              <h2>Trygg</h2>
+              <div class="guidebook-family__heading">
+                <h2>Trygg</h2>
+                <p class="guidebook-family__kind">Giant Family</p>
+              </div>
             </div>
             <p>The Trygg family, once outcasts within their giant tribe, faced scrutiny for their perceived harshness and unwavering sense of righteousness. Their genetic trait of light hair, a rarity among giants, only fueled skepticism and accusations of being cursed by the spirit gods. They are followers of Yggdrasil, and don’t recognize irid as the goddess of their people which has made their previous experience in Vales even more difficult. Faced with these challenges, the Trygg family made a bold decision to uproot themselves and embark on a journey of wandering.</p>
             <p>Driven by rumors of Tir Chonaill's connection to the Harvest Goddess—an affinity felt strongly by their ancestors, the Trygg family found solace and purpose in this tranquil corner of Uladh.</p>
             <p>The Tryggs are known for their direct, honest, and blunt demeanor. Despite their intimidating appearance, they approach life with a straightforward honesty that can sometimes be misconstrued as harshness.</p>
-            <p>The Trygg family owns and operates an Artisan House, where they practice their craft as skilled smiths and repairmen. Their proficiency in smithing and masonry is essential to the village's infrastructure and daily life.</p>
+            <p>The Trygg family owns and operates an <mark>Artisan House</mark>, where they practice their craft as skilled smiths and repairmen. Their proficiency in smithing and masonry is essential to the village's infrastructure and daily life.</p>
           </section>
 
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3C10 3 4 7 4 14c0 4 3 6 6 6 7 0 11-8 10-17zM3 21c3-6 7-9 13-13"/></svg></span>
-              <h2>Leventis</h2>
+              <div class="guidebook-family__heading">
+                <h2>Leventis</h2>
+                <p class="guidebook-family__kind">Elf Family</p>
+              </div>
             </div>
             <p>The Leventis ancestors were nomadic wanderers, traveling the world for decades in search of joy and wonder. After exploring the diverse cultures and landscapes of distant lands, the current generation of Leventis made a heartfelt decision to settle down in the serene village of Tir Chonaill.</p>
             <p>As tall-statured Elves with distinctive blond, green, or blue hair, the Leventis family is known for their reputation of curiosity, restlessness, and liveliness. Their nomadic heritage imbues them with a spirited approach to life, always eager for new experiences and knowledge.</p>
@@ -4974,27 +5049,125 @@
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 0-8 4 4 0 0 1 6-2 4 4 0 0 1 6 3 3 3 0 0 1 1 6v3H7v-2zm1 2v4m8-4v4m3-8h3v3h-3"/></svg></span>
-              <h2>Ciar</h2>
+              <div class="guidebook-family__heading">
+                <h2>Ciar</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
             <p>The Ciar family, known for their cheerful and welcoming demeanor, stands out as some of the most hospitable among Tir Chonaill's founding families. With their often-smiling faces and tanned skin, they extend their warmth not only to strangers but also to their cherished animals. Among the earliest settlers in the gentle hills of Tir Chonaill, they have tended sheep and cattle in local pastures for generations.</p>
             <p>Their deep expertise in crafting specialty creams, cheeses, and quality wool has brought them substantial prosperity, allowing many members of the family to reside comfortably in a countryside mansion nestled in the northern hills. Unlike the more restrained Byrnes or self-satisfied Albys, the Ciars open their doors eagerly to guests, frequently hosting expansive dinners that uplift spirits throughout the year.</p>
-            <p>As founders of the Ciar Dungeon, many in the family are steadfast in their commitment to Tir Chonaill, especially during challenging times. While they fulfill their obligations to the Church of Lymilark dutifully, their affections lean more towards the Harvest Goddess, whom they credit for the abundant success of their livelihood.</p>
-            <p>The Ciars are characterized by their tanned complexion and dark hair. They are known to be outgoing, friendly, and generous. They own the pasture land where they excel as cattle ranchers and shepherds, ensuring the welfare of their livestock and contributing significantly to Tir Chonaill's agricultural prosperity. Additionally, they own the general shop of the village.</p>
+            <p>As founders of the <mark>Ciar Dungeon</mark>, many in the family are steadfast in their commitment to Tir Chonaill, especially during challenging times. While they fulfill their obligations to the Church of Lymilark dutifully, their affections lean more towards the Harvest Goddess, whom they credit for the abundant success of their livelihood.</p>
+            <p>The Ciars are characterized by their tanned complexion and dark hair. They are known to be outgoing, friendly, and generous. They own the <mark>pasture land</mark> where they excel as cattle ranchers and shepherds, ensuring the welfare of their livestock and contributing significantly to Tir Chonaill's agricultural prosperity. Additionally, they own the <mark>general shop</mark> of the village.</p>
           </section>
 
           <section class="guidebook-family">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V3M12 8C9 8 8 6 8 4c3 0 4 2 4 4zm0 4C9 12 7 10 7 8c3 0 5 1 5 4zm0 4c-3 0-5-2-5-4 3 0 5 1 5 4zm0-8c3 0 4-2 4-4-3 0-4 2-4 4zm0 4c3 0 5-2 5-4-3 0-5 1-5 4zm0 4c3 0 5-2 5-4-3 0-5 1-5 4z"/></svg></span>
-              <h2>Alby</h2>
+              <div class="guidebook-family__heading">
+                <h2>Alby</h2>
+                <p class="guidebook-family__kind">Human Family</p>
+              </div>
             </div>
-            <p>The Alby family has been an integral part of Tir Chonaill since its inception. As one of the three founding families of the village, their enduring lineage is steeped in history and tradition. Nestled in a grand manor amidst the western farmlands, they are renowned for their pride and wealth, firmly established in their ways.</p>
-            <p>Founders of the esteemed northern Alby Dungeon, they have observed the passage of time from their hilltop residence. While the world evolves, Tir Chonaill remains a steadfast beacon of familiarity for them. They derive comfort from the unchanged rhythms of this mountainous village.</p>
-            <p>Their livelihood thrives on expansive fields of barley and wheat, yielding sought-after moonshine that delights valley residents. Their flour is highly sought after throughout Uladh, and their specialty breads grace the shelves of the town Grocery.</p>
+            <p>The Alby family has been an integral part of Tir Chonaill since its inception. As one of the three founding families of the village, their enduring lineage is steeped in history and tradition. Nestled in a grand manor amidst the western <mark>farmlands</mark>, they are renowned for their pride and wealth, firmly established in their ways.</p>
+            <p>Founders of the esteemed northern <mark>Alby Dungeon</mark>, they have observed the passage of time from their hilltop residence. While the world evolves, Tir Chonaill remains a steadfast beacon of familiarity for them. They derive comfort from the unchanged rhythms of this mountainous village.</p>
+            <p>Their livelihood thrives on expansive fields of barley and wheat, yielding sought-after moonshine that delights valley residents. Their flour is highly sought after throughout Uladh, and their specialty breads grace the shelves of the town <mark>Grocery</mark>.</p>
             <p>Characterized by their warm, yellow or blonde hair, the Albys are known for their easygoing nature, patience, and deep-rooted traditional values. They own vast farmlands where they excel as bakers, farmers, and herbalists, contributing significantly to Tir Chonaill's agricultural and culinary landscape. Their ownership of farmland and a bustling Grocery Store underscores their pivotal role in sustaining the village.</p>
           </section>
         </div>
       </article>
-      <article class="guidebook-page__article" id="guide-customs"><h1>Customs</h1><p>Placeholder text for customs.</p></article>
+      <article class="guidebook-page__article" id="guide-customs">
+        <h1>Customs</h1>
+        <div class="guidebook-customs">
+          <section class="guidebook-custom">
+            <h2>The Legacy of the First Gods</h2>
+            <p>Tir Chonaill has preserved traditions and beliefs that have largely disappeared elsewhere in Uladh. Its relative isolation has allowed ancient customs to survive, particularly those associated with the legend of Dannu, the local spirit commonly known as the Harvest Goddess.</p>
+            <p>Although the <mark>Church of Lymilark</mark> is the predominant religious institution, recognition of Dannu as a village spirit remains widespread and is not necessarily considered contradictory to Church teachings.</p>
+            <p>Local legends recount Dannu’s relationship with the Harvest King, the first recorded chieftain of the Tuatha de Danann. The present-day Ciar and Alby families are believed to descend from his people. Many old practices have been lost, but remnants endure in seasonal celebrations, family customs, and the village’s collective history.</p>
+            <p>A small number of villagers continue to observe the old religion, while others reject religious belief altogether. The surrounding raths—now known as dungeons—may hold even older secrets beneath ancient stonework, including fragments of the First Gods and the earliest history of the New Gods in Erinn.</p>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Greetings &amp; Hospitality</h2>
+            <p>Greetings and introductions are shaped by the traditions of the Tuatha de Danann. Familial ties, close friendships, and deep personal bonds are often acknowledged through physical gestures.</p>
+            <ul class="guidebook-rules__list">
+              <li><strong>“Oi.”</strong> A common greeting that may also express agreement, acknowledgment, or deep thought.</li>
+              <li><strong>Forehead touches.</strong> A traditional greeting between family, close friends, and trusted companions.</li>
+              <li><strong>Hands or forearms.</strong> Those who favor a feminine presentation often hold hands; others, especially warriors, traditionally clasp forearms.</li>
+              <li><strong>Welcoming.</strong> Placing both hands on the shoulders of newcomers and children expresses welcome and acknowledgment.</li>
+              <li><strong>Gift-giving.</strong> Bringing an offering to celebrations and gatherings is customary. Refusing a gift or failing to express gratitude is considered rude.</li>
+            </ul>
+            <p class="guidebook-rules__callout">Hospitality is serious, but hospitality does not always mean acceptance. Chonallians protect their traditions and may exclude those who disregard or challenge them from gatherings and social circles.</p>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Family &amp; Community</h2>
+            <p>Tir Chonaill is deeply communal. Family obligations extend beyond the immediate household, and cousins may be regarded with the same affection and responsibility as siblings.</p>
+            <ul class="guidebook-rules__list">
+              <li><strong>Child-rearing.</strong> Raising children is a communal responsibility shared by relatives and neighbors.</li>
+              <li><strong>Communal labor.</strong> Villagers maintain and repair public buildings, roads, and important village locations.</li>
+              <li><strong>Family obligations.</strong> Families function similarly to clans, with responsibilities extending across generations.</li>
+              <li><strong>Trade and contribution.</strong> Kingdom currency is used, but bargaining remains common for everyday exchanges. Larger purchases generally use coin, and every family is expected to contribute toward village infrastructure.</li>
+            </ul>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Festivals &amp; Celebrations</h2>
+            <p>Festivals bring families and the wider community together. Music, storytelling, and Bardship hold a place of high regard in village celebrations.</p>
+            <ul class="guidebook-rules__list">
+              <li><strong>Communal celebrations.</strong> Festivals are attended by the wider village, with gift-giving and shared meals customary.</li>
+              <li><strong>Seating and hospitality.</strong> Elders eat first, followed by guests, children, and adults. The chief eats last and is seated last, reflecting the duty to remain behind and hold the village together.</li>
+              <li><strong>Bardship.</strong> Bards play an important role in ceremonies and celebrations, preserving deep histories and ties to the Harvest King.</li>
+              <li><strong>Elders.</strong> Elders are considered closest to both the beginning and end of life and are believed to preserve the strongest connection to the gods, oral histories, and accounts of divine encounters.</li>
+            </ul>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Coming of Age, Courtship &amp; Marriage</h2>
+            <p>Ancient tribal traditions did not prescribe rigid gender roles, and that influence remains visible in village culture. Chonallians remain accepting of different gender expressions and sexualities.</p>
+            <h3>Coming of Age</h3>
+            <p>At sixteen, young people traditionally leave the village and return after choosing a trade and a place within the community. The head of their family offers two symbolic items:</p>
+            <ul class="guidebook-rules__list">
+              <li><strong>The Crown.</strong> A wreath of flowers representing freedom and the choice to forge an independent path. The recipient becomes Laureled.</li>
+              <li><strong>The Relic.</strong> An ancient family heirloom representing continuation of the family trade, name, and traditions. The recipient becomes Telluric.</li>
+            </ul>
+            <p>Laureled people relinquish their birth family name and may adopt another family’s name and traditions through marriage or a life of independence. Telluric people retain their family name and inherit its responsibilities. The choice is lifelong and cannot be reversed.</p>
+
+            <h3>Apprenticeships</h3>
+            <p>Rooted people are traditionally expected to apprentice in their birth family’s trade. Those who become Crowned through marriage take up the trade of their adopted family. Those who leave the village are Crowned and remain welcome to return.</p>
+
+            <h3>Courtship &amp; Marriage</h3>
+            <ul class="guidebook-rules__list">
+              <li><strong>Courting.</strong> Marriage should not be proposed before at least three dates.</li>
+              <li><strong>Age.</strong> Courtship and romance may begin earlier, but official marriage is recognized only after both partners reach twenty-one.</li>
+              <li><strong>Blessings.</strong> Marriage requires the blessing of both family heads and the Chief. Couples spend a day with the village elders before departing.</li>
+              <li><strong>The journey.</strong> The couple leaves the village for a week after receiving counsel. This time is traditionally a test before marriage is finalized.</li>
+            </ul>
+            <p>Weddings recognize two roles: the Telluric partner maintains their connection to their birth family, while the Laureled partner adopts their partner’s family name and trade. Women have historically been more likely to take the Laureled role, but mages and warriors of any gender may become Laureled if they pursue lives devoted to magic, battle, or adventuring.</p>
+
+            <h3>Outlanders &amp; Funerals</h3>
+            <p>An Outlander is not ordinarily invited to participate in the coming-of-age process. Those arriving before sixteen may be considered for inclusion; those arriving later remain Outlanders. Only Laureled Chonallians may marry Outlanders without violating tradition. For Telluric people, marriage to an Outlander is regarded as a breach of ancestral customs.</p>
+            <p>Funeral ceremonies span three days. The deceased is brought before the Harvest Goddess statue, placed within the Northern Moon Gate for a day, and then buried near the Moon Gate if the gods do not call them onward.</p>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Leadership, Governance &amp; Trade</h2>
+            <ul class="guidebook-rules__list">
+              <li><strong>The Chief.</strong> Serves as the village’s primary leader, diplomat, and judge, working alongside the elders.</li>
+              <li><strong>The Elders.</strong> Hold authority over village customs and serve as judges in matters of wrongdoing.</li>
+              <li><strong>The Council.</strong> Guild leaders advise the Chief, and the High Priest or Priestess also holds a council seat.</li>
+              <li><strong>Family influence.</strong> The Alby and Ciar families have historically maintained representation on the council.</li>
+              <li><strong>Laws.</strong> Laws are established by the Chief with advice. Given Tir Chonaill’s small population, they remain relatively uncomplicated and align with Church teachings.</li>
+            </ul>
+            <p>In Tir Chonaill, a Warrior has the innate ability to channel mana into extraordinary physical feats through Warrior’s Heart. Skills or weapons training alone do not make someone a warrior. Magic is similarly innate and cultivated through dedicated study. Gifted villagers are encouraged to serve through the Scholars Guild, Garrison, or Adventurers Guild.</p>
+          </section>
+
+          <section class="guidebook-custom">
+            <h2>Giants &amp; Elves</h2>
+            <p>Giant culture places greater importance on individual strength, courage, and fellowship. Giants favor direct physical greetings and generous hospitality, with feasting, storytelling, and friendly contests central to celebration. Elders preserve history through oral tradition, and leaders earn respect through their ability to protect their people.</p>
+            <p>Elven culture emphasizes knowledge, education, courtesy, etiquette, and preservation of collective memory. Elves favor reserved greetings and measured hospitality, with music, poetry, and historical remembrance at the center of celebration. Scholars are respected as keepers of cultural heritage, while leadership favors wisdom, deliberation, and preservation of future generations.</p>
+          </section>
+        </div>
+      </article>
       <article class="guidebook-page__article" id="guide-affiliations"><h1>Affiliations</h1><p>Placeholder text for affiliations.</p></article>
       <article class="guidebook-page__article" id="guide-talents-mana"><h1>Talents of Mana</h1><p>Placeholder text for talents of mana.</p></article>
       <article class="guidebook-page__article" id="guide-map-uladh"><h1>Map of Uladh</h1><p>Placeholder text for the map of Uladh.</p></article>
@@ -5178,6 +5351,21 @@
 
     const articles = [...guidebook.querySelectorAll(".guidebook-page__article")];
     const links = [...guidebook.querySelectorAll(".guidebook-page__group a")];
+    const familyArticle = document.getElementById("guide-families");
+    if (familyArticle) {
+      const familyList = familyArticle.querySelector(".guidebook-families");
+      if (familyList) {
+        [...familyList.querySelectorAll(".guidebook-family")]
+          .sort((a, b) =>
+            a.querySelector("h2").textContent.localeCompare(
+              b.querySelector("h2").textContent,
+              "en",
+              { sensitivity: "base" }
+            )
+          )
+          .forEach((family) => familyList.append(family));
+      }
+    }
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
     const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
