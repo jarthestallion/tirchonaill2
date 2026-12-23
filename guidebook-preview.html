@@ -3565,18 +3565,20 @@
     overflow: hidden;
     border-radius: 50% 50% 0 0 / 98px 98px 0 0;
     background-color: #343536;
-    background-image: linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art, none);
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-image: none;
   }
 
   .guidebook-shell::before {
     position: absolute;
     z-index: 0;
-    inset: 0;
+    inset: 0 0 auto;
+    height: 615px;
     border-radius: inherit;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent);
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent),
+      linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art, none);
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
     content: "";
     pointer-events: none;
   }
@@ -3760,7 +3762,7 @@
 
   .guidebook-page__article h1 {
     position: relative;
-    top: 5px;
+    top: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
