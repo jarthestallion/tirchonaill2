@@ -80,6 +80,17 @@
   background: linear-gradient(135deg, #4c4d4b, #393d3b);
   box-shadow: 0 18px 42px rgba(0, 0, 0, .24);
 }
+.forum-row.forum-row--card::after {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 42px;
+  height: 42px;
+  background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+  opacity: .4;
+  content: "";
+  pointer-events: none;
+}
 .forum-row.forum-row--card .forum-row__name {
   display: flex;
   width: 95%;
@@ -100,7 +111,7 @@
 .forum-row.forum-row--card .forum-row__latest { grid-template-columns: 42px minmax(0, 1fr); padding: 12px; border: 1px solid #808080; border-radius: 16px; background: #3c403e; text-align: left; }
 .forum-row.forum-row--card .forum-row__latest > div { grid-column: 2; }
 .forum-row.forum-row--card .forum-row__latest > .forum-row__avatar { grid-column: 1; }
-.forum-row.forum-row--card .forum-row__footer { margin-top: auto; }
+.forum-row.forum-row--card .forum-row__footer { min-height: 36px; margin-top: auto; padding-right: 40px; }
 @media (max-width: 700px) {
   .forum-row { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 20px; }
   .forum-row .forum-row__marker { width: 42px; height: 42px; }
