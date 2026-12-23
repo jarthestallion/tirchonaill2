@@ -5,6 +5,9 @@ index header and footer, with breadcrumbs below the Mabinogi emblem and pill,
 a two-column subforum grid, and full-width forum rows underneath. All displayed
 names, counts, dates, and links inside the sample rows are demonstration data.
 Sample forum links stay within the preview rather than claiming real board IDs.
+The four foreground marker icons are design experiments: the live row continues
+to display JCink's configured new-post marker over the Mabinogi emblem. The
+gold border indicates the sample new-post state.
 
 ## Reusable JCink pieces
 
@@ -12,7 +15,8 @@ Sample forum links stay within the preview rather than claiming real board IDs.
   placeholders. Paste into the matching Forum Row template editor.
 - `skin/css/forum-row.css`: paste into the skin stylesheet. All rules are scoped
   to `.forum-row`. Add `forum-row--card` to the row's outer class for the card
-  presentation and put repeated cards in a grid container.
+  presentation and put repeated cards in a grid container. The emblem uses a
+  public image URL; replace it if the image is hosted elsewhere.
 - `skin/templates/forum-preview-content.html` and
   `skin/css/forum-display-preview.css`: design-only page scaffolding. They are
   **not** a drop-in Forum Display template: the actual forum-display/subforum

@@ -4,13 +4,13 @@
   --row-blue: #507191;
   position: relative;
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) minmax(180px, .7fr);
+  grid-template-columns: 76px minmax(0, 1fr) minmax(180px, .7fr);
   gap: 16px;
   align-items: center;
   padding: 24px;
   border: 1px solid #808080;
   border-radius: 28px;
-  background: #505251;
+  background: #555756;
   color: #f2f0ec;
   font: 13px/1.5 "Open Sans", Arial, sans-serif;
   text-align: left;
@@ -23,22 +23,33 @@
 .forum-row a:focus-visible { outline: 2px solid var(--row-gold); outline-offset: 4px; }
 .forum-row.forum-new-post { border-color: var(--row-gold); }
 .forum-row .forum-row__marker {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  width: 58px;
-  height: 58px;
+  width: 76px;
+  height: 76px;
   place-items: center;
-  border-radius: 50%;
-  background: #393d3b;
-  color: var(--row-gold);
+  color: #fff;
   font: 28px Georgia, serif;
 }
+.forum-row .forum-row__marker::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+  opacity: .35;
+  content: "";
+}
 .forum-row .forum-row__marker img { max-width: 38px; max-height: 38px; }
+.forum-row .forum-row__marker svg { width: 32px; height: 32px; fill: currentColor; }
 .forum-row .forum-row__identity { min-width: 0; }
-.forum-row .forum-row__name { margin: 0 0 6px; overflow-wrap: anywhere; font: italic 400 26px/1.15 "Old Standard Italic", Georgia, serif; }
+.forum-row .forum-row__name { margin: 0 0 6px; overflow-wrap: anywhere; font: italic 700 29px/1.15 "Old Standard Italic", Georgia, serif; }
 .forum-row .forum-row__description { color: #eeece5; overflow-wrap: anywhere; }
 .forum-row .forum-row__description p { margin: 0 0 6px; }
 .forum-row .forum-row__viewing { color: #e3d6af; font: 11px/1.4 "Open Sans", Arial, sans-serif; }
-.forum-row .forum-row__latest { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; }
+.forum-row .forum-row__latest { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 12px; align-items: center; min-width: 0; text-align: right; }
+.forum-row .forum-row__latest > div { grid-column: 1; grid-row: 1; min-width: 0; }
+.forum-row .forum-row__latest > .forum-row__avatar { grid-column: 2; grid-row: 1; }
 .forum-row .forum-row__avatar { display: block; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: var(--row-blue); }
 .forum-row .forum-row__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .forum-row .forum-row__avatar img:not([src]),
@@ -62,24 +73,34 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-content: start;
-  padding-top: 34px;
+  padding: 0 24px 24px;
   border-radius: 26px;
 }
-.forum-row.forum-row--card::before {
-  position: absolute;
-  top: -1px;
-  right: 16px;
-  left: 16px;
-  height: 9px;
+.forum-row.forum-row--card .forum-row__name {
+  position: relative;
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin: -1px -25px 20px;
+  padding: 8px 18px;
+  border-radius: 26px 26px 0 0;
   background: var(--row-gold);
-  content: "";
+  color: #343536;
+  font: 400 20px/1.2 "Old Standard Italic", Georgia, serif;
+  text-align: center;
+  text-transform: lowercase;
 }
+.forum-row.forum-row--card .forum-row__name a:hover { color: #343536; }
 .forum-row.forum-row--card .forum-row__marker { display: none; }
-.forum-row.forum-row--card .forum-row__latest { padding: 12px; border: 1px solid #808080; border-radius: 16px; background: #3c403e; }
+.forum-row.forum-row--card .forum-row__latest { grid-template-columns: 42px minmax(0, 1fr); padding: 12px; border: 1px solid #808080; border-radius: 16px; background: #3c403e; text-align: left; }
+.forum-row.forum-row--card .forum-row__latest > div { grid-column: 2; }
+.forum-row.forum-row--card .forum-row__latest > .forum-row__avatar { grid-column: 1; }
 .forum-row.forum-row--card .forum-row__footer { margin-top: auto; }
 @media (max-width: 700px) {
   .forum-row { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 20px; }
   .forum-row .forum-row__marker { width: 42px; height: 42px; }
+  .forum-row .forum-row__marker svg { width: 24px; height: 24px; }
   .forum-row .forum-row__marker img { max-width: 28px; max-height: 28px; }
   .forum-row .forum-row__latest { grid-column: 1 / -1; }
   .forum-row .forum-row__name { font-size: 23px; }

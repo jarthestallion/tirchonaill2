@@ -12,13 +12,19 @@ row_template = (root / "skin/templates/forum-row.html").read_text(encoding="utf-
 row_template = row_template[row_template.index('<div class="forum-row '):]
 
 
-def row(number, name, description, card=False, new=False, empty=False, guest=False):
+def row(number, name, description, card=False, new=False, empty=False, guest=False, icon="folder"):
     forum_id = str(number)
     target = "#f_" + forum_id
+    icons = {
+        "folder": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h7a2 2 0 0 1 2 2v1H7a3 3 0 0 0-2.7 1.7L2 16V7a2 2 0 0 1 1-2zm4 7h15l-3.1 6.2A2 2 0 0 1 17.1 19H2l3.2-6.1A2 2 0 0 1 7 12z"/></svg>',
+        "notice": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l2.4 5h3l-1.6-5H12l7 4V6l-7 4H3zm18-1h2v6h-2z"/></svg>',
+        "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 2 7 7-2 2-1.5-.5-3.2 3.2.7 3.3-2 2-4.1-4.1L3 22l-1-1 7.1-6.9L5 10l2-2 3.3.7 3.2-3.2L13 4z"/></svg>',
+        "chat": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>',
+    }
     values = {
         "forum_id": forum_id, "cat_id": "1",
         "class_new_post": "forum-new-post" if new else "",
-        "img_new_post": '<span aria-hidden="true">&#10023;</span>',
+        "img_new_post": icons[icon],
         "name": f'<a href="{target}">{escape(name)}</a>',
         "description": escape(description),
         "viewing": "(2 viewing)" if new else "",
@@ -52,9 +58,9 @@ cards = [
 ]
 rows = [
     row(201, "Around the square", "Everyday encounters in the heart of the village.", new=True),
-    row(202, "Market days", "Stalls, seasonal produce, and the bustle of a trading day."),
-    row(203, "Community gatherings", "Make room for celebrations and stories shared together.", guest=True),
-    row(204, "A new beginning", "A quiet corner waiting for its first story.", empty=True),
+    row(202, "Market days", "Stalls, seasonal produce, and the bustle of a trading day.", icon="notice"),
+    row(203, "Community gatherings", "Make room for celebrations and stories shared together.", guest=True, icon="pin"),
+    row(204, "A new beginning", "A quiet corner waiting for its first story.", empty=True, icon="chat"),
 ]
 content = content.replace("<!-- PREVIEW SUBFORUM ROWS -->", "\n".join(cards))
 content = content.replace("<!-- PREVIEW FORUM ROWS -->", "\n".join(rows))

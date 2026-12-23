@@ -1,5 +1,6 @@
 /* DESIGN PREVIEW ONLY: wrapper, breadcrumbs, and forum grid. */
-.forum-display { position: relative; z-index: 3; isolation: isolate; width: min(1350px, 100%); margin: 590px auto 0; padding: 70px 0 81px; border-radius: 50% 50% 0 0 / 98px 98px 0 0; overflow: hidden; background: linear-gradient(to bottom, transparent, #343536 75%), var(--arch-art); background-position: center top; background-size: cover; color: #f2f0ec; font: 13px/1.5 "Open Sans", Arial, sans-serif; }
+.forum-display { position: relative; z-index: 3; isolation: isolate; width: min(1350px, 100%); margin: 590px auto 0; padding: 70px 0 81px; border-radius: 50% 50% 0 0 / 98px 98px 0 0; overflow: hidden; background: #343536; color: #f2f0ec; font: 13px/1.5 "Open Sans", Arial, sans-serif; }
+.forum-display::before { position: absolute; z-index: -1; top: 0; right: 0; left: 0; height: 615px; background-color: #343536; background-image: linear-gradient(to bottom, rgba(0, 0, 0, .5) 70%, transparent), linear-gradient(to bottom, transparent 70%, #343536 100%), var(--arch-art); background-position: center top; background-size: cover; background-repeat: no-repeat; content: ""; pointer-events: none; }
 .forum-display::after { position: absolute; z-index: -1; inset: 11px 12px 0; border: 1px solid var(--line); border-bottom: 0; border-radius: inherit; content: ""; pointer-events: none; }
 .forum-display .forum-display__inner { position: relative; width: 75%; margin: 0 auto; }
 .forum-display .forum-display__inner::before { position: absolute; top: -26px; left: 50%; width: 80px; height: 80px; background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; opacity: .3; transform: translateX(-50%); content: ""; pointer-events: none; }
@@ -20,7 +21,8 @@
 .forum-display .forum-display__section-title > span { color: #e3d6af; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 20px; }
-.forum-display .forum-display__board { padding: 32px 24px; border-radius: 30px; border-top: 12px solid #cccc66; background: #393d3b; }
+.forum-display .forum-display__board { position: relative; overflow: hidden; padding: 70px 24px 32px; border-radius: 38px; background: #454746; }
+.forum-display .forum-display__board::before { position: absolute; top: 0; left: 0; right: 0; height: 42px; border-radius: 38px 38px 0 0; background: #cccc66; content: ""; }
 .forum-display .forum-display__legend { margin: -4px 0 20px; color: #e3d6af; font-size: 11px; }
 .forum-display .forum-display__return { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
 @media (min-width: 801px) and (max-width: 1280px) { .forum-display { margin-top: 615px; } }
@@ -34,5 +36,5 @@
   .forum-display .forum-display__inner { width: calc(100% - 40px); }
   .forum-display .forum-display__grid { grid-template-columns: minmax(0, 1fr); }
   .forum-display .forum-display__section-title { align-items: start; flex-direction: column; }
-  .forum-display .forum-display__board { padding: 24px 12px; }
+  .forum-display .forum-display__board { padding: 64px 12px 24px; }
 }
