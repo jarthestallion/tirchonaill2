@@ -261,6 +261,8 @@
   }
 
   .guidebook-page__article h1::before {
+    position: relative;
+    top: -5px;
     content: "THE GUIDEBOOK";
     color: #d3c18c;
     order: -2;
@@ -275,19 +277,23 @@
 
   .guidebook-page__title {
     position: relative;
-    top: 10px;
+    top: 20px;
   }
 
   .guidebook-page__article h1::after {
     position: absolute;
+    z-index: 1;
     top: 99px;
     left: 50%;
     width: 36px;
     height: 36px;
     border-radius: 50%;
     transform: translateX(-50%);
-    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat,
-      #343536;
+    background-color: #343536;
+    background-image: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 28px 28px;
     content: "";
   }
 
