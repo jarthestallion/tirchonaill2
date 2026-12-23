@@ -4,8 +4,9 @@ Open `forum-preview.html` on GitHub Pages to view the test design. It shares the
 index header and footer, with breadcrumbs below the Mabinogi emblem and pill,
 a two-column subforum grid, and user-created threads underneath. All displayed
 names, counts, dates, and links are demonstration data; sample links stay within
-the preview rather than claiming real board or topic IDs. Thread marker icons
-are Font Awesome design experiments. The gold border indicates sample new posts.
+the preview rather than claiming real board or topic IDs. Normal thread markers
+show only the Mabinogi emblem; the announcement and pinned examples add Font
+Awesome icons. The gold border indicates sample new posts.
 
 ## Reusable JCink pieces
 

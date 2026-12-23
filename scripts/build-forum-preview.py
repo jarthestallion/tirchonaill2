@@ -43,11 +43,12 @@ def row(number, name, description, card=False, new=False, empty=False, guest=Fal
     return result
 
 
-def thread(number, title, description, starter, latest, date, replies, views, icon, new=False):
+def thread(number, title, description, starter, latest, date, replies, views, icon=None, new=False):
     target = f"#thread-{number}"
     new_class = " forum-display__thread--new" if new else ""
+    marker = f'<i class="fa-solid fa-{icon}"></i>' if icon else ""
     return f'''<article class="forum-display__thread{new_class}" id="thread-{number}">
-  <div class="forum-display__thread-marker" aria-hidden="true"><i class="fa-solid fa-{icon}"></i></div>
+  <div class="forum-display__thread-marker" aria-hidden="true">{marker}</div>
   <div class="forum-display__thread-main">
     <h3><a href="{target}">{escape(title)}</a></h3>
     <p>{escape(description)}</p>
@@ -72,10 +73,10 @@ cards = [
     row(106, "Chief's House", "An open door for village matters, both great and small.", True, empty=True),
 ]
 rows = [
-    thread(201, "A morning at the market", "A chance encounter among the stalls.", "Maeve", "Rowan", "Today, 10:24 am", 8, 126, "folder-open", new=True),
+    thread(201, "A morning at the market", "A chance encounter among the stalls.", "Maeve", "Rowan", "Today, 10:24 am", 8, 126, new=True),
     thread(202, "A notice for the village", "A gathering is planned for the weekend.", "Aisling", "Aisling", "Yesterday, 3:15 pm", 2, 84, "bullhorn"),
     thread(203, "Community gathering plans", "A place to share ideas and lend a hand.", "Niall", "Guest", "Monday, 6:42 pm", 14, 215, "thumbtack"),
-    thread(204, "A little room for another story", "A quiet afternoon in the village square.", "Rowan", "Maeve", "Sunday, 11:10 am", 5, 97, "comment"),
+    thread(204, "A little room for another story", "A quiet afternoon in the village square.", "Rowan", "Maeve", "Sunday, 11:10 am", 5, 97),
 ]
 content = content.replace("<!-- PREVIEW SUBFORUM ROWS -->", "\n".join(cards))
 content = content.replace("<!-- PREVIEW THREADS -->", "\n".join(rows))
