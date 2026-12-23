@@ -1,0 +1,98 @@
+<!-- DESIGN PREVIEW ONLY: Sample calendar markup; Jcink supplies the live calendar and controls. -->
+<div class="forum-display calendar-preview">
+  <div class="forum-display__inner">
+    <p class="forum-display__pill">The Notice Board</p>
+    <nav class="forum-display__breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Tir Chonaill</a></li>
+        <li><span aria-current="page">Site Calendar</span></li>
+      </ol>
+    </nav>
+    <header class="calendar-preview__intro">
+      <p class="calendar-preview__eyebrow">A season in Tir Chonaill</p>
+      <h1>Site Calendar</h1>
+      <p>Keep track of chapter updates, activity checks, and community events.</p>
+    </header>
+    <div class="calendar-preview__ribbon"><span>Dates to remember</span></div>
+    <section id="calendar" aria-label="Calendar design preview">
+      <div class="calendar-preview__topline">
+        <div>
+          <p class="calendar-preview__label">The village calendar</p>
+          <h2 id="calendarname" aria-live="polite"></h2>
+        </div>
+        <div class="calendar-preview__navigation">
+          <button type="button" data-calendar-step="-1" aria-label="Previous month">Previous</button>
+          <button type="button" data-calendar-today>Today</button>
+          <button type="button" data-calendar-step="1" aria-label="Next month">Next</button>
+        </div>
+      </div>
+      <p class="calendar-preview__notice">Design preview: dates only. Live events and controls are supplied by Jcink.</p>
+      <div class="calendar-preview__scroll">
+        <table class="calendar-preview__grid tableborder">
+          <thead>
+            <tr>
+              <th class="titlemedium" scope="col">Sun</th><th class="titlemedium" scope="col">Mon</th>
+              <th class="titlemedium" scope="col">Tue</th><th class="titlemedium" scope="col">Wed</th>
+              <th class="titlemedium" scope="col">Thu</th><th class="titlemedium" scope="col">Fri</th>
+              <th class="titlemedium" scope="col">Sat</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="calendar-preview__footer"><span>Chapter updates</span><span>Activity checks</span><span>Community events</span></p>
+    </section>
+  </div>
+</div>
+<script>
+  (() => {
+    const calendar = document.getElementById("calendar");
+    const heading = document.getElementById("calendarname");
+    const body = calendar.querySelector("tbody");
+    let month = new Date();
+    month = new Date(month.getFullYear(), month.getMonth(), 1);
+
+    function render() {
+      const today = new Date();
+      const year = month.getFullYear();
+      const monthIndex = month.getMonth();
+      const firstDay = new Date(year, monthIndex, 1).getDay();
+      const days = new Date(year, monthIndex + 1, 0).getDate();
+      heading.textContent = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(month);
+      body.replaceChildren();
+      for (let week = 0; week < Math.ceil((firstDay + days) / 7); week++) {
+        const row = document.createElement("tr");
+        for (let weekday = 0; weekday < 7; weekday++) {
+          const day = week * 7 + weekday - firstDay + 1;
+          const cell = document.createElement("td");
+          cell.className = "row1";
+          if (day > 0 && day <= days) {
+            const date = document.createElement("div");
+            date.className = "caldate";
+            date.textContent = day;
+            if (year === today.getFullYear() && monthIndex === today.getMonth() && day === today.getDate()) {
+              date.classList.add("calendar-preview__today");
+              date.setAttribute("aria-label", day + ", today");
+            }
+            cell.append(date);
+          } else {
+            cell.classList.add("calendar-preview__empty");
+          }
+          row.append(cell);
+        }
+        body.append(row);
+      }
+    }
+
+    calendar.addEventListener("click", (event) => {
+      const step = event.target.closest("[data-calendar-step]");
+      if (step) month = new Date(month.getFullYear(), month.getMonth() + Number(step.dataset.calendarStep), 1);
+      else if (event.target.closest("[data-calendar-today]")) {
+        const now = new Date();
+        month = new Date(now.getFullYear(), now.getMonth(), 1);
+      } else return;
+      render();
+    });
+    render();
+  })();
+</script>
