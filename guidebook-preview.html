@@ -3891,11 +3891,13 @@
   .guidebook-timeline__era {
     position: relative;
     display: grid;
-    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-columns: 72px 38px minmax(0, 1fr);
     align-items: start;
   }
 
   .guidebook-timeline__era::before {
+    grid-column: 2;
+    grid-row: 1;
     width: 11px;
     height: 11px;
     margin: 31px 0 0 13px;
@@ -3905,7 +3907,19 @@
     content: "";
   }
 
+  .guidebook-timeline__year {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 29px 10px 0 0;
+    color: #d3c18c;
+    font: 700 11px/1.2 "Open Sans", Arial, sans-serif;
+    letter-spacing: .08em;
+    text-align: right;
+  }
+
   .guidebook-timeline__panel {
+    grid-column: 3;
+    grid-row: 1;
     overflow: hidden;
     border: 1px solid rgba(235, 226, 199, .16);
     border-radius: 18px;
@@ -3937,11 +3951,17 @@
     }
 
     .guidebook-timeline__era {
-      grid-template-columns: 22px minmax(0, 1fr);
+      grid-template-columns: 52px 22px minmax(0, 1fr);
     }
 
     .guidebook-timeline__era::before {
+      grid-column: 2;
       margin-left: 5px;
+    }
+
+    .guidebook-timeline__year {
+      grid-column: 1;
+      font-size: 9px;
     }
 
     .guidebook-timeline__media {
@@ -4554,6 +4574,7 @@
         <h1>The Prologue</h1>
         <div class="guidebook-timeline">
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">???</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/--judgement.png')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4568,6 +4589,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">???</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/greich hills dragon ruin.jpg')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4582,6 +4604,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">650</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/corribvalley.jpg')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4595,6 +4618,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">590</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/tirchonmainimg.png')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4607,6 +4631,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">295</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/plains deg mag.jpg')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4621,6 +4646,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">300</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/emain macha.jpg')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4633,6 +4659,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">275</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/tara.jpg')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4647,6 +4674,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">150</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/Marketplace_29.webp')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4660,6 +4688,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">300</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/iria.png')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
@@ -4671,6 +4700,7 @@
           </section>
 
           <section class="guidebook-timeline__era">
+            <time class="guidebook-timeline__year">300</time>
             <div class="guidebook-timeline__panel">
               <div class="guidebook-timeline__media" style="background-image:url('assets/images/backgrounds/tirchonmainimg.png')" aria-hidden="true"></div>
               <div class="guidebook-timeline__copy">
