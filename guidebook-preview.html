@@ -3658,7 +3658,8 @@
   }
 
   .guidebook-page__sidebar {
-    padding: 38px 34px 80px;
+    container-type: inline-size;
+    padding: 38px clamp(14px, 2.5vw, 34px) 80px;
     background: var(--guidebook-sidebar);
   }
 
@@ -3680,12 +3681,13 @@
 
   .guidebook-page__group h2 {
     margin: 0 0 12px;
-    padding: 8px 15px;
+    padding: 8px 10px;
     border-radius: 999px;
     background: var(--guidebook-dark);
     color: #fff;
-    font: 700 20px/1.1 Georgia, serif;
+    font: 700 clamp(8px, 5cqi, 13px)/1.1 Georgia, serif;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .guidebook-page__group ul {
@@ -3731,10 +3733,28 @@
   }
 
   .guidebook-page__article h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     margin: 0 0 24px;
+    padding: 14px 0 16px;
+    border-top: 1px solid rgba(211, 193, 140, .55);
+    border-bottom: 1px solid rgba(211, 193, 140, .55);
     color: #fff;
     font: italic 400 clamp(23.75px, 3.125vw, 36.25px)/1.1 "Old Standard TT", Georgia, serif;
+    text-align: center;
     text-transform: lowercase;
+  }
+
+  .guidebook-page__article h1::before {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 50%;
+    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 70% no-repeat;
+    content: "";
   }
 
   .guidebook-page__article h2 {
@@ -4037,45 +4057,59 @@
       <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
 
       <section class="guidebook-page__group">
-        <h2>01. Essentials</h2>
+        <h2>The Story</h2>
         <ul>
-          <li><a href="#guide-introduction">Introduction &amp; Credits</a></li>
-          <li><a href="#guide-premise">Premise &amp; Plots</a></li>
-          <li><a href="#guide-rules">Rules &amp; Guidelines</a></li>
-          <li><a href="#guide-join">How-to-join</a></li>
-          <li><a href="#guide-mechanics">Mechanics</a></li>
+          <li><a href="#guide-premise">Premise</a></li>
+          <li><a href="#guide-subplots">Subplots</a></li>
+          <li><a href="#guide-chapters">Chapters &amp; History</a></li>
         </ul>
       </section>
 
       <section class="guidebook-page__group">
-        <h2>02. Lore</h2>
+        <h2>Site Details</h2>
         <ul>
-          <li><a href="#guide-setting">Setting &amp; Zodiac</a></li>
+          <li><a href="#guide-rules">Rules &amp; Site Ethics</a></li>
+          <li><a href="#guide-join">Character Application Guide</a></li>
+          <li><a href="#guide-amendments">Site Amendments Guide</a></li>
+          <li><a href="#guide-community-roles">Community Roles</a></li>
+        </ul>
+      </section>
+
+      <section class="guidebook-page__group">
+        <h2>The Village of Tir Chonaill</h2>
+        <ul>
+          <li><a href="#guide-map-village">Map of Tir Chonaill</a></li>
+          <li><a href="#guide-families">Families</a></li>
+          <li><a href="#guide-customs">Customs</a></li>
+          <li><a href="#guide-affiliations">Affiliations</a></li>
+          <li><a href="#guide-talents-mana">Talents of Mana</a></li>
+          <li><a href="#guide-bourg">Talents of Bourg</a></li>
+        </ul>
+      </section>
+
+      <section class="guidebook-page__group">
+        <h2>The Lore of Erinn</h2>
+        <ul>
           <li><a href="#guide-people">People of Erinn</a></li>
-          <li><a href="#guide-timeline">Timeline</a></li>
-          <li><a href="#guide-religion">Religion</a></li>
-          <li><a href="#guide-settlements">Uladh Settlements</a></li>
+          <li><a href="#guide-religion">Religions</a></li>
+          <li><a href="#guide-map-uladh">Map of Uladh</a></li>
+          <li><a href="#guide-map-erinn">Map of Erinn</a></li>
         </ul>
       </section>
 
       <section class="guidebook-page__group">
-        <h2>03. Techniques</h2>
+        <h2>Optional Site Mechanics</h2>
         <ul>
-          <li><a href="#guide-bourg">Bourg Techniques</a></li>
-          <li><a href="#guide-fighting">Fighting Techniques</a></li>
-          <li><a href="#guide-magic">Magic Techniques</a></li>
+          <li><a href="#guide-quick-start">Quick Start</a></li>
+          <li><a href="#guide-mechanics">Full Mechanics Guide</a></li>
         </ul>
       </section>
 
       <section class="guidebook-page__group">
-        <h2>04. Village</h2>
+        <h2>Addendum</h2>
         <ul>
-          <li><a href="#guide-festivals">Festivals</a></li>
-          <li><a href="#guide-north">North</a></li>
-          <li><a href="#guide-south">South</a></li>
-          <li><a href="#guide-east">East</a></li>
-          <li><a href="#guide-west">West</a></li>
-          <li><a href="#guide-central">Central</a></li>
+          <li><a href="#guide-credits">Credits</a></li>
+          <li><a href="#guide-support">How to Support the Site</a></li>
         </ul>
       </section>
     </nav>
@@ -4090,7 +4124,7 @@
         <p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-premise">
-        <h1>The Premise &amp; Plots</h1>
+        <h1>Premise</h1>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
         <h2>The Subheader</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
@@ -4098,19 +4132,19 @@
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
       </article>
       <article class="guidebook-page__article" id="guide-rules">
-        <h1>Rules &amp; Guidelines</h1>
+        <h1>Rules &amp; Site Ethics</h1>
         <p>Placeholder text for rules and guidelines.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-join">
-        <h1>How-to-join</h1>
+        <h1>Character Application Guide</h1>
         <p>Placeholder text for joining the site.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-mechanics">
-        <h1>Mechanics</h1>
+        <h1>Full Mechanics Guide</h1>
         <p>Placeholder text for mechanics.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
@@ -4134,7 +4168,7 @@
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-religion">
-        <h1>Religion</h1>
+        <h1>Religions</h1>
         <p>Placeholder text for religion.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
@@ -4146,7 +4180,7 @@
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
       <article class="guidebook-page__article" id="guide-bourg">
-        <h1>Bourg Techniques</h1>
+        <h1>Talents of Bourg</h1>
         <p>Placeholder text for bourg techniques.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
@@ -4199,6 +4233,20 @@
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
         <h2>The Subheader</h2><p>Placeholder text for this section.</p>
       </article>
+      <article class="guidebook-page__article" id="guide-subplots"><h1>Subplots</h1><p>Placeholder text for subplots.</p></article>
+      <article class="guidebook-page__article" id="guide-chapters"><h1>Chapters &amp; History</h1><p>Placeholder text for chapters and history.</p></article>
+      <article class="guidebook-page__article" id="guide-amendments"><h1>Site Amendments Guide</h1><p>Placeholder text for site amendments.</p></article>
+      <article class="guidebook-page__article" id="guide-community-roles"><h1>Community Roles</h1><p>Placeholder text for community roles.</p></article>
+      <article class="guidebook-page__article" id="guide-map-village"><h1>Map of Tir Chonaill</h1><p>Placeholder text for the village map.</p></article>
+      <article class="guidebook-page__article" id="guide-families"><h1>Families</h1><p>Placeholder text for families.</p></article>
+      <article class="guidebook-page__article" id="guide-customs"><h1>Customs</h1><p>Placeholder text for customs.</p></article>
+      <article class="guidebook-page__article" id="guide-affiliations"><h1>Affiliations</h1><p>Placeholder text for affiliations.</p></article>
+      <article class="guidebook-page__article" id="guide-talents-mana"><h1>Talents of Mana</h1><p>Placeholder text for talents of mana.</p></article>
+      <article class="guidebook-page__article" id="guide-map-uladh"><h1>Map of Uladh</h1><p>Placeholder text for the map of Uladh.</p></article>
+      <article class="guidebook-page__article" id="guide-map-erinn"><h1>Map of Erinn</h1><p>Placeholder text for the map of Erinn.</p></article>
+      <article class="guidebook-page__article" id="guide-quick-start"><h1>Quick Start</h1><p>Placeholder text for the quick start.</p></article>
+      <article class="guidebook-page__article" id="guide-credits"><h1>Credits</h1><p>Placeholder text for credits.</p></article>
+      <article class="guidebook-page__article" id="guide-support"><h1>How to Support the Site</h1><p>Placeholder text for supporting the site.</p></article>
     </div>
   </div>
 </div>
