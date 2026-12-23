@@ -5812,13 +5812,18 @@
             "The Six Arts of Magic": magicChildren,
             "Warrior's Heart": warriorChildren
           };
+          const childLabels = {
+            "Eye of the Warrior — Ranged Combat": "Ranged Combat",
+            "Hands of the Warrior — Close-Ranged Combat": "Close-Ranged Combat",
+            "Chest of the Warrior — Shielding": "Shielding"
+          };
           const groupedChildren = new Set([...magicChildren, ...warriorChildren]);
 
           const makeLinkItem = (subheading) => {
             const item = document.createElement("li");
             const sectionLink = document.createElement("a");
             sectionLink.href = "#" + subheading.id;
-            sectionLink.textContent = subheading.textContent;
+            sectionLink.textContent = childLabels[subheading.textContent] || subheading.textContent;
             item.append(sectionLink);
             return item;
           };
