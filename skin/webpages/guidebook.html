@@ -188,6 +188,21 @@
     margin-top: 8px;
   }
 
+  .guidebook-page__timeline--vertical ol ol {
+    margin-top: 8px;
+    padding-left: 14px;
+  }
+
+  .guidebook-page__timeline--vertical ol ol li + li {
+    margin-top: 6px;
+  }
+
+  .guidebook-page__timeline--vertical ol ol a,
+  .guidebook-page__timeline--vertical ol ol span {
+    font-size: 11px;
+    letter-spacing: .035em;
+  }
+
   .guidebook-page__group a,
   .guidebook-page__timeline--vertical a,
   .guidebook-page__timeline--vertical span {
@@ -1749,23 +1764,70 @@
           ? subheadings.filter((subheading) =>
               subheading.textContent !== "The Irinid War — Before Recorded History")
           : subheadings;
-        visibleSubheadings.forEach((subheading) => {
-          const item = document.createElement("li");
-          if (selected.id === "guide-chapters" &&
-              subheading.textContent === "The Irinid War — Before Recorded History") {
-            const label = document.createElement("span");
-            label.textContent = "Before Recorded History";
-            item.append(label);
-          } else {
+        if (selected.id === "guide-talents-mana") {
+          const magicChildren = [
+            "Succor Arts",
+            "Sorcery",
+            "Bardship",
+            "High Magic",
+            "Transmutation",
+            "Divination",
+            "Enchantment"
+          ];
+          const warriorChildren = [
+            "Eye of the Warrior — Ranged Combat",
+            "Hands of the Warrior — Close-Ranged Combat",
+            "Chest of the Warrior — Shielding"
+          ];
+          const nestedGroups = {
+            "The Six Arts of Magic": magicChildren,
+            "Warrior's Heart": warriorChildren
+          };
+          const groupedChildren = new Set([...magicChildren, ...warriorChildren]);
+
+          const makeLinkItem = (subheading) => {
+            const item = document.createElement("li");
             const sectionLink = document.createElement("a");
             sectionLink.href = "#" + subheading.id;
-            sectionLink.textContent = selected.id === "guide-chapters"
-              ? (prologueLabels[subheading.textContent] || subheading.textContent)
-              : subheading.textContent;
+            sectionLink.textContent = subheading.textContent;
             item.append(sectionLink);
-          }
-          list.append(item);
-        });
+            return item;
+          };
+
+          visibleSubheadings.forEach((subheading) => {
+            if (groupedChildren.has(subheading.textContent)) return;
+            const item = makeLinkItem(subheading);
+            const children = nestedGroups[subheading.textContent];
+            if (children) {
+              const nestedList = document.createElement("ol");
+              children.forEach((childTitle) => {
+                const child = subheadings.find((heading) =>
+                  heading.textContent === childTitle);
+                if (child) nestedList.append(makeLinkItem(child));
+              });
+              if (nestedList.hasChildNodes()) item.append(nestedList);
+            }
+            list.append(item);
+          });
+        } else {
+          visibleSubheadings.forEach((subheading) => {
+            const item = document.createElement("li");
+            if (selected.id === "guide-chapters" &&
+                subheading.textContent === "The Irinid War — Before Recorded History") {
+              const label = document.createElement("span");
+              label.textContent = "Before Recorded History";
+              item.append(label);
+            } else {
+              const sectionLink = document.createElement("a");
+              sectionLink.href = "#" + subheading.id;
+              sectionLink.textContent = selected.id === "guide-chapters"
+                ? (prologueLabels[subheading.textContent] || subheading.textContent)
+                : subheading.textContent;
+              item.append(sectionLink);
+            }
+            list.append(item);
+          });
+        }
         if (subheadings.length) verticalTimeline.append(list);
       }
 
