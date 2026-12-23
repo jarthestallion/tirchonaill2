@@ -4,11 +4,12 @@
 .forum-display::after { position: absolute; z-index: -1; inset: 11px 12px 0; border: 1px solid var(--line); border-bottom: 0; border-radius: inherit; content: ""; pointer-events: none; }
 .forum-display .forum-display__inner { position: relative; width: 75%; margin: 0 auto; }
 .forum-display .forum-display__inner::before { position: absolute; top: -26px; left: 50%; width: 80px; height: 80px; background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; opacity: .3; transform: translateX(-50%); content: ""; pointer-events: none; }
-.forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid rgba(211,193,140,.55); border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
+.forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid #737570; border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 14px 0; border-top: 1px solid #737570; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2727"; }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
+.forum-display .forum-display__breadcrumbs li > :is(a, span) { border-color: #737570; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #cccc66; text-decoration: underline; }
 .forum-display a:focus-visible { outline: 2px solid #cccc66; outline-offset: 4px; }
 .forum-display .forum-display__intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; padding: 36px 0 40px; }
@@ -23,8 +24,9 @@
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
 .forum-display .forum-row__marker::before { background-image: url("../../assets/images/backgrounds/mabinogi%20symbol.png"); }
 .forum-display .forum-row--card::after { background-image: url("../../assets/images/backgrounds/mabinogi%20symbol.png"); }
+.forum-display .forum-row.forum-row--card.forum-new-post { border-color: rgba(235,226,199,.16); }
+.forum-display .forum-display__unread { color: #fff; font-weight: 700; }
 .forum-display .forum-display__thread { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(180px, .7fr); gap: 8px 14px; align-items: center; width: 100%; padding: 14px 18px; border: 1px solid #808080; border-radius: 28px; background: #555756; }
-.forum-display .forum-display__thread--new { border-color: #cccc66; }
 .forum-display .forum-display__thread-marker { position: relative; isolation: isolate; display: grid; width: 56px; height: 56px; place-items: center; color: #fff; font-size: 28px; }
 .forum-display .forum-display__thread-marker::before { position: absolute; z-index: -1; inset: 0; background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; opacity: .55; content: ""; }
 .forum-display .forum-display__thread-main { min-width: 0; }
@@ -38,7 +40,6 @@
 .forum-display .forum-display__board { position: relative; overflow: hidden; padding: 70px 24px 32px; border-radius: 38px; background: #454746; }
 .forum-display .forum-display__board::before { position: absolute; top: 0; left: 0; right: 0; height: 42px; border-radius: 38px 38px 0 0; background: #cccc66; content: ""; }
 .forum-display .forum-display__board .forum-display__section-title h2 { color: #969793; font: 700 clamp(15px, 1.75vw, 23px)/1.1 "Old Standard TT", Georgia, serif; text-transform: uppercase; }
-.forum-display .forum-display__legend { margin: -4px 0 20px; color: #e3d6af; font-size: 11px; }
 .forum-display .forum-display__return { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
 @media (min-width: 801px) and (max-width: 1280px) { .forum-display { margin-top: 615px; } }
 @media (max-width: 800px) { .forum-display { margin-top: calc(clamp(200px, 70vw, 460px) + 50px); } }

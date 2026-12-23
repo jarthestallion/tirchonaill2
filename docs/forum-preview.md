@@ -16,3 +16,5 @@ a two-column subforum grid, and user-created thread examples underneath.
 
 Run `python3 scripts/build-forum-preview.py` after changing the index, row
 template, or preview scaffolding.
+
+The preview marks sample new posts with text instead of a gold border.

@@ -40,6 +40,8 @@ def row(number, name, description, card=False, new=False, empty=False, guest=Fal
     result = re.sub(r"<!-- \|([a-z_]+)\| -->", substitute, row_template)
     if card:
         result = result.replace('class="forum-row ', 'class="forum-row forum-row--card ', 1)
+    if new:
+        result = result.replace('<div class="forum-row__counts">', '<div class="forum-row__counts"><span class="forum-display__unread">New posts</span>', 1)
     return result
 
 
@@ -47,6 +49,7 @@ def thread(number, title, description, starter, latest, date, replies, views, ic
     target = f"#thread-{number}"
     new_class = " forum-display__thread--new" if new else ""
     marker = f'<i class="fa-solid fa-{icon}"></i>' if icon else ""
+    unread = '<span class="forum-display__unread">New posts</span> &nbsp; ' if new else ""
     return f'''<article class="forum-display__thread{new_class}" id="thread-{number}">
   <div class="forum-display__thread-marker" aria-hidden="true">{marker}</div>
   <div class="forum-display__thread-main">
@@ -58,7 +61,7 @@ def thread(number, title, description, starter, latest, date, replies, views, ic
     <span class="forum-display__thread-avatar" aria-hidden="true"></span>
   </div>
   <div class="forum-display__thread-footer">
-    <span>{replies} replies &nbsp; {views} views</span>
+    <span>{unread}{replies} replies &nbsp; {views} views</span>
     <span>Started by <strong>{escape(starter)}</strong></span>
   </div>
 </article>'''

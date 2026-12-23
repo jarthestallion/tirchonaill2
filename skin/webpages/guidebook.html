@@ -179,15 +179,38 @@
     display: none;
   }
 
+  .guidebook-page__article {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .guidebook-page__article::before {
+    position: absolute;
+    z-index: -1;
+    top: 12px;
+    left: 50%;
+    width: min(220px, 100%);
+    aspect-ratio: 1;
+    border: 1px solid rgba(211, 193, 140, .3);
+    border-radius: 50%;
+    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 38% no-repeat;
+    opacity: .3;
+    transform: translateX(-50%);
+    content: "";
+    pointer-events: none;
+  }
+
   .guidebook-page__article h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 20px;
+    min-height: 244px;
     margin: 0 0 24px;
-    padding: 14px 0 16px;
-    border-top: 1px solid rgba(211, 193, 140, .55);
-    border-bottom: 1px solid rgba(211, 193, 140, .55);
+    padding: 18px 0;
+    background: linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center top / 100px 1px no-repeat,
+      linear-gradient(rgba(211, 193, 140, .55), rgba(211, 193, 140, .55)) center bottom / 100px 1px no-repeat;
     color: #fff;
     font: italic 400 clamp(23.75px, 3.125vw, 36.25px)/1.1 "Old Standard TT", Georgia, serif;
     text-align: center;
@@ -195,13 +218,24 @@
   }
 
   .guidebook-page__article h1::before {
-    flex: none;
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(211, 193, 140, .55);
-    border-radius: 50%;
-    background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 70% no-repeat;
-    content: "";
+    content: "THE GUIDEBOOK";
+    color: #d3c18c;
+    font: 700 11px/1.3 Georgia, serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .guidebook-page__article h1[data-section]::before {
+    content: attr(data-section);
+  }
+
+  .guidebook-page__article h1::after {
+    content: "IN WHICH\A YOUR STORY BEGINS";
+    color: #d3c18c;
+    font: 700 9px/2 "Open Sans", Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    white-space: pre-line;
   }
 
   .guidebook-page__article h2 {
@@ -482,6 +516,12 @@
     const articles = [...guidebook.querySelectorAll(".guidebook-page__article")];
     const links = [...guidebook.querySelectorAll(".guidebook-page__group a")];
     const defaultArticle = "guide-premise";
+
+    articles.forEach((article) => {
+      const link = links.find((item) => item.getAttribute("href") === "#" + article.id);
+      const heading = article.querySelector("h1");
+      if (heading) heading.dataset.section = link?.closest(".guidebook-page__group").querySelector("h2").textContent || "Guidebook";
+    });
 
     function showArticle(id) {
       const selected = articles.find((article) => article.id === id);
