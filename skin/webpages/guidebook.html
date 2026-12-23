@@ -156,17 +156,20 @@
     content: counter(guidebook-group, decimal-leading-zero) ". ";
   }
 
-  .guidebook-page__group ul {
+  .guidebook-page__group ul,
+  .guidebook-page__timeline--vertical ol {
     margin: 0;
     padding: 0 12px;
     list-style: none;
   }
 
-  .guidebook-page__group li + li {
+  .guidebook-page__group li + li,
+  .guidebook-page__timeline--vertical li + li {
     margin-top: 8px;
   }
 
-  .guidebook-page__group a {
+  .guidebook-page__group a,
+  .guidebook-page__timeline--vertical a {
     color: var(--guidebook-ink);
     font-size: 13px;
     font-weight: 700;
@@ -177,13 +180,15 @@
   }
 
   .guidebook-page__group a:hover,
-  .guidebook-page__group a[aria-current="page"] {
+  .guidebook-page__group a[aria-current="page"],
+  .guidebook-page__timeline--vertical a:hover {
     color: #252525;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .guidebook-page__group a:focus-visible {
+  .guidebook-page__group a:focus-visible,
+  .guidebook-page__timeline--vertical a:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
@@ -323,44 +328,8 @@
     z-index: 4;
     top: 80px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0;
     overflow-y: auto;
-  }
-
-  .guidebook-page__timeline--vertical ol {
-    width: 100%;
-    min-width: 0;
-    flex-direction: column;
-  }
-
-  .guidebook-page__timeline--vertical li {
-    flex: 0 0 auto;
-  }
-
-  .guidebook-page__timeline--vertical a {
-    min-height: 0;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 9px;
-    padding: 6px 0;
-    color: #303030;
-    font-size: 10px;
-    text-align: left;
-  }
-
-  .guidebook-page__timeline--vertical a::before {
-    width: 9px;
-    height: 9px;
-    flex: 0 0 9px;
-    margin-top: 1px;
-    border-color: #4a4a4a;
-    background: #d3d3d3;
-  }
-
-  .guidebook-page__timeline--vertical a:hover::before,
-  .guidebook-page__timeline--vertical a:focus-visible::before {
-    background: #4a4a4a;
   }
 
   .guidebook-page__article h2 {
@@ -519,7 +488,7 @@
           <li><a href="#guide-support">Support the Site</a></li>
         </ul>
       </section>
-      <nav class="guidebook-page__timeline guidebook-page__timeline--vertical" aria-label="Current page sections" hidden></nav>
+      <nav class="guidebook-page__timeline--vertical" aria-label="Current page sections" hidden></nav>
     </nav>
 
     <div class="guidebook-page__content">
