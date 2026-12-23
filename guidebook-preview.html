@@ -4276,6 +4276,89 @@
       height: 615px;
     }
   }
+  .guidebook-page--sidebar-collapsed .guidebook-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guidebook-page--sidebar-collapsed .guidebook-page__sidebar {
+    display: none;
+  }
+  .guidebook-map__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .guidebook-map__toolbar button,
+  .guidebook-map__dialog button,
+  .guidebook-map__forum {
+    padding: 10px 16px;
+    border: 1px solid #d3c18c;
+    border-radius: 999px;
+    background: #393939;
+    color: #fff;
+    font: 700 12px/1.4 "Open Sans", Arial, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .guidebook-map {
+    position: relative;
+    margin: 0;
+  }
+  .guidebook-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+  .guidebook-map__point {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .guidebook-map__point::before {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    border: 2px solid #fff2bc;
+    border-radius: 50%;
+    background: #a16516;
+    box-shadow: 0 0 0 3px rgba(48, 36, 18, .8);
+    content: "";
+  }
+  .guidebook-map__point:hover::before {
+    background: #fff2bc;
+  }
+  .guidebook-map__point:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .guidebook-map__dialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100% - 48px);
+    padding: 24px;
+    border: 1px solid #d3c18c;
+    border-radius: 20px;
+    background: #393939;
+    color: #f2f0ec;
+  }
+  .guidebook-map__dialog::backdrop { background: rgba(0, 0, 0, .7); }
+  .guidebook-map__dialog h2 {
+    color: #d3c18c;
+    font: 700 26px/1.2 Georgia, serif;
+  }
+  .guidebook-map__dialog p { line-height: 1.7; }
+  .guidebook-map__dialog button { float: right; }
+  .guidebook-map__forum { display: inline-block; }
+  .guidebook-map__forum[hidden] { display: none; }
 </style>
 <style>
   #guidebook-preview-content { position: relative; z-index: 3; margin-top: 590px; }
@@ -4511,7 +4594,7 @@
 <div class="guidebook-page" id="guidebook">
   <div class="guidebook-page__top" aria-hidden="true"></div>
   <div class="guidebook-page__layout">
-    <nav class="guidebook-page__sidebar" aria-label="Guidebook sections">
+    <nav class="guidebook-page__sidebar" id="guidebook-sidebar" aria-label="Guidebook sections">
       <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
 
       <section class="guidebook-page__group">
@@ -5689,7 +5772,16 @@
 
         </div>
       </article>
-      <article class="guidebook-page__article" id="guide-map-uladh"><h1>Map of Uladh</h1><p>Placeholder text for the map of Uladh.</p></article>
+      <article class="guidebook-page__article" id="guide-map-uladh">
+        <h1>Map of Uladh</h1>
+        <div class="guidebook-map__toolbar">
+          <button type="button" id="guidebook-map-sidebar" aria-controls="guidebook-sidebar" aria-expanded="true">Hide guidebook sidebar</button>
+          <span>Select a dot to explore a location.</span>
+        </div>
+        <div class="guidebook-map" id="uladh-map">
+          <img src="assets/images/backgrounds/uladh-map.png" width="893" height="811" alt="Map of Uladh, showing its settlements, roads, rivers, and surrounding regions">
+        </div>
+      </article>
       <article class="guidebook-page__article" id="guide-map-erinn"><h1>Map of Erinn</h1><p>Placeholder text for the map of Erinn.</p></article>
       <article class="guidebook-page__article" id="guide-quick-start"><h1>Quick Start</h1><p>Placeholder text for the quick start.</p></article>
       <article class="guidebook-page__article" id="guide-credits"><h1>Credits</h1><p>Placeholder text for credits.</p></article>
@@ -5931,6 +6023,61 @@
     }
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
     const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
+    const sidebarToggle = document.getElementById("guidebook-map-sidebar");
+    sidebarToggle.addEventListener("click", () => {
+      const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
+      sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+      sidebarToggle.textContent = collapsed ? "Show guidebook sidebar" : "Hide guidebook sidebar";
+      scheduleTimelineUpdate();
+    });
+
+    const map = document.getElementById("uladh-map");
+    const locationDialog = document.createElement("dialog");
+    locationDialog.className = "guidebook-map__dialog";
+    locationDialog.setAttribute("aria-labelledby", "uladh-location-title");
+    locationDialog.innerHTML = '<button type="button" aria-label="Close location window">Close</button><h2 id="uladh-location-title"></h2><p></p><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    document.body.append(locationDialog);
+    locationDialog.querySelector("button").addEventListener("click", () => locationDialog.close());
+    const mapLocations = [
+      ["Tir Chonaill", 78, 19, "The village at the heart of our story, in northeastern Uladh. Its families, trades, and shared traditions sustain the community.", "forum-preview.html"],
+      ["Taillteann", 43, 27, "A settlement in northwestern Uladh where alchemists developed Transmutation. Palala crystals are also made here."],
+      ["Dunbarton", 74, 51, "A central settlement connected by roads to Tir Chonaill and the southern regions. Enchantment study is restricted to selected mages here."],
+      ["Tara", 18, 56, "A western settlement beside the river, north of Blago Prairie."],
+      ["Emain Macha", 48, 61, "A southern settlement beside the lake. The Mage Registry is based here, and Enchantment is an ancient art practiced in the city."],
+      ["Bangor", 81, 80, "A southeastern settlement reached by the road south through Gairech Hills, near Morva Aisle."],
+      ["Port Cobh", 87, 53, "An eastern port settlement on Uladh's coast, near Dunbarton."],
+      ["Sidhe Sneachta", 78, 8, "The northern mountain region above Tir Chonaill."],
+      ["Sliab Cuilin", 64, 31, "The inland region between Taillteann and the road to Tir Chonaill, near Cuilin Castle and Marketplace."],
+      ["Dugald Aisle", 78, 36, "The road region south of Tir Chonaill, near Dugald Castle and Marketplace."],
+      ["Abb Neagh", 61, 43, "The central lake region between Taillteann and Dunbarton, near Abb Neagh Castle and Marketplace."],
+      ["Corrib Valley", 17, 39, "A western river valley north of Tara."],
+      ["Osna Sail", 61, 54, "The inland region between Dunbarton and Emain Macha."],
+      ["Blago Prairie", 32, 62, "The open region between Tara and Emain Macha."],
+      ["Sen Mag Plains", 66, 68, "The plains southeast of Emain Macha, near Sen Mag Castle and Marketplace."],
+      ["Gairech Hills", 81, 70, "The hill region along the road between Dunbarton and Bangor."],
+      ["Morva Aisle", 82, 86, "The southern route near Bangor, leading toward Port Ceann."],
+      ["Port Ceann", 81, 93, "A port at the southern end of the coastal road through Morva Aisle."]
+    ];
+    mapLocations.forEach(([name, x, y, description, forum]) => {
+      const point = document.createElement("button");
+      point.type = "button";
+      point.className = "guidebook-map__point";
+      point.style.left = x + "%";
+      point.style.top = y + "%";
+      point.setAttribute("aria-label", name);
+      point.setAttribute("aria-haspopup", "dialog");
+      point.title = name;
+      point.addEventListener("click", () => {
+        locationDialog.querySelector("h2").textContent = name;
+        locationDialog.querySelector("p").textContent = description;
+        const forumLink = locationDialog.querySelector("a");
+        forumLink.hidden = !forum;
+        if (forum) forumLink.href = forum;
+        else forumLink.removeAttribute("href");
+        locationDialog.showModal();
+      });
+      map.append(point);
+    });
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
     let timelineArticle = "";
@@ -5953,7 +6100,8 @@
       timelineUpdatePending = false;
       const bounds = sidebar.getBoundingClientRect();
       const availableHeight = Math.min(window.innerHeight - 80, bounds.bottom - 80);
-      verticalTimeline.hidden = !verticalTimeline.hasChildNodes() || window.innerWidth <= 700 ||
+      verticalTimeline.hidden = guidebook.classList.contains("guidebook-page--sidebar-collapsed") ||
+        !verticalTimeline.hasChildNodes() || window.innerWidth <= 700 ||
         lastGroup.getBoundingClientRect().bottom > 80 || availableHeight <= 0;
       if (!verticalTimeline.hidden) {
         const style = getComputedStyle(sidebar);
