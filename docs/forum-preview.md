@@ -24,7 +24,7 @@ Awesome icons. The gold border indicates sample new posts.
   integration. The sample threads are not JCink Forum Rows and are not a
   paste-ready topic template; their real template variables must be confirmed
   before integration. Use JCink's existing navigation output for live
-  breadcrumbs; never hard-code the preview's Village Center trail site-wide.
+  breadcrumbs; never hard-code the preview's example trail site-wide.
 
 The row uses linked forum/topic/poster output without nesting links. The avatar
 is a neutral blue circle when absent; guests remain unlinked text. An empty

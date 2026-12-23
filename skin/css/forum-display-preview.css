@@ -36,7 +36,7 @@
 .forum-display .forum-display__thread-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 6px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
 .forum-display .forum-display__board { position: relative; overflow: hidden; padding: 70px 24px 32px; border-radius: 38px; background: #454746; }
 .forum-display .forum-display__board::before { position: absolute; top: 0; left: 0; right: 0; height: 42px; border-radius: 38px 38px 0 0; background: #cccc66; content: ""; }
-.forum-display .forum-display__board .forum-display__section-title h2 { color: #a0a19d; font: 700 clamp(30px, 3.5vw, 46px)/1.1 "Old Standard TT", Georgia, serif; text-transform: uppercase; }
+.forum-display .forum-display__board .forum-display__section-title h2 { color: #969793; font: 700 clamp(30px, 3.5vw, 46px)/1.1 "Old Standard TT", Georgia, serif; text-transform: uppercase; }
 .forum-display .forum-display__legend { margin: -4px 0 20px; color: #e3d6af; font-size: 11px; }
 .forum-display .forum-display__return { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; }
 @media (min-width: 801px) and (max-width: 1280px) { .forum-display { margin-top: 615px; } }
