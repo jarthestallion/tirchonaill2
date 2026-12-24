@@ -79,6 +79,18 @@
       background: #343536;
     }
 
+    .scene::after {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      background: url("assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat;
+      filter: brightness(4);
+      mix-blend-mode: screen;
+      opacity: .5;
+      content: "";
+      pointer-events: none;
+    }
+
     .header-background {
       position: absolute;
       z-index: -1;
