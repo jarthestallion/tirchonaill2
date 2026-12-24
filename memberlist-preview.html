@@ -3567,8 +3567,8 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=378e6b59b5cf">
-<link rel="stylesheet" href="skin/css/memberlist-preview.css?v=56f158994f5d">
-<script src="skin/javascript/memberlist-preview.js?v=03240c16e9a5" defer></script>
+<link rel="stylesheet" href="skin/css/memberlist-preview.css?v=6be8c784e0d2">
+<script src="skin/javascript/memberlist-preview.js?v=dce736ec898b" defer></script>
 </head>
 
 <body>
@@ -3789,7 +3789,7 @@
 <!-- DESIGN PREVIEW ONLY: Sample members, not a paste-ready JCink template. -->
 <div class="forum-display memberlist-display">
   <div class="forum-display__inner">
-    <p class="forum-display__pill">The people of Tir Chonaill</p>
+    <p class="forum-display__pill">Member List</p>
     <nav class="forum-display__breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Tir Chonaill</a></li>
@@ -3827,8 +3827,14 @@
           </div>
         </div>
       </div>
+      <div class="memberlist-display__writers">
+        <span id="memberlist-writer-label">Explore by writer</span>
+        <div class="memberlist-display__buttons memberlist-display__writer-buttons" id="memberlist-writers" role="group" aria-labelledby="memberlist-writer-label">
+          <button type="button" class="is-selected" data-filter-writer="" aria-pressed="true">All writers</button>
+        </div>
+      </div>
       <div class="memberlist-display__results-bar">
-        <p id="memberlist-count" aria-live="polite">Showing 6 members</p>
+        <p id="memberlist-count" aria-live="polite">Showing 22 members</p>
         <span>✧ &nbsp; A place for every story</span>
       </div>
       <div class="memberlist-display__grid" id="memberlist-results">
@@ -3856,8 +3862,72 @@
           <div class="memberlist-card__art memberlist-card__art--cillian"><span>Canol</span></div>
           <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Local Artisan</p><h3><a href="profile-preview.html">Cillian Flanagan</a></h3><p class="memberlist-card__writer">Played by Briar</p><p class="memberlist-card__quote">Making a home out of the little things.</p><div class="memberlist-card__footer"><span>Human</span><span>Village Center</span></div></div>
         </article>
+        <article class="memberlist-card memberlist-card--canol" data-group="Canol" data-name="Aedan Bell" data-alias="Avery">
+          <div class="memberlist-card__art memberlist-card__art--rowan"><span>Canol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Aedan Bell</a></h3><p class="memberlist-card__writer">Played by Avery</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--gorllewinol" data-group="Gorllewinol" data-name="Brenna Vale" data-alias="Bee">
+          <div class="memberlist-card__art memberlist-card__art--maeve"><span>Gorllewinol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Brenna Vale</a></h3><p class="memberlist-card__writer">Played by Bee</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--merventel" data-group="Merventel" data-name="Caoimhe Woods" data-alias="Cedar">
+          <div class="memberlist-card__art memberlist-card__art--aisling"><span>Merventel</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Caoimhe Woods</a></h3><p class="memberlist-card__writer">Played by Cedar</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--deheuol" data-group="Deheuol" data-name="Dara Flynn" data-alias="Dove">
+          <div class="memberlist-card__art memberlist-card__art--niall"><span>Deheuol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Dara Flynn</a></h3><p class="memberlist-card__writer">Played by Dove</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--dwyrainol" data-group="Dwyrainol" data-name="Eamon Reid" data-alias="Echo">
+          <div class="memberlist-card__art memberlist-card__art--eire"><span>Dwyrainol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Eamon Reid</a></h3><p class="memberlist-card__writer">Played by Echo</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--canol" data-group="Canol" data-name="Fiona Shea" data-alias="Finch">
+          <div class="memberlist-card__art memberlist-card__art--cillian"><span>Canol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Fiona Shea</a></h3><p class="memberlist-card__writer">Played by Finch</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--gorllewinol" data-group="Gorllewinol" data-name="Gavin Moore" data-alias="Grey">
+          <div class="memberlist-card__art memberlist-card__art--rowan"><span>Gorllewinol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Gavin Moore</a></h3><p class="memberlist-card__writer">Played by Grey</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--merventel" data-group="Merventel" data-name="Hollis Quinn" data-alias="Hazel">
+          <div class="memberlist-card__art memberlist-card__art--maeve"><span>Merventel</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Hollis Quinn</a></h3><p class="memberlist-card__writer">Played by Hazel</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--deheuol" data-group="Deheuol" data-name="Iona Hayes" data-alias="Ivy">
+          <div class="memberlist-card__art memberlist-card__art--aisling"><span>Deheuol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Iona Hayes</a></h3><p class="memberlist-card__writer">Played by Ivy</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--dwyrainol" data-group="Dwyrainol" data-name="Keira Ryan" data-alias="Jules">
+          <div class="memberlist-card__art memberlist-card__art--niall"><span>Dwyrainol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Keira Ryan</a></h3><p class="memberlist-card__writer">Played by Jules</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--canol" data-group="Canol" data-name="Liam Ward" data-alias="Kit">
+          <div class="memberlist-card__art memberlist-card__art--eire"><span>Canol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Liam Ward</a></h3><p class="memberlist-card__writer">Played by Kit</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--gorllewinol" data-group="Gorllewinol" data-name="Mara Flynn" data-alias="Lark">
+          <div class="memberlist-card__art memberlist-card__art--cillian"><span>Gorllewinol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Mara Flynn</a></h3><p class="memberlist-card__writer">Played by Lark</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--merventel" data-group="Merventel" data-name="Orla Quinn" data-alias="Moss">
+          <div class="memberlist-card__art memberlist-card__art--rowan"><span>Merventel</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Orla Quinn</a></h3><p class="memberlist-card__writer">Played by Moss</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--deheuol" data-group="Deheuol" data-name="Ronan Bell" data-alias="Nova">
+          <div class="memberlist-card__art memberlist-card__art--maeve"><span>Deheuol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Ronan Bell</a></h3><p class="memberlist-card__writer">Played by Nova</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--dwyrainol" data-group="Dwyrainol" data-name="Saoirse Vale" data-alias="Pip">
+          <div class="memberlist-card__art memberlist-card__art--aisling"><span>Dwyrainol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Saoirse Vale</a></h3><p class="memberlist-card__writer">Played by Pip</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
+        <article class="memberlist-card memberlist-card--canol" data-group="Canol" data-name="Tadhg Woods" data-alias="Wren">
+          <div class="memberlist-card__art memberlist-card__art--niall"><span>Canol</span></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">Tadhg Woods</a></h3><p class="memberlist-card__writer">Played by Wren</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+        </article>
       </div>
-      <p class="memberlist-display__empty" id="memberlist-empty" hidden>No members match your search. Try another name, alias, or group.</p>
+      <p class="memberlist-display__empty" id="memberlist-empty" hidden>No members match your search. Try another name, writer, or group.</p>
       <p class="memberlist-display__notice">Design preview &middot; members and profile links are examples, not live JCink data.</p>
     </section>
   </div>

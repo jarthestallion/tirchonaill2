@@ -46,6 +46,7 @@
 }
 .memberlist-display__directory-header,
 .memberlist-display__controls,
+.memberlist-display__writers,
 .memberlist-display__results-bar,
 .memberlist-display__grid,
 .memberlist-display__empty,
@@ -84,7 +85,8 @@
   padding: 24px 0;
 }
 .memberlist-display__search label,
-.memberlist-display__filter > span {
+.memberlist-display__filter > span,
+.memberlist-display__writers > span {
   display: block;
   margin-bottom: 10px;
   color: #e3d6af;
@@ -127,6 +129,13 @@
   border-color: var(--directory-gold);
   background: var(--directory-gold);
   color: #292b29;
+}
+.memberlist-display__writers { padding: 0 0 24px; }
+.memberlist-display__writer-buttons { gap: 5px; }
+.memberlist-display__writer-buttons button {
+  min-height: 28px;
+  padding: 5px 10px;
+  font-size: 9px;
 }
 .memberlist-display :is(input, button, .memberlist-card a):focus-visible {
   outline: 2px solid #e3d6af;

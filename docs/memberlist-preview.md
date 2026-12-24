@@ -1,8 +1,9 @@
 # Member list design preview
 
 Open `memberlist-preview.html` or select **Members** in the site navigation.
-The directory filters sample characters by member group and searches character
-names or writer aliases, including writers with multiple characters. A URL such
+The directory filters sample characters by member group or writer and searches
+character names or writer aliases, including writers with multiple characters.
+The preview includes 20 sample writers. A URL such
 as `memberlist-preview.html?Group=Canol` opens with that group selected. The
 names, aliases, images and profile links are examples; they are not connected
 to JCink accounts.

@@ -1,7 +1,7 @@
 <!-- DESIGN PREVIEW ONLY: Sample members, not a paste-ready JCink template. -->
 <div class="forum-display memberlist-display">
   <div class="forum-display__inner">
-    <p class="forum-display__pill">The people of Tir Chonaill</p>
+    <p class="forum-display__pill">Member List</p>
     <nav class="forum-display__breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Tir Chonaill</a></li>
@@ -39,8 +39,14 @@
           </div>
         </div>
       </div>
+      <div class="memberlist-display__writers">
+        <span id="memberlist-writer-label">Explore by writer</span>
+        <div class="memberlist-display__buttons memberlist-display__writer-buttons" id="memberlist-writers" role="group" aria-labelledby="memberlist-writer-label">
+          <button type="button" class="is-selected" data-filter-writer="" aria-pressed="true">All writers</button>
+        </div>
+      </div>
       <div class="memberlist-display__results-bar">
-        <p id="memberlist-count" aria-live="polite">Showing 6 members</p>
+        <p id="memberlist-count" aria-live="polite">Showing 22 members</p>
         <span>✧ &nbsp; A place for every story</span>
       </div>
       <div class="memberlist-display__grid" id="memberlist-results">
@@ -68,8 +74,9 @@
           <div class="memberlist-card__art memberlist-card__art--cillian"><span>Canol</span></div>
           <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Local Artisan</p><h3><a href="profile-preview.html">Cillian Flanagan</a></h3><p class="memberlist-card__writer">Played by Briar</p><p class="memberlist-card__quote">Making a home out of the little things.</p><div class="memberlist-card__footer"><span>Human</span><span>Village Center</span></div></div>
         </article>
+        <!-- ADDITIONAL SAMPLE MEMBERS -->
       </div>
-      <p class="memberlist-display__empty" id="memberlist-empty" hidden>No members match your search. Try another name, alias, or group.</p>
+      <p class="memberlist-display__empty" id="memberlist-empty" hidden>No members match your search. Try another name, writer, or group.</p>
       <p class="memberlist-display__notice">Design preview &middot; members and profile links are examples, not live JCink data.</p>
     </section>
   </div>
