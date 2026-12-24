@@ -4,6 +4,7 @@
 .thread-display {
   --thread-gold: #c5b476;
   --thread-ink: #383a39;
+  --thread-panel: #454746;
   --thread-muted: #cbc9c2;
 }
 .scene--thread,
@@ -103,7 +104,7 @@
   min-width: 0;
   margin: 0;
   border-radius: 999px;
-  background: var(--thread-ink);
+  background: var(--thread-panel);
   outline: 1px solid #808080;
   outline-offset: -5px;
 }
@@ -292,7 +293,7 @@
   height: 42px;
   place-items: center;
   border-radius: 15px;
-  background: var(--thread-ink);
+  background: var(--thread-panel);
   color: #d3c18c;
   font-size: 22px;
   text-decoration: none;
@@ -301,7 +302,7 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 999px;
-  background: var(--thread-ink);
+  background: var(--thread-panel);
   outline: 1px solid #808080;
   outline-offset: -5px;
   color: #e4e0d6;
