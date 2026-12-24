@@ -3566,7 +3566,7 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=87689982d5ec">
-<link rel="stylesheet" href="skin/css/thread-preview.css?v=1f27b01ff071">
+<link rel="stylesheet" href="skin/css/thread-preview.css?v=c0e61b87a648">
 </head>
 
 <body>
@@ -3847,7 +3847,25 @@
             <div class="thread-post__player"><span>Played by: Jar Jar</span><span>he/they</span><span>GMT</span><span>Content warnings: none</span></div>
           </div>
           <aside class="thread-post__profile" aria-label="Rowan's character profile">
-            <div class="thread-post__portrait thread-post__portrait--rowan" role="img" aria-label="Character artwork"></div>
+            <div class="thread-post__portrait thread-post__portrait--rowan">
+              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="rowan-details" aria-label="Toggle Rowan's character details">Character details</button>
+              <div class="thread-post__details" id="rowan-details" tabindex="0" aria-label="Rowan's character details">
+                <h3>Character details</h3>
+                <dl class="thread-post__details-stats">
+                  <div><dt>Kind</dt><dd>Human</dd></div>
+                  <div><dt>Age</dt><dd>29</dd></div>
+                  <div><dt>Height</dt><dd>5'10"</dd></div>
+                </dl>
+                <h4>Talents</h4>
+                <ul class="thread-post__talents">
+                  <li><img src="assets/images/icons/close-ranged-combat.png" alt=""><span>Close-Ranged Combat</span></li>
+                  <li><img src="assets/images/icons/shielding.png" alt=""><span>Shielding</span></li>
+                  <li><img src="assets/images/icons/bardship.png" alt=""><span>Bardship</span></li>
+                </ul>
+                <h4>Titles</h4>
+                <ul class="thread-post__titles"><li>Warrior of Finality</li><li>Village Champion</li></ul>
+              </div>
+            </div>
             <div class="thread-post__role"><strong>Village Chief</strong><span>Village Hall</span></div>
             <div class="thread-post__profile-links">
               <span aria-label="Character profile">▤</span>
@@ -3888,13 +3906,45 @@
             <div class="thread-post__player"><span>Played by: Mae</span><span>she/her</span><span>EST</span><span>Content warnings: none</span></div>
           </div>
           <aside class="thread-post__profile" aria-label="Maeve's character profile">
-            <div class="thread-post__portrait thread-post__portrait--maeve" role="img" aria-label="Character artwork"></div>
+            <div class="thread-post__portrait thread-post__portrait--maeve">
+              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="maeve-details" aria-label="Toggle Maeve's character details">Character details</button>
+              <div class="thread-post__details" id="maeve-details" tabindex="0" aria-label="Maeve's character details">
+                <h3>Character details</h3>
+                <dl class="thread-post__details-stats">
+                  <div><dt>Kind</dt><dd>Human</dd></div>
+                  <div><dt>Age</dt><dd>26</dd></div>
+                  <div><dt>Height</dt><dd>5'6"</dd></div>
+                </dl>
+                <h4>Talents</h4>
+                <ul class="thread-post__talents">
+                  <li><img src="assets/images/icons/succor-arts.png" alt=""><span>Succor Arts</span></li>
+                </ul>
+                <h4>Titles</h4>
+                <ul class="thread-post__titles"><li>Village Healer</li></ul>
+              </div>
+            </div>
             <div class="thread-post__role"><strong>Village Healer</strong><span>Healer's House</span></div>
             <div class="thread-post__profile-links">
               <span aria-label="Character profile">▤</span>
               <span aria-label="Character cards">♧</span>
               <span aria-label="Character talents">✧</span>
             </div>
+            <script>
+              document.querySelectorAll(".thread-post__details-toggle").forEach((button) => {
+                button.addEventListener("click", () => {
+                  const expanded = button.getAttribute("aria-expanded") !== "true";
+                  button.setAttribute("aria-expanded", expanded);
+                  button.textContent = expanded ? "Close details" : "Character details";
+                });
+                button.closest(".thread-post__portrait").addEventListener("keydown", (event) => {
+                  if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+                    button.setAttribute("aria-expanded", "false");
+                    button.textContent = "Character details";
+                    button.focus();
+                  }
+                });
+              });
+            </script>
             <p class="thread-post__counts">8 threads <span aria-hidden="true">✧</span> 27 posts</p>
           </aside>
         </div>

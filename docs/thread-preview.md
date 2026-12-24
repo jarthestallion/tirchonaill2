@@ -6,6 +6,9 @@ the site header, footer, Mabinogi emblem, and breadcrumb styling. Post actions
 and battle details are examples and are not connected to JCink.
 The thread tag options are also examples: open and closed are alternative
 states, not simultaneous statuses for the sample thread.
+Hover over a portrait or activate its Character details button to view sample
+kind, age, height, talents, and titles. The layouts accommodate up to five
+talents and five titles; the sample values are not connected to JCink.
 
 The preview uses `skin/templates/thread-preview-content.html`,
 `skin/css/thread-preview.css`, and the shared forum preview shell. Run

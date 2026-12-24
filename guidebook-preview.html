@@ -6989,7 +6989,29 @@
           ? subheadings.filter((subheading) =>
               subheading.textContent !== "The Irinid War — Before Recorded History")
           : subheadings;
-        if (selected.id === "guide-talents-mana") {
+        if (selected.id === "guide-customs") {
+          const labels = {
+            "The Harvest Goddess": "Faith",
+            "Greetings & Hospitality": "Hospitality",
+            "Family & Community": "Kinship",
+            "Festivals & Celebrations": "Festivities",
+            "Coming of Age, Courtship & Marriage": "Courtship",
+            "Leadership, Governance & Trade": "Governance",
+            "Giants & Elves": "Children of Inirid",
+            "Technology & Clothing": "Attire",
+            "Currency & Trade": "Commerce"
+          };
+          visibleSubheadings.forEach((subheading) => {
+            const label = labels[subheading.textContent];
+            if (!label) return;
+            const item = document.createElement("li");
+            const sectionLink = document.createElement("a");
+            sectionLink.href = "#" + subheading.id;
+            sectionLink.textContent = label;
+            item.append(sectionLink);
+            list.append(item);
+          });
+        } else if (selected.id === "guide-talents-mana") {
           const magicChildren = [
             "Succor Arts",
             "Sorcery",
