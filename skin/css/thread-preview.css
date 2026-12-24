@@ -500,6 +500,15 @@
   color: #e3d6af;
   font: 700 24px/1.2 "Old Standard TT", Georgia, serif;
 }
+.thread-display .thread-post__collection--badges {
+  outline: 1px solid #808080;
+  outline-offset: -6px;
+}
+.thread-display .thread-post__collection--badges h3 {
+  font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
 .thread-display .thread-post__collection-note {
   margin: 0 0 20px;
   color: #cbc9c2;
