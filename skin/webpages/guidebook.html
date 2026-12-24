@@ -3,6 +3,12 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:wght@400;700&display=swap");
 
+  @font-face {
+    font-family: "Bodoo";
+    src: url("https://files.jcink.net/uploads2/tirchonaillrp/bodooitc.ttf") format("truetype");
+    font-display: swap;
+  }
+
   .guidebook-shell {
     position: relative;
     isolation: isolate;
@@ -321,6 +327,13 @@
   .guidebook-page__title {
     position: relative;
     top: 28px;
+  }
+
+  .guidebook-page__ornament {
+    display: inline-block;
+    margin: 0 .25em;
+    color: #d3c18c;
+    font: normal 400 .8em/1 "Bodoo", Georgia, serif;
   }
 
   .guidebook-page__article h1::after {
@@ -2996,6 +3009,14 @@
         const title = document.createElement("span");
         title.className = "guidebook-page__title";
         title.textContent = heading.textContent;
+        const leftOrnament = document.createElement("span");
+        leftOrnament.className = "guidebook-page__ornament";
+        leftOrnament.setAttribute("aria-hidden", "true");
+        leftOrnament.textContent = "O";
+        const rightOrnament = leftOrnament.cloneNode();
+        rightOrnament.textContent = "P";
+        title.prepend(leftOrnament);
+        title.append(rightOrnament);
         heading.replaceChildren(title);
       }
 
