@@ -490,6 +490,18 @@
     min-height: 110px;
   }
 
+  .guidebook-mana__media--magic {
+    position: relative;
+  }
+
+  .guidebook-mana__icon {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: 42px;
+    height: 42px;
+  }
+
   .guidebook-timeline {
     position: relative;
     display: grid;
@@ -840,6 +852,10 @@
   .guidebook-map__point--minor::before {
     border-color: #d7edff;
     background: #2879b8;
+  }
+  #uladh-map .guidebook-map__point--minor::before {
+    border-color: #fff2bc;
+    background: #e6bf32;
   }
   .guidebook-map__point:hover::before {
     background: #fff2bc;
@@ -1902,7 +1918,9 @@
         <div class="guidebook-customs">
 
           <section class="guidebook-custom">
-            <div class="guidebook-mana__media" style="background-image:url('assets/images/backgrounds/six%20arts%20of%20magic.gif')" aria-hidden="true"></div>
+            <div class="guidebook-mana__media guidebook-mana__media--magic" style="background-image:url('assets/images/backgrounds/six%20arts%20of%20magic.gif')" aria-hidden="true">
+              <img class="guidebook-mana__icon" src="assets/images/icons/six-arts-of-magic.png" width="42" height="42" alt="">
+            </div>
             <h2>The Six Arts of Magic</h2>
             <p>Magic in Erinn takes many forms and draws on different sources. No two magics are exactly alike, making research difficult but rewarding. Six techniques are known in Uladh, though only three are widely practiced by mages in the region.</p>
             <h3>High Magic</h3>
