@@ -176,51 +176,6 @@
 }
 .thread-display .thread-post__text p { margin: 0 0 1.5em; }
 .thread-display .thread-post__text p:last-child { margin-bottom: 0; }
-.thread-display .thread-post__battle {
-  padding: 12px clamp(20px, 4vw, 45px) 26px;
-}
-.thread-display .thread-post__battle-tags { display: flex; gap: 8px; }
-.thread-display .thread-post__battle-tags span {
-  flex: 1;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--thread-group);
-  color: var(--thread-group-text);
-  font-size: 10px;
-  font-weight: 700;
-  text-align: center;
-  text-transform: uppercase;
-}
-.thread-display .thread-post__health {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 6px 6px 6px 14px;
-  border-radius: 20px;
-  background: #676a67;
-  font-size: 11px;
-}
-.thread-display .thread-post__health strong { color: #fff; text-transform: uppercase; }
-.thread-display .thread-post__hearts { flex: 1; color: #bd7884; letter-spacing: 1px; }
-.thread-display .thread-post__hearts span { color: #e4e0d6; }
-.thread-display .thread-post__health b {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--thread-gold);
-  color: #272927;
-  font-size: 15px;
-}
-.thread-display .thread-post__battle > p {
-  margin: 12px 0 0;
-  color: #d4d2cb;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-align: center;
-  text-transform: uppercase;
-}
 .thread-display .thread-post__player {
   display: flex;
   flex-wrap: wrap;
@@ -593,6 +548,5 @@
   .thread-display .thread-post__profile-links { margin: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
   .thread-display .thread-post__actions { flex-direction: row; }
-  .thread-display .thread-post__battle-tags { flex-direction: column; }
   .thread-display .thread-display__posts { gap: 48px; }
 }
