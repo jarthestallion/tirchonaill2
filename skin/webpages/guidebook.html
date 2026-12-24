@@ -109,13 +109,40 @@
   }
 
   .guidebook-page__top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     height: 46px;
+    padding: 6px 16px;
     background: var(--guidebook-gold);
+  }
+
+  .guidebook-page__sidebar-toggle {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    background: var(--guidebook-dark);
+    color: #fff;
+    font: 700 11px/1.2 "Open Sans", Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .guidebook-page__sidebar-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 
   .guidebook-page__layout {
     display: grid;
     grid-template-columns: minmax(230px, calc(28% - 42px)) minmax(0, 1fr);
+  }
+
+  .guidebook-page--sidebar-collapsed .guidebook-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guidebook-page--sidebar-collapsed .guidebook-page__sidebar {
+    display: none;
   }
 
   .guidebook-page__sidebar {
@@ -762,7 +789,7 @@
     position: relative;
     margin: 0;
     overflow: hidden;
-    border: 2px solid #6fa8d8;
+    border: 2px solid #ba3038;
     border-radius: 18px;
     box-shadow: 0 5px 16px rgba(0, 0, 0, .28);
   }
@@ -784,6 +811,7 @@
   }
   .guidebook-map__point {
     position: absolute;
+    z-index: 2;
     width: 28px;
     height: 28px;
     padding: 0;
@@ -803,6 +831,14 @@
     background: #a16516;
     box-shadow: 0 0 0 3px rgba(48, 36, 18, .8);
     content: "";
+  }
+  .guidebook-map__point--major::before {
+    border-color: #ffe0e4;
+    background: #c62836;
+  }
+  .guidebook-map__point--minor::before {
+    border-color: #d7edff;
+    background: #2879b8;
   }
   .guidebook-map__point:hover::before {
     background: #fff2bc;
@@ -837,9 +873,11 @@
   <div class="guidebook-shell__body">
     <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
-  <div class="guidebook-page__top" aria-hidden="true"></div>
+  <div class="guidebook-page__top">
+    <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">Hide navigation</button>
+  </div>
   <div class="guidebook-page__layout">
-    <nav class="guidebook-page__sidebar" aria-label="Guidebook sections">
+    <nav class="guidebook-page__sidebar" id="guidebook-sidebar" aria-label="Guidebook sections">
       <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
 
       <section class="guidebook-page__group">
@@ -1526,7 +1564,15 @@
           <li>Any member may submit proposals for lore and worldbuilding additions or amendments to site mechanics. Submissions are assessed for consistency, quality, clarity, balance, and contribution to the shared experience. Mods review submissions and member feedback before forwarding them to Admin for a final decision. All feedback should be constructive, actionable, and kind. To make a site proposal, follow the instructions on this thread.</li>
         </ul>
       </article>
-      <article class="guidebook-page__article" id="guide-map-village"><h1>Map of Tir Chonaill</h1><p>Placeholder text for the village map.</p></article>
+      <article class="guidebook-page__article" id="guide-map-village">
+        <h1>Map of Tir Chonaill</h1>
+        <div class="guidebook-map__toolbar">
+          <span>Select a dot to explore a location.</span>
+        </div>
+        <div class="guidebook-map" id="tir-chonaill-map">
+          <img src="assets/images/backgrounds/tir-chonaill-map.png" width="1536" height="1536" alt="Map of Tir Chonaill, showing its settlements, landmarks, forests, roads, and surrounding areas">
+        </div>
+      </article>
       <article class="guidebook-page__article" id="guide-families">
         <h1>Families</h1>
         <div class="guidebook-families">
@@ -2141,13 +2187,27 @@
     }
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
     const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
-    const map = document.getElementById("uladh-map");
+    const sidebarToggle = guidebook.querySelector(".guidebook-page__sidebar-toggle");
+    sidebarToggle.addEventListener("click", () => {
+      const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
+      sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+      sidebarToggle.textContent = collapsed ? "Show navigation" : "Hide navigation";
+    });
     const locationDialog = document.createElement("dialog");
     locationDialog.className = "guidebook-map__dialog";
-    locationDialog.setAttribute("aria-labelledby", "uladh-location-title");
-    locationDialog.innerHTML = '<button type="button" aria-label="Close location window">Close</button><h2 id="uladh-location-title"></h2><p></p><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
+    locationDialog.innerHTML = '<button type="button" aria-label="Close location window">Close</button><h2 id="guidebook-map-location-title"></h2><p></p><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector("button").addEventListener("click", () => locationDialog.close());
+    const majorSettlements = new Set([
+      "Tir Chonaill",
+      "Taillteann",
+      "Dunbarton",
+      "Tara",
+      "Emain Macha",
+      "Bangor",
+      "Port Cobh"
+    ]);
     const mapLocations = [
       ["Tir Chonaill", 78, 19, "The village at the heart of our story, in northeastern Uladh. Its families, trades, and shared traditions sustain the community.", "forum-preview.html"],
       ["Taillteann", 43, 27, "A settlement in northwestern Uladh where alchemists developed Transmutation. Palala crystals are also made here."],
@@ -2176,26 +2236,64 @@
       ["Morva Aisle", 82, 86, "The southern route near Bangor, leading toward Port Ceann."],
       ["Port Ceann", 81, 93, "A port at the southern end of the coastal road through Morva Aisle."]
     ];
-    mapLocations.forEach(([name, x, y, description, forum]) => {
-      const point = document.createElement("button");
-      point.type = "button";
-      point.className = "guidebook-map__point";
-      point.style.left = x + "%";
-      point.style.top = y + "%";
-      point.setAttribute("aria-label", name);
-      point.setAttribute("aria-haspopup", "dialog");
-      point.title = name;
-      point.addEventListener("click", () => {
-        locationDialog.querySelector("h2").textContent = name;
-        locationDialog.querySelector("p").textContent = description;
-        const forumLink = locationDialog.querySelector("a");
-        forumLink.hidden = !forum;
-        if (forum) forumLink.href = forum;
-        else forumLink.removeAttribute("href");
-        locationDialog.showModal();
+    const villageMapLocations = [
+      ["Sidhe Sneachta", 5, 8, "The snowy mountain region north of Tir Chonaill."],
+      ["Alby Dungeon", 19, 9, "A dungeon entrance in the mountains northeast of the village."],
+      ["Moon Gate (Sidhe Sneachta)", 5, 23, "A Moon Gate on the northern approach from Sidhe Sneachta."],
+      ["Harvest King Side", 22, 33, "The western village-side approach to Harvest Goddess Hill."],
+      ["Healer's House", 29, 37, "The village healer's home, north of Harvest Goddess Hill."],
+      ["Harvest Goddess Hill", 40, 41, "The hill at the heart of Tir Chonaill and the site of the Harvest Goddess's presence."],
+      ["Dirgel Forest", 84, 37, "A forest east of Tir Chonaill."],
+      ["Village Hall", 21, 47, "The village hall, overlooking the central square."],
+      ["Church", 11, 51, "The village church, west of the square."],
+      ["Village Square", 24, 50, "The gathering place at the center of the village."],
+      ["Chief's House", 33, 51, "The chief's home beside the village square."],
+      ["Grocery Store", 21, 52, "The village grocery store, near the square."],
+      ["General Shop", 27, 55, "The general shop south of the village square."],
+      ["Academy", 9, 61, "The academy in the southwestern part of the village."],
+      ["Training Grounds", 9, 64, "The training grounds southwest of the village center."],
+      ["Inn & Tavern", 33, 59, "The village inn and tavern, south of the river crossing."],
+      ["Pasture", 56, 44, "Open pastureland east of the river."],
+      ["Windmill", 32, 65, "The village windmill beside the river road."],
+      ["Wooden Watchtower", 89, 51, "A wooden watchtower in the eastern forest."],
+      ["Perygl Forest", 81, 57, "The forest southeast of Dirgel Forest."],
+      ["Ciar Dungeon", 57, 65, "The entrance to Ciar Dungeon southeast of the village."],
+      ["Artisan House", 37, 69, "The artisan's house south of the village and river."],
+      ["Garrison", 28, 72, "The garrison southwest of the river crossing."],
+      ["Moon Gate (Ciar Dungeon)", 63, 71, "A Moon Gate near the Ciar Dungeon approach."],
+      ["Log Cabin", 20, 80, "A log cabin in the southern woodlands."],
+      ["Moon Gate (South)", 26, 83, "A Moon Gate on the southern road."],
+      ["South Field", 16, 85, "The southern field west of the main road."],
+      ["South Forest", 19, 87, "The forest south of the village."],
+      ["Trading Post", 12, 91, "A trading post near the southern road."],
+      ["Dugald Aisle Logging Camp", 9, 94, "A logging camp on the road to Dugald Aisle."]
+    ];
+    function addMapPoints(targetMap, locations) {
+      if (!targetMap) return;
+      locations.forEach(([name, x, y, description, forum]) => {
+        const point = document.createElement("button");
+        point.type = "button";
+        point.className = "guidebook-map__point";
+        point.classList.add(majorSettlements.has(name) ? "guidebook-map__point--major" : "guidebook-map__point--minor");
+        point.style.left = x + "%";
+        point.style.top = y + "%";
+        point.setAttribute("aria-label", name);
+        point.setAttribute("aria-haspopup", "dialog");
+        point.title = name;
+        point.addEventListener("click", () => {
+          locationDialog.querySelector("h2").textContent = name;
+          locationDialog.querySelector("p").textContent = description;
+          const forumLink = locationDialog.querySelector("a");
+          forumLink.hidden = !forum;
+          if (forum) forumLink.href = forum;
+          else forumLink.removeAttribute("href");
+          locationDialog.showModal();
+        });
+        targetMap.append(point);
       });
-      map.append(point);
-    });
+    }
+    addMapPoints(document.getElementById("uladh-map"), mapLocations);
+    addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations);
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
     let timelineArticle = "";
