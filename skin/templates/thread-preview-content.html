@@ -62,9 +62,9 @@
           </div>
           <aside class="thread-post__profile" aria-label="Rowan's character profile">
             <div class="thread-post__portrait thread-post__portrait--rowan">
-              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="rowan-details" aria-label="Toggle Rowan's character details">Character details</button>
-              <div class="thread-post__details" id="rowan-details" tabindex="0" aria-label="Rowan's character details">
-                <h3>Character details</h3>
+              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="rowan-details" aria-label="Show Rowan's character details"><span>Show Rowan's character details</span></button>
+              <div class="thread-post__details" id="rowan-details" aria-hidden="true">
+                <h3><button class="thread-post__details-close" type="button">character details</button></h3>
                 <dl class="thread-post__details-stats">
                   <div><dt>Kind</dt><dd>Human</dd></div>
                   <div><dt>Age</dt><dd>29</dd></div>
@@ -121,9 +121,9 @@
           </div>
           <aside class="thread-post__profile" aria-label="Maeve's character profile">
             <div class="thread-post__portrait thread-post__portrait--maeve">
-              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="maeve-details" aria-label="Toggle Maeve's character details">Character details</button>
-              <div class="thread-post__details" id="maeve-details" tabindex="0" aria-label="Maeve's character details">
-                <h3>Character details</h3>
+              <button class="thread-post__details-toggle" type="button" aria-expanded="false" aria-controls="maeve-details" aria-label="Show Maeve's character details"><span>Show Maeve's character details</span></button>
+              <div class="thread-post__details" id="maeve-details" aria-hidden="true">
+                <h3><button class="thread-post__details-close" type="button">character details</button></h3>
                 <dl class="thread-post__details-stats">
                   <div><dt>Kind</dt><dd>Human</dd></div>
                   <div><dt>Age</dt><dd>26</dd></div>
@@ -143,25 +143,41 @@
               <span aria-label="Character cards">♧</span>
               <span aria-label="Character talents">✧</span>
             </div>
-            <script>
-              document.querySelectorAll(".thread-post__details-toggle").forEach((button) => {
-                button.addEventListener("click", () => {
-                  const expanded = button.getAttribute("aria-expanded") !== "true";
-                  button.setAttribute("aria-expanded", expanded);
-                  button.textContent = expanded ? "Close details" : "Character details";
-                });
-                button.closest(".thread-post__portrait").addEventListener("keydown", (event) => {
-                  if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
-                    button.setAttribute("aria-expanded", "false");
-                    button.textContent = "Character details";
-                    button.focus();
-                  }
-                });
-              });
-            </script>
             <p class="thread-post__counts">8 threads <span aria-hidden="true">✧</span> 27 posts</p>
           </aside>
         </div>
+        <script>
+          document.querySelectorAll(".thread-post__details-toggle").forEach((button) => {
+            const portrait = button.closest(".thread-post__portrait");
+            const details = portrait.querySelector(".thread-post__details");
+            const closeButton = details.querySelector(".thread-post__details-close");
+            const setExpanded = (expanded) => {
+              button.setAttribute("aria-expanded", String(expanded));
+              details.setAttribute("aria-hidden", String(!expanded));
+            };
+
+            portrait.addEventListener("mouseenter", () => details.setAttribute("aria-hidden", "false"));
+            portrait.addEventListener("mouseleave", () => {
+              if (button.getAttribute("aria-expanded") !== "true") {
+                details.setAttribute("aria-hidden", "true");
+              }
+            });
+            button.addEventListener("click", () => {
+              setExpanded(true);
+              closeButton.focus();
+            });
+            closeButton.addEventListener("click", () => {
+              setExpanded(false);
+              button.focus();
+            });
+            portrait.addEventListener("keydown", (event) => {
+              if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+                setExpanded(false);
+                button.focus();
+              }
+            });
+          });
+        </script>
       </article>
     </div>
     <nav class="thread-display__return" aria-label="Return navigation"><a href="forum-preview.html">Return to The Village Center</a><a href="#post-1">Back to the first post</a></nav>
