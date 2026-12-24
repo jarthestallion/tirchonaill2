@@ -86,8 +86,7 @@
   gap: 20px;
 }
 .thread-display .thread-post__heading { align-items: stretch; }
-.thread-display .thread-post__heading h2,
-.thread-display .thread-post__heading > p {
+.thread-display .thread-post__heading h2 {
   display: flex;
   align-items: center;
   min-width: 0;
@@ -115,14 +114,6 @@
   position: relative;
   top: 5px;
 }
-.thread-display .thread-post__heading > p {
-  justify-content: center;
-  gap: 12px;
-  padding: 10px;
-  color: #c8c8c3;
-  font: italic 28px/1 "Old Standard Italic", Georgia, serif;
-}
-.thread-display .thread-post__heading > p span { color: var(--thread-teal); font-size: 28px; }
 .thread-display .thread-post__layout { margin-top: 12px; }
 .thread-display .thread-post__main { min-width: 0; }
 .thread-display .thread-post__date {
@@ -317,7 +308,6 @@
 @media (max-width: 700px) {
   .thread-display .thread-post__heading,
   .thread-display .thread-post__layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .thread-display .thread-post__heading > p { justify-content: flex-start; padding-left: 22px; font-size: 21px; }
   .thread-display .thread-post__profile {
     display: grid;
     grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
