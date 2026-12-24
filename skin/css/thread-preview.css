@@ -260,7 +260,7 @@
   cursor: pointer;
 }
 .thread-display .thread-post__details-toggle:focus-visible {
-  outline: 2px solid #b8b184;
+  outline: 2px solid #C5B476;
   outline-offset: -6px;
   opacity: 1;
 }
@@ -273,7 +273,7 @@
   white-space: nowrap;
 }
 .thread-display .thread-post__details:focus-visible {
-  outline: 2px solid #b8b184;
+  outline: 2px solid #C5B476;
   outline-offset: -3px;
 }
 .thread-display .thread-post__details {
@@ -455,7 +455,7 @@
   text-decoration: none;
 }
 .thread-display .thread-post__profile-links > :focus-visible {
-  outline: 2px solid #b8b184;
+  outline: 2px solid #C5B476;
   outline-offset: 3px;
 }
 .thread-display .thread-post__profile-links img {
@@ -525,7 +525,7 @@
   cursor: pointer;
 }
 .thread-display .thread-post__collection-close:focus-visible {
-  outline: 2px solid #b8b184;
+  outline: 2px solid #C5B476;
   outline-offset: 3px;
 }
 .thread-display .thread-post__counts {
