@@ -2159,7 +2159,29 @@
       font: 400 min(58px, 13cqw)/1 "Nightwatch", Georgia, serif;
       text-shadow: 2px 2px 0 #858585;
       text-transform: uppercase;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
+    }
+
+    .locations__info h3::before,
+    .locations__info h3::after,
+    .outside__copy h3::before,
+    .outside__copy h3::after {
+      display: inline-block;
+      color: #d3c18c;
+      font-family: "Bodoo", Georgia, serif;
+      text-shadow: none;
+    }
+
+    .locations__info h3::before,
+    .outside__copy h3::before {
+      margin-right: .18em;
+      content: "O";
+    }
+
+    .locations__info h3::after,
+    .outside__copy h3::after {
+      margin-left: .18em;
+      content: "P";
     }
 
     .locations__subtitle {
