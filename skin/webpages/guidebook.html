@@ -373,6 +373,48 @@
     text-align: justify;
   }
 
+  #guide-join h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 24px;
+  }
+
+  #guide-join .guidebook-custom + .guidebook-custom {
+    margin-top: 24px;
+  }
+
+  #guide-join .guidebook-custom > :last-child {
+    margin-bottom: 0;
+  }
+
+  #guide-join h2 span {
+    max-width: 100%;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    background: #343536;
+    color: #fff;
+  }
+
+  #guide-join h2::after {
+    height: 1px;
+    min-width: 16px;
+    flex: 1;
+    background: rgba(255, 255, 255, .3);
+    content: "";
+  }
+
+  #guide-join h3 {
+    padding-left: 12px;
+    border-left: 2px solid rgba(255, 255, 255, .5);
+    color: #fff;
+  }
+
+  #guide-join strong {
+    color: #fff;
+  }
+
   .guidebook-families {
     display: grid;
     gap: 24px;
@@ -1247,10 +1289,13 @@
       <article class="guidebook-page__article" id="guide-join">
         <h1>Application Guide</h1>
 
-        <h2>Membership</h2>
+        <section class="guidebook-custom">
+        <h2><span>Membership</span></h2>
         <p>First, create an out-of-character (OOC) account on the website using an alias that matches your Discord username. Use this account for OOC posts, such as the member directory and activity checks. Members are accepted once their first character is applied.</p>
+        </section>
 
-        <h2>Applying a Character</h2>
+        <section class="guidebook-custom">
+        <h2><span>Applying a Character</span></h2>
         <ol>
           <li>Read the guidebook, focusing on the rules and the lore relevant to your character.</li>
           <li>Create a JCink character account on the site. Make the character account name all caps.</li>
@@ -1258,8 +1303,10 @@
           <li>Review the available claims and choose the ones you want. If you intend to join a family, check in with its Discord thread in the plotting channel.</li>
           <li>Complete your character's site profile thoroughly using the profile guide below.</li>
         </ol>
+        </section>
 
-        <h2>Profile Guide</h2>
+        <section class="guidebook-custom">
+        <h2><span>Profile Guide</span></h2>
         <h3>Aesthetics</h3>
         <p>Banner and mini profile image dimensions will be updated later. Upload an account image of your character; it should be a headshot.</p>
 
@@ -1310,16 +1357,22 @@
 
         <h3>Freeform</h3>
         <p>This does not need to be long; make it interesting and show some effort and who your character is.</p>
+        </section>
 
-        <h2>Submitting Your Application</h2>
+        <section class="guidebook-custom">
+        <h2><span>Submitting Your Application</span></h2>
         <p>Submit your completed application in the application thread. All members have 24 hours to review the profile and provide feedback. Feedback must follow the site's conduct and ethics and remain constructive, respectful, actionable, and kind, with helpful suggestions that show applicants how to strengthen their profiles. Staff review the feedback and use it to inform the approval process.</p>
         <p>Admin will process applications as soon as possible and notify members if there is a delay. You may not post on the site until your profile is accepted, so please be patient.</p>
         <p>Writers may have as many characters as they want, but must purchase character slots at the site store.</p>
+        </section>
 
-        <h2>Application Evaluation</h2>
+        <section class="guidebook-custom">
+        <h2><span>Application Evaluation</span></h2>
         <p>Profiles are evaluated on three criteria: understanding of lore and the current storyline, writing quality and creative choices, and effort and completeness.</p>
+        </section>
 
-        <h2>Reviewing Character Applications</h2>
+        <section class="guidebook-custom">
+        <h2><span>Reviewing Character Applications</span></h2>
         <p>Members and mods can use the following guide to provide consistent, kind, constructive, and actionable feedback. Feedback is intended for private admin review through a topic in the Application Review forum. Confirm that the forum's privacy permissions are in place before submitting feedback.</p>
 
         <h3>Understanding of Lore and Current Storyline</h3>
@@ -1342,21 +1395,26 @@
           <li><strong>Acceptable.</strong> Mostly complete, with a few sections that are thin or could use more detail.</li>
           <li><strong>Needs Revision.</strong> Sections are missing, blank, or clearly rushed, or the writing has not been edited. This is about completeness, not word count.</li>
         </ul>
+        </section>
 
-        <h2>Requirement Checklist</h2>
+        <section class="guidebook-custom">
+        <h2><span>Requirement Checklist</span></h2>
         <p>All requirements must be met for an application to move forward:</p>
         <ul class="guidebook-rules__list">
           <li><strong>Permissions.</strong> The applicant has permission from the heads of their family, associations, and role affiliations.</li>
           <li><strong>Face Claim.</strong> The face claim is available and is the right fit for the roleplay.</li>
         </ul>
+        </section>
 
-        <h2>Reviewer Notes</h2>
+        <section class="guidebook-custom">
+        <h2><span>Reviewer Notes</span></h2>
         <ul class="guidebook-rules__list">
           <li>Strengths.</li>
           <li>Suggested changes or questions for the applicant.</li>
           <li>Game-breaking details flagged, if any.</li>
           <li>Recommendation: Approve / Approve with revisions / Request revisions.</li>
         </ul>
+        </section>
       </article>
       <article class="guidebook-page__article" id="guide-mechanics">
         <h1>Full Mechanics Guide</h1>
