@@ -8,7 +8,8 @@
   padding: 70px 0 81px;
   overflow: hidden;
   border-radius: 50% 50% 0 0 / 98px 98px 0 0;
-  background: #343536;
+  background: linear-gradient(rgba(52, 53, 54, .95), rgba(52, 53, 54, .95)),
+    url("../../assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover fixed #343536;
   color: #e9e6dc;
   font: 13px/1.5 "Open Sans", Arial, sans-serif;
 }
