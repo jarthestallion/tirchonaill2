@@ -306,26 +306,6 @@
     pointer-events: auto;
   }
 }
-.thread-display .thread-post__details-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #e3d6af;
-  font: 22px/1 Arial, sans-serif;
-  cursor: pointer;
-}
-.thread-display .thread-post__details-close:focus-visible {
-  outline: 2px solid #cccc66;
-  outline-offset: 4px;
-}
 .thread-display .thread-post__details h4 {
   display: flex;
   align-items: center;
