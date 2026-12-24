@@ -4334,8 +4334,88 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 10px 14px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(211, 193, 140, .38);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(57, 57, 57, .96), rgba(74, 74, 74, .88));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .guidebook-map__toolbar .guidebook-page__sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 13px;
+    border-color: rgba(211, 193, 140, .55);
+    background: #373737;
+    letter-spacing: .025em;
+  }
+  .guidebook-map__toolbar .guidebook-page__sidebar-toggle svg,
+  .guidebook-map__zoom svg,
+  .guidebook-map__help svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .guidebook-map__zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 38px;
+    padding: 3px;
+    border: 1px solid rgba(211, 193, 140, .38);
+    border-radius: 999px;
+    background: rgba(25, 25, 25, .48);
+  }
+  .guidebook-map__zoom button {
+    display: grid;
+    width: 32px;
+    height: 30px;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #f0dfab;
+    cursor: pointer;
+  }
+  .guidebook-map__zoom button:hover:not(:disabled) {
+    background: rgba(211, 193, 140, .18);
+  }
+  .guidebook-map__zoom-level {
+    min-width: 48px;
+    color: #f4f0e5;
+    font: 700 12px/1 "Open Sans", Arial, sans-serif;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .guidebook-map__help {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 0 auto;
+    color: rgba(255, 255, 255, .82);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .guidebook-map__help svg {
+    color: #d3c18c;
+  }
+  @media (max-width: 520px) {
+    .guidebook-map__toolbar {
+      gap: 9px;
+      padding: 10px;
+    }
+    .guidebook-map__help {
+      flex-basis: 100%;
+      margin-left: 2px;
+    }
   }
   .guidebook-map__viewport {
     width: 100%;
@@ -5388,13 +5468,16 @@
       <article class="guidebook-page__article" id="guide-map-village">
         <h1>Map of Tir Chonaill</h1>
         <div class="guidebook-map__toolbar">
-          <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">Hide navigation</button>
+          <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><path d="m17 9-3 3 3 3"/></svg>
+            <span>Hide navigation</span>
+          </button>
           <div class="guidebook-map__zoom" role="group" aria-label="Map zoom">
-            <button type="button" data-map-zoom="out" aria-label="Zoom out" disabled>&minus;</button>
+            <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg></button>
             <span class="guidebook-map__zoom-level" aria-live="polite">100%</span>
-            <button type="button" data-map-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6m-3-3v6"/></svg></button>
           </div>
-          <span>Zoom in and drag to explore, or select a dot for location details.</span>
+          <p class="guidebook-map__help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V5.8a1.8 1.8 0 0 1 3.6 0V10"/><path d="M11.6 9.5V7.2a1.7 1.7 0 0 1 3.4 0v3"/><path d="M15 10V8.6a1.6 1.6 0 0 1 3.2 0v5.7c0 3.4-2.6 5.7-5.8 5.7h-1c-2 0-3.1-.8-4.1-2.2l-2.1-3a1.7 1.7 0 0 1 2.7-2L9.5 14"/></svg><span>Zoom and drag to explore · Select a dot for details</span></p>
         </div>
         <div class="guidebook-map__viewport" id="tir-chonaill-map-viewport" role="region" aria-label="Tir Chonaill map; zoom in and drag or use the arrow keys to pan" tabindex="0">
           <div class="guidebook-map" id="tir-chonaill-map">
@@ -6187,7 +6270,7 @@
         const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
         sidebarToggles.forEach((button) => {
           button.setAttribute("aria-expanded", String(!collapsed));
-          button.textContent = collapsed ? "Show navigation" : "Hide navigation";
+          button.querySelector("span").textContent = collapsed ? "Show navigation" : "Hide navigation";
         });
         scheduleTimelineUpdate();
       });
