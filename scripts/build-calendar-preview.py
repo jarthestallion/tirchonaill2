@@ -28,5 +28,4 @@ menu = re.sub(r'\sdata-tab="[^"]*"', "", menu)
 menu = re.sub(r'href="#([^"]+)"', r'href="index.html#\1"', menu)
 home = home[:menu_start] + menu + home[menu_end:]
 home = home.replace('<a href="#">Home</a>', '<a href="index.html">Home</a>', 1)
-home = home.replace('<main class="scene">', '<main class="scene scene--preview">', 1)
 (root / "calendar-preview.html").write_text(home, encoding="utf-8")

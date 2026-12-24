@@ -91,9 +91,15 @@
       pointer-events: none;
     }
 
-    .scene--preview::after {
-      z-index: 4;
-      opacity: .12;
+    .preview-paper {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: url("assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat fixed;
+      filter: brightness(4);
+      mix-blend-mode: screen;
+      opacity: .05;
+      pointer-events: none;
     }
 
     .header-background {

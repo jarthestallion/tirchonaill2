@@ -92,9 +92,15 @@
       pointer-events: none;
     }
 
-    .scene--preview::after {
-      z-index: 4;
-      opacity: .12;
+    .preview-paper {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: url("assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat fixed;
+      filter: brightness(4);
+      mix-blend-mode: screen;
+      opacity: .05;
+      pointer-events: none;
     }
 
     .header-background {
@@ -3594,7 +3600,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=b57d499064a1">
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=eca18ba03f90">
 <link rel="stylesheet" href="skin/css/calendar.css?v=525c8852fba0">
 <link rel="stylesheet" href="skin/css/calendar-preview.css?v=113b998bea5d">
 </head>
@@ -3783,7 +3789,7 @@
       </details>
     </div>
   </nav>
-  <main class="scene scene--preview">
+  <main class="scene">
     <div class="header-background" aria-hidden="true">
       <img class="tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="">
     </div>
@@ -3816,6 +3822,7 @@
 
 <!-- DESIGN PREVIEW ONLY: Sample calendar markup; Jcink supplies the live calendar and controls. -->
 <div class="forum-display calendar-preview">
+  <div class="preview-paper" aria-hidden="true"></div>
   <div class="forum-display__inner">
     <p class="forum-display__pill">The Notice Board</p>
     <nav class="forum-display__breadcrumbs" aria-label="Breadcrumb">

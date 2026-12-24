@@ -11,8 +11,7 @@
     padding: 70px 0 81px;
     overflow: hidden;
     border-radius: 50% 50% 0 0 / 98px 98px 0 0;
-    background: linear-gradient(rgba(52, 53, 54, .95), rgba(52, 53, 54, .95)),
-      url("https://jarthestallion.github.io/tirchonaill2/assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover fixed #343536;
+    background: #343536;
   }
 
   .guidebook-shell::before {
@@ -37,6 +36,17 @@
     background-position: center top;
     background-size: cover;
     background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .guidebook-shell__paper {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: url("https://jarthestallion.github.io/tirchonaill2/assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat fixed;
+    filter: brightness(4);
+    mix-blend-mode: screen;
+    opacity: .05;
     pointer-events: none;
   }
 
@@ -1185,6 +1195,7 @@
 
 <div class="guidebook-shell" id="guidebook-shell">
   <div class="guidebook-shell__art" aria-hidden="true"></div>
+  <div class="guidebook-shell__paper" aria-hidden="true"></div>
   <div class="guidebook-shell__body">
     <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
