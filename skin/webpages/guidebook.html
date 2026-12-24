@@ -109,11 +109,7 @@
   }
 
   .guidebook-page__top {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
     height: 46px;
-    padding: 6px 16px;
     background: var(--guidebook-gold);
   }
 
@@ -890,9 +886,7 @@
   <div class="guidebook-shell__body">
     <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
-  <div class="guidebook-page__top">
-    <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">Hide navigation</button>
-  </div>
+  <div class="guidebook-page__top" aria-hidden="true"></div>
   <div class="guidebook-page__layout">
     <nav class="guidebook-page__sidebar" id="guidebook-sidebar" aria-label="Guidebook sections">
       <p class="guidebook-page__brand">tir chonaill <span>guidebook</span></p>
@@ -2390,6 +2384,13 @@
     function showArticle(id) {
       const selected = articles.find((article) => article.id === id);
       if (!selected) return false;
+      if (id !== "guide-map-village") {
+        guidebook.classList.remove("guidebook-page--sidebar-collapsed");
+        sidebarToggles.forEach((button) => {
+          button.setAttribute("aria-expanded", "true");
+          button.textContent = "Hide navigation";
+        });
+      }
 
       const subheadings = [...selected.querySelectorAll("h2")];
       if (timelineArticle !== selected.id) {
