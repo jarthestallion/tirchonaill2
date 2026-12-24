@@ -1167,6 +1167,19 @@
       text-transform: uppercase;
     }
 
+    .heading-ornament {
+      display: inline-block;
+      margin: 0 .25em;
+      color: #d3c18c;
+      font: 400 .8em/1 "Bodoo", Georgia, serif;
+      letter-spacing: 0;
+    }
+
+    #locations-title,
+    #outside-title {
+      white-space: nowrap;
+    }
+
     .character-catalog {
       position: relative;
       isolation: isolate;
@@ -4063,7 +4076,7 @@
       </section>
     </section>
     <section class="character-section locations" aria-labelledby="locations-title">
-      <h2 class="character-section__eyebrow" id="locations-title">Inside Tir Chonaill</h2>
+      <h2 class="character-section__eyebrow" id="locations-title"><span class="heading-ornament" aria-hidden="true">O</span> Inside Tir Chonaill <span class="heading-ornament" aria-hidden="true">P</span></h2>
       <div class="character-catalog">
         <div class="locations__tabs" role="tablist" aria-label="Village locations">
           <button type="button" role="tab" id="location-tab-center" aria-controls="location-center" aria-selected="true">Center</button>
@@ -4165,7 +4178,7 @@
       </div>
     </section>
     <section class="character-section outside" aria-labelledby="outside-title">
-      <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
+      <h2 class="character-section__eyebrow" id="outside-title"><span class="heading-ornament" aria-hidden="true">O</span> Outside Of Tir Chonaill <span class="heading-ornament" aria-hidden="true">P</span></h2>
       <div class="character-catalog">
         <div class="outside__layout" id="outside-dugald" role="tabpanel" aria-labelledby="outside-tab-dugald" hidden>
           <div class="outside__art">

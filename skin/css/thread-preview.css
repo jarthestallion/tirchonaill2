@@ -504,7 +504,17 @@
   outline: 1px solid #808080;
   outline-offset: -6px;
 }
+.thread-display .thread-post__collection--inventory {
+  outline: 1px solid #808080;
+  outline-offset: -6px;
+}
 .thread-display .thread-post__collection--badges h3 {
+  font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.thread-display .thread-post__collection--inventory h3 {
+  margin: 0 0 8px;
   font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
