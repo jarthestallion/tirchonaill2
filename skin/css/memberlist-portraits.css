@@ -1,0 +1,15 @@
+/* DESIGN PREVIEW ONLY: shared sample member portraits. */
+.memberlist-card__art--rowan,
+.memberlist-card__art--cillian { background-image: url("../../assets/images/backgrounds/people.png"); }
+.memberlist-card__art.memberlist-card__art--rowan,
+.membergroup-art.memberlist-card__art--rowan { background-position: 35% 36%; }
+.memberlist-card__art.memberlist-card__art--cillian,
+.membergroup-art.memberlist-card__art--cillian { background-position: 75% 42%; }
+.memberlist-card__art--maeve,
+.memberlist-card__art--niall { background-image: url("../../assets/images/backgrounds/jooki.jpg"); }
+.memberlist-card__art.memberlist-card__art--maeve,
+.membergroup-art.memberlist-card__art--maeve { background-position: 18% 44%; }
+.memberlist-card__art.memberlist-card__art--niall,
+.membergroup-art.memberlist-card__art--niall { background-position: 78% 45%; }
+.memberlist-card__art--aisling { background-image: url("../../assets/images/backgrounds/redhair.jpg"); }
+.memberlist-card__art--eire { background-image: url("../../assets/images/backgrounds/iria.png"); }

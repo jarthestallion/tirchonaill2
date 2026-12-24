@@ -74,11 +74,17 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-.memberlist-display__buttons button:hover,
-.memberlist-display__buttons button.is-selected {
-  border-color: var(--directory-gold);
-  background: var(--directory-gold);
-  color: #292b29;
+.memberlist-display__filter button:hover,
+.memberlist-display__filter button.is-selected {
+  border-color: var(--rose);
+  background: var(--rose);
+  color: #fff;
+}
+.memberlist-display__writer-buttons button:hover,
+.memberlist-display__writer-buttons button.is-selected {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
 }
 .memberlist-display__writers { padding: 0 0 24px; }
 .memberlist-display__writer-buttons { gap: 5px; }
@@ -138,16 +144,6 @@
   background: linear-gradient(transparent 35%, rgba(35, 36, 35, .65));
   content: "";
 }
-.memberlist-card__art--rowan,
-.memberlist-card__art--cillian { background-image: url("../../assets/images/backgrounds/people.png"); }
-.memberlist-card__art--rowan { background-position: 35% 36%; }
-.memberlist-card__art--cillian { background-position: 75% 42%; }
-.memberlist-card__art--maeve,
-.memberlist-card__art--niall { background-image: url("../../assets/images/backgrounds/jooki.jpg"); }
-.memberlist-card__art--maeve { background-position: 18% 44%; }
-.memberlist-card__art--niall { background-position: 78% 45%; }
-.memberlist-card__art--aisling { background-image: url("../../assets/images/backgrounds/redhair.jpg"); }
-.memberlist-card__art--eire { background-image: url("../../assets/images/backgrounds/iria.png"); }
 .memberlist-card__art span {
   position: absolute;
   z-index: 1;
