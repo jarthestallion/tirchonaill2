@@ -2215,7 +2215,7 @@
     const locationDialog = document.createElement("dialog");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
-    locationDialog.innerHTML = '<button type="button" aria-label="Close location window">Close</button><h2 id="guidebook-map-location-title"></h2><p></p><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.innerHTML = '<button type="button" aria-label="Close location window">Close</button><h2 id="guidebook-map-location-title"></h2><p class="guidebook-map__area" hidden></p><p class="guidebook-map__description"></p><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector("button").addEventListener("click", () => locationDialog.close());
     const majorSettlements = new Set([
@@ -2256,38 +2256,45 @@
       ["Port Ceann", 81, 93, "A port at the southern end of the coastal road through Morva Aisle."]
     ];
     const villageMapLocations = [
-      ["Sidhe Sneachta", 3, 6, "The snowy mountain region north of Tir Chonaill."],
-      ["Alby Dungeon", 19, 6.5, "A dungeon entrance in the mountains northeast of the village."],
-      ["Moon Gate (Sidhe Sneachta)", 5.7, 20.5, "A Moon Gate on the northern approach from Sidhe Sneachta."],
-      ["Harvest King Side", 21, 30, "The western village-side approach to Harvest Goddess Hill."],
-      ["Healer's House", 28, 38.5, "The village healer's home, north of Harvest Goddess Hill."],
-      ["Harvest Goddess Hill", 40, 39, "The hill at the heart of Tir Chonaill and the site of the Harvest Goddess's presence."],
-      ["Dirgel Forest", 84, 35, "A forest east of Tir Chonaill."],
-      ["Village Hall", 21, 45, "The village hall, overlooking the central square."],
-      ["Church", 11, 48.5, "The village church, west of the square."],
-      ["Village Square", 24.5, 48, "The gathering place at the center of the village."],
-      ["Chief's House", 32, 49, "The chief's home beside the village square."],
-      ["Grocery Store", 21, 54, "The village grocery store, near the square."],
-      ["General Shop", 26, 57, "The general shop south of the village square."],
-      ["Academy", 9, 58, "The academy in the southwestern part of the village."],
-      ["Training Grounds", 9, 66, "The training grounds southwest of the village center."],
-      ["Inn & Tavern", 31.5, 57, "The village inn and tavern, south of the river crossing."],
-      ["Pasture", 56, 41, "Open pastureland east of the river."],
-      ["Windmill", 32, 67, "The village windmill beside the river road."],
-      ["Wooden Watchtower", 88.5, 53, "A wooden watchtower in the eastern forest."],
-      ["Perygl Forest", 81, 54.5, "The forest southeast of Dirgel Forest."],
-      ["Ciar Dungeon", 57, 63, "The entrance to Ciar Dungeon southeast of the village."],
-      ["Artisan House", 35, 67, "The artisan's house south of the village and river."],
-      ["Garrison", 27, 74, "The garrison southwest of the river crossing."],
-      ["Moon Gate (Ciar Dungeon)", 63, 69, "A Moon Gate near the Ciar Dungeon approach."],
-      ["Log Cabin", 20, 78, "A log cabin in the southern woodlands."],
-      ["Moon Gate (South)", 26, 80, "A Moon Gate on the southern road."],
-      ["South Field", 15, 83, "The southern field west of the main road."],
-      ["South Forest", 19, 89, "The forest south of the village."],
-      ["Trading Post", 12, 89, "A trading post near the southern road."],
-      ["Dugald Aisle Logging Camp", 7, 96, "A logging camp on the road to Dugald Aisle."]
+      ["Sidhe Sneachta", 3, 7.3, "The snowy mountain region north of Tir Chonaill."],
+      ["Alby Dungeon", 19, 7.5, "A dungeon entrance in the mountains northeast of the village."],
+      ["Moon Gate (Sidhe Sneachta)", 5.7, 21.7, "A Moon Gate on the northern approach from Sidhe Sneachta."],
+      ["Harvest King Side", 21, 31.8, "The western village-side approach to Harvest Goddess Hill."],
+      ["Healer's House", 28, 38, "The village healer's home, north of Harvest Goddess Hill."],
+      ["Harvest Goddess Hill", 40, 40, "The hill at the heart of Tir Chonaill and the site of the Harvest Goddess's presence."],
+      ["Dirgel Forest", 84, 35.8, "A forest east of Tir Chonaill."],
+      ["Village Hall", 21, 45.6, "The village hall, overlooking the central square."],
+      ["Church", 11, 49.8, "The village church, west of the square."],
+      ["Village Square", 24.5, 49.1, "The gathering place at the center of the village."],
+      ["Chief's House", 32, 50.1, "The chief's home beside the village square."],
+      ["Grocery Store", 21, 53.3, "The village grocery store, near the square."],
+      ["General Shop", 26, 55.8, "The general shop south of the village square."],
+      ["Academy", 9, 59, "The academy in the southwestern part of the village."],
+      ["Training Grounds", 9, 65.2, "The training grounds southwest of the village center."],
+      ["Farmland", 11.5, 68.2, "The farmland on the western side of the village."],
+      ["Inn & Tavern", 31.5, 57.8, "The village inn and tavern, south of the river crossing."],
+      ["Pasture", 56, 42, "Open pastureland east of the river."],
+      ["Windmill", 32, 66.5, "The village windmill beside the river road."],
+      ["Wooden Watchtower", 88.5, 52.3, "A wooden watchtower in the eastern forest."],
+      ["Perygl Forest", 81, 55.5, "The forest southeast of Dirgel Forest."],
+      ["Ciar Dungeon", 57, 64.2, "The entrance to Ciar Dungeon southeast of the village."],
+      ["Artisan House", 35, 67.4, "The artisan's house south of the village and river."],
+      ["Garrison", 27, 73.2, "The garrison southwest of the river crossing."],
+      ["Moon Gate (Ciar Dungeon)", 63, 70, "A Moon Gate near the Ciar Dungeon approach."],
+      ["Log Cabin", 20, 79, "A log cabin in the southern woodlands."],
+      ["Moon Gate (South)", 26, 81.5, "A Moon Gate on the southern road."],
+      ["South Fields & Forest", 17.5, 84.2, "The southern fields and forest south of the village."],
+      ["Trading Post", 12, 90, "A trading post near the southern road."],
+      ["Dugald Aisle Logging Camp", 9, 95, "A logging camp on the road to Dugald Aisle."]
     ];
-    function addMapPoints(targetMap, locations) {
+    const villageAreas = {
+      "Canol — Village Center": ["Village Hall", "Village Square", "Chief's House", "Grocery Store", "General Shop", "Inn & Tavern"],
+      "Dwyrainol — Eastern Side": ["Dirgel Forest", "Pasture", "Wooden Watchtower", "Perygl Forest", "Moon Gate (Ciar Dungeon)"],
+      "Gorllewinol — Western Side": ["Church", "Academy", "Training Grounds", "Farmland", "Windmill", "Garrison"],
+      "Merventel — Northern Side": ["Sidhe Sneachta", "Alby Dungeon", "Moon Gate (Sidhe Sneachta)", "Harvest King Side", "Healer's House", "Harvest Goddess Hill"],
+      "Deheuol — Southern Side": ["Ciar Dungeon", "Artisan House", "Log Cabin", "Moon Gate (South)", "South Fields & Forest", "Trading Post"]
+    };
+    function addMapPoints(targetMap, locations, areas = {}) {
       if (!targetMap) return;
       locations.forEach(([name, x, y, description, forum]) => {
         const point = document.createElement("button");
@@ -2301,7 +2308,11 @@
         point.title = name;
         point.addEventListener("click", () => {
           locationDialog.querySelector("h2").textContent = name;
-          locationDialog.querySelector("p").textContent = description;
+          const area = Object.keys(areas).find((areaName) => areas[areaName].includes(name));
+          const areaLabel = locationDialog.querySelector(".guidebook-map__area");
+          areaLabel.hidden = !area;
+          areaLabel.textContent = area || "";
+          locationDialog.querySelector(".guidebook-map__description").textContent = description;
           const forumLink = locationDialog.querySelector("a");
           forumLink.hidden = !forum;
           if (forum) forumLink.href = forum;
@@ -2312,7 +2323,7 @@
       });
     }
     addMapPoints(document.getElementById("uladh-map"), mapLocations);
-    addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations);
+    addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas);
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
     let timelineArticle = "";
