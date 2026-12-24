@@ -1,0 +1,133 @@
+This is effectively a better (I think) solution than the isotope filtering a lot of sites use; it does not need as much understanding of code to set up, and it works when the values you are trying to filter on have spaces or symbols in them (e.g. if you are filtering on employer and have the values "City Hall" and "City Hospital" as options, isotope filtering won't handle that properly, or if you have an employer and a faction that have the same name, but not everyone in one is in the other.) It also works with player names that have symbols, accents, etc
+
+Live Preview
+
+You can also link directly to a filtered list, by adding either #playername or &filtername=value (e.g. &Group=Admin) to the end of the link to the memberlist.
+
+Note: This code includes the Always Show Max script, so you don't need to include it twice.
+
+This works with any custom profile field, but it is more reliable with drop down fields than text box fields as it can get confused if it finds two values that are identical except for capitalization or punctuation. (The Filter_Lists_Normalize option may help with this.)
+
+For author/player alias, I recommend using my Auto-inherit profile filelds code to prevent typos.
+
+
+The choice of filters in the code below is purely for example. Use whatever you want. It will create the filter options based on the values it finds in the member lists, sorted alphabetically.
+
+
+
+First, flag each row in the Member List Rows template with the filter values. You will need to add a data-attribute for each of your filters to the outermost div of the template. Leave the class name(s) as they are. Assuming that your template currently starts with <div class="memberlist-row">, it would become this:
+Member List Rows HTML Template This goes in the appropriate HTML Template, usually wherever you want the content to appear📄
+<div class="memberlist-row"
+    data-Player="<!-- |field_#| -->"
+    data-Species="<!-- |field_#| -->"
+    data-RankOrCareer="<!-- |field_#| -->"
+    data-Group="<!-- |group| -->" >
+
+Make sure you set the field # correctly. The part after the data- part will be used as the label for each filter (but if you have multi-word labels, read down to the configuration part below.)
+
+
+Then, in the Member List Headers template, you need to set up the filters.
+
+Where you want the search box and filter buttons to show up, put this:
+Member List Header HTML Template This goes in the appropriate HTML Template, usually wherever you want the content to appear📄
+<div id="namesearch"></div>
+<div id="filters"></div>
+<div id="sortby"></div>
+
+You can re-order the three divs if you want, but if you want the sortby to remember your filters after sorting you need to have them all next to each other.
+
+Do not include jcink's default sort/filter form elements in your member list template. This replaces all of that functionality, and having both on the page will mess things up. (Let me know if you require the 'photo only' search option.)
+
+Finally, javascript code goes at the bottom of the headers template (it must be under both the above html and and <% MEMBER LIST ROWS %> to work).
+
+If your member list rows have the "memberlist-row" class, and you want the filters to use buttons, you don't need to add any configuration:
+Member List Header HTML Template This goes in the appropriate HTML Template, usually wherever you want the content to appear📄
+<script src="https://files.jcink.net/uploads2/fizzyelf/sharedresources/memberlistFilters2.js"></script>
+<script>
+setUpNameSearch();
+setUpFilters();
+setUpSortBy();
+</script>
+
+
+That should be it! If you need to configure it further, read on. If it doesn't work or you have questions, as always I'm happy to help.
+
+Configuration
+
+Sample code showing all the options is at the bottom. You only need to include the parameters you are changing from default.
+
+Memberlist_Row_Class
+- If your memberlist row uses something other than class="memberlist-row" for the outermost element of each entry, you will need to specify it for each of the Setup functions.
+
+- If this is the only parameter, you can just pass the value to the setup function in "" instead of using the full { } syntax. (If that's even more confusing, don't worry - both ways work just fine.)
+
+No_Value_Label
+- By default, the filter button/option for blank values is "N/A", but you can set it to any text you like. If it matches an actual used value they will be grouped together.
+
+Display_As_Dropdown and Multiple_Selections
+These two options are mutually exclusive.
+
+- If you want the filters to display as drop down menus rather than the default buttons, you'll need to set Display_As_Dropdown to true.
+
+- If you want to be able to filter on multiple options (within each filter) at once, you'll need to set Multiple_Selections to true. This will also change the appearance to a list of text labels with + - symbols to add/remove an option from the filter collection.
+
+
+Filter_Lists
+This and all other Filter_Lists_* options remove the default behavior. While this parameter is normally optional, if you change the default behavior for some filters, explicitly listing the remainder becomes necessary.
+
+- By default, the code will turn each data-* attribute into a filter, in the order they are listed in the code, and turn the * part into a single-word label.
+
+- If your filter names have multiple words or punctuation, you'll need to specify that with the Filter_Lists option. The filter labels you put in the list will be matched to the data-* attribute in the memberlist row when spaces and punctuation are stripped out. (e.g. if you want a filter labeled "Rank or Career", put the value in the `data-rankorcareer` attribute)
+
+- The Filter_Lists option can also be used to limit the filters to specific data-* attributes (e.g. if some should only be used for sorting you can exclude them).
+
+Filter_Lists_Normalize
+- If you need the filters to ignore differences in capitalization, punctuation or spacing between values, list the filters that should apply to using the Filter_Lists_Normalize option. The filter buttons/options will be created in all lower case (You can adjust that in your stylesheet, but it won't necessarily be perfect.)
+
+- If you want some filters be normalized but not others, you will need to list the others with the Filter_Lists option. Note that if you care about the order your filters are displayed in, you can list all your filters under Filter_Lists including the normalized ones; they won't show up twice.
+
+Filter_Lists_Sort
+- If you want the filter options to show in an order other than alphabetical, or if you want to show all possible options even when there are no matching accounts, you can list the specific options for a given filter in order.
+
+- The code will match the filter name to the data-* attribute following the same patters as the Filter_Lists option, but will not add additional options if an unexpected value appears in that field in any of the memberlist rows. Therefore, this is only recommended for User Groups or custom fields set as drop down lists, or if mods or a script are enforcing the correct values. Be sure to include N/A (or the no-info value you've set) if it's possible for the value to be blank on some accounts.
+
+- These will always appear before the other filters set with Filter_Lists or Filter_Lists_Normalize. They will not be duplicated or re-ordered if included in multiple lists, but if included in Filter_Lists_Normalize be sure to list the values here in lowercase, as it will still do that.
+
+- If the order of your filters is important, you can use#filters {display:flex} (with either flex-wrap: wrap; or flex-direction: column; as appropriate) and use order on any specific filter you want to move. (e.g. #filterAuthor {order: -1} - each filter's id will be based on the filter name, but check for the exact capitalization etc in Developer Toolbar.) You can use negative numbers to move something ahead of items left with the default (0) or higher numbers to move a filter to the end.
+
+Additional_Sort_List
+- If you want to be able to sort by additional fields than the default ones, you'll need to add that data to the memberlist rows with data-Attribute just like the filter options. You then need to tell the script which ones to filter on (default: all the data attributes) and which ones to sort on (default: no custom sort).
+
+- You will also need to tell the script whether a given sort option should be treated as a number or text. (See the example below for the format.)
+
+Member List Header HTML Template This goes in the appropriate HTML Template, usually wherever you want the content to appear📄
+<script>
+setUpNameSearch(".memberlist-row");
+setUpFilters({
+    Memberlist_Row_Class: ".memberlist-row",
+    Display_As_Dropdown: false,
+    Multiple_Selections: false,
+    Filter_Lists_Normalize: ["Rank or Career"],
+    Filter_Lists: ["Player", "Group", "Species", "Rank or Career"],
+    Filter_Lists_Sort: {
+        "Group": ["Admin", "Member", "Character", "Inactive"],
+        "Rank": ["Captain", "Second", "Etc", "N/A"],
+   },
+    No_Value_Label: "N/A"
+});
+setUpSortBy({
+    Memberlist_Row_Class: ".memberlist-row",
+    Additional_Sort_List: {
+         "Species": "text",
+         "Age": "number"
+    },
+});
+</script>
+
+
+Troubleshooting
+
+
+- If you have STRAIGHT DOUBLE QUOTES ( " " ) in any of the custom field value names used, group names, or player names/author aliases, the script will not get the correct value associated with each data-Attribute for those accounts (and you might break the html of the page entirely). Changing them to CURLY QUOTES ( “ ” ) will fix it.
+
+- If you are seeing duplicate (or extremely similar) buttons/values and only the first one works, likely two or more accounts have the same value in that field except for capitalization, spacing, or punctuation differences. You can try using Filter_Lists_Normalize, and/or edit the affected accounts for consistency.
