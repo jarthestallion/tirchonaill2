@@ -203,7 +203,7 @@
   font-size: 11px;
 }
 .thread-display .thread-post__health strong { color: #fff; text-transform: uppercase; }
-.thread-display .thread-post__hearts { flex: 1; color: #d66579; letter-spacing: 1px; }
+.thread-display .thread-post__hearts { flex: 1; color: #bd7884; letter-spacing: 1px; }
 .thread-display .thread-post__hearts span { color: #e4e0d6; }
 .thread-display .thread-post__health b {
   padding: 5px 12px;
@@ -260,7 +260,7 @@
   cursor: pointer;
 }
 .thread-display .thread-post__details-toggle:focus-visible {
-  outline: 2px solid #cccc66;
+  outline: 2px solid #b8b184;
   outline-offset: -6px;
   opacity: 1;
 }
@@ -273,7 +273,7 @@
   white-space: nowrap;
 }
 .thread-display .thread-post__details:focus-visible {
-  outline: 2px solid #cccc66;
+  outline: 2px solid #b8b184;
   outline-offset: -3px;
 }
 .thread-display .thread-post__details {
@@ -447,15 +447,86 @@
   width: 42px;
   height: 42px;
   place-items: center;
+  padding: 0;
+  border: 0;
   border-radius: 15px;
   background: var(--thread-panel);
+  cursor: pointer;
   text-decoration: none;
+}
+.thread-display .thread-post__profile-links > :focus-visible {
+  outline: 2px solid #b8b184;
+  outline-offset: 3px;
 }
 .thread-display .thread-post__profile-links img {
   display: block;
   width: 30px;
   height: 30px;
   object-fit: contain;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .thread-display .thread-post__profile-links > :hover img {
+    animation: thread-icon-shake .4s ease-in-out infinite;
+  }
+}
+@keyframes thread-icon-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+.thread-display .thread-post__collection {
+  width: min(420px, calc(100% - 32px));
+  max-height: min(520px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 30px;
+  border: 1px solid #a79870;
+  border-radius: 22px;
+  background: #454746;
+  color: #f2f0ec;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.thread-display .thread-post__collection::backdrop { background: rgba(0, 0, 0, .7); }
+.thread-display .thread-post__collection h3 {
+  margin: 0 38px 8px 0;
+  color: #e3d6af;
+  font: 700 24px/1.2 "Old Standard TT", Georgia, serif;
+}
+.thread-display .thread-post__collection-note {
+  margin: 0 0 20px;
+  color: #cbc9c2;
+  font-size: 11px;
+}
+.thread-display .thread-post__collection ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thread-display .thread-post__collection li {
+  padding: 10px 14px;
+  border: 1px solid #797b78;
+  border-radius: 10px;
+  background: #393b3a;
+  font-size: 13px;
+}
+.thread-display .thread-post__collection-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #595b5a;
+  color: #f2f0ec;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.thread-display .thread-post__collection-close:focus-visible {
+  outline: 2px solid #b8b184;
+  outline-offset: 3px;
 }
 .thread-display .thread-post__counts {
   margin: 0;

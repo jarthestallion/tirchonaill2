@@ -100,7 +100,7 @@
   grid-template-columns: 1fr 42%;
   height: 220px;
   overflow: hidden;
-  border-top: 42px solid #cccc66;
+  border-top: 42px solid #b8b184;
   background: #527988;
 }
 .profile-display__banner::after {
@@ -350,8 +350,8 @@
   height: 32px;
   place-items: center;
   border-radius: 50%;
-  background: #507191;
-  color: #cccc66;
+  background: #5c7185;
+  color: #b8b184;
 }
 .profile-display__metrics {
   display: grid;
@@ -383,7 +383,7 @@
   border: 1px solid #737570;
   border-radius: 50%;
   background: #77786c;
-  color: #ac4f5f;
+  color: #a45b67;
 }
 @media (min-width:801px) and (max-width:1280px) { .profile-display { margin-top:615px; } }
 @media (max-width:800px) { .profile-display { margin-top:calc(clamp(200px,70vw,460px) + 50px); } }

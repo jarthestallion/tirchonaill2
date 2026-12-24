@@ -81,11 +81,23 @@
             </div>
             <div class="thread-post__role"><strong>Village Chief</strong><span>Village Hall</span></div>
             <div class="thread-post__profile-links">
-              <span aria-label="Character profile"><img src="assets/images/icons/journal.png" alt=""></span>
-              <span aria-label="Character cards"><img src="assets/images/icons/Fine_Fabric_Pouch.png" alt=""></span>
-              <span aria-label="Character talents"><img src="assets/images/icons/badges.png" alt=""></span>
+              <a href="forum-preview.html#threads-title" aria-label="Rowan's journal (placeholder)" title="Journal"><img src="assets/images/icons/journal.png" alt=""></a>
+              <button type="button" aria-label="Open Rowan's inventory" aria-haspopup="dialog" aria-controls="rowan-inventory" title="Inventory"><img src="assets/images/icons/Fine_Fabric_Pouch.png" alt=""></button>
+              <button type="button" aria-label="Open Rowan's badges" aria-haspopup="dialog" aria-controls="rowan-badges" title="Badges"><img src="assets/images/icons/badges.png" alt=""></button>
             </div>
             <p class="thread-post__counts">12 threads <span aria-hidden="true">✧</span> 38 posts</p>
+            <dialog class="thread-post__collection" id="rowan-inventory" aria-labelledby="rowan-inventory-title">
+              <form method="dialog"><button class="thread-post__collection-close" aria-label="Close inventory">&times;</button></form>
+              <h3 id="rowan-inventory-title">Rowan's Inventory</h3>
+              <p class="thread-post__collection-note">Example items &middot; not connected to JCink</p>
+              <ul><li>Herb basket</li><li>Village key</li><li>Travel cloak</li></ul>
+            </dialog>
+            <dialog class="thread-post__collection" id="rowan-badges" aria-labelledby="rowan-badges-title">
+              <form method="dialog"><button class="thread-post__collection-close" aria-label="Close badges">&times;</button></form>
+              <h3 id="rowan-badges-title">Rowan's Badges</h3>
+              <p class="thread-post__collection-note">Example badges &middot; not connected to JCink</p>
+              <ul><li>Village Champion</li><li>Community Helper</li></ul>
+            </dialog>
           </aside>
         </div>
       </article>
@@ -137,11 +149,23 @@
             </div>
             <div class="thread-post__role"><strong>Village Healer</strong><span>Healer's House</span></div>
             <div class="thread-post__profile-links">
-              <span aria-label="Character profile"><img src="assets/images/icons/journal.png" alt=""></span>
-              <span aria-label="Character cards"><img src="assets/images/icons/Fine_Fabric_Pouch.png" alt=""></span>
-              <span aria-label="Character talents"><img src="assets/images/icons/badges.png" alt=""></span>
+              <a href="forum-preview.html#threads-title" aria-label="Maeve's journal (placeholder)" title="Journal"><img src="assets/images/icons/journal.png" alt=""></a>
+              <button type="button" aria-label="Open Maeve's inventory" aria-haspopup="dialog" aria-controls="maeve-inventory" title="Inventory"><img src="assets/images/icons/Fine_Fabric_Pouch.png" alt=""></button>
+              <button type="button" aria-label="Open Maeve's badges" aria-haspopup="dialog" aria-controls="maeve-badges" title="Badges"><img src="assets/images/icons/badges.png" alt=""></button>
             </div>
             <p class="thread-post__counts">8 threads <span aria-hidden="true">✧</span> 27 posts</p>
+            <dialog class="thread-post__collection" id="maeve-inventory" aria-labelledby="maeve-inventory-title">
+              <form method="dialog"><button class="thread-post__collection-close" aria-label="Close inventory">&times;</button></form>
+              <h3 id="maeve-inventory-title">Maeve's Inventory</h3>
+              <p class="thread-post__collection-note">Example items &middot; not connected to JCink</p>
+              <ul><li>Healing herbs</li><li>Bandages</li><li>Apple basket</li></ul>
+            </dialog>
+            <dialog class="thread-post__collection" id="maeve-badges" aria-labelledby="maeve-badges-title">
+              <form method="dialog"><button class="thread-post__collection-close" aria-label="Close badges">&times;</button></form>
+              <h3 id="maeve-badges-title">Maeve's Badges</h3>
+              <p class="thread-post__collection-note">Example badges &middot; not connected to JCink</p>
+              <ul><li>Village Healer</li><li>Helping Hand</li></ul>
+            </dialog>
           </aside>
         </div>
         <script>
@@ -171,6 +195,11 @@
                 setExpanded(false);
                 button.focus();
               }
+            });
+          });
+          document.querySelectorAll(".thread-post__profile-links button").forEach((button) => {
+            button.addEventListener("click", () => {
+              document.getElementById(button.getAttribute("aria-controls")).showModal();
             });
           });
         </script>

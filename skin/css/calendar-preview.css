@@ -64,7 +64,7 @@
 }
 
 .calendar-preview #calendar button:hover {
-  border-color: #cccc66;
+  border-color: #b8b184;
 }
 
 .calendar-preview #calendar .calendar-preview__notice {
@@ -94,8 +94,8 @@
 }
 
 .calendar-preview #calendar .calendar-preview__today {
-  border-bottom-color: #ac4f5f;
-  background: #ac4f5f;
+  border-bottom-color: #a45b67;
+  background: #a45b67;
   color: #fff;
 }
 
@@ -116,6 +116,6 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: #ac4f5f;
+  background: #a45b67;
   content: "";
 }
