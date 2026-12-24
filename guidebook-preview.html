@@ -3926,7 +3926,9 @@
     text-align: justify;
   }
 
-  #guide-join h2 {
+  #guide-join h2,
+  #guide-subplots .guidebook-custom > h2,
+  #guide-customs .guidebook-custom > h2 {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -3941,7 +3943,9 @@
     margin-bottom: 0;
   }
 
-  #guide-join h2 span {
+  #guide-join h2 span,
+  #guide-subplots .guidebook-custom > h2 span,
+  #guide-customs .guidebook-custom > h2 span {
     max-width: 100%;
     padding: 8px 16px;
     border: 1px solid rgba(255, 255, 255, .4);
@@ -3951,7 +3955,9 @@
     font-size: 21px;
   }
 
-  #guide-join h2::after {
+  #guide-join h2::after,
+  #guide-subplots .guidebook-custom > h2::after,
+  #guide-customs .guidebook-custom > h2::after {
     height: 1px;
     min-width: 16px;
     flex: 1;
@@ -5524,32 +5530,43 @@
       </article>
       <article class="guidebook-page__article" id="guide-subplots">
         <h1>Subplots</h1>
+        <div class="guidebook-customs">
+          <section class="guidebook-custom">
+            <h2><span>The Milletians of Isekai</span></h2>
+            <p>The Milletians come from a world Chonallians call Isekai, a place that exists beyond the boundaries of Erinn. None are native to Erinn, and all arrive through the Moon Gates with little understanding of how or why they have come to be here. For more than a hundred years, no Milletians were known to have crossed into Erinn. Yet, within the last year, several have appeared in Tir Chonaill without warning or explanation, raising questions about why they have returned and what has drawn them to the village.</p>
+            <p>Their memories are fragmented, scrambled, and increasingly difficult to hold onto. Faces, places, experiences, and even the simplest details of their former lives come to them in scattered pieces, often out of order or without context. With each passing day, another piece of their past slips away, leaving their former lives increasingly distant and unfamiliar. Some struggle to piece together what remains, while others document every recollection in writing, hoping to preserve what their minds can no longer hold.</p>
+            <p>Much like the burden of the Irindid memory curse placed upon the Elves and Giants, many Milletians seek the guidance of those affected, with some even planning to travel to Iria to better understand their own circumstances.</p>
+            <p>Many believe the answers lie in the Journey of Ascension, a path said to restore a Milletian's lost memories and potentially offer a way back to Earth. However, its true purpose and outcome remain uncertain. Mari the ascended was the first Milletian to complete the journey, but she never returned to Isekai. Instead, she ascended to Falias and joined the gods. Some believe this was her destined fate, while others insist she chose it willingly. However, a few Chonallians claim she remains somewhere in Erinn.</p>
+            <p>With no certainty that the journey will lead them home, Milletians must decide whether to pursue Ascension before their memories fade – or find a way to make a new life in Erinn.</p>
+          </section>
 
-        <h2>The Milletians of Isekai</h2>
-        <p>The Milletians come from a world Chonallians call Isekai, a place that exists beyond the boundaries of Erinn. None are native to Erinn, and all arrive through the Moon Gates with little understanding of how or why they have come to be here. For more than a hundred years, no Milletians were known to have crossed into Erinn. Yet, within the last year, several have appeared in Tir Chonaill without warning or explanation, raising questions about why they have returned and what has drawn them to the village.</p>
-        <p>Their memories are fragmented, scrambled, and increasingly difficult to hold onto. Faces, places, experiences, and even the simplest details of their former lives come to them in scattered pieces, often out of order or without context. With each passing day, another piece of their past slips away, leaving their former lives increasingly distant and unfamiliar. Some struggle to piece together what remains, while others document every recollection in writing, hoping to preserve what their minds can no longer hold.</p>
-        <p>Much like the burden of the Irindid memory curse placed upon the Elves and Giants, many Milletians seek the guidance of those affected, with some even planning to travel to Iria to better understand their own circumstances.</p>
-        <p>Many believe the answers lie in the Journey of Ascension, a path said to restore a Milletian's lost memories and potentially offer a way back to Earth. However, its true purpose and outcome remain uncertain. Mari the ascended was the first Milletian to complete the journey, but she never returned to Isekai. Instead, she ascended to Falias and joined the gods. Some believe this was her destined fate, while others insist she chose it willingly. However, a few Chonallians claim she remains somewhere in Erinn.</p>
-        <p>With no certainty that the journey will lead them home, Milletians must decide whether to pursue Ascension before their memories fade – or find a way to make a new life in Erinn.</p>
+          <section class="guidebook-custom">
+            <h2><span>The Struggle for Independence</span></h2>
+            <p>Tir Chonaill has long maintained its independence from the Kingdom of Aliech, operating under its own Chief without paying royal taxes or answering directly to the Crown. This arrangement was made possible through generations of mutual respect between the village's leadership and the royal family. Previous monarchs recognized the importance of Tir Chonaill's ancient customs, traditions, and the unusual powers preserved within its lands, choosing not to interfere with its affairs.</p>
+            <p>In return for this independence, previous Chiefs maintained close ties with the royal family, regularly sending capable adventurers on quests and assignments on behalf of the Crown. These arrangements allowed the kingdom to benefit from the village's resources and people without disturbing its autonomy.</p>
+            <p>However, this longstanding relationship is beginning to deteriorate. The newly appointed King has taken a renewed interest in Tir Chonaill and its independence, seeking to consolidate royal authority in ways his predecessors never attempted. Pressure from the Crown and neighboring settlements is mounting, leaving the village's leadership increasingly concerned about the future of its autonomy.</p>
+            <p>With the old agreement under threat, the Chief and villagers must decide how far they are willing to go to preserve their independence. Whether through diplomacy, renewed service to the Crown, or resistance, Tir Chonaill's future may depend on the loyalty and cooperation of its people.</p>
+          </section>
 
-        <h2>The Struggle for Independence</h2>
-        <p>Tir Chonaill has long maintained its independence from the Kingdom of Aliech, operating under its own Chief without paying royal taxes or answering directly to the Crown. This arrangement was made possible through generations of mutual respect between the village's leadership and the royal family. Previous monarchs recognized the importance of Tir Chonaill's ancient customs, traditions, and the unusual powers preserved within its lands, choosing not to interfere with its affairs.</p>
-        <p>In return for this independence, previous Chiefs maintained close ties with the royal family, regularly sending capable adventurers on quests and assignments on behalf of the Crown. These arrangements allowed the kingdom to benefit from the village's resources and people without disturbing its autonomy.</p>
-        <p>However, this longstanding relationship is beginning to deteriorate. The newly appointed King has taken a renewed interest in Tir Chonaill and its independence, seeking to consolidate royal authority in ways his predecessors never attempted. Pressure from the Crown and neighboring settlements is mounting, leaving the village's leadership increasingly concerned about the future of its autonomy.</p>
-        <p>With the old agreement under threat, the Chief and villagers must decide how far they are willing to go to preserve their independence. Whether through diplomacy, renewed service to the Crown, or resistance, Tir Chonaill's future may depend on the loyalty and cooperation of its people.</p>
+          <section class="guidebook-custom">
+            <h2><span>Children of Iria</span></h2>
+            <p>Though Elves and Giants now live among the people of Tir Chonaill, the history of their peoples has not been forgotten. The ancient war that divided their ancestors continues to shape how some view one another, with both kind carrying their own accounts of the conflict and the destruction it left behind.</p>
+            <p>Their presence in the village has brought old tensions to the surface. Some avoid one another entirely, while others exchange bitter remarks, argue over their histories, or find themselves in heated confrontations. On occasion, disagreements escalate into physical altercations, including the occasional fistfight or village brawl. This is especially highlighted between an ongoing conflict between the LEVENTIS and TRYGG.</p>
+            <p>Not every Elf or Giant holds these prejudices, and some have formed friendships despite their peoples' history. Nevertheless, old rivalries remain an ongoing source of friction in Tir Chonaill.</p>
+          </section>
 
-        <h2>Children of Iria</h2>
-        <p>Though Elves and Giants now live among the people of Tir Chonaill, the history of their peoples has not been forgotten. The ancient war that divided their ancestors continues to shape how some view one another, with both kind carrying their own accounts of the conflict and the destruction it left behind.</p>
-        <p>Their presence in the village has brought old tensions to the surface. Some avoid one another entirely, while others exchange bitter remarks, argue over their histories, or find themselves in heated confrontations. On occasion, disagreements escalate into physical altercations, including the occasional fistfight or village brawl. This is especially highlighted between an ongoing conflict between the LEVENTIS and TRYGG.</p>
-        <p>Not every Elf or Giant holds these prejudices, and some have formed friendships despite their peoples' history. Nevertheless, old rivalries remain an ongoing source of friction in Tir Chonaill.</p>
+          <section class="guidebook-custom">
+            <h2><span>Family Feuds</span></h2>
+            <p>Almost 300 years ago, during the Fomorian War, the legendary Adelia Byrne led the village's defense but died protecting the South Bridge. The Ciars and Byrnes accused the Albys of abandoning their post and leaving the village vulnerable. The Albys have long disputed these accusations, but the resentment has endured across generations.</p>
+            <p>Though the families continue to live and work alongside one another, old grievances still influence their relationships and loyalties. Other villagers have taken sides over the years, though most have chosen to remain neutral and stay out of the feud. Within the families themselves, some relatives remain firmly loyal to their side, while younger generations increasingly refuse to inherit a conflict they had no part in. Disagreements and lingering distrust occasionally bring these tensions to the surface, keeping the old feud alive.</p>
+          </section>
 
-        <h2>Family Feuds</h2>
-        <p>Almost 300 years ago, during the Fomorian War, the legendary Adelia Byrne led the village's defense but died protecting the South Bridge. The Ciars and Byrnes accused the Albys of abandoning their post and leaving the village vulnerable. The Albys have long disputed these accusations, but the resentment has endured across generations.</p>
-        <p>Though the families continue to live and work alongside one another, old grievances still influence their relationships and loyalties. Other villagers have taken sides over the years, though most have chosen to remain neutral and stay out of the feud. Within the families themselves, some relatives remain firmly loyal to their side, while younger generations increasingly refuse to inherit a conflict they had no part in. Disagreements and lingering distrust occasionally bring these tensions to the surface, keeping the old feud alive.</p>
-
-        <h2>Old Wounds, New Allies</h2>
-        <p>Though Fomorians have lived alongside the people of Tir Chonaill for generations, their history as enemies during the Fomorian War has not been forgotten. Some villagers regard them as allies who fought to protect Erinn after Cichol's control was broken, while others remain wary of their presence and question whether they can truly be trusted.</p>
-        <p>These differences occasionally lead to prejudice, uncomfortable encounters, heated arguments, and disagreements over how Fomorians should be treated within the village. While younger generations may see little reason to hold onto old grievances, others have inherited the fears and resentment of their ancestors.</p>
+          <section class="guidebook-custom">
+            <h2><span>Old Wounds, New Allies</span></h2>
+            <p>Though Fomorians have lived alongside the people of Tir Chonaill for generations, their history as enemies during the Fomorian War has not been forgotten. Some villagers regard them as allies who fought to protect Erinn after Cichol's control was broken, while others remain wary of their presence and question whether they can truly be trusted.</p>
+            <p>These differences occasionally lead to prejudice, uncomfortable encounters, heated arguments, and disagreements over how Fomorians should be treated within the village. While younger generations may see little reason to hold onto old grievances, others have inherited the fears and resentment of their ancestors.</p>
+          </section>
+        </div>
       </article>
       <article class="guidebook-page__article" id="guide-chapters">
         <h1>The Prologue</h1>
@@ -5930,7 +5947,7 @@
         <h1>Customs</h1>
         <div class="guidebook-customs">
           <section class="guidebook-custom">
-            <h2>The Harvest Goddess</h2>
+            <h2><span>The Harvest Goddess</span></h2>
             <p>Primarily in Tir Chonaill, stories of the ancient primordial spirit (the Harvest Goddess) persist through regional folklore, old customs, and the beliefs of those who still honor her. This is the only location in Uladh that holds this reverence of the past.</p>
             <p>Although the Church of Lymilark is the predominant religious institution in Tir Chonaill, recognition of Dannu as a village spirit remains widespread and is not necessarily considered contradictory to Church teachings.</p>
             <p>Local legends recount Dannu’s relationship with the Harvest King, the first recorded chieftain of the Tuatha de Danann. The present-day Ciar and Alby families are believed to descend from his people. Many old practices have been lost, but remnants endure in seasonal celebrations, family customs, and the village’s collective history.</p>
@@ -5938,7 +5955,7 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Greetings &amp; Hospitality</h2>
+            <h2><span>Greetings &amp; Hospitality</span></h2>
             <p>Greetings and introductions are shaped by the traditions of the Tuatha de Danann. Familial ties, close friendships, and deep personal bonds are often acknowledged through physical gestures.</p>
             <ul class="guidebook-rules__list">
               <li><strong>“Oi.”</strong> A common greeting that may also express agreement, acknowledgment, or deep thought.</li>
@@ -5951,7 +5968,7 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Family &amp; Community</h2>
+            <h2><span>Family &amp; Community</span></h2>
             <p>Tir Chonaill is deeply communal. Family obligations extend beyond the immediate household, and cousins may be regarded with the same affection and responsibility as siblings.</p>
             <ul class="guidebook-rules__list">
               <li><strong>Child-rearing.</strong> Raising children is a communal responsibility shared by relatives and neighbors.</li>
@@ -5962,7 +5979,7 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Festivals &amp; Celebrations</h2>
+            <h2><span>Festivals &amp; Celebrations</span></h2>
             <p>Festivals bring families and the wider community together. Music, storytelling, and Bardship hold a place of high regard in village celebrations.</p>
             <ul class="guidebook-rules__list">
               <li><strong>Communal celebrations.</strong> Festivals are attended by the wider village, with gift-giving and shared meals customary.</li>
@@ -6017,7 +6034,7 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Coming of Age, Courtship &amp; Marriage</h2>
+            <h2><span>Coming of Age, Courtship &amp; Marriage</span></h2>
             <p>Ancient tribal traditions did not prescribe rigid gender roles, and that influence remains visible in village culture. Chonallians remain accepting of different gender expressions and sexualities.</p>
             <h3>Coming of Age</h3>
             <p>At sixteen, young people traditionally leave the village and return after choosing a trade and a place within the community. The head of their family offers two symbolic items:</p>
@@ -6047,7 +6064,7 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Leadership, Governance &amp; Trade</h2>
+            <h2><span>Leadership, Governance &amp; Trade</span></h2>
             <ul class="guidebook-rules__list">
               <li><strong>The Chief.</strong> Serves as the village’s primary leader, diplomat, and judge, working alongside the elders.</li>
               <li><strong>The Elders.</strong> Hold authority over village customs and serve as judges in matters of wrongdoing.</li>
@@ -6058,18 +6075,18 @@
           </section>
 
           <section class="guidebook-custom">
-            <h2>Giants &amp; Elves</h2>
+            <h2><span>Giants &amp; Elves</span></h2>
             <p>Giant culture places greater importance on individual strength, courage, and fellowship. Giants favor direct physical greetings and generous hospitality, with feasting, storytelling, and friendly contests central to celebration. Elders preserve history through oral tradition, and leaders earn respect through their ability to protect their people.</p>
             <p>Elven culture emphasizes knowledge, education, courtesy, etiquette, and preservation of collective memory. Elves favor reserved greetings and measured hospitality, with music, poetry, and historical remembrance at the center of celebration. Scholars are respected as keepers of cultural heritage, while leadership favors wisdom, deliberation, and preservation of future generations.</p>
           </section>
 
           <section class="guidebook-custom">
-            <h2>Technology &amp; Clothing</h2>
+            <h2><span>Technology &amp; Clothing</span></h2>
             <p>Basic plumbing is available, along with lamps powered by Palala crystals, which are distilled sunlight. Made in Taillteann, these crystals function like batteries, powering homes and various devices across Uladh. Inspired by Elven Shyllien Crystals, Palala crystals are less powerful but more accessible. Most technology in Uladh resembles medieval times, with aesthetics ranging from the early 1500s to the early 1920s. Clothing follows a similar blend of historical and modern influences: medieval and fantasy attire remains common for adventuring and formal traditions, while everyday fashions include tailored suits, overalls, trousers, dresses, skirts, and school uniforms. Modern silhouettes exist, but contemporary streetwear such as denim jeans, graphic tees, and mass-market casual fashion do not. Guns, automobiles, trains, radios, telecommunications, and flying devices are absent from Uladh.</p>
           </section>
 
           <section class="guidebook-custom">
-            <h2>Currency &amp; Trade</h2>
+            <h2><span>Currency &amp; Trade</span></h2>
             <p>In Tir Chonaill, trading is the primary form of transaction, with Kingdom Coins, commonly known as Aliech Coin or just "coin," used to supplement wages and purchases. For simplicity, one Aliech Coin is equivalent to $1 USD. Each denomination bears an image of a legendary figure from the Fomorian War, honoring those whose deeds shaped the kingdom, and an associated creature: the Fawn Coin (5 Alirich) features Elowen Briar, the Griffin Coin (10 Alirich) depicts Aldric Thorne, the Dragonfly Coin (20 Alirich) honors Adeline Bryne, the Phoenix Coin (50 Alirich) bears Seraphine Vale, the Unicorn Coin (100 Alirich) depicts Eamon Lathor, the Hydra Coin (500 Alirich) honors Caerwyn Morr, and the Kraken Coin (1,000 Alirich) bears the likeness of Maelgwyn Drustan.</p>
           </section>
         </div>
