@@ -464,15 +464,15 @@
   height: 30px;
   object-fit: contain;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .thread-display .thread-post__profile-links > :hover img {
-    animation: thread-icon-shake .4s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .thread-display .thread-post__profile-links > :is(:hover, :focus-visible) img {
+    animation: thread-icon-shake .45s ease-in-out infinite;
   }
 }
 @keyframes thread-icon-shake {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-4px) rotate(-12deg); }
+  75% { transform: translateX(4px) rotate(12deg); }
 }
 .thread-display .thread-post__collection {
   width: min(420px, calc(100% - 32px));
