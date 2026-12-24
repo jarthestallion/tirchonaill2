@@ -4347,12 +4347,16 @@
   .guidebook-map__toolbar .guidebook-page__sidebar-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 8px 13px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
     border-color: rgba(211, 193, 140, .55);
     background: #373737;
-    letter-spacing: .025em;
+  }
+  .guidebook-map__toolbar .guidebook-page__sidebar-toggle[aria-expanded="true"] svg path:last-child {
+    transform: scaleX(-1);
+    transform-origin: center;
   }
   .guidebook-map__toolbar .guidebook-page__sidebar-toggle svg,
   .guidebook-map__zoom svg,
@@ -5534,9 +5538,8 @@
       <article class="guidebook-page__article" id="guide-map-village">
         <h1>Map of Tir Chonaill</h1>
         <div class="guidebook-map__toolbar">
-          <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">
+          <button class="guidebook-page__sidebar-toggle" type="button" aria-label="Hide navigation" title="Hide navigation" aria-controls="guidebook-sidebar" aria-expanded="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><path d="m17 9-3 3 3 3"/></svg>
-            <span>Hide navigation</span>
           </button>
           <div class="guidebook-map__zoom" role="group" aria-label="Map zoom">
             <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg></button>
@@ -6351,7 +6354,9 @@
         const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
         sidebarToggles.forEach((button) => {
           button.setAttribute("aria-expanded", String(!collapsed));
-          button.querySelector("span").textContent = collapsed ? "Show navigation" : "Hide navigation";
+          const label = collapsed ? "Show navigation" : "Hide navigation";
+          button.setAttribute("aria-label", label);
+          button.title = label;
         });
         scheduleTimelineUpdate();
       });
@@ -6693,7 +6698,8 @@
         guidebook.classList.remove("guidebook-page--sidebar-collapsed");
         sidebarToggles.forEach((button) => {
           button.setAttribute("aria-expanded", "true");
-          button.textContent = "Hide navigation";
+          button.setAttribute("aria-label", "Hide navigation");
+          button.title = "Hide navigation";
         });
       }
 
