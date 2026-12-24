@@ -309,7 +309,7 @@
 .thread-display .thread-post__details h3 {
   margin: 0 0 12px;
   color: #e3d6af;
-  font: italic 700 16px/1.2 "Old Standard TT", Georgia, serif;
+  font: italic 400 16px/1.2 "Old Standard TT", Georgia, serif;
   letter-spacing: .14em;
   text-align: center;
   text-transform: lowercase;
