@@ -1424,6 +1424,15 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
     }
 
+    .recent-threads > .recent-thread::after {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(238, 235, 225, .2);
+      border-radius: 22px;
+      content: "";
+      pointer-events: none;
+    }
+
     .recent-thread__avatar {
       width: 40px;
       height: 40px;
