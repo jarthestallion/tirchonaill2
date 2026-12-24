@@ -194,7 +194,6 @@
   inset: 0;
   content: "";
 }
-.memberlist-card h3 a:hover { color: var(--directory-gold); }
 .memberlist-card__writer {
   margin: 6px 0 0;
   color: #d3c18c;
@@ -219,6 +218,12 @@
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
+}
+.memberlist-card:is(:hover, :focus-within) :is(.memberlist-card__eyebrow, h3, .memberlist-card__writer, .memberlist-card__quote, .memberlist-card__footer, .memberlist-card__art span) {
+  color: #f0a2a8;
+}
+.memberlist-card:is(:hover, :focus-within) .memberlist-card__art span {
+  background: #393b3a;
 }
 .memberlist-display__empty {
   margin: 0;
