@@ -113,7 +113,8 @@
     background: var(--guidebook-gold);
   }
 
-  .guidebook-page__sidebar-toggle {
+  .guidebook-page__sidebar-toggle,
+  .guidebook-map__zoom button {
     padding: 7px 12px;
     border: 1px solid rgba(255, 255, 255, .7);
     border-radius: 999px;
@@ -123,7 +124,8 @@
     cursor: pointer;
   }
 
-  .guidebook-page__sidebar-toggle:focus-visible {
+  .guidebook-page__sidebar-toggle:focus-visible,
+  .guidebook-map__zoom button:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
   }
@@ -781,6 +783,28 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 16px;
+  }
+  .guidebook-map__viewport {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: auto;
+    border-radius: 18px;
+  }
+  .guidebook-map__viewport--zoomed {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .guidebook-map__viewport--dragging {
+    cursor: grabbing;
+  }
+  .guidebook-map__viewport:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .guidebook-map__zoom button:disabled {
+    opacity: .5;
+    cursor: default;
   }
   .guidebook-map__dialog button,
   .guidebook-map__forum {
@@ -1586,10 +1610,17 @@
         <h1>Map of Tir Chonaill</h1>
         <div class="guidebook-map__toolbar">
           <button class="guidebook-page__sidebar-toggle" type="button" aria-controls="guidebook-sidebar" aria-expanded="true">Hide navigation</button>
-          <span>Select a dot to explore a location.</span>
+          <div class="guidebook-map__zoom" role="group" aria-label="Map zoom">
+            <button type="button" data-map-zoom="out" aria-label="Zoom out" disabled>&minus;</button>
+            <span class="guidebook-map__zoom-level" aria-live="polite">100%</span>
+            <button type="button" data-map-zoom="in" aria-label="Zoom in">+</button>
+          </div>
+          <span>Zoom in and drag to explore, or select a dot for location details.</span>
         </div>
-        <div class="guidebook-map" id="tir-chonaill-map">
-          <img src="assets/images/backgrounds/tir-chonaill-map.png" width="1536" height="1536" alt="Map of Tir Chonaill, showing its settlements, landmarks, forests, roads, and surrounding areas">
+        <div class="guidebook-map__viewport" id="tir-chonaill-map-viewport" role="region" aria-label="Tir Chonaill map; zoom in and drag or use the arrow keys to pan" tabindex="0">
+          <div class="guidebook-map" id="tir-chonaill-map">
+            <img src="assets/images/backgrounds/tir-chonaill-map.png" width="1536" height="1536" alt="Map of Tir Chonaill, showing its settlements, landmarks, forests, roads, and surrounding areas" draggable="false">
+          </div>
         </div>
       </article>
       <article class="guidebook-page__article" id="guide-families">
@@ -2331,6 +2362,52 @@
     }
     addMapPoints(document.getElementById("uladh-map"), mapLocations);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas);
+    const villageMap = document.getElementById("tir-chonaill-map");
+    const mapViewport = document.getElementById("tir-chonaill-map-viewport");
+    const zoomOut = guidebook.querySelector('[data-map-zoom="out"]');
+    const zoomIn = guidebook.querySelector('[data-map-zoom="in"]');
+    const zoomLevel = guidebook.querySelector(".guidebook-map__zoom-level");
+    let mapZoom = 1;
+    let mapDrag = null;
+
+    function setMapZoom(nextZoom) {
+      const centerX = (mapViewport.scrollLeft + mapViewport.clientWidth / 2) / mapViewport.scrollWidth;
+      const centerY = (mapViewport.scrollTop + mapViewport.clientHeight / 2) / mapViewport.scrollHeight;
+      mapZoom = Math.max(1, Math.min(3, nextZoom));
+      villageMap.style.width = (mapZoom * 100) + "%";
+      mapViewport.classList.toggle("guidebook-map__viewport--zoomed", mapZoom > 1);
+      zoomOut.disabled = mapZoom === 1;
+      zoomIn.disabled = mapZoom === 3;
+      zoomLevel.textContent = Math.round(mapZoom * 100) + "%";
+      mapViewport.scrollLeft = centerX * mapViewport.scrollWidth - mapViewport.clientWidth / 2;
+      mapViewport.scrollTop = centerY * mapViewport.scrollHeight - mapViewport.clientHeight / 2;
+    }
+
+    zoomIn.addEventListener("click", () => setMapZoom(mapZoom + .5));
+    zoomOut.addEventListener("click", () => setMapZoom(mapZoom - .5));
+    mapViewport.addEventListener("pointerdown", (event) => {
+      if (mapZoom === 1 || mapDrag || event.button !== 0 || event.target.closest("button")) return;
+      event.preventDefault();
+      mapDrag = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        left: mapViewport.scrollLeft,
+        top: mapViewport.scrollTop
+      };
+      mapViewport.setPointerCapture(event.pointerId);
+      mapViewport.classList.add("guidebook-map__viewport--dragging");
+    });
+    mapViewport.addEventListener("pointermove", (event) => {
+      if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
+      mapViewport.scrollLeft = mapDrag.left - (event.clientX - mapDrag.x);
+      mapViewport.scrollTop = mapDrag.top - (event.clientY - mapDrag.y);
+    });
+    mapViewport.addEventListener("lostpointercapture", (event) => {
+      if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
+      mapDrag = null;
+      mapViewport.classList.remove("guidebook-map__viewport--dragging");
+    });
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
     let timelineArticle = "";
