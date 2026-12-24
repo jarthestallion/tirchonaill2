@@ -130,7 +130,7 @@
   z-index: 1;
   transform: translateY(-4px);
   border-color: var(--directory-gold);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .3), 0 0 16px rgba(202, 183, 113, .4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
 }
 @media (prefers-reduced-motion: reduce) {
   .memberlist-card { transition: none; }
