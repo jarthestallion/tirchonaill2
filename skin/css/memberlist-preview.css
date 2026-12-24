@@ -133,8 +133,8 @@
 .memberlist-display__writers { padding: 0 0 24px; }
 .memberlist-display__writer-buttons { gap: 5px; }
 .memberlist-display__writer-buttons button {
-  min-height: 28px;
-  padding: 5px 10px;
+  min-height: 24px;
+  padding: 3px 8px;
   font-size: 9px;
 }
 .memberlist-display :is(input, button, .memberlist-card a):focus-visible {
