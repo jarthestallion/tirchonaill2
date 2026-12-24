@@ -111,6 +111,10 @@
   background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
   opacity: .55;
 }
+.thread-display .thread-post__name {
+  position: relative;
+  top: 8px;
+}
 .thread-display .thread-post__heading > p {
   justify-content: center;
   gap: 12px;
