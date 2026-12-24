@@ -7,6 +7,10 @@
   --thread-ink: #383a39;
   --thread-muted: #cbc9c2;
 }
+.scene--thread,
+.forum-display.thread-display {
+  overflow: clip;
+}
 
 .thread-display .thread-display__intro {
   padding: 45px 12px 40px;
@@ -220,7 +224,12 @@
   font-weight: 700;
   text-transform: uppercase;
 }
-.thread-display .thread-post__profile { padding-top: 25px; }
+.thread-display .thread-post__profile {
+  position: sticky;
+  top: 56px;
+  align-self: start;
+  padding-top: 25px;
+}
 .thread-display .thread-post__portrait {
   min-height: 340px;
   border-radius: 30px;
@@ -309,6 +318,7 @@
   .thread-display .thread-post__heading,
   .thread-display .thread-post__layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .thread-display .thread-post__profile {
+    position: static;
     display: grid;
     grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
     gap: 10px 14px;
