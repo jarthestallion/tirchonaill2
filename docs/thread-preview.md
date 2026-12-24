@@ -4,6 +4,8 @@ Open `thread-preview.html` to view the two sample posts, or follow the
 “A little room for another story” link in the forum preview. The page shares
 the site header, footer, Mabinogi emblem, and breadcrumb styling. Post actions
 and battle details are examples and are not connected to JCink.
+The thread tag options are also examples: open and closed are alternative
+states, not simultaneous statuses for the sample thread.
 
 The preview uses `skin/templates/thread-preview-content.html`,
 `skin/css/thread-preview.css`, and the shared forum preview shell. Run
