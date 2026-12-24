@@ -842,14 +842,17 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
-  .guidebook-map__help {
+  .guidebook-map__toolbar .guidebook-map__help {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    flex-basis: 100%;
     gap: 8px;
-    margin: 0 0 0 auto;
+    margin: 0 auto;
     color: rgba(255, 255, 255, .82);
     font-size: 12px;
     line-height: 1.45;
+    text-align: center;
   }
   .guidebook-map__help svg {
     color: #d3c18c;
@@ -859,9 +862,9 @@
       gap: 9px;
       padding: 10px;
     }
-    .guidebook-map__help {
+    .guidebook-map__toolbar .guidebook-map__help {
       flex-basis: 100%;
-      margin-left: 2px;
+      margin: 0 auto;
     }
   }
   .guidebook-map__viewport {
