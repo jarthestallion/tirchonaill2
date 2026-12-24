@@ -1,5 +1,8 @@
 JCink rules, reference links, installation notes, and design decisions go here. Do not store passwords or private member information.
 
+The standalone page previews use the shared paper-texture overlay from
+`index.html`; this preview styling is not a JCink integration.
+
 - `forum-row-reference.md` — forum row variables and requirements for a future template.
 - `forum-preview.md` — forum test-page files and JCink integration boundaries.
 - `member-group-palette.md` — member group colours and hex codes.

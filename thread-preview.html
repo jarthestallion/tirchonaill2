@@ -92,6 +92,11 @@
       pointer-events: none;
     }
 
+    .scene--preview::after {
+      z-index: 4;
+      opacity: .12;
+    }
+
     .header-background {
       position: absolute;
       z-index: -1;
@@ -3202,28 +3207,29 @@
       left: 10px;
       color: #fff;
       font-family: "Old Standard Italic", Georgia, serif;
-      font-size: 11px;
+      font-size: 16px;
       font-weight: 400;
       letter-spacing: .03em;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, .8);
+      text-shadow: 0 1px 3px #000, 0 0 6px #000;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .purple-membergroups span {
       position: absolute;
       z-index: 2;
       right: 7px;
-      bottom: 7px;
+      top: 7px;
       display: grid;
       width: 30px;
       height: 30px;
       place-items: center;
       border-radius: 50%;
       background: var(--rose);
-      color: #343536;
+      color: #fff;
       font-family: "Old Standard Italic", Georgia, serif;
-      font-size: 10px;
-      font-weight: 400;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .login-panel__guest h2,
@@ -3350,8 +3356,9 @@
       }
 
       .character-purple {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(130px, 1fr));
         column-gap: 10px;
+        overflow-x: auto;
       }
 
       .purple-membergroups {
@@ -3365,16 +3372,16 @@
 
       .purple-membergroups span {
         right: 4px;
-        bottom: 4px;
-        width: 23px;
-        height: 23px;
-        font-size: 8px;
+        top: 4px;
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
       }
 
       .membergroup-name {
         bottom: 8px;
-        left: 5px;
-        font-size: 9px;
+        left: 8px;
+        font-size: 15px;
       }
     }
 
@@ -3391,11 +3398,6 @@
 
       .green-character-claimbox {
         min-height: 200px;
-      }
-
-      .character-purple {
-        grid-template-columns: repeat(5, minmax(90px, 1fr));
-        overflow-x: auto;
       }
     }
 
@@ -3780,7 +3782,7 @@
       </details>
     </div>
   </nav>
-  <main class="scene scene--thread">
+  <main class="scene scene--thread scene--preview">
     <div class="header-background" aria-hidden="true">
       <img class="tir-filter" src="assets/images/backgrounds/gameplay_overview0010.jpg" alt="">
     </div>
