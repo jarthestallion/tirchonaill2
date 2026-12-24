@@ -29,13 +29,17 @@ sample_members = [
     ("Wren", "Tadhg Woods", "Canol"),
 ]
 portraits = ("rowan", "maeve", "aisling", "niall", "eire", "cillian")
+roles = ("Farmer", "Innkeeper", "Artisan", "Merchant", "Bard", "Healer")
+locations = ("Village Center", "The Inn", "General Store", "Village Hall", "Village Square", "Healer's House")
 cards = []
 for index, (alias, name, group) in enumerate(sample_members):
     alias, name, group = map(escape, (alias, name, group))
     portrait = portraits[index % len(portraits)]
+    role = escape(roles[index % len(roles)])
+    location = escape(locations[index % len(locations)])
     cards.append(f'''        <article class="memberlist-card memberlist-card--{group.lower()}" data-group="{group}" data-name="{name}" data-alias="{alias}">
           <div class="memberlist-card__art memberlist-card__art--{portrait}"><span>{group}</span></div>
-          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Villager</p><h3><a href="profile-preview.html">{name}</a></h3><p class="memberlist-card__writer">Played by {alias}</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Character</span><span>Tir Chonaill</span></div></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Role: {role}</p><h3><a href="profile-preview.html">{name}</a></h3><p class="memberlist-card__writer">Played by {alias}</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Main location: {location}</span></div></div>
         </article>''')
 content = content.replace("        <!-- ADDITIONAL SAMPLE MEMBERS -->", "\n".join(cards))
 

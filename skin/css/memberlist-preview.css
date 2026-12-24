@@ -2,34 +2,10 @@
 .memberlist-display {
   --directory-gold: #cab771;
 }
-.memberlist-display .memberlist-display__intro {
-  padding: 48px 16px 42px;
-  text-align: center;
-}
-.memberlist-display__eyebrow {
-  margin: 0 0 14px;
-  color: #d3c18c;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.memberlist-display__intro h1 {
-  margin: 0;
-  color: #f2f0ec;
-  font: 400 clamp(36px, 5vw, 58px)/1.1 "Nightwatch", Georgia, serif;
-  text-transform: uppercase;
-}
-.memberlist-display__intro h1 span { color: var(--directory-gold); }
-.memberlist-display__intro > p:last-child {
-  max-width: 470px;
-  margin: 15px auto 0;
-  color: #e4e0d6;
-  font: italic 17px/1.5 "Old Standard Italic", Georgia, serif;
-}
 .memberlist-display__directory {
   position: relative;
   overflow: hidden;
+  margin-top: 36px;
   padding: 38px clamp(18px, 4vw, 42px);
   border-top: 40px solid var(--directory-gold);
   border-radius: 38px;
@@ -44,7 +20,6 @@
   content: "";
   pointer-events: none;
 }
-.memberlist-display__directory-header,
 .memberlist-display__controls,
 .memberlist-display__writers,
 .memberlist-display__results-bar,
@@ -52,31 +27,6 @@
 .memberlist-display__empty,
 .memberlist-display__notice {
   position: relative;
-}
-.memberlist-display__directory-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #797b78;
-}
-.memberlist-display__directory-header p {
-  margin: 0 0 5px;
-  color: #d3c18c;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.memberlist-display__directory-header h2 {
-  margin: 0;
-  color: #f2f0ec;
-  font: italic 28px/1.2 "Old Standard Italic", Georgia, serif;
-}
-.memberlist-display__directory-header > span {
-  color: var(--directory-gold);
-  font-size: 30px;
 }
 .memberlist-display__controls {
   display: grid;
