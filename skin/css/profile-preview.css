@@ -100,7 +100,7 @@
   grid-template-columns: 1fr 42%;
   height: 220px;
   overflow: hidden;
-  border-top: 42px solid #C5B476;
+  border-top: 42px solid #CAB771;
   background: #527988;
 }
 .profile-display__banner::after {
@@ -351,7 +351,7 @@
   place-items: center;
   border-radius: 50%;
   background: #5c7185;
-  color: #C5B476;
+  color: #CAB771;
 }
 .profile-display__metrics {
   display: grid;

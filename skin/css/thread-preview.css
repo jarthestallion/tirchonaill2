@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap");
 
 .thread-display {
-  --thread-gold: #c5b476;
+  --thread-gold: #cab771;
   --thread-ink: #383a39;
   --thread-panel: #454746;
   --thread-muted: #cbc9c2;
@@ -260,7 +260,7 @@
   cursor: pointer;
 }
 .thread-display .thread-post__details-toggle:focus-visible {
-  outline: 2px solid #C5B476;
+  outline: 2px solid #CAB771;
   outline-offset: -6px;
   opacity: 1;
 }
@@ -273,7 +273,7 @@
   white-space: nowrap;
 }
 .thread-display .thread-post__details:focus-visible {
-  outline: 2px solid #C5B476;
+  outline: 2px solid #CAB771;
   outline-offset: -3px;
 }
 .thread-display .thread-post__details {
@@ -455,7 +455,7 @@
   text-decoration: none;
 }
 .thread-display .thread-post__profile-links > :focus-visible {
-  outline: 2px solid #C5B476;
+  outline: 2px solid #CAB771;
   outline-offset: 3px;
 }
 .thread-display .thread-post__profile-links img {
@@ -525,7 +525,7 @@
   cursor: pointer;
 }
 .thread-display .thread-post__collection-close:focus-visible {
-  outline: 2px solid #C5B476;
+  outline: 2px solid #CAB771;
   outline-offset: 3px;
 }
 .thread-display .thread-post__counts {
