@@ -441,6 +441,38 @@
     gap: 24px;
   }
 
+  .guidebook-mana__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 0;
+    color: #fff;
+    font: 700 16px/1.2 "Old Standard TT", Georgia, serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .guidebook-mana__divider::after {
+    height: 1px;
+    flex: 1;
+    background: rgba(211, 193, 140, .38);
+    content: "";
+  }
+
+  .guidebook-mana__divider img {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+  }
+
+  .guidebook-mana__pill {
+    padding: 7px 14px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: #343536;
+    color: #d3c18c;
+  }
+
   .guidebook-custom {
     padding: clamp(18px, 3vw, 28px);
     border: 1px solid rgba(235, 226, 199, .2);
@@ -2102,6 +2134,10 @@
         <p>Mana is an innate force that only some people can harness. Mana abilities can be inherited, skip generations, or appear in individuals with no clear ancestral lineage. Fewer than one-third of Erinn's population possess mana talents, and those talents manifest in different ways.</p>
         <p>Warriors channel mana internally to perform extraordinary physical feats through Warrior's Heart. This ability is distinct from mana talent; each Warrior has a finite reserve of mana and must learn to work within their own limits. Magic instead controls mana outside the body. It requires a rare innate aptitude, possessed by approximately one in ten people, as well as dedicated study and training. Those born with this aptitude are known as Mages, while those born able to wield Warrior's Heart are Warriors.</p>
         <div class="guidebook-customs">
+          <div class="guidebook-mana__divider" aria-label="Magic">
+            <img src="assets/images/icons/six-arts-of-magic.png" width="42" height="42" alt="">
+            <span class="guidebook-mana__pill">Magic</span>
+          </div>
 
           <section class="guidebook-custom">
             <div class="guidebook-mana__media guidebook-mana__media--magic" style="background-image:url('assets/images/backgrounds/six%20arts%20of%20magic.gif')" aria-hidden="true">
@@ -2256,6 +2292,11 @@
             <p>Enchanted weapons can only be wielded by those with Warrior's Heart or by mages able to manipulate mana beyond their own bodies. This distinction has attracted alchemists seeking to replicate or harness the art. The Mage Guild of Uladh restricts enchantment study to a select few mages within Dunbarton, wary of its misuse. Rumors claim alchemists are attempting to store souls within weapons, recreating the fabled Spirit Weapons—relics whose activation even master mages have long avoided because of their destructive power.</p>
             <p>Enchanters are also among the few practitioners able to dispel alchemy. Enchantment can overcome many artificially constructed alchemical formations, making its practitioners valuable wherever the disciplines conflict. Enchantment can only be unlocked through the Enchanter title.</p>
           </section>
+
+          <div class="guidebook-mana__divider" aria-label="Warrior's Heart">
+            <img src="assets/images/icons/warriors-heart.png" width="42" height="42" alt="">
+            <span class="guidebook-mana__pill">Warrior's Heart</span>
+          </div>
 
           <section class="guidebook-custom">
             <div class="guidebook-mana__media guidebook-mana__media--magic" style="background-image:url('assets/images/backgrounds/warriors-heart.gif?v=warriors-heart-540')" aria-hidden="true">
