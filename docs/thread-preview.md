@@ -10,9 +10,10 @@ Hover over a portrait or activate its Character details button to view sample
 kind, age, height, talents, and titles. The layouts accommodate up to five
 talents and five titles; the sample values are not connected to JCink.
 The journal icons currently link to the example thread list, and the inventory
-and badge icons open panels containing sample data. The journal destination and
-collection contents must be connected to the appropriate JCink fields when the
-live templates are integrated.
+and badge icons open panels containing sample data. Badge panels have Bonus
+Cards and Fate Cards sections. The journal destination and collection contents
+must be connected to the appropriate JCink fields when the live templates are
+integrated.
 
 The preview uses `skin/templates/thread-preview-content.html`,
 `skin/css/thread-preview.css`, and the shared forum preview shell. Run
