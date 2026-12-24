@@ -2,7 +2,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap");
 
 .thread-display {
-  --thread-teal: #6ea3a0;
   --thread-gold: #c5b476;
   --thread-ink: #383a39;
   --thread-muted: #cbc9c2;
@@ -83,6 +82,14 @@
 }
 .thread-display .thread-display__posts { display: grid; gap: 68px; }
 .thread-display .thread-post { min-width: 0; }
+.thread-display .thread-post--canol {
+  --thread-group: #A0A078;
+  --thread-group-text: #202b2b;
+}
+.thread-display .thread-post--merventel {
+  --thread-group: #796653;
+  --thread-group-text: #fff;
+}
 .thread-display .thread-post__heading,
 .thread-display .thread-post__layout {
   display: grid;
@@ -103,7 +110,7 @@
 .thread-display .thread-post__heading h2 {
   gap: 12px;
   padding: 10px 22px;
-  color: var(--thread-teal);
+  color: var(--thread-group);
   font: 400 clamp(25px, 3vw, 40px)/1.1 "Nightwatch", Georgia, serif;
   overflow-wrap: anywhere;
   text-transform: uppercase;
@@ -176,8 +183,8 @@
   flex: 1;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #5c8d89;
-  color: #fff;
+  background: var(--thread-group);
+  color: var(--thread-group-text);
   font-size: 10px;
   font-weight: 700;
   text-align: center;
@@ -253,13 +260,13 @@
   margin-top: 12px;
   padding: 15px 8px 0;
   border-radius: 24px;
-  background: #608f8d;
+  background: var(--thread-group);
   outline: 1px solid #808080;
   outline-offset: -5px;
   text-align: center;
 }
 .thread-display .thread-post__role strong {
-  color: #202b2b;
+  color: var(--thread-group-text);
   font: 700 clamp(17px, 1.8vw, 22px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
 }
@@ -302,7 +309,7 @@
   text-align: center;
   text-transform: uppercase;
 }
-.thread-display .thread-post__counts span { color: var(--thread-teal); }
+.thread-display .thread-post__counts span { color: var(--thread-group); }
 .thread-display .thread-display__return {
   display: flex;
   flex-wrap: wrap;
