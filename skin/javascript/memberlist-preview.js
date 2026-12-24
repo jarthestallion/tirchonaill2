@@ -1,0 +1,41 @@
+/* DESIGN PREVIEW ONLY: sample member-list filtering. */
+(() => {
+  const search = document.getElementById("memberlist-search");
+  const buttons = [...document.querySelectorAll("[data-filter-group]")];
+  const members = [...document.querySelectorAll(".memberlist-card")];
+  const count = document.getElementById("memberlist-count");
+  const empty = document.getElementById("memberlist-empty");
+  const initialGroup = new URLSearchParams(location.search).get("Group") || "";
+  let group = buttons.find((button) => button.dataset.filterGroup.toLowerCase() === initialGroup.toLowerCase())?.dataset.filterGroup || "";
+
+  function update() {
+    const query = search.value.trim().normalize("NFC").toLocaleLowerCase();
+    let visible = 0;
+    for (const member of members) {
+      const matchesGroup = !group || member.dataset.group === group;
+      const matchesName = member.dataset.name.normalize("NFC").toLocaleLowerCase().includes(query);
+      member.hidden = !(matchesGroup && matchesName);
+      if (!member.hidden) visible += 1;
+    }
+    for (const button of buttons) {
+      const selected = button.dataset.filterGroup === group;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    }
+    count.textContent = `Showing ${visible} ${visible === 1 ? "member" : "members"}`;
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", update);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      group = button.dataset.filterGroup;
+      const url = new URL(location.href);
+      if (group) url.searchParams.set("Group", group);
+      else url.searchParams.delete("Group");
+      history.replaceState(null, "", url);
+      update();
+    });
+  }
+  update();
+})();
