@@ -222,6 +222,12 @@
 }
 .memberlist-card h3 a { color: inherit; text-decoration: none; }
 .memberlist-card h3 a:hover { color: var(--directory-gold); }
+.memberlist-card__writer {
+  margin: 6px 0 0;
+  color: #d3c18c;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
 .memberlist-card__quote {
   min-height: 3em;
   margin: 10px 0 14px;

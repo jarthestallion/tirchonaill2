@@ -13,8 +13,9 @@
     let visible = 0;
     for (const member of members) {
       const matchesGroup = !group || member.dataset.group === group;
-      const matchesName = member.dataset.name.normalize("NFC").toLocaleLowerCase().includes(query);
-      member.hidden = !(matchesGroup && matchesName);
+      const matchesSearch = [member.dataset.name, member.dataset.alias]
+        .some((value) => value.normalize("NFC").toLocaleLowerCase().includes(query));
+      member.hidden = !(matchesGroup && matchesSearch);
       if (!member.hidden) visible += 1;
     }
     for (const button of buttons) {
