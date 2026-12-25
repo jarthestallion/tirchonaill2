@@ -455,6 +455,7 @@
   line-height: 1.2;
   text-transform: uppercase;
 }
+.profile-display--canol .profile-display__stat--role dt { min-height: 0; }
 .profile-display--canol .profile-display__stats dd {
   margin: 4px 0 0;
   color: #f2f0ec;
