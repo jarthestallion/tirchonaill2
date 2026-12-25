@@ -11,9 +11,10 @@ The page is generated from `skin/templates/profile-preview-content.html` by
 The profile preview uses the pre-made Rowan Alby sample from Canol and keeps
 the Nicki Minaj face-claim example. Faith and other profile details are
 demonstration placeholders. Village & Affiliations, paper-textured Appearance,
-and Kismet are styled to match the supplied design references; Kismet contains
-collapsible romantic and platonic requirement lists. Those details are sample
-content, not live profile data.
+and Kismet are styled to match the supplied design references. The lower row
+pairs a wide overview panel with a narrower Talents & Titles sidebar. Kismet
+contains collapsible romantic and platonic requirement lists. Those details
+are sample content, not live profile data.
 
 This preview is not yet a paste-ready JCink Member Profile template. Live
 profile variables and profile-template tags must be supplied before integration.
