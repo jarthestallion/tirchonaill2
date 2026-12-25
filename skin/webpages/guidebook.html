@@ -506,6 +506,35 @@
     gap: 24px;
   }
 
+  .guidebook-talent-ranks {
+    margin: 18px 0 24px;
+    overflow: hidden;
+    border: 1px solid rgba(238, 235, 225, .25);
+    border-radius: 16px;
+    background: rgba(52, 53, 54, .7);
+  }
+
+  .guidebook-talent-ranks summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    color: #e3d6af;
+    cursor: pointer;
+    font: 700 13px/1.3 "Open Sans", Arial, sans-serif;
+    letter-spacing: .06em;
+    list-style: none;
+    text-transform: uppercase;
+  }
+
+  .guidebook-talent-ranks summary::-webkit-details-marker { display: none; }
+  .guidebook-talent-ranks summary::after { content: "+"; font-size: 20px; line-height: 1; }
+  .guidebook-talent-ranks[open] summary::after { content: "\2212"; }
+  .guidebook-talent-ranks summary:hover { background: rgba(255, 255, 255, .06); }
+  .guidebook-talent-ranks summary:focus-visible { outline: 2px solid #e3d6af; outline-offset: -4px; }
+  .guidebook-talent-ranks__content { padding: 0 18px 18px; }
+
   .guidebook-mana__divider {
     display: flex;
     align-items: center;
@@ -1608,6 +1637,9 @@
 
             <h3>Harvesting</h3>
             <p>The practice of farming, herbalism, and foraging. Harvesters cultivate crops, gather wild plants, and collect natural ingredients using seeds. Seeds can be planted to produce different resources: Produce Seeds yield cooking ingredients for Culinary Arts, Fiber Seeds yield fabric and thread for Tailoring, and Herb Seeds yield concoction ingredients for Potion-making.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Harvesting ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Identify and gather common plants, herbs, fruits, and edible vegetation. Plant and tend basic crops.</li>
               <li><strong>Apprentice.</strong> Recognize plants by their properties and growing conditions. Cultivate a variety of crops and gather less common herbs.</li>
@@ -1615,9 +1647,14 @@
               <li><strong>Master.</strong> Cultivate difficult and rare plants, develop advanced farming techniques, and gather resources from hostile or unusual environments.</li>
               <li><strong>Grandmaster.</strong> Possess exceptional knowledge of plant life, cultivate otherwise inaccessible or legendary specimens, and establish extraordinary farms capable of producing rare botanical resources.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Fishing</h3>
             <p>The practice of catching fish and collecting materials from ponds, rivers, and seashores. Fishers use specialized Fishing Kits, which contain a Sift Kit, Fish Bait, and Metal Bucket. Fishing yields Fish for Culinary Arts, Stone and Sand for Construction, and Gems for Ornamenting.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Fishing ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Catch common fish and collect basic materials from accessible ponds, rivers, and shores.</li>
               <li><strong>Apprentice.</strong> Use fishing kits effectively to collect a wider variety of fish and aquatic materials.</li>
@@ -1625,9 +1662,14 @@
               <li><strong>Master.</strong> Catch rare aquatic species and collect valuable materials from remote or hazardous waters.</li>
               <li><strong>Grandmaster.</strong> Master all fishing techniques and discover legendary aquatic resources rarely encountered by others.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Mining</h3>
             <p>The practice of exploring caves and underground formations in search of ore, gemstones, and stone. Miners use Node Maps to locate specific mineral deposits. Stone Node Maps yield stone and sand for Construction, Ore Node Maps yield metals for Smithing, and Jewel Node Maps yield gems for Ornamenting.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Mining ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Identify and extract common stone, sand, and metal ores.</li>
               <li><strong>Apprentice.</strong> Recognize mineral deposits and locate a wider variety of metals and gemstones using node maps.</li>
@@ -1635,9 +1677,14 @@
               <li><strong>Master.</strong> Survey difficult terrain and extract valuable or unstable deposits with precision.</li>
               <li><strong>Grandmaster.</strong> Identify extraordinary mineral formations and locate legendary deposits hidden deep beneath the earth.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Forestry</h3>
             <p>The practice of planting saplings, cultivating forests, and harvesting trees. Foresters manage woodland resources and gather materials for various crafts. Saplings produce different resources when cultivated: Wood Saplings yield wood for Construction, Fruit Saplings yield fruit for Culinary Arts, and Sap Saplings yield sap for Potion-making.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Forestry ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Identify common trees, plant saplings, and gather basic wood and forest materials.</li>
               <li><strong>Apprentice.</strong> Cultivate different saplings and harvest wood, fruit, and sap.</li>
@@ -1645,9 +1692,14 @@
               <li><strong>Master.</strong> Manage forest resources, cultivate difficult tree varieties, and harvest rare materials.</li>
               <li><strong>Grandmaster.</strong> Cultivate extraordinary and legendary trees capable of producing exceptional forest resources.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Husbandry</h3>
             <p>The practice of raising, breeding, and caring for livestock. Livestock includes chickens, ducks, geese, sheep, goats, pigs, cows, and other farm animals. Different animals yield essential crafting materials: Woolly Livestock provides wool, fabric, and thread for Tailoring; Meat and Poultry Livestock provides cooking ingredients for Culinary Arts; and Hide Livestock provides leather for Smithing.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Husbandry ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Care for common livestock through feeding, grooming, and basic handling.</li>
               <li><strong>Apprentice.</strong> Raise a variety of livestock, collect their resources, and recognize common illnesses.</li>
@@ -1655,9 +1707,14 @@
               <li><strong>Master.</strong> Manage complex breeding programs and raise rare or specialized livestock.</li>
               <li><strong>Grandmaster.</strong> Raise extraordinary breeds and maintain exceptional livestock with rare or valuable yields.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Glyphwright</h3>
             <p>The scholarly discipline of discovering, collecting, and combining ancient runes left behind by ancient mages. Much like Mining supplies Smithing with materials to equip and empower warriors, Glyphwright provides the magical formations used by craftspeople to enhance rods, wands, and other implements, helping mages reach their full potential. Glyphwright is not magic and requires no innate magical ability; anyone can study and work with runes. However, practitioners must understand their properties, combinations, and applications to create effective enhancements. While mages can practice without Glyphwright, the right runes and implements allow them to be more effective when using their abilities.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Glyphwright ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Identify common runes, recognize their basic properties, and collect and preserve simple inscriptions.</li>
               <li><strong>Apprentice.</strong> Study individual rune functions, organize rune collections, and identify suitable runes for different magical implements.</li>
@@ -1665,6 +1722,8 @@
               <li><strong>Master.</strong> Discover rare runes, develop advanced combinations, and create sophisticated rune arrangements tailored to specific magical disciplines.</li>
               <li><strong>Grandmaster.</strong> Decipher forgotten runic knowledge, uncover extraordinary combinations, and create exceptional enhancements for powerful magical implements.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -1672,6 +1731,9 @@
             <h2>Crafting</h2>
             <h3>Medicine | Remedies, Medicines, and Toxins</h3>
             <p>The art of preparing medicinal remedies, treatments, and toxins. Practitioners create supplies used to treat injuries, alleviate illnesses, counteract poisons, and support adventurers during dangerous journeys. Their craft includes medicinal salves, tonics, antidotes, restorative potions, and specialized concoctions.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Medicine | Remedies, Medicines, and Toxins ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Prepare basic remedies, bandages, salves, and treatments for minor injuries and common ailments.</li>
               <li><strong>Apprentice.</strong> Create medicinal tonics, antidotes, and treatments for more varied conditions.</li>
@@ -1679,9 +1741,14 @@
               <li><strong>Master.</strong> Develop advanced remedies and treatments for unusual ailments using rare ingredients.</li>
               <li><strong>Grandmaster.</strong> Create extraordinary medicines and toxins using exceptional ingredients and advanced knowledge of their properties.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Culinary Arts | Cooking, Baking, and Brewing</h3>
             <p>The art of preparing food and beverages through cooking, baking, and brewing. Culinarians create meals, baked goods, and drinks using a variety of ingredients and techniques. Their craft provides nourishment, sustenance, and hospitality for individuals and communities.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Culinary Arts | Cooking, Baking, and Brewing ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Prepare simple meals, basic baked goods, and common beverages.</li>
               <li><strong>Apprentice.</strong> Cook a wider variety of dishes, develop recipes, and prepare more elaborate baked goods and drinks.</li>
@@ -1689,9 +1756,14 @@
               <li><strong>Master.</strong> Develop refined culinary techniques and create exceptional dishes using rare ingredients.</li>
               <li><strong>Grandmaster.</strong> Master extraordinary culinary techniques and produce legendary dishes, baked goods, and beverages.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Smithing | Blacksmithing and Armorsmithing</h3>
             <p>The art of designing, forging, and repairing metalwork. Smiths create weapons, shields, armor, tools, and other equipment from metals and ores. Their craft includes swords, maces, protective armor, shields, and functional metal components.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Smithing | Blacksmithing and Armorsmithing ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Forge simple metal tools, basic weapons, and common household objects.</li>
               <li><strong>Apprentice.</strong> Produce functional weapons, shields, and armor using a wider variety of metals.</li>
@@ -1699,9 +1771,14 @@
               <li><strong>Master.</strong> Create intricate weapons and armor using rare metals and advanced forging techniques.</li>
               <li><strong>Grandmaster.</strong> Forge exceptional equipment from legendary materials and produce masterworks of extraordinary quality.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Ornamenting</h3>
             <p>The art of designing and creating decorative objects, accessories, and intricate implements. Ornamenters work with precious metals, gemstones, glass, and other materials to produce jewelry, ornamental pieces, specialized tools, and magical implements such as scepters and staffs.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Ornamenting ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Create simple jewelry, glasswork, decorations, and ornamental accessories.</li>
               <li><strong>Apprentice.</strong> Work with gemstones, precious metals, and more intricate designs.</li>
@@ -1709,9 +1786,14 @@
               <li><strong>Master.</strong> Create elaborate ornamental works using rare materials and intricate craftsmanship.</li>
               <li><strong>Grandmaster.</strong> Produce extraordinary masterpieces and specialized implements incorporating exceptional, magical, or legendary materials.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Construction</h3>
             <p>Construction involves designing, building, and maintaining structures and practical objects. Craftspeople work with wood, stone, and other materials to create furniture, tools, shelters, buildings, and infrastructure. The discipline also includes specialized woodworking, carpentry, and the production of components used in other crafts.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Construction ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice | Handicraft.</strong> Build simple furniture, tools, shelters, and household objects.</li>
               <li><strong>Apprentice | Carpentry.</strong> Construct durable buildings, create functional equipment, and perform basic structural repairs.</li>
@@ -1719,9 +1801,14 @@
               <li><strong>Master.</strong> Design and construct large-scale buildings, fortified structures, and sophisticated architectural works.</li>
               <li><strong>Grandmaster.</strong> Engineer extraordinary structures and constructions using advanced techniques and exceptional materials.</li>
             </ul>
+              </div>
+            </details>
 
             <h3>Tailoring | Garments and Fabric Making</h3>
             <p>The art of producing clothing, textiles, and wearable accessories. Tailors work with fabric, thread, leather, and other materials to create garments suited to different purposes and occasions. Their craft includes shirts, trousers, cloaks, uniforms, protective clothing, footwear, and specialized accessories.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Tailoring | Garments and Fabric Making ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Sew simple garments, produce basic textiles, and make common clothing repairs.</li>
               <li><strong>Apprentice.</strong> Create fitted clothing, accessories, and garments using a wider variety of fabrics and materials.</li>
@@ -1729,6 +1816,8 @@
               <li><strong>Master.</strong> Create elaborate clothing, protective garments, and footwear using rare materials and advanced techniques.</li>
               <li><strong>Grandmaster.</strong> Produce exceptional garments and textiles using extraordinary materials and masterful craftsmanship.</li>
             </ul>
+              </div>
+            </details>
           </section>
         </div>
       </article>
@@ -2368,6 +2457,9 @@
             <h2>Succor Arts</h2>
             <p>Succor draws on the life energy and mana of living creatures—the same energy that allows plants and animals to grow, thrive, and heal. Its origins remain debated; some believe it comes from holy sources such as Aton Cimeni, though this belief is not universal. Channeled through a fragment of a unicorn's horn, succor can create healing and barriers against magical projectiles. Advanced practitioners study the relationship between mana, the soul, and the body to preserve life and restore grievous injuries.</p>
             <p>Reversing death is different. Resurrection is forbidden and grotesque: it requires reconstructing a corpse through the forced growth and manipulation of living tissue before attempting to reunite it with its departed soul. The process is painful, unpredictable, and deeply unnatural, with no guarantee the person will truly return as they were. Succor spells glow golden-white, an appearance that offers little comfort when the art is used to defy death.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Succor Arts ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <h3>Novice</h3>
             <ul class="guidebook-rules__list">
               <li><strong>First Aid.</strong> Minor healing spells improve the restorative effects of bandages, medicines, and healing potions.</li>
@@ -2389,6 +2481,8 @@
             <ul class="guidebook-rules__list">
               <li><strong>Resurrection.</strong> Attempts to restore someone who has died. This forbidden, grotesque practice reconstructs the deceased body and attempts to return its departed soul; success is never guaranteed.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -2398,6 +2492,9 @@
             <h2>Sorcery</h2>
             <p>Sorcery is the manifestation and manipulation of fire, ice, and lightning—the only three elements that can be controlled directly through this art. Chonallians believe Yggdrasil bestowed these elements upon humanity before recorded history, granting people power to defend themselves from dangers beyond their realm. Ancient myths say all other elements are manifestations of Yggdrasil's children; most of Uladh, whose people worship the New Gods, do not universally accept this origin.</p>
             <p>Sorcery is powered by crystal shards of the blue moon, Ladeca, which contain intense concentrations of mana. Sorcerers draw on ambient mana to manifest destructive elemental energies called ergs. The magic typically appears in shades of blue and red, reflecting the colors of the mana crystals. Other elemental forces must be harnessed through Transmutation, a human-developed science born from experimentation with crystal shards and alchemy.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Sorcery ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <h3>Novice — One Element</h3>
             <p>Novice sorcerers can harness one element: fire, ice, or lightning. They channel mana into basic elemental projectiles.</p>
             <ul class="guidebook-rules__list">
@@ -2432,6 +2529,8 @@
               <li><strong>Hail Storm.</strong> Summons a sustained storm of ice that rains across a large area.</li>
               <li><strong>Lightning Rod.</strong> Channels and releases continuous, concentrated surges of lightning from the sky.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -2440,6 +2539,9 @@
             </div>
             <h2>Bardship</h2>
             <p>Bardship is a musical art of magic that channels emotion through sound. Dancers, musicians, and bards adorn themselves with Linkite Bells, instruments carved from the fruit of the Linkite tree, which grows only in the northern region of Tir Chonaill. The plant is said to resemble Yggdrasil and share a connection to Dannu; legend credits the Harvest King with its creation. Bardship originated in Tir Chonaill. When rung, Linkite bells carry the wielder's emotions through the air as colorful magical notes that can inspire and empower allies, influence environments, or affect enemies through minor illusions and enchantments.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Bardship ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <h3>Novice</h3>
             <ul class="guidebook-rules__list">
               <li><strong>Song.</strong> Expresses stories and emotions through song. It has no magical effect but forms the foundation of bardic arts.</li>
@@ -2469,6 +2571,8 @@
               <li><strong>Encore.</strong> Allows allies to repeat an action through Warrior's Heart or magic, surpassing their natural limits. The resulting abilities can produce immense illusions that bend reality.</li>
               <li><strong>Music of the Mind.</strong> Controls the minds of others through melody.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -2521,6 +2625,9 @@
             </div>
             <h2>Eye of the Warrior — Ranged Combat</h2>
             <p>Ranged combat is an art of precision, timing, and accuracy. Practitioners use longbows, shortbows, crossbows, and throwing knives, combining marksmanship with traps, ambushes, and rogue-like maneuvers. Through Warrior's Heart, skilled marksmen sharpen their senses, steady their breathing, and heighten their reflexes. As they aim, one eye glows while mana focuses their vision, helping them track moving targets and identify small openings. Advanced practitioners perform extraordinary feats of accuracy and agility.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Eye of the Warrior — Ranged Combat ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Learns fundamental marksmanship, weapon handling, and basic aiming techniques.</li>
               <li><strong>Apprentice.</strong> Improves accuracy and range, uses multiple ranged weapons, and employs basic traps and ambushes.</li>
@@ -2528,6 +2635,8 @@
               <li><strong>Master.</strong> Combines exceptional accuracy and agility with advanced traps and tactics, including showers of arrows.</li>
               <li><strong>Grandmaster.</strong> Achieves seemingly impossible shots with extraordinary sniping ability.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -2536,6 +2645,9 @@
             </div>
             <h2>Hands of the Warrior — Close-Ranged Combat</h2>
             <p>Close-ranged combat is about facing an opponent head-on, mastering weapons, and pushing physical limits. Warriors wield swords, lances, polearms, battle axes, daggers, greatswords, and chain axes; scythes and chain swords are rare. Through Warrior's Heart, they channel mana throughout their bodies to unlock extraordinary strength, speed, reflexes, and endurance, swinging with incredible force and moving faster than the eye can follow.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Hands of the Warrior — Close-Ranged Combat ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Learns fundamental weapon handling, basic strikes, and defensive movements.</li>
               <li><strong>Apprentice.</strong> Masters a wider assortment of weapons and channels Warrior's Heart to enhance strength, speed, and endurance.</li>
@@ -2543,6 +2655,8 @@
               <li><strong>Master.</strong> Pushes Warrior's Heart beyond ordinary limits, delivering devastating attacks and moving faster than the eye can follow.</li>
               <li><strong>Grandmaster.</strong> Achieves extraordinary physical feats, wielding Warrior's Heart with strength that can rival or overpower the gods.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
@@ -2551,6 +2665,9 @@
             </div>
             <h2>Chest of the Warrior — Shielding</h2>
             <p>Shielding is the art of defense, endurance, and holding the line. Practitioners train to withstand devastating blows, developing the strength and build needed to protect others. Through Warrior's Heart, they channel mana throughout their bodies and shields to absorb tremendous impacts, brace against powerful attacks, and hold defensive positions. Higher-level defenders channel their strength into the ground, raising barriers and disrupting advancing enemies.</p>
+            <details class="guidebook-talent-ranks">
+              <summary aria-label="Chest of the Warrior — Shielding ranks">Talent Ranks</summary>
+              <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
               <li><strong>Novice.</strong> Learns basic shield handling, defensive positioning, and techniques for blocking incoming strikes.</li>
               <li><strong>Apprentice.</strong> Withstands stronger attacks, protects nearby allies, and uses Warrior's Heart to reinforce the body and shield.</li>
@@ -2558,6 +2675,8 @@
               <li><strong>Master.</strong> Channels Warrior's Heart through the shield and into the ground to disrupt advancing enemies and raise earthen barriers.</li>
               <li><strong>Grandmaster.</strong> Withstands devastating attacks and creates defenses capable of protecting others against overwhelming force, even from the gods.</li>
             </ul>
+              </div>
+            </details>
           </section>
 
           <section class="guidebook-custom">
