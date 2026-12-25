@@ -638,11 +638,12 @@
   text-align: center;
 }
 .profile-display__kismet > h2 {
-  right: 12%;
-  bottom: 0;
-  left: 12%;
-  padding-inline: 14px;
-  border-radius: 38px 38px 0 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  left: 22px;
+  padding-inline: 18px;
+  border-radius: 0 0 38px 38px;
 }
 .profile-display__kismet-fields {
   display: grid;
@@ -739,12 +740,17 @@
   margin: 0;
   padding: 8px 18px;
   border-radius: 0 0 38px 38px;
-  background: var(--profile-group);
+  background: #5B5C5D;
   color: #fff;
   font: italic 400 22px/1.1 "Old Standard Italic", Georgia, serif;
   letter-spacing: .05em;
   text-align: center;
   text-transform: lowercase;
+}
+.profile-display__kismet > h2,
+.profile-display__talents h2 {
+  box-sizing: border-box;
+  width: 184px;
 }
 .profile-display__talents h3 {
   display: flex;
