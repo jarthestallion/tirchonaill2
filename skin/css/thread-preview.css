@@ -109,7 +109,7 @@
   margin: 0;
   border-radius: 999px;
   background: var(--thread-panel);
-  outline: 1px solid #d1d0c8;
+  outline: 1px solid rgba(209, 208, 200, .5);
   outline-offset: -5px;
 }
 .thread-display .thread-post__heading h2 {
