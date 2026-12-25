@@ -525,6 +525,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.profile-display__village dl > div:first-child dt { color: var(--blue, #5c7185); }
 .profile-display__village dd {
   margin: 0;
   color: #f2f0ec;
