@@ -654,7 +654,7 @@
 }
 .profile-display__kismet-fields > div { min-width: 0; }
 .profile-display__kismet-note {
-  margin: 20px 0 0;
+  margin: 0 0 20px;
 }
 .profile-display__lower-grid {
   display: grid;
