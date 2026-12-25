@@ -1904,22 +1904,6 @@
       padding: 16px 22px 44px;
     }
 
-    .notice-board__attributes::before {
-      position: absolute;
-      z-index: 0;
-      inset: 0;
-      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
-        url("assets/images/backgrounds/village-fields.jpg") center / cover;
-      content: "";
-      filter: saturate(50%);
-      pointer-events: none;
-    }
-
-    .notice-board__attributes > * {
-      position: relative;
-      z-index: 1;
-    }
-
     .notice-board__attributes dl {
       position: relative;
       top: -5px;
@@ -4017,17 +4001,16 @@
           <div class="notice-board__village">
             <div class="notice-board__village-panels">
               <div class="notice-board__shared-art" aria-hidden="true"></div>
-              <section class="notice-board__event" aria-label="Current event">
-                <div class="notice-board__event-header">
-                  <span class="notice-board__event-label">event name</span>
-                  <div class="notice-board__weather-info">
-                    <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
-                    <p><strong>Winter 300</strong></p>
-                  </div>
-                </div>
-                <div class="notice-board__event-details">
-                  <p><strong>No current event announced</strong><br>Awaiting updates</p>
-                </div>
+              <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
+                <dl>
+                  <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                  <div><i class="fa-solid fa-book-open" aria-hidden="true"></i><dt>Knowledge</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Knowledge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
+                </dl>
+                <h3 class="notice-board__panel-label" id="village-attributes-title">attributes</h3>
               </section>
               <section class="notice-board__quest" aria-labelledby="quests-title">
                 <nav class="development-links" aria-label="Quest categories">
@@ -4044,16 +4027,17 @@
           <div class="notice-board__status">
             <h3>Village Status</h3>
             <p>Accomplishing missions and using certain soul cards increases the various attributes of the village. The status of the village affects future events. When the village is doing poorly, it is susceptible to unsavory events occurring.</p>
-            <section class="notice-board__attributes" aria-labelledby="village-attributes-title">
-              <dl>
-                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><dt>Trade</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Trade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-hammer" aria-hidden="true"></i><dt>Infrastructure</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-people-group" aria-hidden="true"></i><dt>Morale</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Morale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i><dt>Agriculture</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Agriculture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><dt>Military</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Military" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-                <div><i class="fa-solid fa-book-open" aria-hidden="true"></i><dt>Knowledge</dt><dd><span class="attribute-bar" style="--attribute-value: 0%;" role="meter" aria-label="Knowledge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></dd></div>
-              </dl>
-              <h3 class="notice-board__panel-label" id="village-attributes-title">attributes</h3>
+            <section class="notice-board__event" aria-label="Current event">
+              <div class="notice-board__event-header">
+                <span class="notice-board__event-label">event name</span>
+                <div class="notice-board__weather-info">
+                  <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                  <p><strong>Winter 300</strong></p>
+                </div>
+              </div>
+              <div class="notice-board__event-details">
+                <p><strong>No current event announced</strong><br>Awaiting updates</p>
+              </div>
             </section>
           </div>
         </div>
