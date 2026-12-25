@@ -391,6 +391,7 @@
 }
 .thread-display .thread-post__role > span {
   position: relative;
+  z-index: 1;
   margin-top: 10px;
   padding: 5px 12px;
   border-radius: 9px 9px 0 0;
@@ -518,23 +519,30 @@
   outline-offset: 3px;
 }
 .thread-display .thread-post__counts {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 999px;
-  background: var(--thread-panel);
+  padding: 8px 8px 26px;
+  box-sizing: border-box;
+  border-radius: inherit;
+  background: rgba(48, 49, 50, .96);
   outline: 1px solid #808080;
   outline-offset: -5px;
-  color: #e4e0d6;
-  font-size: 10px;
+  color: #f2f0ec;
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: .08em;
   text-align: center;
   text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
-.thread-display .thread-post__counts span { color: var(--thread-group); }
-.thread-display .thread-post__role .thread-post__counts {
-  display: none;
-  margin: 8px 0;
+.thread-display .thread-post__counts span { margin: 0 4px; color: #d3c18c; }
+.thread-display .thread-post__role:is(:hover, :focus-within) .thread-post__counts {
+  opacity: 1;
+  visibility: visible;
 }
-.thread-display .thread-post__role:is(:hover, :focus-within) .thread-post__counts { display: block; }
 .thread-display .thread-post__role:focus-visible { outline: 2px solid var(--thread-gold); outline-offset: 3px; }
 .thread-display .thread-display__return {
   display: flex;

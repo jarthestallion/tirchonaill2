@@ -38,6 +38,7 @@
       chart.querySelector(".relationship-chart__selected-group").textContent = group.dataset.group;
       chart.querySelector(".relationship-chart__selected-name").textContent = face.dataset.name;
       chart.querySelector(".relationship-chart__total").textContent = `${total(face)} relationship points`;
+      chart.querySelector(".relationship-chart__blurb").textContent = face.dataset.blurb || "";
       const avatar = face.querySelector(".relationship-chart__avatar").cloneNode();
       avatar.classList.add("relationship-chart__selected-face");
       chart.querySelector(".relationship-chart__selected-face").replaceWith(avatar);
@@ -47,7 +48,11 @@
         const row = document.createElement("div");
         row.className = "relationship-chart__stat";
         const label = document.createElement("dt");
-        label.textContent = stat[0].toUpperCase() + stat.slice(1);
+        const symbol = document.createElement("span");
+        symbol.className = `relationship-chart__symbol relationship-chart__symbol--${stat}`;
+        symbol.setAttribute("aria-hidden", "true");
+        const labelText = stat[0].toUpperCase() + stat.slice(1);
+        label.append(symbol, document.createTextNode(labelText));
         const value = scores.get(face)[index];
         const score = document.createElement("dd");
         score.textContent = `${value} / 10`;
@@ -55,14 +60,18 @@
         meter.min = 0;
         meter.max = 10;
         meter.value = value;
-        meter.setAttribute("aria-label", label.textContent);
+        meter.setAttribute("aria-label", labelText);
         meter.textContent = `${value} out of 10`;
         row.append(label, score, meter);
         list.append(row);
       });
     }
     faces.forEach((face) => face.addEventListener("click", () => select(face)));
-    if (faces.length) select([...faces].sort((a, b) => total(b) - total(a) ||
-      a.dataset.name.localeCompare(b.dataset.name))[0]);
+    if (faces.length) {
+      const first = [...faces].sort((a, b) => total(b) - total(a) ||
+        a.dataset.name.localeCompare(b.dataset.name))[0];
+      first.closest(".relationship-chart__group").open = true;
+      select(first);
+    }
   }
 })();
