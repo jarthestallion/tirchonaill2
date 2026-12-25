@@ -403,11 +403,17 @@
   margin-top: 10px;
   padding: 5px 12px;
   border-radius: 9px 9px 0 0;
-  background: var(--thread-ink);
+  background: var(--blue, #5c7185);
   color: #f2f0ec;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
+}
+.thread-display .thread-post__profile-links > a:hover,
+.thread-display .thread-post__profile-links > button:hover,
+.thread-display .thread-post__profile-links > a:focus-visible,
+.thread-display .thread-post__profile-links > button:focus-visible {
+  background: var(--rose, #a45b67);
 }
 .thread-display .thread-post__profile-links {
   display: flex;
