@@ -220,6 +220,21 @@
         </div>
       </article>
         <script>
+          document.querySelectorAll(".thread-post").forEach((post) => {
+            const main = post.querySelector(".thread-post__main");
+            const card = post.querySelector(".thread-post__card");
+            const profile = post.querySelector(".thread-post__profile");
+            const links = post.querySelector(".thread-post__profile-links");
+            const date = post.querySelector(".thread-post__date");
+            const updateHeight = () => {
+              const profileHeight = links.getBoundingClientRect().bottom - profile.getBoundingClientRect().top;
+              const cardOffset = card.getBoundingClientRect().top - main.getBoundingClientRect().top;
+              card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight - cardOffset)}px`);
+            };
+            const observer = new ResizeObserver(updateHeight);
+            observer.observe(profile);
+            observer.observe(date);
+          });
           document.querySelectorAll(".thread-post__details-toggle").forEach((button) => {
             const portrait = button.closest(".thread-post__portrait");
             const details = portrait.querySelector(".thread-post__details");

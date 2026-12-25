@@ -157,7 +157,7 @@
 .thread-display .thread-post__date span { margin-right: 5px; }
 .thread-display .thread-post__card {
   box-sizing: border-box;
-  min-height: clamp(425px, calc(409px + 1.5625vw), 429px);
+  min-height: var(--thread-post-min-height, 480px);
   overflow: hidden;
   border-top: 34px solid var(--thread-gold);
   border-radius: 30px;
