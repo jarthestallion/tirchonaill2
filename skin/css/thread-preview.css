@@ -129,6 +129,7 @@
 .thread-display .thread-post__name {
   position: relative;
   top: 5px;
+  letter-spacing: .05em;
 }
 .thread-display .thread-post__layout { margin-top: 12px; }
 .thread-display .thread-post__main { min-width: 0; }
