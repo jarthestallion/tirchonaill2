@@ -529,7 +529,7 @@
   margin: 0;
   color: #f2f0ec;
   font: 400 12px/1.25 "Old Standard TT", Georgia, serif;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   text-align: right;
   text-transform: lowercase;
   overflow-wrap: anywhere;
@@ -563,7 +563,7 @@
   background: #5b5c5d;
   color: #fff;
   font: italic 400 22px/1.1 "Old Standard Italic", Georgia, serif;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   text-align: center;
   text-transform: lowercase;
 }
@@ -603,7 +603,7 @@
   margin: 2px 0 0;
   color: #fff;
   font: 400 12px/1.2 "Old Standard TT", Georgia, serif;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   text-transform: lowercase;
   overflow-wrap: anywhere;
 }
@@ -615,7 +615,7 @@
   background: transparent;
   color: #414646;
   font: italic 700 13px/1.25 "Old Standard Italic", Georgia, serif;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
   text-align: inherit;
 }
 .profile-display__note:not(:disabled) { cursor: pointer; }
@@ -755,7 +755,7 @@
   background: #5B5C5D;
   color: #fff;
   font: italic 400 22px/1.1 "Old Standard Italic", Georgia, serif;
-  letter-spacing: .05em;
+  letter-spacing: .07em;
   text-align: center;
   text-transform: lowercase;
 }
@@ -921,7 +921,7 @@
   .profile-display__appearance .profile-display__portrait { width: min(100%, 80px); }
   .profile-display__appearance-fields { width: 100%; gap: 5px 10px; }
   .profile-display__appearance-fields dt { font-size: 9px; letter-spacing: 0; overflow-wrap: anywhere; }
-  .profile-display__appearance-fields dd { font-size: 10px; letter-spacing: .03em; }
+  .profile-display__appearance-fields dd { font-size: 10px; letter-spacing: .05em; }
   .profile-display__kismet-fields dt { font-size: 11px; }
   .profile-display__overview,
   .profile-display__talents,
