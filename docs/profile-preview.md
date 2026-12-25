@@ -19,7 +19,9 @@ The activity panel's post and thread counts match the thread preview.
 Rowan's Ability Points and collection contents in the inventory dialog are examples.
 
 The overview and tracker buttons use Phosphor icons (license in
-`assets/images/icons/phosphor/LICENSE`). The tracker is a preview placeholder.
+`assets/images/icons/phosphor/LICENSE`). The tracker tab uses FizzyElf's
+JCink auto-tracker; see `docs/jcink-profile-tracker.md` for setup. The static
+preview cannot search JCink threads.
 The outline profile icon opens the amendment preview, which includes example
 writer information, including age, and a separate face-claim panel. Amendment requests are not
 connected.

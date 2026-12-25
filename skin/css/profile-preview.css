@@ -760,6 +760,19 @@
   line-height: 1.65;
 }
 #profile-overview p { font-size: 16px; }
+#profile-tracker h3 {
+  margin: 22px 0 10px;
+  color: #e3d6af;
+  font: 700 16px/1.3 "Old Standard TT", Georgia, serif;
+}
+#profile-tracker .tracker-item { margin: 0 0 .5em 2em; }
+#profile-tracker #trackerwrap .tracker-item { text-indent: -1.5em; }
+#profile-tracker .tracker-item .status { width: 1.5em; text-align: center; }
+#profile-tracker .tracker-item .caughtup { color: #91bb8b; }
+#profile-tracker .tracker-item .myturn { color: #e1a392; }
+#profile-tracker .tracker-item * { text-indent: 0; }
+#fizztrackercredits { margin-top: 20px; font-size: 11px; }
+#fizztrackercredits a { color: #e3d6af; }
 .profile-display__overview-copy .profile-display__amendment-panel {
   margin: 0 0 18px;
   padding: clamp(18px, 3vw, 28px);

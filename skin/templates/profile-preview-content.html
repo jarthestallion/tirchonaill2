@@ -76,7 +76,13 @@
           </div>
           <div class="profile-display__overview-copy" id="profile-tracker" hidden>
             <h2>Tracker</h2>
-            <p>No threads tracked in this preview.</p>
+            <p id="profile-tracker-status" role="status">The tracker is available on the live JCink profile.</p>
+            <h3>Active Threads</h3>
+            <div id="trackerwrap"></div>
+            <h3>Completed Threads</h3>
+            <div id="historywrap"></div>
+            <div id="fizztrackercredits"><a href="https://fizzyelf.jcink.net">Auto-tracker by FizzyElf</a></div>
+            <span id="profile-tracker-name" hidden><!-- |name| --></span>
           </div>
           <div class="profile-display__overview-copy" id="profile-amendment" hidden>
             <h2>Amendment</h2>
@@ -138,6 +144,38 @@
           </dialog>
         </section>
           <script>
+            let profileTrackerLoading = false;
+            let profileTrackerLoaded = false;
+            function loadProfileTracker() {
+              const name = document.getElementById("profile-tracker-name").textContent.trim();
+              if (!name || profileTrackerLoading || profileTrackerLoaded) return;
+              const status = document.getElementById("profile-tracker-status");
+              profileTrackerLoading = true;
+              status.textContent = "Loading threads...";
+              const script = document.createElement("script");
+              script.src = "https://files.jcink.net/uploads2/fizzyelf/sharedresources/autoTrackerMainProfile.js";
+              script.onload = () => {
+                try {
+                  if (typeof window.FillTracker !== "function") throw new Error("Tracker function is unavailable");
+                  window.trackerParams = {};
+                  window.FillTracker(name, window.trackerParams);
+                  profileTrackerLoaded = true;
+                  status.hidden = true;
+                } catch (error) {
+                  console.error("Could not start the profile tracker:", error);
+                  status.textContent = "Unable to load the tracker. Reopen this tab to try again.";
+                  script.remove();
+                } finally {
+                  profileTrackerLoading = false;
+                }
+              };
+              script.onerror = () => {
+                profileTrackerLoading = false;
+                status.textContent = "Unable to load the tracker. Reopen this tab to try again.";
+                script.remove();
+              };
+              document.head.appendChild(script);
+            }
             document.querySelectorAll(".profile-display__overview-tabs button").forEach((button) => {
               button.addEventListener("click", () => {
                 document.querySelectorAll(".profile-display__overview-tabs button").forEach((tab) => {
@@ -145,6 +183,7 @@
                   tab.setAttribute("aria-pressed", String(selected));
                   document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
                 });
+                if (button.getAttribute("aria-controls") === "profile-tracker") loadProfileTracker();
               });
             });
             document.querySelectorAll(".profile-display__note").forEach((button) => {
