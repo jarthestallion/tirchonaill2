@@ -113,12 +113,28 @@
   outline-offset: -5px;
 }
 .thread-display .thread-post__heading h2 {
-  gap: 12px;
-  padding: 10px 22px;
   color: #454746;
   font: 400 clamp(25px, 3vw, 40px)/1.1 "Nightwatch", Georgia, serif;
   overflow-wrap: anywhere;
   text-transform: uppercase;
+}
+.thread-display .thread-post__heading h2:is(:hover, :focus-within) {
+  background: var(--rose, #a45b67);
+}
+.thread-display .thread-post__author-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 22px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.thread-display .thread-post__author-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 .thread-display .thread-post__knot {
   position: relative;
