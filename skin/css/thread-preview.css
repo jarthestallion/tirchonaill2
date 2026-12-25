@@ -123,8 +123,8 @@
 .thread-display .thread-post__knot {
   flex: 0 0 42px;
   height: 42px;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
-  opacity: .55;
+  border-radius: 50%;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat #343536;
 }
 .thread-display .thread-post__name {
   position: relative;
