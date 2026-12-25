@@ -3589,7 +3589,7 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
-<link rel="stylesheet" href="skin/css/thread-preview.css?v=0e3046bc1a89">
+<link rel="stylesheet" href="skin/css/thread-preview.css?v=6973a96326b4">
 <link rel="stylesheet" href="skin/css/relationship-chart.css?v=fd53d197a2c5">
 <script src="skin/javascript/relationship-chart.js?v=b6afe1a1aea5" defer></script>
 </head>
@@ -4108,7 +4108,7 @@
               const cardOffset = card.getBoundingClientRect().top - main.getBoundingClientRect().top;
               profile.style.setProperty("--thread-profile-top-offset", `${cardOffset}px`);
               const profileHeight = links.getBoundingClientRect().bottom - profile.getBoundingClientRect().top;
-              card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight - cardOffset + 8)}px`);
+              card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight - cardOffset)}px`);
             };
             const observer = new ResizeObserver(updateHeight);
             observer.observe(profile);

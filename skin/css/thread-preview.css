@@ -437,7 +437,7 @@
 .thread-display .thread-post__role::before {
   position: absolute;
   inset: 5px 5px 0;
-  border: 1px solid #454746;
+  border: 1px solid #d1d0c8;
   border-bottom: 0;
   border-radius: 19px 19px 0 0;
   content: "";
