@@ -232,7 +232,7 @@
 }
 .thread-display .thread-post__portrait {
   position: relative;
-  min-height: 340px;
+  min-height: 420px;
   border-radius: 30px;
   background-color: #777b7c;
   background-size: cover;
@@ -273,7 +273,7 @@
   z-index: 2;
   inset: 0;
   overflow: auto;
-  padding: 22px 18px 18px;
+  padding: 98px 18px 18px;
   border: 1px solid rgba(235, 226, 199, .2);
   border-radius: inherit;
   outline: 1px solid #808080;
@@ -408,27 +408,21 @@
   background-size: cover;
 }
 .thread-display .thread-post__role {
-  position: relative;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 12px;
+  right: 12px;
   display: grid;
   justify-items: center;
   container-type: inline-size;
-  margin: 0 0 18px;
-  padding: 15px 8px 0;
-  border-radius: 999px;
-  background: var(--thread-group);
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 0 0 24px 24px;
+  background: var(--blue, #5c7185);
   text-align: center;
 }
-.thread-display .thread-post__role::before {
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(209, 208, 200, .5);
-  border-radius: 999px;
-  content: "";
-  pointer-events: none;
-}
 .thread-display .thread-post__role strong {
-  position: relative;
-  top: 2px;
   display: block;
   width: 100%;
   min-width: 0;
@@ -438,15 +432,10 @@
   white-space: nowrap;
 }
 .thread-display .thread-post__role > span {
-  position: relative;
-  z-index: 1;
-  margin-top: 10px;
-  padding: 5px 12px;
-  border-radius: 9px 9px 0 0;
-  background: var(--blue, #5c7185);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 .thread-display .thread-post__profile-links > a:hover,
@@ -632,8 +621,7 @@
     align-items: start;
     padding-top: 4px;
   }
-  .thread-display .thread-post__portrait { grid-column: 1 / -1; min-height: 300px; }
-  .thread-display .thread-post__role { grid-column: 1 / -1; margin: 0; }
+  .thread-display .thread-post__portrait { grid-column: 1 / -1; min-height: 420px; }
   .thread-display .thread-post__profile-links { margin: 0; }
   .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
