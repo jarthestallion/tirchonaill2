@@ -228,7 +228,7 @@
   position: sticky;
   top: 56px;
   align-self: start;
-  padding-top: 25px;
+  padding-top: var(--thread-profile-top-offset, 28px);
 }
 .thread-display .thread-post__portrait {
   position: relative;

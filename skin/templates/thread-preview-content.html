@@ -227,8 +227,9 @@
             const links = post.querySelector(".thread-post__profile-links");
             const date = post.querySelector(".thread-post__date");
             const updateHeight = () => {
-              const profileHeight = links.getBoundingClientRect().bottom - profile.getBoundingClientRect().top;
               const cardOffset = card.getBoundingClientRect().top - main.getBoundingClientRect().top;
+              profile.style.setProperty("--thread-profile-top-offset", `${cardOffset}px`);
+              const profileHeight = links.getBoundingClientRect().bottom - profile.getBoundingClientRect().top;
               card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight - cardOffset + 8)}px`);
             };
             const observer = new ResizeObserver(updateHeight);
