@@ -522,7 +522,7 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 8px 8px 26px;
+  padding: 15px 8px 26px;
   box-sizing: border-box;
   border-radius: inherit;
   background: rgba(48, 49, 50, .96);
@@ -531,7 +531,7 @@
   color: #f2f0ec;
   font-size: 12px;
   line-height: 1.25;
-  letter-spacing: .08em;
+  letter-spacing: .14em;
   text-align: center;
   text-transform: uppercase;
   opacity: 0;
