@@ -596,7 +596,7 @@
   color: #414646;
   font: 800 11px/1.2 "Open Sans", Arial, sans-serif;
   letter-spacing: .05em;
-  text-transform: lowercase;
+  text-transform: uppercase;
 }
 .profile-display__appearance-fields dd,
 .profile-display__kismet-fields dd {
