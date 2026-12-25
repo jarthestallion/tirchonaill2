@@ -396,6 +396,8 @@
   pointer-events: none;
 }
 .thread-display .thread-post__role strong {
+  position: relative;
+  top: 2px;
   display: block;
   width: 100%;
   min-width: 0;
