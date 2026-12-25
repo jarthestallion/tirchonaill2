@@ -121,9 +121,14 @@
 }
 .profile-display__identity h1 {
   margin: 0 0 12px;
-  font: 400 clamp(27px, 3vw, 42px)/1 "Nightwatch", Georgia, serif;
+  font: 400 clamp(36.45px, 4.05vw, 56.7px)/1 "Nightwatch", Georgia, serif;
   letter-spacing: .02em;
   text-transform: uppercase;
+}
+.profile-display__ornament {
+  color: #d3c18c;
+  font-family: "Bodoo", Georgia, serif;
+  font-size: .68em;
 }
 .profile-display__quote {
   max-width: 390px;
@@ -481,9 +486,9 @@
 }
 .profile-display__village {
   min-width: 0;
-  min-height: 410px;
+  min-height: 205px;
   box-sizing: border-box;
-  padding: 24px 28px;
+  padding: 12px 24px;
   border-radius: 30px;
   background: #4a4b49;
   color: #f2f0ec;
@@ -506,9 +511,9 @@
   pointer-events: none;
 }
 .profile-display__village h2 {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   color: #d3c18c;
-  font: italic 700 19px/1.2 "Old Standard Italic", Georgia, serif;
+  font: italic 700 16px/1.2 "Old Standard Italic", Georgia, serif;
   text-align: center;
   text-transform: uppercase;
 }
@@ -516,22 +521,22 @@
   display: grid;
   flex: 1;
   align-content: space-evenly;
-  gap: 8px;
+  gap: 3px;
   margin: 0;
 }
 .profile-display__village dl > div {
-  padding: 8px 4px;
+  padding: 2px 4px;
 }
 .profile-display__village dt {
   color: #292b2a;
-  font: 700 clamp(16px, 2.5vw, 25px)/1.1 "Old Standard TT", Georgia, serif;
+  font: 700 15px/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
 .profile-display__village dd {
   margin: 0;
   color: #f2f0ec;
-  font: 700 clamp(14px, 1.5vw, 19px)/1.35 "Old Standard TT", Georgia, serif;
+  font: 700 14px/1.25 "Old Standard TT", Georgia, serif;
   letter-spacing: .08em;
   text-align: right;
   overflow-wrap: anywhere;
@@ -546,26 +551,25 @@
 .profile-display__appearance,
 .profile-display__kismet {
   min-width: 0;
-  min-height: 410px;
+  min-height: 205px;
   box-sizing: border-box;
   border-radius: 38px;
   background: var(--profile-tint);
   color: #f2f0ec;
 }
 .profile-display__appearance {
-  min-height: 340px;
-  padding: 75px 30px 28px;
+  padding: 42px 24px 12px;
 }
 .profile-display__appearance > h2,
 .profile-display__kismet > h2 {
   position: absolute;
   z-index: 1;
   margin: 0;
-  padding: 18px 30px;
+  padding: 8px 24px;
   border-radius: 0 0 38px 38px;
   background: #5b5c5d;
   color: #fff;
-  font: italic 400 clamp(22px, 3vw, 34px)/1.1 "Old Standard Italic", Georgia, serif;
+  font: italic 400 22px/1.1 "Old Standard Italic", Georgia, serif;
   letter-spacing: .08em;
   text-align: center;
   text-transform: lowercase;
@@ -574,14 +578,13 @@
 .profile-display__appearance > h2 { top: 0; left: 34px; }
 .profile-display__appearance-content {
   display: grid;
-  grid-template-columns: minmax(135px, .75fr) minmax(0, 2fr);
+  grid-template-columns: minmax(90px, .65fr) minmax(0, 2fr);
   align-items: center;
-  gap: 28px;
-  min-height: 230px;
+  gap: 18px;
 }
 .profile-display__appearance-copy { min-width: 0; }
 .profile-display__appearance .profile-display__portrait {
-  width: min(100%, 190px);
+  width: min(100%, 110px);
   height: auto;
   aspect-ratio: 1;
   border: 3px solid rgba(238, 235, 225, .5);
@@ -592,36 +595,39 @@
 .profile-display__appearance-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px 18px;
+  gap: 5px 12px;
   margin: 0;
 }
 .profile-display__appearance-fields > div { min-width: 0; }
 .profile-display__appearance-fields dt,
 .profile-display__kismet-fields dt {
   color: #414646;
-  font: 800 13px/1.25 "Open Sans", Arial, sans-serif;
+  font: 800 11px/1.2 "Open Sans", Arial, sans-serif;
   letter-spacing: .05em;
   text-transform: uppercase;
   text-shadow: 1px 2px 2px rgba(20, 28, 29, .23);
 }
 .profile-display__appearance-fields dd,
 .profile-display__kismet-fields dd {
-  margin: 5px 0 0;
+  margin: 2px 0 0;
   color: #fff;
-  font: 600 18px/1.3 "Old Standard TT", Georgia, serif;
+  font: 600 14px/1.2 "Old Standard TT", Georgia, serif;
   letter-spacing: .08em;
   overflow-wrap: anywhere;
   text-shadow: 1px 2px 3px rgba(20, 28, 29, .32);
 }
 .profile-display__appearance .profile-display__appearance-note {
-  margin: 22px 0 0;
+  margin: 6px 0 0;
   color: #3e4748;
-  font: italic 700 17px/1.5 "Old Standard Italic", Georgia, serif;
+  font: italic 700 13px/1.25 "Old Standard Italic", Georgia, serif;
   letter-spacing: .04em;
   text-shadow: 1px 2px 2px rgba(20, 28, 29, .2);
 }
 .profile-display__kismet {
-  padding: 40px 20px 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 16px 48px;
   text-align: center;
 }
 .profile-display__kismet > h2 {
@@ -633,49 +639,19 @@
 }
 .profile-display__kismet-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
   text-align: center;
 }
 .profile-display__kismet-fields > div { min-width: 0; }
-.profile-display__kismet-fields dd { font-size: 16px; }
+.profile-display__kismet-fields dd { font-size: 14px; }
 .profile-display__kismet-note {
-  margin: 20px 0;
+  margin: 8px 0;
   color: #414646;
-  font: italic 700 16px/1.5 "Old Standard Italic", Georgia, serif;
+  font: italic 700 13px/1.25 "Old Standard Italic", Georgia, serif;
   letter-spacing: .04em;
   text-shadow: 1px 2px 2px rgba(20, 28, 29, .2);
-}
-.profile-display__relationship-panels {
-  display: grid;
-  gap: 8px;
-  text-align: left;
-}
-.profile-display__relationship-panels details {
-  border: 1px solid rgba(48, 54, 47, .35);
-  border-radius: 12px;
-  background: rgba(48, 54, 47, .14);
-}
-.profile-display__relationship-panels summary {
-  padding: 9px 11px;
-  color: #30362f;
-  font: 700 12px/1.3 "Open Sans", Arial, sans-serif;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.profile-display__relationship-panels summary:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-.profile-display__relationship-panels ul {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0 12px 12px 30px;
-  color: #fff;
-  font: 600 13px/1.4 "Old Standard TT", Georgia, serif;
-  text-align: left;
 }
 .profile-display__lower-grid {
   display: grid;
@@ -776,8 +752,8 @@
   background: rgba(48, 49, 50, .42);
 }
 @media (max-width: 1100px) {
-  .profile-display__appearance-content { grid-template-columns: minmax(105px, .7fr) minmax(0, 1.6fr); gap: 16px; }
-  .profile-display__appearance-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .profile-display__appearance-content { grid-template-columns: minmax(75px, .7fr) minmax(0, 1.6fr); gap: 12px; }
+  .profile-display__appearance-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; }
 }
 @media (max-width: 950px) {
   .profile-display--canol .profile-display__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -789,11 +765,11 @@
   .profile-display--canol .profile-display__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-display__feature-grid,
   .profile-display__lower-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 12px 20px; }
-  .profile-display__village { min-height: 360px; padding: 18px 18px; }
-  .profile-display__appearance { padding: 68px 18px 22px; }
-  .profile-display__appearance-content { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 22px; }
-  .profile-display__appearance .profile-display__portrait { width: 150px; }
-  .profile-display__appearance-fields { width: 100%; gap: 16px 10px; }
+  .profile-display__village { padding-inline: 18px; }
+  .profile-display__appearance { padding: 42px 18px 12px; }
+  .profile-display__appearance-content { grid-template-columns: minmax(70px, .6fr) minmax(0, 1.4fr); gap: 12px; }
+  .profile-display__appearance .profile-display__portrait { width: min(100%, 90px); }
+  .profile-display__appearance-fields { width: 100%; gap: 5px 10px; }
   .profile-display__appearance-fields dt,
   .profile-display__kismet-fields dt { font-size: 11px; }
   .profile-display__appearance-fields dd,
@@ -801,8 +777,7 @@
   .profile-display--canol .profile-display__stats .profile-display__birthdate { gap: 2px; font-size: 11px; letter-spacing: 0; }
   .profile-display__overview,
   .profile-display__talents,
-  .profile-display__appearance,
-  .profile-display__kismet { min-height: 0; }
+  .profile-display__appearance { min-height: 0; }
   .profile-display__overview { min-height: 430px; }
   .profile-display__overview-tabs { justify-content: center; gap: 14px; padding-inline: 12px; }
 }
