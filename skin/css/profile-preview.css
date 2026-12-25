@@ -589,7 +589,10 @@
   gap: 5px 12px;
   margin: 0;
 }
-.profile-display__appearance dl.profile-display__appearance-fields { grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); }
+.profile-display__appearance dl.profile-display__appearance-fields {
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  row-gap: 11px;
+}
 .profile-display__appearance-fields > div { min-width: 0; }
 .profile-display__appearance-fields dt,
 .profile-display__kismet-fields dt {
