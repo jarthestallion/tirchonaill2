@@ -489,7 +489,7 @@
   box-sizing: border-box;
   padding: 12px 24px;
   border-radius: 30px;
-  background: #4a4b49;
+  background: #343536;
   color: #f2f0ec;
   display: flex;
   flex-direction: column;
@@ -520,7 +520,7 @@
   padding: 2px 4px;
 }
 .profile-display__village dt {
-  color: #343536;
+  color: #505251;
   font: 700 23px/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
