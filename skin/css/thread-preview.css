@@ -147,6 +147,8 @@
 }
 .thread-display .thread-post__date span { margin-right: 5px; }
 .thread-display .thread-post__card {
+  box-sizing: border-box;
+  min-height: clamp(425px, calc(409px + 1.5625vw), 429px);
   overflow: hidden;
   border-top: 34px solid var(--thread-gold);
   border-radius: 30px;
@@ -157,7 +159,7 @@
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr);
   gap: clamp(16px, 3vw, 32px);
-  padding: 38px clamp(20px, 4vw, 45px) 25px 20px;
+  padding: 38px clamp(20px, 4vw, 45px) 24px 20px;
 }
 .thread-display .thread-post__actions {
   display: flex;
@@ -178,7 +180,7 @@
 }
 .thread-display .thread-post__text {
   color: #f2f0ec;
-  font: 15px/1.85 "Open Sans", Arial, sans-serif;
+  font: 15px/1.72 "Open Sans", Arial, sans-serif;
   overflow-wrap: anywhere;
 }
 .thread-display .thread-post__text p { margin: 0 0 1.5em; }
@@ -605,7 +607,9 @@
   .thread-display .thread-post__portrait { grid-column: 1 / -1; min-height: 300px; }
   .thread-display .thread-post__role { margin: 6px 0 0; }
   .thread-display .thread-post__profile-links { margin: 0; }
+  .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+  .thread-display .thread-post__text { line-height: 1.85; }
   .thread-display .thread-post__actions { flex-direction: row; }
   .thread-display .thread-display__posts { gap: 48px; }
 }
