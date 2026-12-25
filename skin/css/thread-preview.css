@@ -277,7 +277,7 @@
 }
 .thread-display .thread-post__details h4.thread-post__skills-heading {
   letter-spacing: .14em;
-  text-transform: lowercase;
+  text-transform: uppercase;
 }
 .thread-display .thread-post__details h4::after {
   flex: 1;
