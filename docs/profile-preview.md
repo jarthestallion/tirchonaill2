@@ -15,9 +15,8 @@ and Kismet are styled to match the supplied design references. The lower row
 pairs a wide overview panel with a narrower Talents & Titles sidebar. Those
 details are sample content, not live profile data.
 Long Appearance and Kismet notes can be expanded by clicking their text.
-The activity panel's AP points and collection contents are examples; its
-thread and post counts match the thread preview.
-Rowan's example Ability Points also appear in the inventory dialog.
+The activity panel's post and thread counts match the thread preview.
+Rowan's Ability Points and collection contents in the inventory dialog are examples.
 
 The overview and tracker buttons use Phosphor icons (license in
 `assets/images/icons/phosphor/LICENSE`). The tracker is a preview placeholder.

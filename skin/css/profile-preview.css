@@ -896,7 +896,7 @@
 }
 .profile-display__activity dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin: 0;
   text-align: center;
@@ -929,7 +929,8 @@
   background: #454746;
   cursor: pointer;
 }
-.profile-display__activity-links > :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.profile-display__activity-links > :is(:hover, :focus-visible) { background: var(--rose, #a45b67); }
+.profile-display__activity-links > :focus-visible { outline: 2px solid #CAB771; outline-offset: 3px; }
 .profile-display__activity-links img { display: block; width: 30px; height: 30px; object-fit: contain; }
 .profile-display__activity-links > :is(:hover, :focus-visible) img { animation: profile-icon-shake .45s ease-in-out infinite; }
 @keyframes profile-icon-shake {
