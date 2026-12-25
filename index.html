@@ -1857,13 +1857,27 @@
       --panel-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='28' fill='white'/%3E%3C/svg%3E");
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64)),
-        url("assets/images/backgrounds/bb89a5748c3edf9327bebd14230a7e35.jpg") center / cover;
       mask-image: var(--panel-mask), var(--panel-mask);
       mask-size: 100% calc(100% - var(--quest-height) - var(--panel-gap)), 100% var(--quest-height);
       mask-position: top, bottom;
       mask-repeat: no-repeat;
       pointer-events: none;
+    }
+
+    .notice-board__shared-art::before,
+    .notice-board__shared-art::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    .notice-board__shared-art::before {
+      background: url("assets/images/backgrounds/bb89a5748c3edf9327bebd14230a7e35.jpg") center / cover;
+      filter: saturate(50%);
+    }
+
+    .notice-board__shared-art::after {
+      background: linear-gradient(rgba(35, 40, 39, .58), rgba(35, 40, 39, .64));
     }
 
     .notice-board__attributes,
