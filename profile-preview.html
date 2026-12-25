@@ -3589,7 +3589,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="skin/css/profile-preview.css?v=3ed6868911a8">
+<link rel="stylesheet" href="skin/css/profile-preview.css?v=5354fd2f93b4">
 </head>
 
 <body>
@@ -3829,14 +3829,14 @@
         <div><dt>Birthdate &amp; Age</dt><dd class="profile-display__birthdate"><span>Summer 1, 2235</span><span class="profile-display__date-separator" aria-hidden="true">✧</span><span>22</span></dd></div>
         <div><dt>Kind</dt><dd>Human</dd></div>
         <div><dt>Faith</dt><dd>Placeholder</dd></div>
-        <div><dt>Destiny</dt><dd>Telluric</dd></div>
+        <div><dt>Kismet</dt><dd>Telluric</dd></div>
       </dl>
       <div class="profile-display__feature-grid">
         <section class="profile-display__village profile-display__paper" aria-label="Village and affiliations">
           <dl>
             <div><dt>Village Role</dt><dd>Village Chief <span aria-hidden="true">✧</span> Chief's House</dd></div>
             <div><dt>Postal Address</dt><dd>Harvest Goddess Hill #125</dd></div>
-            <div><dt>Associations</dt><dd>Harvest Guild, village council, community allies</dd></div>
+            <div><dt>Associations</dt><dd>harvest guild, village council, community allies</dd></div>
           </dl>
         </section>
         <section class="profile-display__appearance profile-display__paper" aria-labelledby="profile-appearance-title">
@@ -3846,12 +3846,12 @@
             <div class="profile-display__appearance-copy">
               <dl class="profile-display__appearance-fields">
                 <div><dt>Expression</dt><dd>Masculine</dd></div>
-                <div><dt>Height</dt><dd>5'7"</dd></div>
-                <div><dt>Build</dt><dd>Slim</dd></div>
                 <div><dt>Eye</dt><dd>Green</dd></div>
+                <div><dt>Build</dt><dd>Slim</dd></div>
+                <div><dt>Height</dt><dd>5'7"</dd></div>
                 <div><dt>Hair</dt><dd>Blonde</dd></div>
               </dl>
-              <p class="profile-display__appearance-note">A confident, open expression and an easy smile, softened by the years spent among familiar faces.</p>
+              <button class="profile-display__note profile-display__appearance-note" type="button" aria-expanded="false" disabled><span>A confident, open expression and an easy smile, softened by the years spent among familiar faces.</span></button>
             </div>
           </div>
         </section>
@@ -3861,7 +3861,7 @@
             <div><dt>Status</dt><dd>Unmarried</dd></div>
             <div><dt>Love</dt><dd>Placeholder</dd></div>
           </dl>
-          <p class="profile-display__kismet-note">A steady soul who values trust, warmth, and a little laughter.</p>
+          <button class="profile-display__note profile-display__kismet-note" type="button" aria-expanded="false" disabled><span>A steady soul who values trust, warmth, and a little laughter.</span></button>
         </section>
       </div>
       <div class="profile-display__lower-grid">
@@ -3892,10 +3892,17 @@
         </section>
         <aside class="profile-display__talents profile-display__paper">
           <h2>Talents &amp; Titles</h2>
-          <div class="profile-display__talent-icons" aria-label="Sample talents">
-            <img src="assets/images/icons/close-ranged-combat.png" alt="Close-ranged combat">
-            <img src="assets/images/icons/shielding.png" alt="Shielding">
-          </div>
+          <h3>Talents</h3>
+          <ul class="profile-display__talent-list">
+            <li><img src="assets/images/icons/close-ranged-combat.png" alt=""><span>Close-Ranged Combat</span></li>
+            <li><img src="assets/images/icons/shielding.png" alt=""><span>Shielding</span></li>
+            <li><img src="assets/images/icons/bardship.png" alt=""><span>Bardship</span></li>
+          </ul>
+          <h3>Titles</h3>
+          <ul class="profile-display__title-list">
+            <li>Warrior of Finality</li>
+            <li>Village Champion</li>
+          </ul>
           <script>
             document.querySelectorAll(".profile-display__overview-tabs button").forEach((button) => {
               button.addEventListener("click", () => {
@@ -3906,17 +3913,27 @@
                 });
               });
             });
+            document.querySelectorAll(".profile-display__note").forEach((button) => {
+              const text = button.querySelector("span");
+              const update = () => {
+                if (button.getAttribute("aria-expanded") === "true") return;
+                text.classList.remove("is-clamped");
+                const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
+                const overflows = text.getBoundingClientRect().height > lineHeight * 2 + 1;
+                button.disabled = !overflows;
+                text.classList.toggle("is-clamped", overflows);
+              };
+              button.addEventListener("click", () => {
+                const expanded = button.getAttribute("aria-expanded") !== "true";
+                button.setAttribute("aria-expanded", String(expanded));
+                text.classList.toggle("is-clamped", !expanded);
+                if (!expanded) update();
+              });
+              window.addEventListener("resize", update);
+              document.fonts.ready.then(update);
+              update();
+            });
           </script>
-          <p>Talents and titles earned along Rowan's path.</p>
-          <ul>
-            <li>Warrior of Finality</li>
-            <li>Village Champion</li>
-          </ul>
-          <div class="profile-display__talent-grid" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
         </aside>
       </div>
     </article>

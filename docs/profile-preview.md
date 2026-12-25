@@ -14,6 +14,7 @@ demonstration placeholders. Village & Affiliations, paper-textured Appearance,
 and Kismet are styled to match the supplied design references. The lower row
 pairs a wide overview panel with a narrower Talents & Titles sidebar. Those
 details are sample content, not live profile data.
+Long Appearance and Kismet notes can be expanded by clicking their text.
 
 The overview and tracker buttons use Phosphor icons (license in
 `assets/images/icons/phosphor/LICENSE`). The tracker is a preview placeholder.
