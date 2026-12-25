@@ -721,7 +721,10 @@
   color: inherit;
   cursor: pointer;
 }
-.profile-display__overview-tabs button[aria-pressed="true"] { color: #fff; }
+.profile-display__overview-tabs button[aria-pressed="true"] {
+  background: var(--rose, #a45b67);
+  color: #fff;
+}
 .profile-display__overview-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .profile-display__tab-icon,
 .profile-display__overview-tabs button svg {
