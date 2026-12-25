@@ -388,7 +388,7 @@
 .thread-display .thread-post__role::before {
   position: absolute;
   inset: 5px;
-  border: 1px solid #6e6f70;
+  border: 1px solid #fff;
   border-radius: 19px;
   content: "";
   pointer-events: none;
