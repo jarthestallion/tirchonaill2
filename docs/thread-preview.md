@@ -14,6 +14,8 @@ and badge icons open panels containing sample data. Badge panels have Bonus
 Cards and Fate Cards sections. The journal destination and collection contents
 must be connected to the appropriate JCink fields when the live templates are
 integrated.
+The inventory displays Rowan's example Ability Points; the other characters'
+point totals are not set in the preview.
 
 Thread/post counts overlay the role on hover or keyboard focus; the location
 stays visible and the panel does not move.
