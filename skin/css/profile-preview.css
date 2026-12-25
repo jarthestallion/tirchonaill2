@@ -520,9 +520,10 @@
 }
 .profile-display__village dt {
   color: #383838;
-  font: 700 clamp(12px, 8.5cqw, 23px)/1.1 "Old Standard TT", Georgia, serif;
+  font: 900 clamp(12px, 8.5cqw, 23px)/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
+  -webkit-text-stroke: .3px currentColor;
   white-space: nowrap;
 }
 .profile-display__village dd {
