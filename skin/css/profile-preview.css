@@ -547,6 +547,7 @@
   font: 400 12px/1.25 "Old Standard TT", Georgia, serif;
   letter-spacing: .08em;
   text-align: right;
+  text-transform: lowercase;
   overflow-wrap: anywhere;
 }
 .profile-display__village dd span { padding: 0 7px; color: var(--profile-group); }
@@ -611,7 +612,7 @@
   color: #414646;
   font: 800 11px/1.2 "Open Sans", Arial, sans-serif;
   letter-spacing: .05em;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 .profile-display__appearance-fields dd,
 .profile-display__kismet-fields dd {
@@ -619,6 +620,7 @@
   color: #fff;
   font: 400 12px/1.2 "Old Standard TT", Georgia, serif;
   letter-spacing: .08em;
+  text-transform: lowercase;
   overflow-wrap: anywhere;
 }
 .profile-display__note {
@@ -645,6 +647,7 @@
   margin: 20px 0 0;
   color: #3e4748;
   text-align: left;
+  text-transform: lowercase;
 }
 .profile-display__kismet {
   display: flex;
@@ -670,6 +673,7 @@
 .profile-display__kismet-fields > div { min-width: 0; }
 .profile-display__kismet-note {
   margin: 0 0 20px;
+  text-transform: lowercase;
 }
 .profile-display__lower-grid {
   display: grid;
