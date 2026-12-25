@@ -81,8 +81,9 @@
             <p>No threads tracked in this preview.</p>
           </div>
         </section>
-        <aside class="profile-display__talents profile-display__paper">
-          <h2>Talents &amp; Titles</h2>
+        <aside class="profile-display__sidebar">
+        <section class="profile-display__talents profile-display__paper" aria-labelledby="profile-talents-title">
+          <h2 id="profile-talents-title">Talents &amp; Titles</h2>
           <h3>Talents</h3>
           <ul class="profile-display__talent-list">
             <li><img src="assets/images/icons/close-ranged-combat.png" alt=""><span>Close-Ranged Combat</span></li>
@@ -94,6 +95,32 @@
             <li>Warrior of Finality</li>
             <li>Village Champion</li>
           </ul>
+        </section>
+        <section class="profile-display__activity profile-display__paper" aria-label="Profile activity">
+          <dl>
+            <div><dt>AP Points</dt><dd>125</dd></div>
+            <div><dt>Threads</dt><dd>12</dd></div>
+            <div><dt>Posts</dt><dd>38</dd></div>
+          </dl>
+          <div class="profile-display__activity-links">
+            <a href="forum-preview.html#threads-title" aria-label="Rowan's journal (placeholder)" title="Journal"><img src="assets/images/icons/journal.png" alt=""></a>
+            <button type="button" aria-label="Open Rowan's inventory" aria-haspopup="dialog" aria-controls="profile-inventory" title="Inventory"><img src="assets/images/icons/Fine_Fabric_Pouch.png" alt=""></button>
+            <button type="button" aria-label="Open Rowan's badges" aria-haspopup="dialog" aria-controls="profile-badges" title="Badges"><img src="assets/images/icons/badges.png" alt=""></button>
+          </div>
+          <dialog class="profile-display__collection" id="profile-inventory" aria-labelledby="profile-inventory-title">
+            <form method="dialog"><button aria-label="Close inventory">&times;</button></form>
+            <h3 id="profile-inventory-title">Rowan's Inventory</h3>
+            <ul><li>Herb basket</li><li>Village key</li><li>Travel cloak</li></ul>
+          </dialog>
+          <dialog class="profile-display__collection" id="profile-badges" aria-labelledby="profile-badges-title">
+            <form method="dialog"><button aria-label="Close badges">&times;</button></form>
+            <h3 id="profile-badges-title">Rowan Alby</h3>
+            <h4>Bonus Cards</h4>
+            <ul><li>Example bonus card</li></ul>
+            <h4>Fate Cards</h4>
+            <ul><li>Example fate card</li></ul>
+          </dialog>
+        </section>
           <script>
             document.querySelectorAll(".profile-display__overview-tabs button").forEach((button) => {
               button.addEventListener("click", () => {
@@ -123,6 +150,11 @@
               window.addEventListener("resize", update);
               document.fonts.ready.then(update);
               update();
+            });
+            document.querySelectorAll(".profile-display__activity-links button").forEach((button) => {
+              button.addEventListener("click", () => {
+                document.getElementById(button.getAttribute("aria-controls")).showModal();
+              });
             });
           </script>
         </aside>
