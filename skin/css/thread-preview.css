@@ -375,10 +375,9 @@
   border: 1px solid rgba(211, 193, 140, .38);
   border-radius: 999px;
   background: #454746;
-  font-size: 9px;
-  line-height: 1.2;
-  letter-spacing: .06em;
-  text-transform: lowercase;
+  font: 700 9px/1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
   overflow-wrap: break-word;
 }
 .thread-display .thread-post__talent-rank {
@@ -387,9 +386,9 @@
   border-radius: 999px;
   background: #454746;
   color: #d3c18c;
-  font: 700 9px/1.2 "Open Sans", Arial, sans-serif;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font: 400 9px/1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: lowercase;
 }
 .thread-display .thread-post__titles li {
   max-width: 100%;
