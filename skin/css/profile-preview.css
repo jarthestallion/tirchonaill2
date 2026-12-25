@@ -458,6 +458,7 @@
   margin: 4px 0 0;
   color: #f2f0ec;
   font: 400 13px/1.35 "Old Standard TT", Georgia, serif;
+  letter-spacing: .05em;
   overflow-wrap: anywhere;
 }
 .profile-display--canol .profile-display__stats .profile-display__birthdate {
