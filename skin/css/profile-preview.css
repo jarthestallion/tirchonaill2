@@ -434,6 +434,7 @@
 .profile-display--canol .profile-display__identity {
   background: var(--profile-group);
 }
+.profile-display--canol .profile-display__identity::before { opacity: .22; }
 .profile-display--canol .profile-display__identity h1 { color: #f2f0ec; }
 .profile-display--canol .profile-display__quote { color: #f2f0ec; }
 .profile-display--canol .profile-display__stats {
@@ -626,14 +627,14 @@
   -webkit-line-clamp: 2;
 }
 .profile-display__appearance .profile-display__appearance-note {
-  margin: 6px 0 0;
+  margin: 20px 0 0;
   color: #3e4748;
   text-align: left;
 }
 .profile-display__kismet {
   display: flex;
   flex-direction: column;
-  padding: 56px 16px 48px;
+  padding: 70px 16px 48px;
   text-align: center;
 }
 .profile-display__kismet > h2 {
