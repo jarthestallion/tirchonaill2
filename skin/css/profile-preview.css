@@ -762,6 +762,33 @@
   line-height: 1.65;
 }
 #profile-overview p { font-size: 16px; }
+.profile-display__overview-copy .profile-display__amendment-panel {
+  margin: 0 0 18px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(235, 226, 199, .2);
+  border-radius: 20px;
+  background: rgba(57, 57, 57, .78);
+  outline: 1px solid #808080;
+  outline-offset: -5px;
+}
+.profile-display__amendment-panel h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font: 700 18px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
+}
+.profile-display__amendment-panel dl { margin: 0; }
+.profile-display__amendment-panel dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  color: #fff;
+  font: 400 16px/1.7 "Open Sans", Arial, sans-serif;
+}
+.profile-display__amendment-panel dt { font-weight: 700; }
+.profile-display__amendment-panel dt::after { content: ":"; }
+.profile-display__amendment-panel dd { margin: 0; }
+.profile-display__amendment-panel p { font: 400 16px/1.7 "Open Sans", Arial, sans-serif; }
 .profile-display__talents {
   display: block;
   padding: 48px 22px 28px;
@@ -886,10 +913,6 @@
   margin: 5px 0 0;
   color: #f2f0ec;
   font: 400 14px/1.2 "Old Standard TT", Georgia, serif;
-}
-.profile-display__activity .profile-display__face-claim {
-  grid-column: 1 / -1;
-  margin-top: 10px;
 }
 .profile-display__activity-links {
   display: flex;
