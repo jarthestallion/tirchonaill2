@@ -275,6 +275,10 @@
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.thread-display .thread-post__details h4.thread-post__skills-heading {
+  letter-spacing: .14em;
+  text-transform: lowercase;
+}
 .thread-display .thread-post__details h4::after {
   flex: 1;
   height: 1px;
@@ -339,6 +343,8 @@
   background: #454746;
   font-size: 9px;
   line-height: 1.2;
+  letter-spacing: .06em;
+  text-transform: lowercase;
   overflow-wrap: break-word;
 }
 .thread-display .thread-post__titles li {
@@ -349,6 +355,8 @@
   color: #e3d6af;
   font-size: 10px;
   line-height: 1.3;
+  letter-spacing: .06em;
+  text-transform: lowercase;
   overflow-wrap: anywhere;
 }
 .thread-display .thread-post__portrait--rowan {

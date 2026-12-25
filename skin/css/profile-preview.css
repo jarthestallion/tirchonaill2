@@ -520,12 +520,14 @@
 }
 .profile-display__village dt {
   color: #383838;
-  font: 900 clamp(12px, 8.5cqw, 23px)/1.1 "Old Standard TT", Georgia, serif;
+  font: 900 clamp(12px, 8.78cqw, 40px)/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
   -webkit-text-stroke: .3px currentColor;
   white-space: nowrap;
 }
+.profile-display__village dl > div:nth-child(2) dt { font-size: clamp(12px, 10.27cqw, 40px); }
+.profile-display__village dl > div:nth-child(3) dt { font-size: clamp(12px, 12cqw, 40px); }
 .profile-display__village dd {
   margin: 0;
   color: #f2f0ec;
@@ -783,8 +785,8 @@
   margin: 20px 0 10px;
   color: var(--profile-group);
   font: 700 11px/1.3 "Open Sans", Arial, sans-serif;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  letter-spacing: .14em;
+  text-transform: lowercase;
 }
 .profile-display__talents h3::after {
   flex: 1;
@@ -818,6 +820,8 @@
   background: rgba(91, 92, 93, .6);
   color: #f2f0ec;
   font: 600 11px/1.3 "Open Sans", Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: lowercase;
 }
 .profile-display__activity {
   padding: 18px 14px;
