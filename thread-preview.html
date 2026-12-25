@@ -4108,7 +4108,7 @@
               const cardOffset = card.getBoundingClientRect().top - main.getBoundingClientRect().top;
               profile.style.setProperty("--thread-profile-top-offset", `${cardOffset}px`);
               const profileHeight = links.getBoundingClientRect().bottom - profile.getBoundingClientRect().top;
-              card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight - cardOffset)}px`);
+              card.style.setProperty("--thread-post-min-height", `${Math.max(0, profileHeight)}px`);
             };
             const observer = new ResizeObserver(updateHeight);
             observer.observe(profile);

@@ -722,7 +722,7 @@
   color: inherit;
   cursor: pointer;
 }
-.profile-display__overview-tabs button[aria-pressed="true"] { color: #343536; }
+.profile-display__overview-tabs button[aria-pressed="true"] { color: #fff; }
 .profile-display__overview-tabs button[aria-label="Overview"][aria-pressed="true"] {
   background: var(--yellow, #cab771);
 }
