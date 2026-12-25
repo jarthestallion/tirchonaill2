@@ -655,6 +655,7 @@
 }
 .profile-display__overview-tabs {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: clamp(16px, 3vw, 48px);
   margin: 0;
@@ -665,7 +666,28 @@
   text-transform: uppercase;
   list-style: none;
 }
-.profile-display__overview-tabs li[aria-current="page"] { color: #fff; }
+.profile-display__overview-tabs button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.profile-display__overview-tabs button[aria-pressed="true"] { color: #fff; }
+.profile-display__overview-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.profile-display__tab-icon {
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+.profile-display__tab-icon--overview { mask-image: url("../../assets/images/icons/phosphor/sparkle.svg"); }
+.profile-display__tab-icon--tracker { mask-image: url("../../assets/images/icons/phosphor/book.svg"); }
+.profile-display__overview-copy[hidden] { display: none; }
 .profile-display__overview-copy { padding: 28px 5%; }
 .profile-display__overview-copy section + section { margin-top: 40px; }
 .profile-display__overview-copy h2 {

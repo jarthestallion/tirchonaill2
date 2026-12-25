@@ -15,5 +15,8 @@ and Kismet are styled to match the supplied design references. The lower row
 pairs a wide overview panel with a narrower Talents & Titles sidebar. Those
 details are sample content, not live profile data.
 
+The overview and tracker buttons use Phosphor icons (license in
+`assets/images/icons/phosphor/LICENSE`). The tracker is a preview placeholder.
+
 This preview is not yet a paste-ready JCink Member Profile template. Live
 profile variables and profile-template tags must be supplied before integration.

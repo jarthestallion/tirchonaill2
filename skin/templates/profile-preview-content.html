@@ -58,11 +58,11 @@
       <div class="profile-display__lower-grid">
         <section class="profile-display__overview profile-display__paper" aria-label="Character overview">
           <ul class="profile-display__overview-tabs">
-            <li aria-current="page">Overview</li>
-            <li>Tracker</li>
+            <li><button type="button" aria-label="Overview" title="Overview" aria-controls="profile-overview" aria-pressed="true"><span class="profile-display__tab-icon profile-display__tab-icon--overview" aria-hidden="true"></span></button></li>
+            <li><button type="button" aria-label="Tracker" title="Tracker" aria-controls="profile-tracker" aria-pressed="false"><span class="profile-display__tab-icon profile-display__tab-icon--tracker" aria-hidden="true"></span></button></li>
             <li>Amendment</li>
           </ul>
-          <div class="profile-display__overview-copy">
+          <div class="profile-display__overview-copy" id="profile-overview">
             <section>
               <h2>Reputation</h2>
               <p>Rowan is a familiar, steady presence around the village hall: a thoughtful leader, a patient listener, and a friend who remembers the little things.</p>
@@ -76,6 +76,10 @@
               <p>Rowan hopes to leave the village kinder, closer, and stronger than he found it.</p>
             </section>
           </div>
+          <div class="profile-display__overview-copy" id="profile-tracker" hidden>
+            <h2>Tracker</h2>
+            <p>No threads tracked in this preview.</p>
+          </div>
         </section>
         <aside class="profile-display__talents profile-display__paper">
           <h2>Talents &amp; Titles</h2>
@@ -83,6 +87,17 @@
             <img src="assets/images/icons/close-ranged-combat.png" alt="Close-ranged combat">
             <img src="assets/images/icons/shielding.png" alt="Shielding">
           </div>
+          <script>
+            document.querySelectorAll(".profile-display__overview-tabs button").forEach((button) => {
+              button.addEventListener("click", () => {
+                document.querySelectorAll(".profile-display__overview-tabs button").forEach((tab) => {
+                  const selected = tab === button;
+                  tab.setAttribute("aria-pressed", String(selected));
+                  document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+                });
+              });
+            });
+          </script>
           <p>Talents and titles earned along Rowan's path.</p>
           <ul>
             <li>Warrior of Finality</li>
