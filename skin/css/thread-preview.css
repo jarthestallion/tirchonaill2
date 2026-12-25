@@ -232,7 +232,7 @@
 }
 .thread-display .thread-post__portrait {
   position: relative;
-  min-height: 420px;
+  min-height: 400px;
   overflow: hidden;
   border-radius: 30px;
   background-color: #777b7c;
@@ -616,7 +616,7 @@
     align-items: start;
     padding-top: 4px;
   }
-  .thread-display .thread-post__portrait { grid-column: 1 / -1; min-height: 420px; }
+  .thread-display .thread-post__portrait { grid-column: 1 / -1; }
   .thread-display .thread-post__profile-links { margin: 0; }
   .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
