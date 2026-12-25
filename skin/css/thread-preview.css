@@ -108,15 +108,15 @@
   min-width: 0;
   margin: 0;
   border-radius: 999px;
-  background: var(--thread-panel);
+  background: var(--thread-group);
   outline: 1px solid #808080;
   outline-offset: -5px;
 }
 .thread-display .thread-post__heading h2 {
   gap: 12px;
   padding: 10px 22px;
-  color: var(--thread-group);
-  font: 500 clamp(25px, 3vw, 40px)/1.1 "Nightwatch", Georgia, serif;
+  color: #454746;
+  font: 400 clamp(25px, 3vw, 40px)/1.1 "Nightwatch", Georgia, serif;
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
