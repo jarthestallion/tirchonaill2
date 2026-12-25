@@ -546,7 +546,7 @@
   min-height: 205px;
   box-sizing: border-box;
   border-radius: 38px;
-  background: var(--profile-tint);
+  background: var(--profile-group);
   color: #f2f0ec;
 }
 .profile-display__appearance {
@@ -741,7 +741,7 @@
   background: var(--profile-group);
   color: #fff;
   font: italic 400 22px/1.1 "Old Standard Italic", Georgia, serif;
-  letter-spacing: .08em;
+  letter-spacing: .05em;
   text-align: center;
   text-transform: lowercase;
 }
