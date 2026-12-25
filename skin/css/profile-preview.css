@@ -643,7 +643,6 @@
   top: auto;
   right: auto;
   bottom: 0;
-  left: 22px;
   padding-inline: 18px;
   border-radius: 38px 38px 0 0;
 }
@@ -740,7 +739,6 @@
   position: absolute;
   z-index: 1;
   top: 0;
-  left: 22px;
   margin: 0;
   padding: 8px 18px;
   border-radius: 0 0 38px 38px;
@@ -754,7 +752,9 @@
 .profile-display__kismet > h2,
 .profile-display__talents h2 {
   box-sizing: border-box;
-  width: 220px;
+  left: 50%;
+  width: min(220px, calc(100% - 24px));
+  transform: translateX(-50%);
 }
 .profile-display__talents h3 {
   display: flex;
