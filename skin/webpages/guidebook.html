@@ -2683,6 +2683,7 @@
       });
     });
     const locationDialog = document.createElement("dialog");
+    locationDialog.setAttribute("closedby", "any");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
     locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><p class="guidebook-map__area" hidden></p><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
