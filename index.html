@@ -1849,7 +1849,7 @@
     }
 
     .notice-board__village-panels {
-      --quest-height: 130px;
+      --quest-height: 166px;
       --panel-gap: 16px;
       position: relative;
       display: grid;
@@ -2020,10 +2020,15 @@
       min-height: 30px;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 4px 6px;
       background: rgba(25, 27, 28, .4);
       font-size: 10px;
       line-height: 1.2;
+    }
+
+    .notice-board__quest .development-links a:last-child {
+      grid-column: 1 / -1;
     }
 
     .notice-board__quest .development-links a:hover,
@@ -2044,44 +2049,6 @@
       font-size: 14px;
       line-height: 1.55;
       text-align: justify;
-    }
-
-    .notice-board__dice {
-      display: flex;
-      width: 100%;
-      height: 26px;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      margin: 10px 0 0;
-      padding: 3px 10px;
-      border-radius: 15px;
-      outline: 1px solid #808080;
-      outline-offset: -4px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .8px;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background .2s ease, transform .2s ease;
-      box-sizing: border-box;
-    }
-
-    .notice-board__dice i {
-      color: inherit;
-      font-size: 13px;
-    }
-
-    .notice-board__dice:hover {
-      background: #6082a2;
-      transform: translateX(3px);
-    }
-
-    .notice-board__dice:focus-visible {
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
     }
 
     .notice-board__event {
@@ -3107,7 +3074,7 @@
 
     @media (max-width: 500px) {
       .notice-board__village-panels {
-        --quest-height: 160px;
+        --quest-height: 196px;
       }
 
       .notice-board__quest .development-links a:nth-child(n + 3) {
@@ -4076,6 +4043,7 @@
                   <a href="#">Dungeon Quests</a>
                   <a href="#">Narrative Quests</a>
                   <a href="#">Inventory &amp; Transactions</a>
+                  <a href="#"><span>Dice Rolls</span><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></a>
                 </nav>
                 <h3 class="notice-board__panel-label" id="quests-title">quests</h3>
               </section>
@@ -4096,10 +4064,6 @@
                 <p><strong>No current event announced</strong><br>Awaiting updates</p>
               </div>
             </section>
-            <a class="notice-board__dice" href="#">
-              <span>Dice Rolls</span>
-              <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
-            </a>
           </div>
         </div>
       </div>
