@@ -116,7 +116,12 @@
 .relationship-chart .relationship-chart__empty { margin: 0; color: #cbc9c2; font-size: 11px; }
 .relationship-chart__stats { display: grid; gap: 14px; margin: 0; text-align: left; }
 .relationship-chart__stat { display: grid; gap: 5px; }
-.relationship-chart__stat dt { color: #e3d6af; }
+.relationship-chart__stat dt {
+  color: #e3d6af;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
 .relationship-chart__symbol {
   display: inline-block;
   width: 16px;
