@@ -414,7 +414,7 @@
   width: 100%;
   min-width: 0;
   color: #fff;
-  font: 700 clamp(8px, 10cqi, 22px)/1.1 "Old Standard TT", Georgia, serif;
+  font: 700 clamp(6.8px, 8.5cqi, 18.7px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
   white-space: nowrap;
 }
