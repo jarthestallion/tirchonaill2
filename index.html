@@ -2222,23 +2222,17 @@
     .locations__art {
       position: relative;
       display: flex;
-      min-height: 360px;
+      min-height: 210px;
       align-items: flex-end;
       justify-content: flex-end;
       padding: 20px 20px 0;
-      border-radius: 28px;
+      border-radius: 20px;
       outline: 1px solid #808080;
       outline-offset: -5px;
       background-color: #3e5b55;
       background-image: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .38)), var(--location-art), url("assets/images/backgrounds/tirchonmainimg.png");
       background-position: center;
       background-size: cover;
-    }
-
-    .locations__thread {
-      width: min(250px, calc(100% - 44px));
-      border-radius: 20px 20px 0 0;
-      background: rgba(40, 42, 42, .85);
     }
 
     @media (max-width: 950px) {
@@ -2261,7 +2255,7 @@
       }
 
       .locations__art {
-        min-height: 260px;
+        min-height: 210px;
         padding: 12px 12px 0;
       }
     }
@@ -2641,7 +2635,8 @@
         url("assets/images/backgrounds/iria.png");
     }
 
-    .outside__thread {
+    .outside__thread,
+    .locations__thread {
       position: absolute;
       right: 4%;
       bottom: 0;
@@ -2770,7 +2765,8 @@
       }
     }
 
-    .outside__thread .recent-thread__tag {
+    .outside__thread .recent-thread__tag,
+    .locations__thread .recent-thread__tag {
       text-transform: lowercase;
     }
 
@@ -3126,7 +3122,7 @@
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
-    .purple-membergroups[data-group="Canol"] { --member-group: #789653; }
+    .purple-membergroups[data-group="Canol"] { --member-group: #84966D; }
     .purple-membergroups[data-group="Dwyrainol"] { --member-group: #C4774F; }
     .purple-membergroups[data-group="Gorllewinol"] { --member-group: #817184; }
     .purple-membergroups[data-group="Merventel"] { --member-group: #91BBD2; }

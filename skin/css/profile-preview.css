@@ -413,7 +413,7 @@
 }
 
 .profile-display--canol {
-  --profile-group: #789653;
+  --profile-group: #84966D;
   --profile-group-ink: #30362f;
   --profile-tint: color-mix(in srgb, var(--profile-group) 70%, #527988);
 }

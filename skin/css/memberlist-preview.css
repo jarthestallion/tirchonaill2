@@ -137,7 +137,7 @@
   .memberlist-card:is(:hover, :focus-within) { transform: none; }
 }
 .memberlist-card[hidden] { display: none; }
-.memberlist-card--canol { --member-group: #789653; }
+.memberlist-card--canol { --member-group: #84966D; }
 .memberlist-card--gorllewinol { --member-group: #817184; }
 .memberlist-card--merventel { --member-group: #91bbd2; }
 .memberlist-card--deheuol { --member-group: #648782; }

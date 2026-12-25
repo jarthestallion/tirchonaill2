@@ -84,7 +84,7 @@
 .thread-display .thread-display__posts { display: grid; gap: 68px; }
 .thread-display .thread-post { min-width: 0; }
 .thread-display .thread-post--canol {
-  --thread-group: #789653;
+  --thread-group: #84966D;
   --thread-group-text: #202b2b;
 }
 .thread-display .thread-post--merventel {
