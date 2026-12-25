@@ -638,12 +638,12 @@
   text-align: center;
 }
 .profile-display__kismet > h2 {
-  top: 0;
+  top: auto;
   right: auto;
-  bottom: auto;
+  bottom: 0;
   left: 22px;
   padding-inline: 18px;
-  border-radius: 0 0 38px 38px;
+  border-radius: 38px 38px 0 0;
 }
 .profile-display__kismet-fields {
   display: grid;
@@ -750,7 +750,7 @@
 .profile-display__kismet > h2,
 .profile-display__talents h2 {
   box-sizing: border-box;
-  width: 184px;
+  width: 220px;
 }
 .profile-display__talents h3 {
   display: flex;
