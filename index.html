@@ -1905,6 +1905,8 @@
     }
 
     .notice-board__attributes dl {
+      position: relative;
+      top: -5px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px 12px;
@@ -1913,20 +1915,21 @@
 
     .notice-board__attributes dl div {
       display: grid;
-      grid-template-columns: 32px minmax(0, 1fr);
+      grid-template-columns: 28px minmax(0, 1fr);
       align-items: center;
       gap: 2px 8px;
     }
 
     .notice-board__attributes i {
       display: grid;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       grid-row: span 2;
       place-items: center;
       border-radius: 4px;
       background: #343536;
       color: #fff;
+      font-size: 14px;
     }
 
     .notice-board__attributes dt {
