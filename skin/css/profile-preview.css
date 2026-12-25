@@ -651,7 +651,7 @@
   align-self: center;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, #5B5C5D;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, var(--rose, #a45b67);
 }
 .profile-display__kismet > h2 {
   top: auto;
