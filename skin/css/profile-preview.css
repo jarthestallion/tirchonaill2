@@ -567,7 +567,7 @@
   text-align: center;
   text-transform: lowercase;
 }
-.profile-display__appearance > h2 { top: 0; left: 34px; }
+.profile-display__appearance > h2 { top: 0; left: 34px; background: var(--rose, #a45b67); }
 .profile-display__appearance-content {
   display: grid;
   grid-template-columns: minmax(90px, .65fr) minmax(0, 2fr);
@@ -772,6 +772,7 @@
   box-sizing: border-box;
   left: 50%;
   width: min(220px, calc(100% - 24px));
+  background: var(--blue, #5c7185);
   transform: translateX(-50%);
 }
 .profile-display__talents h3 {
