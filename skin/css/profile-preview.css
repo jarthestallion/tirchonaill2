@@ -811,6 +811,15 @@
   padding: 0;
   list-style: none;
 }
+.profile-display__talents > .profile-display__title-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+.profile-display__title-list li {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
 .profile-display__talent-list li {
   display: flex;
   align-items: center;

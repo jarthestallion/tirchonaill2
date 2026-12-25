@@ -122,15 +122,15 @@
 }
 .thread-display .thread-post__knot {
   position: relative;
-  flex: 0 0 46px;
-  height: 46px;
+  flex: 0 0 39px;
+  height: 39px;
   border-radius: 50%;
   background: var(--thread-group);
 }
 .thread-display .thread-post__knot::before {
   position: absolute;
   inset: 0;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 38px no-repeat;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 32px no-repeat;
   filter: brightness(1.5);
   content: "";
 }
