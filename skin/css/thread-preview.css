@@ -108,7 +108,7 @@
   min-width: 0;
   margin: 0;
   border-radius: 999px;
-  background: var(--thread-group);
+  background: var(--thread-panel);
   outline: 1px solid #d1d0c8;
   outline-offset: -5px;
 }
@@ -121,10 +121,10 @@
   text-transform: uppercase;
 }
 .thread-display .thread-post__knot {
-  flex: 0 0 42px;
-  height: 42px;
+  flex: 0 0 50px;
+  height: 50px;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat #343536;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 42px no-repeat var(--thread-group);
 }
 .thread-display .thread-post__name {
   position: relative;
