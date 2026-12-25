@@ -898,7 +898,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  margin: 0;
+  width: min(100%, 146px);
+  margin: 0 auto;
   text-align: center;
 }
 .profile-display__activity dt {
@@ -939,7 +940,7 @@
   75% { transform: translateX(4px) rotate(12deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .profile-display__activity-links > :is(:hover, :focus-visible) img { animation: none; }
+  .profile-display__activity-links > :is(:hover, :focus-visible) img { animation-iteration-count: 1; }
 }
 .profile-display__collection {
   width: min(420px, calc(100% - 32px));
