@@ -509,6 +509,21 @@
   mix-blend-mode: screen;
   pointer-events: none;
 }
+.profile-display__village::after,
+.profile-display__appearance::after,
+.profile-display__kismet::after,
+.profile-display__talents::after {
+  position: absolute;
+  z-index: 0;
+  inset: 7px;
+  border: 1px solid rgba(238, 235, 225, .38);
+  border-radius: 23px;
+  content: "";
+  pointer-events: none;
+}
+.profile-display__appearance::after,
+.profile-display__kismet::after { border-radius: 31px; }
+.profile-display__talents::after { border-radius: 25px; }
 .profile-display__village dl {
   display: grid;
   flex: 1;
@@ -736,6 +751,7 @@
 }
 .profile-display__talents h2 {
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 22px;
   margin: 0;
