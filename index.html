@@ -1835,6 +1835,7 @@
     }
 
     .notice-board__layout {
+      --quest-height: 166px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px;
@@ -1849,7 +1850,6 @@
     }
 
     .notice-board__village-panels {
-      --quest-height: 166px;
       --panel-gap: 16px;
       position: relative;
       display: grid;
@@ -2053,7 +2053,7 @@
 
     .notice-board__event {
       display: flex;
-      min-height: 140px;
+      min-height: var(--quest-height);
       flex: 0 0 auto;
       flex-direction: column;
       align-items: flex-start;
@@ -3067,13 +3067,10 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .notice-board__event {
-        min-height: 180px;
-      }
     }
 
     @media (max-width: 500px) {
-      .notice-board__village-panels {
+      .notice-board__layout {
         --quest-height: 196px;
       }
 
