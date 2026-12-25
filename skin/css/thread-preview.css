@@ -482,7 +482,7 @@
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin: 40px 0 10px;
+  margin: 25px 0 10px;
 }
 .thread-display .thread-post__profile-links > * {
   display: grid;
@@ -640,7 +640,7 @@
     padding-top: 4px;
   }
   .thread-display .thread-post__portrait { grid-column: 1 / -1; }
-  .thread-display .thread-post__profile-links { margin: 0; }
+  .thread-display .thread-post__profile-links { margin: -15px 0 0; }
   .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
   .thread-display .thread-post__text { line-height: 1.85; }
