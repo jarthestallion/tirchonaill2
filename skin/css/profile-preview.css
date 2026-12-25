@@ -467,7 +467,7 @@
   min-width: 0;
   min-height: 205px;
   box-sizing: border-box;
-  padding: 12px 28px;
+  padding: 12px 24px;
   border-radius: 30px;
   background: #5B5C5D;
   color: #f2f0ec;
@@ -940,6 +940,9 @@
   .profile-display__lower-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 12px 20px; }
   .profile-display__feature-grid { padding-top: 20px; }
   .profile-display__village { padding-inline: 24px; }
+  .profile-display__village dl > div:first-child dt { font-size: clamp(12px, 8.95cqw, 40px); }
+  .profile-display__village dl > div:nth-child(2) dt { font-size: clamp(12px, 10.47cqw, 40px); }
+  .profile-display__village dl > div:nth-child(3) dt { font-size: clamp(12px, 12.2cqw, 40px); }
   .profile-display__appearance { padding: 56px 18px 12px; }
   .profile-display__appearance-content { grid-template-columns: minmax(70px, .6fr) minmax(0, 1.4fr); gap: 12px; }
   .profile-display__appearance .profile-display__portrait { width: min(100%, 80px); }
