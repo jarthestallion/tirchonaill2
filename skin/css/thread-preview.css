@@ -393,7 +393,7 @@
   pointer-events: none;
 }
 .thread-display .thread-post__role strong {
-  color: var(--thread-group-text);
+  color: #fff;
   font: 700 clamp(17px, 1.8vw, 22px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
 }
@@ -404,7 +404,7 @@
   padding: 5px 12px;
   border-radius: 9px 9px 0 0;
   background: var(--blue, #5c7185);
-  color: #f2f0ec;
+  color: #fff;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
