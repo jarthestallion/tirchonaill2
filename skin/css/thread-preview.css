@@ -144,6 +144,9 @@
   border-radius: 50%;
   background: var(--thread-group);
 }
+.thread-display .thread-post__heading h2:is(:hover, :focus-within) .thread-post__knot {
+  background: transparent;
+}
 .thread-display .thread-post__knot::before {
   position: absolute;
   inset: 0;
