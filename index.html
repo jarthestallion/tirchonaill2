@@ -1986,17 +1986,18 @@
 
     .notice-board__panel-label {
       position: absolute;
-      right: 25%;
       bottom: 0;
-      left: 25%;
+      left: 50%;
       display: block;
+      width: min(100%, max(40%, 110px));
       margin: 0;
       padding: 7px 8px;
       border-radius: 24px 24px 0 0;
-      font: italic 22px/1 "Old Standard Italic", Georgia, serif;
-      font-size: min(22px, 10cqw);
+      font: italic 20px/1 "Old Standard Italic", Georgia, serif;
+      font-size: min(20px, 9cqw);
       text-align: center;
       text-transform: lowercase;
+      transform: translateX(-50%);
       white-space: nowrap;
     }
 
@@ -2014,7 +2015,7 @@
       height: 100%;
       align-content: center;
       justify-content: center;
-      padding: 0 16px 36px;
+      padding: 0 16px 34px;
     }
 
     .notice-board__status h3 {
