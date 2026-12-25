@@ -724,6 +724,7 @@
   font-size: clamp(14px, 1.5vw, 20px);
   line-height: 1.65;
 }
+#profile-overview p { font-size: 16px; }
 .profile-display__talents {
   display: block;
   padding: 48px 22px 28px;
