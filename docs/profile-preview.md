@@ -21,7 +21,7 @@ Rowan's Ability Points and collection contents in the inventory dialog are examp
 The overview and tracker buttons use Phosphor icons (license in
 `assets/images/icons/phosphor/LICENSE`). The tracker is a preview placeholder.
 The outline profile icon opens the amendment preview, which includes example
-player information and a separate face-claim panel. Amendment requests are not
+writer information, including age, and a separate face-claim panel. Amendment requests are not
 connected.
 
 This preview is not yet a paste-ready JCink Member Profile template. Live
