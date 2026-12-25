@@ -522,6 +522,7 @@
   color: #383838;
   font: 900 clamp(12px, 8.78cqw, 40px)/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
+  text-align: right;
   text-transform: uppercase;
   -webkit-text-stroke: .3px currentColor;
   white-space: nowrap;
