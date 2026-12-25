@@ -137,11 +137,11 @@
   .memberlist-card:is(:hover, :focus-within) { transform: none; }
 }
 .memberlist-card[hidden] { display: none; }
-.memberlist-card--canol { --member-group: #a0a078; }
+.memberlist-card--canol { --member-group: #789653; }
 .memberlist-card--gorllewinol { --member-group: #817184; }
-.memberlist-card--merventel { --member-group: #94775f; }
+.memberlist-card--merventel { --member-group: #91bbd2; }
 .memberlist-card--deheuol { --member-group: #648782; }
-.memberlist-card--dwyrainol { --member-group: #ad795b; }
+.memberlist-card--dwyrainol { --member-group: #c4774f; }
 .memberlist-card__art {
   position: relative;
   height: 165px;

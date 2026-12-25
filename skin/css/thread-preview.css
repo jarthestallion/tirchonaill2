@@ -84,16 +84,24 @@
 .thread-display .thread-display__posts { display: grid; gap: 68px; }
 .thread-display .thread-post { min-width: 0; }
 .thread-display .thread-post--canol {
-  --thread-group: #A0A078;
+  --thread-group: #789653;
   --thread-group-text: #202b2b;
 }
 .thread-display .thread-post--merventel {
-  --thread-group: #94775F;
-  --thread-group-text: #fff;
+  --thread-group: #91BBD2;
+  --thread-group-text: #202b2b;
 }
 .thread-display .thread-post--gorllewinol {
   --thread-group: #817184;
   --thread-group-text: #fff;
+}
+.thread-display .thread-post--deheuol {
+  --thread-group: #648782;
+  --thread-group-text: #fff;
+}
+.thread-display .thread-post--dwyrainol {
+  --thread-group: #C4774F;
+  --thread-group-text: #202b2b;
 }
 .thread-display .thread-post__heading,
 .thread-display .thread-post__layout {

@@ -2,8 +2,8 @@
 
 | Member group | Colour | Hex code | Description |
 |---|---|---|---|
-| Canol | Olive Leaf | `#A0A078` | Muted olive green |
+| Canol | Moss Olive | `#789653` | Mossy olive green |
 | Gorllewinol | Dusty Plum | `#817184` | Muted purple |
-| Merventel | Warm Chestnut | `#94775F` | Earthy brown |
+| Merventel | Powder Blue | `#91BBD2` | Soft blue |
 | Deheuol | Smoked Teal | `#648782` | Desaturated, grey-toned cyan |
-| Dwyrainol | Terracotta | `#AD795B` | Muted, earthy burnt orange |
+| Dwyrainol | Burnt Terracotta | `#C4774F` | Warm burnt orange |

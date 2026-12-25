@@ -48,10 +48,10 @@
   font: italic 11px/1.4 "Old Standard Italic", Georgia, serif;
   overflow-wrap: anywhere;
 }
-.relationship-chart__group[data-group="Canol"] { --relationship-accent: #a0a078; }
-.relationship-chart__group[data-group="Dwyrainol"] { --relationship-accent: #ad795b; }
+.relationship-chart__group[data-group="Canol"] { --relationship-accent: #789653; }
+.relationship-chart__group[data-group="Dwyrainol"] { --relationship-accent: #c4774f; }
 .relationship-chart__group[data-group="Gorllewinol"] { --relationship-accent: #817184; }
-.relationship-chart__group[data-group="Merventel"] { --relationship-accent: #94775f; }
+.relationship-chart__group[data-group="Merventel"] { --relationship-accent: #91bbd2; }
 .relationship-chart__group[data-group="Deheuol"] { --relationship-accent: #648782; }
 .relationship-chart .relationship-chart__group summary {
   display: flex;
