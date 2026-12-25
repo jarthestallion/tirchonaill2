@@ -130,6 +130,7 @@
   position: relative;
   left: 3px;
   top: 5px;
+  color: #fff;
   letter-spacing: .05em;
 }
 .thread-display .thread-post__layout { margin-top: 12px; }
