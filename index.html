@@ -3146,19 +3146,30 @@
 
     .purple-membergroups {
       position: relative;
-      display: grid;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
       min-height: 112px;
-      place-items: center;
+      padding: 14px 6px;
+      box-sizing: border-box;
       overflow: hidden;
       border: 1px solid rgba(235, 226, 199, .2);
       border-radius: 22px;
       outline: 1px solid #808080;
       outline-offset: -4px;
-      background: #45665f;
+      background: var(--member-group);
       isolation: isolate;
       text-decoration: none;
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
+
+    .purple-membergroups[data-group="Canol"] { --member-group: #789653; }
+    .purple-membergroups[data-group="Dwyrainol"] { --member-group: #C4774F; }
+    .purple-membergroups[data-group="Gorllewinol"] { --member-group: #817184; }
+    .purple-membergroups[data-group="Merventel"] { --member-group: #91BBD2; }
+    .purple-membergroups[data-group="Deheuol"] { --member-group: #648782; }
 
     .purple-membergroups:hover {
       transform: translateY(-3px);
@@ -3170,8 +3181,17 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: rgba(51, 72, 67, .42);
+      background: rgba(34, 36, 35, .35);
       content: "";
+    }
+
+    .purple-membergroups::after {
+      position: absolute;
+      inset: 9px auto;
+      width: 48px;
+      border-block: 1px solid rgba(235, 226, 199, .65);
+      content: "";
+      pointer-events: none;
     }
 
     .purple-membergroups .membergroup-art {
@@ -3182,28 +3202,31 @@
       height: 100%;
       border-radius: inherit;
       background-size: cover;
-      opacity: .56;
+      opacity: .3;
     }
 
     .purple-membergroups .membergroup-icon {
       position: relative;
       z-index: 1;
-      width: 65%;
-      max-height: 74px;
+      width: 28px;
+      height: 28px;
+      padding: 4px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #343536;
       object-fit: contain;
-      opacity: .25;
     }
 
     .membergroup-name {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      bottom: 10px;
-      left: 10px;
       color: #fff;
       font-family: "Old Standard TT", Georgia, serif;
       font-size: 12px;
       font-weight: 400;
       letter-spacing: .08em;
+      text-align: center;
+      text-shadow: 0 1px 3px #343536;
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -3218,7 +3241,7 @@
       height: 30px;
       place-items: center;
       border-radius: 50%;
-      background: var(--rose);
+      background: #343536;
       color: #fff;
       font-family: "Old Standard TT", Georgia, serif;
       font-size: 10.5px;
@@ -3359,10 +3382,6 @@
         border-radius: 18px;
       }
 
-      .purple-membergroups .membergroup-icon {
-        max-height: 48px;
-      }
-
       .purple-membergroups span {
         right: 4px;
         top: 4px;
@@ -3372,8 +3391,6 @@
       }
 
       .membergroup-name {
-        bottom: 8px;
-        left: 8px;
         font-size: 11.25px;
       }
     }
