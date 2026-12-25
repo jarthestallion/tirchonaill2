@@ -519,7 +519,7 @@
   padding: 2px 4px;
 }
 .profile-display__village dt {
-  color: #505251;
+  color: #4C4C4C;
   font: 700 clamp(12px, 8.5cqw, 23px)/1.1 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -636,8 +636,17 @@
 .profile-display__kismet {
   display: flex;
   flex-direction: column;
-  padding: 70px 16px 48px;
+  padding: 32px 16px 48px;
   text-align: center;
+}
+.profile-display__kismet-emblem {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 20px no-repeat, #5b5c5d;
 }
 .profile-display__kismet > h2 {
   top: auto;
@@ -699,7 +708,8 @@
   height: 32px;
   padding: 2px;
   border: 0;
-  background: transparent;
+  border-radius: 50%;
+  background: #3D3F3E;
   color: inherit;
   cursor: pointer;
 }
