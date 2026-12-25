@@ -92,17 +92,6 @@
       pointer-events: none;
     }
 
-    .preview-paper {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background: url("assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat fixed;
-      filter: brightness(4);
-      mix-blend-mode: screen;
-      opacity: .05;
-      pointer-events: none;
-    }
-
     .header-background {
       position: absolute;
       z-index: -1;
@@ -3639,17 +3628,6 @@
     pointer-events: none;
   }
 
-  .guidebook-shell__paper {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: url("https://jarthestallion.github.io/tirchonaill2/assets/images/backgrounds/Texturelabs_Paper_175L.jpg") center / cover no-repeat fixed;
-    filter: brightness(4);
-    mix-blend-mode: screen;
-    opacity: .05;
-    pointer-events: none;
-  }
-
   .guidebook-shell::after {
     position: absolute;
     z-index: 5;
@@ -4794,6 +4772,7 @@
 </style>
 <style>
   #guidebook-preview-content { position: relative; z-index: 3; margin-top: 590px; }
+  #guidebook-preview-content .guidebook-shell { background: transparent; }
   @media (min-width: 801px) and (max-width: 1280px) {
     #guidebook-preview-content { margin-top: 615px; }
   }
@@ -5021,7 +5000,6 @@
     <div id="guidebook-preview-content">
 <div class="guidebook-shell" id="guidebook-shell">
   <div class="guidebook-shell__art" aria-hidden="true"></div>
-  <div class="guidebook-shell__paper" aria-hidden="true"></div>
   <div class="guidebook-shell__body">
     <p class="guidebook-shell__heading">Start here</p>
 <div class="guidebook-page" id="guidebook">
