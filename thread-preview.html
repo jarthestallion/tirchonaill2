@@ -3591,8 +3591,8 @@
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
 <link rel="stylesheet" href="skin/css/thread-preview.css?v=a69ad3aafcf9">
-<link rel="stylesheet" href="skin/css/relationship-chart.css?v=861f50c2bc0d">
-<script src="skin/javascript/relationship-chart.js?v=932e00f0022b" defer></script>
+<link rel="stylesheet" href="skin/css/relationship-chart.css?v=2da079c7fdb1">
+<script src="skin/javascript/relationship-chart.js?v=b6afe1a1aea5" defer></script>
 </head>
 
 <body>
@@ -3996,6 +3996,20 @@
   </header>
   <div class="relationship-chart__layout">
     <div class="relationship-chart__groups">
+      <section class="relationship-chart__requirements" aria-label="Aisling's relationship requirements">
+        <h4>Relationship requirements</h4>
+        <div class="relationship-chart__requirement-lists">
+          <div>
+            <h5>Platonic</h5>
+            <ul><li>Good conversation</li><li>Kindness</li><li>A sense of adventure</li></ul>
+          </div>
+          <div>
+            <h5>Romantic</h5>
+            <ul><li>Patience</li><li>Honesty</li><li>A love of stories</li></ul>
+          </div>
+        </div>
+        <p class="relationship-chart__note">Aisling is happiest getting to know someone over a warm cup of tea.</p>
+      </section>
       <details class="relationship-chart__group" data-group="Canol">
         <summary>Canol <span>5 characters</span></summary>
         <div class="relationship-chart__faces">
@@ -4046,9 +4060,9 @@
       <span class="relationship-chart__selected-face" aria-hidden="true"></span>
       <p class="relationship-chart__selected-group"></p>
       <h4 class="relationship-chart__selected-name">Select a face</h4>
-      <p class="relationship-chart__total"></p>
       <p class="relationship-chart__blurb"></p>
       <dl class="relationship-chart__stats"></dl>
+      <p class="relationship-chart__empty" hidden>No relationship stats yet.</p>
     </div>
   </div>
 </section>

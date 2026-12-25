@@ -30,9 +30,14 @@ sum of Affection, Trust, Admiration, Attraction and Loath (descending;
 alphabetical names break ties). Sample portraits are reused. All scores
 are integers from 0 to 10; zero is neutral, and Loath contributes to the total
 just like the other stats. Each selected character has a relationship blurb and
-symbol-labeled stats. The highest total is selected and its group opened initially.
+symbol-labeled meters; zero-value stats, numerical scores and totals are not
+displayed. The highest total is selected and its group opened initially.
 The relationship symbols are locally hosted Phosphor Icons (MIT license in
 `assets/images/icons/phosphor/LICENSE`).
+The chart also has example platonic and romantic requirement lists and an
+editable custom note above the groups. These are sample text, not live profile
+data: connect them to the posting character's confirmed JCink profile fields
+when those fields and the supported integration are available.
 
 `skin/templates/relationship-chart.html` is the editable player HTML example:
 add or copy a face button within its group and change its name, accessible label,

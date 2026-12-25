@@ -37,14 +37,16 @@
       const group = face.closest(".relationship-chart__group");
       chart.querySelector(".relationship-chart__selected-group").textContent = group.dataset.group;
       chart.querySelector(".relationship-chart__selected-name").textContent = face.dataset.name;
-      chart.querySelector(".relationship-chart__total").textContent = `${total(face)} relationship points`;
       chart.querySelector(".relationship-chart__blurb").textContent = face.dataset.blurb || "";
       const avatar = face.querySelector(".relationship-chart__avatar").cloneNode();
       avatar.classList.add("relationship-chart__selected-face");
       chart.querySelector(".relationship-chart__selected-face").replaceWith(avatar);
       const list = chart.querySelector(".relationship-chart__stats");
       list.replaceChildren();
+      chart.querySelector(".relationship-chart__empty").hidden = scores.get(face).some((value) => value !== 0);
       stats.forEach((stat, index) => {
+        const value = scores.get(face)[index];
+        if (value === 0) return;
         const row = document.createElement("div");
         row.className = "relationship-chart__stat";
         const label = document.createElement("dt");
@@ -53,16 +55,15 @@
         symbol.setAttribute("aria-hidden", "true");
         const labelText = stat[0].toUpperCase() + stat.slice(1);
         label.append(symbol, document.createTextNode(labelText));
-        const value = scores.get(face)[index];
         const score = document.createElement("dd");
-        score.textContent = `${value} / 10`;
         const meter = document.createElement("meter");
         meter.min = 0;
         meter.max = 10;
         meter.value = value;
         meter.setAttribute("aria-label", labelText);
         meter.textContent = `${value} out of 10`;
-        row.append(label, score, meter);
+        score.append(meter);
+        row.append(label, score);
         list.append(row);
       });
     }
