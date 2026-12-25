@@ -460,16 +460,15 @@
   border-radius: 999px;
   background: #454746;
   color: #fff;
-  font: 700 clamp(6.8px, 8.5cqi, 18.7px)/1.1 "Old Standard TT", Georgia, serif;
+  font: 700 10px/1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .thread-display .thread-post__role > span {
   max-width: 100%;
   color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
+  font: 700 clamp(6.8px, 8.5cqi, 18.7px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -483,7 +482,7 @@
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin: 16px 0 10px;
+  margin: 40px 0 10px;
 }
 .thread-display .thread-post__profile-links > * {
   display: grid;
