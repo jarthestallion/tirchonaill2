@@ -100,7 +100,7 @@
   grid-template-columns: 1fr 42%;
   height: 220px;
   overflow: hidden;
-  border-top: 42px solid #CAB771;
+  border-top: 42px solid var(--yellow, #CAB771);
   background: #527988;
 }
 .profile-display__banner::after {
@@ -423,7 +423,6 @@
 .profile-display--canol .profile-display__banner {
   height: clamp(240px, 24.5vw, 560px);
   grid-template-columns: minmax(0, 1fr) 40%;
-  border-top-color: var(--profile-group);
   background: var(--profile-group);
 }
 .profile-display--canol .profile-display__banner::after { right: 40%; }
@@ -433,7 +432,7 @@
   background: url("../../assets/images/backgrounds/girl%20figure.png") center 4% / auto 190% no-repeat, #777b7c;
 }
 .profile-display--canol .profile-display__identity {
-  background: color-mix(in srgb, var(--profile-group) 68%, #454746);
+  background: var(--profile-group);
 }
 .profile-display--canol .profile-display__identity h1 { color: #f2f0ec; }
 .profile-display--canol .profile-display__quote { color: #f2f0ec; }
