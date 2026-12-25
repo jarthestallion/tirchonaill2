@@ -633,7 +633,7 @@
 .profile-display__kismet {
   display: flex;
   flex-direction: column;
-  padding: 42px 16px 48px;
+  padding: 56px 16px 48px;
   text-align: center;
 }
 .profile-display__kismet > h2 {
