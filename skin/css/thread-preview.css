@@ -453,8 +453,12 @@
 }
 .thread-display .thread-post__role strong {
   display: block;
-  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #454746;
   color: #fff;
   font: 700 clamp(6.8px, 8.5cqi, 18.7px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
@@ -462,10 +466,6 @@
 }
 .thread-display .thread-post__role > span {
   max-width: 100%;
-  box-sizing: border-box;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #454746;
   color: #fff;
   font-size: 10px;
   font-weight: 700;
