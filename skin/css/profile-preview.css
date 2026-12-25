@@ -651,7 +651,7 @@
   align-self: center;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, #343536;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, #3E403F;
 }
 .profile-display__kismet > h2 {
   top: auto;
@@ -709,20 +709,23 @@
 .profile-display__overview-tabs button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 2px;
   border: 0;
   border-radius: 50%;
-  background: #3D3F3E;
+  background: #3E403F;
   color: inherit;
   cursor: pointer;
 }
 .profile-display__overview-tabs button[aria-pressed="true"] { color: #fff; }
 .profile-display__overview-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.profile-display__tab-icon,
+.profile-display__overview-tabs button svg {
+  width: 26px;
+  height: 26px;
+}
 .profile-display__tab-icon {
-  width: 24px;
-  height: 24px;
   background: currentColor;
   mask: center / contain no-repeat;
 }
