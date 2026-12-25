@@ -91,6 +91,10 @@
   --thread-group: #94775F;
   --thread-group-text: #fff;
 }
+.thread-display .thread-post--gorllewinol {
+  --thread-group: #817184;
+  --thread-group-text: #fff;
+}
 .thread-display .thread-post__heading,
 .thread-display .thread-post__layout {
   display: grid;
@@ -357,6 +361,11 @@
   background-position: 15% 50%;
   background-size: 200% auto;
 }
+.thread-display .thread-post__portrait--aisling {
+  background-image: url("../../assets/images/backgrounds/redhair.jpg");
+  background-position: center 25%;
+  background-size: cover;
+}
 .thread-display .thread-post__role {
   position: relative;
   display: grid;
@@ -380,7 +389,7 @@
   font: 700 clamp(17px, 1.8vw, 22px)/1.1 "Old Standard TT", Georgia, serif;
   text-transform: uppercase;
 }
-.thread-display .thread-post__role span {
+.thread-display .thread-post__role > span {
   position: relative;
   margin-top: 10px;
   padding: 5px 12px;
@@ -521,6 +530,12 @@
   text-transform: uppercase;
 }
 .thread-display .thread-post__counts span { color: var(--thread-group); }
+.thread-display .thread-post__role .thread-post__counts {
+  display: none;
+  margin: 8px 0;
+}
+.thread-display .thread-post__role:is(:hover, :focus-within) .thread-post__counts { display: block; }
+.thread-display .thread-post__role:focus-visible { outline: 2px solid var(--thread-gold); outline-offset: 3px; }
 .thread-display .thread-display__return {
   display: flex;
   flex-wrap: wrap;
