@@ -509,6 +509,8 @@
 .profile-display__talents::after { border-radius: 25px; }
 .profile-display__activity::after { border-radius: 19px; }
 .profile-display__village dl {
+  position: relative;
+  left: -4px;
   display: grid;
   flex: 1;
   align-content: space-evenly;
