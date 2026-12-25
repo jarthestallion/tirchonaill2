@@ -639,19 +639,19 @@
 .profile-display__kismet {
   display: flex;
   flex-direction: column;
-  padding: 32px 16px 48px;
+  padding: 26px 16px 48px;
   text-align: center;
 }
 .profile-display__kismet-emblem {
   position: relative;
   top: -4px;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
   align-self: center;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 20px no-repeat, #5b5c5d;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, #343536;
 }
 .profile-display__kismet > h2 {
   top: auto;
