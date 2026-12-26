@@ -446,7 +446,8 @@
       padding: 0 4px 6px;
     }
 
-    .site-menu__links a {
+    .site-menu__links a,
+    .site-menu__region .site-menu__links span {
       display: flex;
       min-height: 24px;
       align-items: center;
@@ -466,7 +467,8 @@
       white-space: nowrap;
     }
 
-    .site-menu__links a::before {
+    .site-menu__links a::before,
+    .site-menu__region .site-menu__links span::before {
       flex: none;
       color: var(--yellow);
       content: "✧";
@@ -512,8 +514,15 @@
       text-decoration: none;
     }
 
-    .site-menu__region h3 a:hover {
+    .site-menu__region h3 a[href]:hover {
       color: var(--yellow);
+    }
+
+    .site-menu__forum-note {
+      margin: 0;
+      padding: 0 16px 8px;
+      color: #e3d6af;
+      font-size: 11px;
     }
 
     .site-menu__accordion {
@@ -3728,35 +3737,36 @@
         <summary><h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2></summary>
         <details class="site-menu__accordion">
           <summary>Inside Tir Chonaill</summary>
+          <p class="site-menu__forum-note">Forum links coming soon.</p>
           <div class="site-menu__locations">
             <section class="site-menu__region">
-              <h3><a href="#">Village Center</a></h3>
+              <h3><a role="link" data-village-forum="center" aria-disabled="true" title="Forum link coming soon">Village Center</a></h3>
               <div class="site-menu__links">
-                <a href="#">village hall</a><a href="#">grocery store</a><a href="#">inn</a><a href="#">general store</a><a href="#">tavern</a><a href="#">chief's house</a>
+                <span>village hall</span><span>grocery store</span><span>inn</span><span>general store</span><span>tavern</span><span>chief's house</span>
               </div>
             </section>
             <section class="site-menu__region">
-              <h3><a href="#">The Eastern Side</a></h3>
+              <h3><a role="link" data-village-forum="east" aria-disabled="true" title="Forum link coming soon">The Eastern Side</a></h3>
               <div class="site-menu__links">
-                <a href="#">east moon gate</a><a href="#">perygl Forest</a><a href="#">dirgel Forest</a><a href="#">graveyard</a><a href="#">pasture</a><a href="#">wooden watchtower</a>
+                <span>east moon gate</span><span>perygl Forest</span><span>dirgel Forest</span><span>graveyard</span><span>pasture</span><span>wooden watchtower</span>
               </div>
             </section>
             <section class="site-menu__region">
-              <h3><a href="#">The Western Side</a></h3>
+              <h3><a role="link" data-village-forum="west" aria-disabled="true" title="Forum link coming soon">The Western Side</a></h3>
               <div class="site-menu__links">
-                <a href="#">garrison</a><a href="#">training grounds</a><a href="#">academy</a><a href="#">farmlands</a><a href="#">church</a><a href="#">windmills</a>
+                <span>garrison</span><span>training grounds</span><span>academy</span><span>farmlands</span><span>church</span><span>windmills</span>
               </div>
             </section>
             <section class="site-menu__region">
-              <h3><a href="#">The Northern Side</a></h3>
+              <h3><a role="link" data-village-forum="north" aria-disabled="true" title="Forum link coming soon">The Northern Side</a></h3>
               <div class="site-menu__links">
-                <a href="#">healer's house</a><a href="#">harvest King side</a><a href="#">harvest Goddess Hill</a><a href="#">sidhe Sneachta</a><a href="#">alby Dungeon</a><a href="#">north moon gate</a>
+                <span>healer's house</span><span>harvest King side</span><span>harvest Goddess Hill</span><span>sidhe Sneachta</span><span>alby Dungeon</span><span>north moon gate</span>
               </div>
             </section>
             <section class="site-menu__region">
-              <h3><a href="#">The Southern Side</a></h3>
+              <h3><a role="link" data-village-forum="south" aria-disabled="true" title="Forum link coming soon">The Southern Side</a></h3>
               <div class="site-menu__links">
-                <a href="#">trading post</a><a href="#">log cabin</a><a href="#">south moon gate</a><a href="#">artisan house</a><a href="#">ciar Dungeon</a><a href="#">south fields &amp; forest</a>
+                <span>trading post</span><span>log cabin</span><span>south moon gate</span><span>artisan house</span><span>ciar Dungeon</span><span>south fields &amp; forest</span>
               </div>
             </section>
           </div>
