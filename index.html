@@ -517,13 +517,6 @@
       color: var(--yellow);
     }
 
-    .site-menu__forum-note {
-      margin: 0;
-      padding: 0 16px 8px;
-      color: #e3d6af;
-      font-size: 11px;
-    }
-
     .site-menu__accordion {
       margin-top: 8px;
       border: 1px solid rgba(238, 235, 225, .2);
@@ -2171,6 +2164,7 @@
 
     .locations__subtitle {
       position: relative;
+      display: block;
       width: calc(100% + 50px);
       margin: 0 0 16px;
       padding: 10px 24px;
@@ -2179,7 +2173,18 @@
       font-size: clamp(13px, 1.3vw, 18px);
       font-weight: 700;
       text-align: right;
+      text-decoration: none;
       text-transform: uppercase;
+    }
+
+    .locations__subtitle:hover,
+    .locations__subtitle:focus-visible {
+      background: var(--blue);
+    }
+
+    .locations__subtitle:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
     }
 
     .locations__description {
@@ -2187,12 +2192,6 @@
       font-size: 14px;
       line-height: 1.5;
       text-align: justify;
-    }
-
-    .locations__forum-note {
-      margin: 0 0 16px;
-      color: #e3d6af;
-      font-size: 11px;
     }
 
     .locations__places {
@@ -3712,7 +3711,6 @@
         <summary><h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2></summary>
         <details class="site-menu__accordion">
           <summary>Inside Tir Chonaill</summary>
-          <p class="site-menu__forum-note">Forum links coming soon.</p>
           <div class="site-menu__locations">
             <section class="site-menu__region">
               <h3><a role="link" data-village-forum="center" aria-disabled="true" title="Forum link coming soon">Village Center</a></h3>
@@ -4082,11 +4080,10 @@
           <button type="button" role="tab" id="location-tab-north" aria-controls="location-north" aria-selected="false" tabindex="-1">North</button>
           <button type="button" role="tab" id="location-tab-south" aria-controls="location-south" aria-selected="false" tabindex="-1">South</button>
         </div>
-        <p class="locations__forum-note">Forum links coming soon.</p>
         <div class="locations__panel" id="location-center" role="tabpanel" aria-labelledby="location-tab-center">
           <div class="locations__info">
             <h3><a role="link" data-village-forum="center" aria-disabled="true" title="Forum link coming soon">Canol</a></h3>
-            <p class="locations__subtitle">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></p>
+            <a class="locations__subtitle" role="link" data-village-forum="center" aria-disabled="true" title="Forum link coming soon">The village center <i class="fa-solid fa-school-flag" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the village by selecting center, east, west, north, or south above. Each area is a forum for in-character threads; the places listed are settings within it.</p>
             <ul class="locations__places">
               <li>village hall</li><li>grocery store</li><li>inn</li><li>general store</li><li>tavern</li><li>chief's house</li>
@@ -4104,7 +4101,7 @@
         <div class="locations__panel" id="location-east" role="tabpanel" aria-labelledby="location-tab-east" hidden>
           <div class="locations__info">
             <h3><a role="link" data-village-forum="east" aria-disabled="true" title="Forum link coming soon">Dwyrainol</a></h3>
-            <p class="locations__subtitle">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></p>
+            <a class="locations__subtitle" role="link" data-village-forum="east" aria-disabled="true" title="Forum link coming soon">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower.</p>
             <ul class="locations__places">
               <li>east moon gate</li><li>perygl Forest</li><li>dirgel Forest</li><li>graveyard</li><li>pasture</li><li>wooden watchtower</li>
@@ -4122,7 +4119,7 @@
         <div class="locations__panel" id="location-west" role="tabpanel" aria-labelledby="location-tab-west" hidden>
           <div class="locations__info">
             <h3><a role="link" data-village-forum="west" aria-disabled="true" title="Forum link coming soon">Gorllewinol</a></h3>
-            <p class="locations__subtitle">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></p>
+            <a class="locations__subtitle" role="link" data-village-forum="west" aria-disabled="true" title="Forum link coming soon">The western side <i class="fa-solid fa-landmark" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the western side of the village, including the garrison, academy, farmlands, and windmills.</p>
             <ul class="locations__places">
               <li>garrison</li><li>training grounds</li><li>academy</li><li>farmlands</li><li>church</li><li>windmills</li>
@@ -4140,7 +4137,7 @@
         <div class="locations__panel" id="location-north" role="tabpanel" aria-labelledby="location-tab-north" hidden>
           <div class="locations__info">
             <h3><a role="link" data-village-forum="north" aria-disabled="true" title="Forum link coming soon">Merventel</a></h3>
-            <p class="locations__subtitle">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></p>
+            <a class="locations__subtitle" role="link" data-village-forum="north" aria-disabled="true" title="Forum link coming soon">The northern side <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the northern side of the village, from the healer's house and Harvest Goddess Hill to Alby Dungeon.</p>
             <ul class="locations__places">
               <li>healer's house</li><li>harvest King side</li><li>harvest Goddess Hill</li><li>sidhe Sneachta</li><li>alby Dungeon</li><li>north moon gate</li>
@@ -4158,7 +4155,7 @@
         <div class="locations__panel" id="location-south" role="tabpanel" aria-labelledby="location-tab-south" hidden>
           <div class="locations__info">
             <h3><a role="link" data-village-forum="south" aria-disabled="true" title="Forum link coming soon">Deheuol</a></h3>
-            <p class="locations__subtitle">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></p>
+            <a class="locations__subtitle" role="link" data-village-forum="south" aria-disabled="true" title="Forum link coming soon">The southern side <i class="fa-solid fa-archway" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the southern side of the village, including the trading post, artisan house, and Ciar Dungeon.</p>
             <ul class="locations__places">
               <li>trading post</li><li>log cabin</li><li>south moon gate</li><li>artisan house</li><li>ciar Dungeon</li><li>south fields &amp; forest</li>
