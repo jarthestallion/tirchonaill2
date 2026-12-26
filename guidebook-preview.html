@@ -4863,17 +4863,6 @@
     background: #2879b8;
   }
   #tir-chonaill-map .guidebook-map__point::before {
-    display: grid;
-    width: 20px;
-    height: 20px;
-    place-items: center;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: var(--village-group-color, #c62836);
-    content: "\f06e";
-    font: 400 17px/1 "Font Awesome 6 Free";
     transform: none;
   }
   #uladh-map .guidebook-map__point--minor::before {
@@ -4884,7 +4873,6 @@
     background: #fff2bc;
   }
   #tir-chonaill-map .guidebook-map__point:hover::before {
-    filter: brightness(1.2);
     transform: scale(1.1);
   }
   .guidebook-map__point:focus-visible {
@@ -6162,7 +6150,7 @@
         <h1>Map of Tir Chonaill</h1>
         <div class="guidebook-map__toolbar">
           <button class="guidebook-page__sidebar-toggle" type="button" aria-label="Hide navigation" title="Hide navigation" aria-controls="guidebook-sidebar" aria-expanded="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><path d="m17 9-3 3 3 3"/></svg>
           </button>
           <div class="guidebook-map__zoom" role="group" aria-label="Map zoom">
             <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg></button>
