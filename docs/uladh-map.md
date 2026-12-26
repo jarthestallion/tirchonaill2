@@ -9,8 +9,9 @@ URL; omit it when no verified forum exists. Tir Chonaill currently links to the
 design-only forum preview. Live JCink forum URLs have not been supplied and are
 not guessed.
 
-`uladhForums` groups the location dots under the five planned Uladh forums;
-these labels are not links until real forum URLs are available. `uladhArtwork`
+`uladhForums` groups the location dots under the five planned Uladh forums.
+Their map buttons are disabled until real forum URLs are added as `url` values
+in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Castle and marketplace dots use their
 parent area's image.
 

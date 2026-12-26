@@ -4777,8 +4777,38 @@
     border-radius: 50%;
     background: var(--village-group-color) url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 72% no-repeat;
   }
-  .guidebook-map__dialog .guidebook-map__area--forum {
-    font-style: normal;
+  .guidebook-map__outside-forum {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: var(--rose, #a45b67);
+    color: #fff;
+    font: 700 clamp(13px, 1.3vw, 18px)/1.4 "Open Sans", Arial, sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .guidebook-map__outside-forum[hidden] { display: none; }
+  .guidebook-map__outside-forum [hidden] { display: none; }
+  .guidebook-map__outside-forum:hover,
+  .guidebook-map__outside-forum:focus-visible {
+    background: var(--blue, #5c7185);
+  }
+  .guidebook-map__outside-forum:focus-visible {
+    outline: 2px solid #d3c18c;
+    outline-offset: 3px;
+  }
+  .guidebook-map__outside-forum svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: -.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .guidebook-map__art {
     position: relative;
@@ -6860,7 +6890,7 @@
     locationDialog.setAttribute("closedby", "any");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
-    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><a class="guidebook-map__outside-forum" role="link" hidden><span></span> <svg viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M2 21V9l3-4 3 4v3h2V7l2-3 2 3v5h2V9l3-4 3 4v12H2zm7 0v-4a3 3 0 0 1 6 0v4M5 5V2m0 0 3 1-3 1m14 1V2m0 0 3 1-3 1M5 13v2m14-2v2"></path></svg><i aria-hidden="true" hidden></i></a><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector(".guidebook-map__close").addEventListener("click", () => locationDialog.close());
     const majorSettlements = new Set([
@@ -6935,6 +6965,14 @@
     const easternArtwork = {
       "iria.png": ["Continent of Iria"],
       "Marketplace_29.webp": ["Island of Belfast"]
+    };
+    const outsideForumSettings = {
+      "North Marches": { key: "northern-marches", icon: "castle" },
+      "South Marches": { key: "southern-marches", icon: "castle" },
+      "Trails": { key: "trails", icon: "fa-tree" },
+      "Settlements": { key: "settlements", icon: "fa-landmark" },
+      "Ports": { key: "ports", icon: "fa-anchor" },
+      "Eastern Lands": { key: "eastern-lands", icon: "fa-globe" }
     };
     const villageMapLocations = [
       ["Sidhe Sneachta", 3, 7.3, "The snowy mountain region north of Tir Chonaill."],
@@ -7095,12 +7133,30 @@
           const pageScrollY = window.scrollY;
           locationDialog.querySelector("h2").textContent = name.toLocaleUpperCase();
           const areaLabel = locationDialog.querySelector(".guidebook-map__area");
-          areaLabel.hidden = !area;
-          areaLabel.classList.toggle("guidebook-map__area--forum", !!area && !color);
-          areaLabel.querySelector(".guidebook-map__area-icon").hidden = !color;
-          areaLabel.querySelector(".guidebook-map__area-name").textContent = area && !color ? `Forum: ${area}` : area || "";
+          areaLabel.hidden = !color;
+          areaLabel.querySelector(".guidebook-map__area-name").textContent = color ? area : "";
           if (color) areaLabel.style.setProperty("--village-group-color", color);
           else areaLabel.style.removeProperty("--village-group-color");
+          const outsideButton = locationDialog.querySelector(".guidebook-map__outside-forum");
+          const forumSettings = !color && outsideForumSettings[area];
+          outsideButton.hidden = !forumSettings;
+          if (forumSettings) {
+            outsideButton.querySelector("span").textContent = area;
+            outsideButton.dataset.outsideForum = forumSettings.key;
+            outsideButton.querySelector("svg").hidden = forumSettings.icon !== "castle";
+            const icon = outsideButton.querySelector("i");
+            icon.hidden = forumSettings.icon === "castle";
+            icon.className = `fa-solid ${forumSettings.icon}`;
+            if (forumSettings.url) {
+              outsideButton.href = forumSettings.url;
+              outsideButton.removeAttribute("aria-disabled");
+              outsideButton.removeAttribute("title");
+            } else {
+              outsideButton.removeAttribute("href");
+              outsideButton.setAttribute("aria-disabled", "true");
+              outsideButton.title = "Forum link coming soon";
+            }
+          }
           const art = locationDialog.querySelector(".guidebook-map__art");
           const image = art.querySelector("img");
           const imageFile = Object.keys(artwork).find((file) => artwork[file].includes(name));
@@ -7115,7 +7171,7 @@
             paragraph.textContent = text;
             return paragraph;
           }));
-          const forumLink = locationDialog.querySelector("a");
+          const forumLink = locationDialog.querySelector(".guidebook-map__forum");
           forumLink.hidden = !forum;
           if (forum) forumLink.href = forum;
           else forumLink.removeAttribute("href");
