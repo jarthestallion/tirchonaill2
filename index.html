@@ -2235,6 +2235,20 @@
       font: italic 17px/1.25 "Old Standard Italic", Georgia, serif;
     }
 
+    .locations__place-groups {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .locations__place-groups .locations__places {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      margin: 0;
+      padding-left: 12px;
+      border-left: 2px solid #d3c18c;
+    }
+
     .locations__places li {
       display: flex;
       align-items: baseline;
@@ -4252,9 +4266,17 @@
             <h3><a role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">North Marches</a></h3>
             <a class="locations__subtitle" role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">North Marches <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the northern regions of Uladh, from Abb Neagh and Cuilin to Dugald Aisle.</p>
-            <ul class="locations__places">
-              <li>Abb Neagh</li><li>Abb Neagh Castle</li><li>Abb Neagh Marketplace</li><li>Sliab Cuilin</li><li>Cuilin Castle</li><li>Cuilin Marketplace</li><li>Dugald Castle</li><li>Dugald Marketplace</li><li>Dugald Aisle</li>
-            </ul>
+            <div class="locations__place-groups">
+              <ul class="locations__places" aria-label="Abb Neagh locations">
+                <li>Abb Neagh</li><li>Abb Neagh Castle</li><li>Abb Neagh Marketplace</li>
+              </ul>
+              <ul class="locations__places" aria-label="Cuilin locations">
+                <li>Sliab Cuilin</li><li>Cuilin Castle</li><li>Cuilin Marketplace</li>
+              </ul>
+              <ul class="locations__places" aria-label="Dugald locations">
+                <li>Dugald Castle</li><li>Dugald Marketplace</li><li>Dugald Aisle</li>
+              </ul>
+            </div>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/abb%20neagh.jpg')">
             <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
