@@ -6,12 +6,10 @@ location buttons. Each button opens a native dialog, closed with Close or Escape
 Edit `mapLocations` in `skin/webpages/guidebook.html` to update descriptions,
 coordinates, and associated forum links. The optional fifth value is a forum
 URL; omit it when no verified forum exists. Tir Chonaill currently links to the
-design-only forum preview. Live JCink forum URLs have not been supplied and are
-not guessed.
+design-only forum preview.
 
 `uladhForums` groups the location dots under the five planned Uladh forums.
-Their map buttons are disabled until real forum URLs are added as `url` values
-in `outsideForumSettings`. `uladhArtwork`
+Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Castle and marketplace dots use their
 parent area's image.
 
@@ -23,8 +21,6 @@ The Outside of Tir Chonaill homepage section uses six tabs and reuses the
 Inside section's layout. Each panel's `--location-art` selects its image.
 
 The hamburger menu lists these six forums by heading, with places shown as
-plain text. Its `data-outside-forum` headings need real forum URLs before they
-can become links; remove `aria-disabled` and the placeholder title when adding
-each `href`.
+plain text, and its `data-outside-forum` headings link to the corresponding forums.
 
 Run `python3 scripts/build-guidebook-preview.py` after editing the guidebook.
