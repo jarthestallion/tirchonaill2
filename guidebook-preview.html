@@ -4705,7 +4705,8 @@
     content: "";
     transform: scale(.5);
   }
-  #uladh-map .guidebook-map__point::before {
+  #uladh-map .guidebook-map__point::before,
+  #erinn-map .guidebook-map__point::before {
     transform: none;
   }
   .guidebook-map__point--major::before {
@@ -4776,6 +4777,34 @@
     border-radius: 50%;
     background: var(--village-group-color) url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 72% no-repeat;
   }
+  .guidebook-map__dialog .guidebook-map__area--forum {
+    font-style: normal;
+  }
+  .guidebook-map__art {
+    position: relative;
+    height: 220px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 20px;
+    outline: 1px solid #808080;
+    outline-offset: -5px;
+  }
+  .guidebook-map__art[hidden] { display: none; }
+  .guidebook-map__art::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(rgba(35, 40, 39, .2), rgba(35, 40, 39, .55));
+    content: "";
+    pointer-events: none;
+  }
+  .guidebook-map__art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .guidebook-map__art--flipped img { transform: scaleX(-1); }
   .guidebook-map__dialog .guidebook-map__description {
     color: #fff;
     font-size: 15px;
@@ -4978,7 +5007,7 @@
             <section class="site-menu__region">
               <h3><a role="link" data-village-forum="west" aria-disabled="true" title="Forum link coming soon">The Western Side</a></h3>
               <div class="site-menu__links">
-                <span>garrison</span><span>training grounds</span><span>academy</span><span>farmlands</span><span>church</span><span>windmills</span>
+                <span>artisan house</span><span>training grounds</span><span>academy</span><span>farmlands</span><span>church</span><span>windmills</span>
               </div>
             </section>
             <section class="site-menu__region">
@@ -4990,7 +5019,7 @@
             <section class="site-menu__region">
               <h3><a role="link" data-village-forum="south" aria-disabled="true" title="Forum link coming soon">The Southern Side</a></h3>
               <div class="site-menu__links">
-                <span>trading post</span><span>log cabin</span><span>south moon gate</span><span>artisan house</span><span>ciar Dungeon</span><span>south fields &amp; forest</span>
+                <span>trading post</span><span>log cabin</span><span>south moon gate</span><span>garrison</span><span>ciar Dungeon</span><span>south fields &amp; forest</span>
               </div>
             </section>
           </div>
@@ -6540,7 +6569,10 @@
       </article>
       <article class="guidebook-page__article" id="guide-map-erinn">
         <h1>Map of Erinn</h1>
-        <div class="guidebook-map">
+        <div class="guidebook-map__toolbar">
+          <span>Select a dot to explore a location.</span>
+        </div>
+        <div class="guidebook-map" id="erinn-map">
           <img src="assets/images/backgrounds/erinn-map.png?v=cb076914102e" width="754" height="652" alt="Map of Erinn, showing Uladh, Iria, and Belvast">
         </div>
       </article>
@@ -6801,7 +6833,7 @@
     locationDialog.setAttribute("closedby", "any");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
-    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector(".guidebook-map__close").addEventListener("click", () => locationDialog.close());
     const majorSettlements = new Set([
@@ -6841,6 +6873,42 @@
       ["Morva Aisle", 82, 86, "The southern route near Bangor, leading toward Port Ceann."],
       ["Port Ceann", 81, 93, "A port at the southern end of the coastal road through Morva Aisle."]
     ];
+    const uladhForums = {
+      "The Northern Marches": ["Abb Neagh", "Abb Neagh Castle", "Abb Neagh Marketplace", "Cuilin", "Sliab Cuilin", "Cuilin Castle", "Cuilin Marketplace", "Dugald", "Dugald Castle", "Dugald Marketplace", "Dugald Aisle"],
+      "The Southern Marches": ["Sen Mag", "Sen Mag Plains", "Sen Mag Marketplace", "Sen Mag Castle"],
+      "Trails": ["Osna Sail", "Corrib Valley", "Blago Prairie", "Gairech Hills", "Morva Aisle"],
+      "Settlements": ["Emain Macha", "Bangor", "Tara", "Taillteann", "Dunbarton"],
+      "Ports": ["Port Cobh", "Port Ceann"]
+    };
+    const uladhArtwork = {
+      "abb neagh.jpg": ["Abb Neagh", "Abb Neagh Castle", "Abb Neagh Marketplace"],
+      "cuilin.jpg": ["Cuilin", "Sliab Cuilin", "Cuilin Castle", "Cuilin Marketplace"],
+      "rural.jpg": ["Dugald", "Dugald Castle", "Dugald Marketplace", "Dugald Aisle"],
+      "plains deg mag.jpg": ["Sen Mag", "Sen Mag Plains", "Sen Mag Marketplace", "Sen Mag Castle"],
+      "Osna Sail.jpg": ["Osna Sail"],
+      "corribvalley.jpg": ["Corrib Valley"],
+      "prairer.jpg": ["Blago Prairie"],
+      "greich hills dragon ruin.jpg": ["Gairech Hills"],
+      "asile.jpg": ["Morva Aisle"],
+      "emain macha.jpg": ["Emain Macha"],
+      "bangor.jpg": ["Bangor"],
+      "taraaa.jpg": ["Tara"],
+      "tlelerioan.jpg": ["Taillteann"],
+      "dunbarton.jpg": ["Dunbarton"],
+      "portcobh.jpg": ["Port Cobh"],
+      "southern port.jpg": ["Port Ceann"]
+    };
+    const erinnMapLocations = [
+      ["Continent of Iria", 73, 78, "The continent of Iria lies across the sea from Uladh."],
+      ["Island of Belfast", 36, 82, "The island of Belfast lies between Uladh and Iria."]
+    ];
+    const easternLands = {
+      "Eastern Lands": ["Continent of Iria", "Island of Belfast"]
+    };
+    const easternArtwork = {
+      "iria.png": ["Continent of Iria"],
+      "Marketplace_29.webp": ["Island of Belfast"]
+    };
     const villageMapLocations = [
       ["Sidhe Sneachta", 3, 7.3, "The snowy mountain region north of Tir Chonaill."],
       ["Alby Dungeon", 19, 7.5, "A dungeon entrance in the mountains northeast of the village."],
@@ -6865,8 +6933,8 @@
       ["Wooden Watchtower", 88.5, 52.3, "A wooden watchtower in the eastern forest."],
       ["Perygl Forest", 81, 55.5, "The forest southeast of Dirgel Forest."],
       ["Ciar Dungeon", 57, 64.2, "The entrance to Ciar Dungeon southeast of the village."],
-      ["Artisan House", 35, 67.4, "The artisan's house south of the village and river."],
-      ["Garrison", 27, 73.2, "The garrison southwest of the river crossing."],
+      ["Artisan House", 27, 73.2, "The artisan's house on the western side of the village."],
+      ["Garrison", 35, 67.4, "The garrison on the southern side of the village."],
       ["Moon Gate (Ciar Dungeon)", 63, 70, "A Moon Gate near the Ciar Dungeon approach."],
       ["Log Cabin", 20, 79, "A log cabin in the southern woodlands."],
       ["Moon Gate (South)", 26, 81.5, "A Moon Gate on the southern road."],
@@ -6876,9 +6944,9 @@
     const villageAreas = {
       "Canol — Village Center": ["Village Hall", "Village Square", "Chief's House", "Grocery Store", "General Shop", "Inn & Tavern"],
       "Dwyrainol — Eastern Side": ["Dirgel Forest", "Graveyard", "Pasture", "Wooden Watchtower", "Perygl Forest", "Moon Gate (Ciar Dungeon)"],
-      "Gorllewinol — Western Side": ["Church", "Academy", "Training Grounds", "Farmland", "Windmill", "Garrison"],
+      "Gorllewinol — Western Side": ["Church", "Academy", "Training Grounds", "Farmland", "Windmill", "Artisan House"],
       "Merventel — Northern Side": ["Sidhe Sneachta", "Alby Dungeon", "Moon Gate (Sidhe Sneachta)", "Harvest King Side", "Healer's House", "Harvest Goddess Hill"],
-      "Deheuol — Southern Side": ["Ciar Dungeon", "Artisan House", "Log Cabin", "Moon Gate (South)", "South Fields & Forest", "Trading Post"]
+      "Deheuol — Southern Side": ["Ciar Dungeon", "Garrison", "Log Cabin", "Moon Gate (South)", "South Fields & Forest", "Trading Post"]
     };
     const villageGroupColors = {
       Canol: "#84966D",
@@ -6979,7 +7047,7 @@
         "The exterior walls are adorned with motifs inspired by ancient artistry, with patterns of spirals and interwoven lines weaving their way around the windows and door frames. Moss and ivy creep up the weathered stone walls, adding a touch of rustic charm to the structure. Despite its imposing size, the Village Hall exudes an inviting aura, beckoning villagers to step inside and partake in the workings of community governance. Within its walls, the hum of administrative activity is palpable, as villagers diligently attend to the paperwork and logistics essential for the smooth functioning of village affairs. As the administrative nucleus of the village, the Village Hall stands as a testament to the marriage of tradition and modern necessity, embodying both strength and humility in its architectural form."
       ]
     };
-    function addMapPoints(targetMap, locations, areas = {}, descriptions = {}) {
+    function addMapPoints(targetMap, locations, areas = {}, descriptions = {}, artwork = {}) {
       if (!targetMap) return;
       locations.forEach(([name, x, y, description, forum]) => {
         const area = Object.keys(areas).find((areaName) => areas[areaName].includes(name));
@@ -7000,10 +7068,19 @@
           const pageScrollY = window.scrollY;
           locationDialog.querySelector("h2").textContent = name.toLocaleUpperCase();
           const areaLabel = locationDialog.querySelector(".guidebook-map__area");
-          areaLabel.hidden = !color;
-          areaLabel.querySelector(".guidebook-map__area-name").textContent = area || "";
+          areaLabel.hidden = !area;
+          areaLabel.classList.toggle("guidebook-map__area--forum", !!area && !color);
+          areaLabel.querySelector(".guidebook-map__area-icon").hidden = !color;
+          areaLabel.querySelector(".guidebook-map__area-name").textContent = area && !color ? `Forum: ${area}` : area || "";
           if (color) areaLabel.style.setProperty("--village-group-color", color);
           else areaLabel.style.removeProperty("--village-group-color");
+          const art = locationDialog.querySelector(".guidebook-map__art");
+          const image = art.querySelector("img");
+          const imageFile = Object.keys(artwork).find((file) => artwork[file].includes(name));
+          art.hidden = !imageFile;
+          art.classList.toggle("guidebook-map__art--flipped", name === "Port Ceann" && !!imageFile);
+          if (imageFile) image.src = `https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/${encodeURIComponent(imageFile)}`;
+          else image.removeAttribute("src");
           const descriptionPanel = locationDialog.querySelector(".guidebook-map__description");
           const paragraphs = descriptions[name] || [description];
           descriptionPanel.replaceChildren(...paragraphs.map((text) => {
@@ -7023,7 +7100,8 @@
         targetMap.append(point);
       });
     }
-    addMapPoints(document.getElementById("uladh-map"), mapLocations);
+    addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
+    addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
     const villageMap = document.getElementById("tir-chonaill-map");
     const mapViewport = document.getElementById("tir-chonaill-map-viewport");

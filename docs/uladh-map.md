@@ -9,4 +9,13 @@ URL; omit it when no verified forum exists. Tir Chonaill currently links to the
 design-only forum preview. Live JCink forum URLs have not been supplied and are
 not guessed.
 
+`uladhForums` groups the location dots under the five planned Uladh forums;
+these labels are not links until real forum URLs are available. `uladhArtwork`
+maps locations to the images used by the Outside of Tir Chonaill section.
+Castle and marketplace dots use their parent area's image.
+
+The sixth planned forum is Eastern Lands, covering the Continent of Iria and
+the Island of Belfast. Its dots appear on the existing Map of Erinn and use the
+corresponding Outside of Tir Chonaill images.
+
 Run `python3 scripts/build-guidebook-preview.py` after editing the guidebook.
