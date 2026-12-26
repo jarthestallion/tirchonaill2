@@ -1128,8 +1128,18 @@
     background: #2879b8;
   }
   #tir-chonaill-map .guidebook-map__point::before {
-    border-color: #ffe0e4;
-    background: var(--village-group-color, #c62836);
+    display: grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--village-group-color, #c62836);
+    content: "\f06e";
+    font: 400 17px/1 "Font Awesome 6 Free";
+    transform: none;
   }
   #uladh-map .guidebook-map__point--minor::before {
     border-color: #fff2bc;
@@ -1140,7 +1150,7 @@
   }
   #tir-chonaill-map .guidebook-map__point:hover::before {
     filter: brightness(1.2);
-    transform: scale(.65);
+    transform: scale(1.1);
   }
   .guidebook-map__point:focus-visible {
     outline: 2px solid #fff;
