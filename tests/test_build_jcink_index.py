@@ -47,7 +47,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)
         self.assertIn(
-            '<div class="development-header"><a href="https://tirchon.jcink.net/index.php?showforum=44">Development</a></div>',
+            '<div class="development-header"><a href="https://tirchon.jcink.net/index.php?showforum=5">Development</a></div>',
             result,
         )
         for label, forum_id in (
