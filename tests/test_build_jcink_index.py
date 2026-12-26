@@ -46,6 +46,10 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)
+        self.assertIn(
+            '<div class="development-header"><a href="https://tirchon.jcink.net/index.php?showforum=44">Development</a></div>',
+            result,
+        )
         self.assertNotIn("Long title goes here, something goes here", result)
         self.assertNotIn("By Bettlejuice", result)
 
