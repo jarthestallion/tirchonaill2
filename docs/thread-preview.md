@@ -38,10 +38,10 @@ For an ordinary overview portrait, remove the sample `--portrait-size` and
 `--portrait-position` overrides to use a centered cover crop.
 In the Relationships tab, copy a face button into a member group and edit its
 name, accessible label, portrait class, `data-blurb`, `data-relationship`,
-and five `data-*` scores. Set `data-relationship` to `Romance`, `Friendship`,
-`Rival`, `Enemy`, or `Family`; omit it for an untagged character. The dropdown
-lets visitors try tags during their current view, but does not save changes:
-edit the post's `data-relationship` attribute to record a tag.
+and five `data-*` scores. Set `data-relationship` to a comma-separated list
+of `Romance`, `Friendship`, `Rival`, `Enemy`, and/or `Family`; leave it empty
+for an untagged character. The pills allow multiple tags during the current
+view, but do not save changes: edit `data-relationship` to record them.
 Scores are integers from 0 to 10 for Affection, Trust, Admiration, Attraction,
 and Loath. Update the group count when adding or removing faces. Faces sort by
 total score, with names breaking ties; the highest is initially selected.

@@ -3592,8 +3592,8 @@
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
 <link rel="stylesheet" href="skin/css/thread-preview.css?v=cf78d9101193">
-<link rel="stylesheet" href="skin/css/relationship-chart.css?v=a5fc57faa442">
-<script src="skin/javascript/relationship-chart.js?v=38a23babe604" defer></script>
+<link rel="stylesheet" href="skin/css/relationship-chart.css?v=d02f9c7f47a5">
+<script src="skin/javascript/relationship-chart.js?v=e904eafd40ed" defer></script>
 </head>
 
 <body>
@@ -4055,7 +4055,6 @@
   </div>
 
   <div class="relationship-chart__panel" data-panel="relationships">
-    <p class="relationship-chart__lead">Choose a face to see their relationship and stats.</p>
   <div class="relationship-chart__layout">
     <div class="relationship-chart__groups">
       <details class="relationship-chart__group" data-group="Canol">
@@ -4108,16 +4107,13 @@
       <span class="relationship-chart__selected-face" aria-hidden="true"></span>
       <p class="relationship-chart__selected-group"></p>
       <h4 class="relationship-chart__selected-name">Select a face</h4>
-      <label class="relationship-chart__type-label">Relationship
-        <select class="relationship-chart__type">
-          <option value="">Not tagged</option>
-          <option value="Romance">Romance</option>
-          <option value="Friendship">Friendship</option>
-          <option value="Rival">Rival</option>
-          <option value="Enemy">Enemy</option>
-          <option value="Family">Family</option>
-        </select>
-      </label>
+      <div class="relationship-chart__types" role="group" aria-label="Relationship types">
+        <button type="button" data-relationship-type="Romance" aria-pressed="false">Romance</button>
+        <button type="button" data-relationship-type="Friendship" aria-pressed="false">Friendship</button>
+        <button type="button" data-relationship-type="Rival" aria-pressed="false">Rival</button>
+        <button type="button" data-relationship-type="Enemy" aria-pressed="false">Enemy</button>
+        <button type="button" data-relationship-type="Family" aria-pressed="false">Family</button>
+      </div>
       <p class="relationship-chart__type-note">Preview only; save tags in the post code.</p>
       <p class="relationship-chart__blurb"></p>
       <dl class="relationship-chart__stats"></dl>
