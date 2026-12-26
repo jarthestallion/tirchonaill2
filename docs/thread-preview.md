@@ -57,7 +57,8 @@ Checkboxes are interactive only in the current page view: they do not save.
 To record an aspiration, edit the post HTML and add `checked` to its input.
 No information is loaded from an account or stored by the journal. In the
 preview, the journal inherits the enclosing post's member-group color;
-standalone posts can set `--connections-group` on the journal section.
+standalone posts can set `--connections-group` and
+`--connections-group-text` on the journal section.
 
 This is not a paste-ready JCink template. The
 [JCink HTML template documentation](https://jcink.com/wiki/jfh-html-templates)
