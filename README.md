@@ -15,3 +15,19 @@ A working project for designing and testing a custom JCink forum skin.
 Make changes in `skin/`, keep the export in `original/` unchanged, and test changes on a separate/test JCink skin before using them on a live board.
 
 The profile and thread previews show example talent ranks. Edit the `Rank A` text beside each talent in `skin/templates/profile-preview-content.html` and `skin/templates/thread-preview-content.html` (D, C, B, A, or S), then rebuild both previews with their `scripts/build-*-preview.py` scripts. These are static preview values, not saved profile fields.
+
+## JCink index test skin
+
+Create an index-only test skin from a full JCink skin export with
+`python3 scripts/build-jcink-index.py base.xml index-test.xml`. Import the result
+as a **new** skin set under Admin CP → Skins & Templates → Manage Skin Sets; do
+not overwrite the active skin. The original board header, advertising, engine
+tags, and copyright remain in the export. Other pages retain the base skin.
+
+The index uses the forums and statistics rendered for the current visitor.
+Unconnected activity and group counts remain placeholders, and links to forums
+not present in the rendered index are disabled. Log out uses JCink's own link
+when available. The custom index requires a browser supporting CSS `@scope` and
+the standard JCink board statistics markup; otherwise the base index remains
+visible. Check the imported test skin while logged in and logged out before
+making it active.
