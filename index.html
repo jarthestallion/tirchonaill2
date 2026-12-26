@@ -2126,17 +2126,17 @@
     }
 
     .outside .locations__tabs {
-      display: flex;
-      justify-content: flex-start;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 6px;
       width: 100%;
       margin: 16px 0 0;
     }
 
     .outside .locations__tabs button {
-      flex: 1 1 auto;
+      min-width: 0;
       padding-inline: 8px;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .outside .locations__panel {
@@ -4374,12 +4374,12 @@
           </div>
         </div>
         <div class="locations__tabs" role="tablist" aria-label="Outside locations">
-          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">North Marches</button>
-          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">South Marches</button>
-          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">Trails</button>
-          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements</button>
-          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports</button>
-          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">Eastern Lands</button>
+          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">The Northern Marches</button>
+          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">The Southern Marches</button>
+          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">The Trails of Uladh</button>
+          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements of Uladh</button>
+          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports of Uladh</button>
+          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">The Lands Outside of Uladh</button>
         </div>
       </div>
     </section>
