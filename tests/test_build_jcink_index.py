@@ -53,6 +53,7 @@ class IndexSkinTests(unittest.TestCase):
         for label, forum_id in (
             ("Journals", 45), ("Wanted ads", 46), ("Party", 47),
             ("Familial", 48), ("Romantic", 49), ("Platonic", 50),
+            ("Antagonistic", 51),
         ):
             with self.subTest(label=label):
                 self.assertIn(
