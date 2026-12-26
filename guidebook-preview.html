@@ -816,6 +816,11 @@
       text-transform: uppercase;
     }
 
+    .login-panel__links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .login-panel__note {
       margin: 0;
       padding: 0 24px 14px;
@@ -985,6 +990,10 @@
     .card-tab--yellow {
       background: var(--yellow);
       color: #343536;
+    }
+
+    .card-tab[href] {
+      text-decoration: none;
     }
 
     .summary {
@@ -1655,13 +1664,14 @@
     }
 
     .character-orange {
-      --orange-top-height: 112.5px;
+      --applications-height: 30px;
       --orange-gap: 9px;
+      --orange-top-height: calc(112.5px - var(--applications-height) - var(--orange-gap));
       --orange-padding-top: 4px;
       position: relative;
       display: grid;
       grid-area: orange;
-      grid-template-rows: var(--orange-top-height) 1fr;
+      grid-template-rows: var(--applications-height) var(--orange-top-height) 1fr;
       align-content: start;
       gap: var(--orange-gap);
       min-width: 0;
@@ -1675,8 +1685,8 @@
       inset: var(--orange-padding-top) 0 0;
       background: #3e5b55;
       mask-image: var(--panel-mask), var(--panel-mask);
-      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
-      mask-position: top, bottom;
+      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--applications-height) - var(--orange-top-height) - var(--orange-gap) - var(--orange-gap));
+      mask-position: 0 calc(var(--applications-height) + var(--orange-gap)), bottom;
       mask-repeat: no-repeat;
       pointer-events: none;
     }
@@ -1688,6 +1698,36 @@
       object-fit: cover;
       object-position: center 30%;
       filter: grayscale(.375) brightness(.6625) contrast(.6625);
+    }
+
+    .character-applications {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      outline: 1px solid rgba(238, 235, 225, .55);
+      outline-offset: -4px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .025em;
+      text-align: right;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .character-applications:hover,
+    .character-applications:focus-visible {
+      background: #b66b77;
+    }
+
+    .character-applications:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
     }
 
     .orange-top-container,
@@ -5068,18 +5108,18 @@
             <summary><h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2></summary>
             <div class="site-menu__subgroups">
               <section>
-                <h3><a href="#">The Story</a></h3>
-                <div class="site-menu__links"><a href="#">Subplots</a><a href="#">Prologue &amp; Chapters</a></div>
+                <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">The Story</a></h3>
+                <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Subplots</a><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Prologue &amp; Chapters</a></div>
               </section>
               <section>
-                <h3><a href="#">Rules &amp; Site Ethics</a></h3>
+                <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Rules &amp; Site Ethics</a></h3>
               </section>
               <section>
-                <h3><a href="#">Maps</a></h3>
-                <div class="site-menu__links"><a href="#">Map of Tir Chonaill</a><a href="#">Map of Uladh</a><a href="#">Map of Erinn</a></div>
+                <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Maps</a></h3>
+                <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Map of Tir Chonaill</a><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Map of Uladh</a><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Map of Erinn</a></div>
               </section>
               <section>
-                <h3><a href="#">Mechanics</a></h3>
+                <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Mechanics</a></h3>
               </section>
             </div>
           </details>
@@ -5231,12 +5271,12 @@
         <p>The site combines original worldbuilding with familiar elements from animanga, such as the MMO Mabinogi. Members can explore a diverse range of plot interests, including slice-of-life, interpersonal, adventure, and shonen action. 21+ to join.</p>
       </div>
       <div class="login-panel__links" aria-label="Guidebook sections">
-        <span>RULES</span><span>CLAIMS</span>
+        <a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">RULES</a><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">CLAIMS</a>
         <span>CODES</span><span>WANTED ADS</span>
         <a href="https://tirchon.jcink.net/index.php?act=store">SHOP</a><span>DISCORD</span>
       </div>
       <p class="login-panel__note" id="login-note">Sign-in and other links are not connected in this preview.</p>
-      <div class="card-tab card-tab--yellow">guidebook</div>
+      <a class="card-tab card-tab--yellow" href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">guidebook</a>
     </section>
     <span class="header-figure" aria-hidden="true">
       <img src="assets/images/backgrounds/---to-tarot21-the-world.png" alt="">
