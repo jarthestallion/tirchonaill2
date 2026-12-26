@@ -2792,6 +2792,33 @@
       animation: outside-marker-shake .4s ease-in-out;
     }
 
+    .outside__marker--travel:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+
+    .outside__marker-tooltip {
+      position: absolute;
+      z-index: 2;
+      bottom: calc(100% + 6px);
+      left: -40px;
+      width: max-content;
+      max-width: 190px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #393939;
+      color: #fff;
+      font: 400 12px/1.4 "Open Sans", sans-serif;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .outside__marker--travel:hover .outside__marker-tooltip,
+    .outside__marker--travel:focus-visible .outside__marker-tooltip {
+      visibility: visible;
+    }
+
     @keyframes outside-marker-shake {
       0%, 100% { transform: rotate(0); }
       25% { transform: rotate(-12deg); }
@@ -4275,7 +4302,7 @@
             </div>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/abb%20neagh.jpg')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-north"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-north">A party roll of 10 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -4293,7 +4320,7 @@
             </ul>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/plains%20deg%20mag.jpg')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-south"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-south">A party roll of 12 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -4311,7 +4338,7 @@
             </ul>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/Osna%20Sail.jpg')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-trails"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-trails">A party roll of 12 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -4329,7 +4356,7 @@
             </ul>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/dunbarton.jpg')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-settlements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-settlements">A party roll of 15 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -4347,7 +4374,7 @@
             </ul>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/portcobh.jpg')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-ports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-ports">A party roll of 18 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
@@ -4365,7 +4392,7 @@
             </ul>
           </div>
           <div class="locations__art" style="--location-art: url('assets/images/backgrounds/iria.png')">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span><span class="outside__marker outside__marker--travel" role="img" tabindex="0" aria-label="Travel dice check" aria-describedby="travel-roll-eastern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg><span class="outside__marker-tooltip" role="tooltip" id="travel-roll-eastern">A party roll of 21 is needed to travel here.</span></span></div>
             <div class="recent-thread locations__thread">
               <span class="recent-thread__avatar" aria-hidden="true"></span>
               <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
