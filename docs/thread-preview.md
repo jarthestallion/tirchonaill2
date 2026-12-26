@@ -34,10 +34,15 @@ approved custom BBCode. The tab script supports multiple independent journals;
 without JavaScript, all sections remain readable.
 
 Edit names, text, sample portrait URLs and placeholder links in the post HTML.
-For an ordinary portrait, remove the sample `--portrait-size` and
+For an ordinary overview portrait, remove the sample `--portrait-size` and
 `--portrait-position` overrides to use a centered cover crop.
-Copy a relationship card into any category; edit each `meter` value from 0 to
-100 and its fallback text. The displayed percentages are synchronized on load.
+In the Relationships tab, copy a face button into a member group and edit its
+name, accessible label, portrait class, `data-blurb`, and five `data-*` scores.
+Scores are integers from 0 to 10 for Affection, Trust, Admiration, Attraction,
+and Loath. Update the group count when adding or removing faces. Faces sort by
+total score, with names breaking ties; the highest is initially selected.
+Zero-value stats are hidden. The original relationship description and sample
+requirements are editable text, not live profile data.
 Copy list items for gifts, optionally adding an image, and copy wanted cards
 or table rows for more entries. Replace a wanted card's silhouette icon with an
 image inside its silhouette container. Update Fate Card counters manually and
