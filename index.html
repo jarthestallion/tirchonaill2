@@ -1001,7 +1001,7 @@
       width: 375px;
       min-height: 255px;
       align-self: stretch;
-      padding: 58px 35px 22px;
+      padding: 22px 35px;
       overflow: hidden;
       border: 0;
       border-bottom: 3px solid var(--yellow);
@@ -1009,32 +1009,6 @@
       outline: 1px solid #808080;
       outline-offset: -8px;
       background: var(--panel);
-    }
-
-    .summary::before {
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 40px;
-      border-radius: 30px 30px 0 0;
-      background: var(--yellow);
-      content: "";
-    }
-
-    .summary h2 {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      right: 0;
-      left: 0;
-      display: flex;
-      height: 40px;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      color: #343536;
-      font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
     .summary__copy {
@@ -3392,7 +3366,6 @@
 
     .login-panel__guest h2,
     .login-panel__actions button,
-    .summary h2,
     .card-tab,
     .missmama-claim-header,
     .missives-header,
@@ -3680,7 +3653,7 @@
       .summary {
         width: min(375px, 93.75%);
         height: 238px;
-        padding: 58px 27px 20px;
+        padding: 20px 27px;
         justify-self: center;
       }
 
@@ -4018,7 +3991,6 @@
         <div class="panel-scene">
           <div class="grid">
             <section class="card summary" aria-label="Tir Chonaill introduction">
-              <h2>Get Started</h2>
               <div class="summary__copy">
                 <p>If you’re new to the site, start with the guidebook. It covers everything you need to get started. Returning members should keep an eye on the site calendar and updates, which are also announced on Discord.</p>
                 <p>Our role-play takes loose inspiration from a variety of anime, manga, and games, but we’ve reworked significant parts of their lore to create something of our own. The main storyline draws inspiration from <em>Tales of Symphonia</em>, while <em>Frieren</em> has influenced how we approach the history of magic, <em>Fullmetal Alchemist</em> our alchemy, <em>Dungeon Meshi</em> our dungeons, and <em>Harvest Moon</em> our farming and gift-giving systems. It’s all mixed together! You don’t need to know or have experience with any of these series to participate. Everyone is learning the world together, and everything you need to know is explained in the guidebook.</p>

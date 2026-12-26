@@ -1002,7 +1002,7 @@
       width: 375px;
       min-height: 255px;
       align-self: stretch;
-      padding: 58px 35px 22px;
+      padding: 22px 35px;
       overflow: hidden;
       border: 0;
       border-bottom: 3px solid var(--yellow);
@@ -1010,32 +1010,6 @@
       outline: 1px solid #808080;
       outline-offset: -8px;
       background: var(--panel);
-    }
-
-    .summary::before {
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 40px;
-      border-radius: 30px 30px 0 0;
-      background: var(--yellow);
-      content: "";
-    }
-
-    .summary h2 {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      right: 0;
-      left: 0;
-      display: flex;
-      height: 40px;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      color: #343536;
-      font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
     .summary__copy {
@@ -3393,7 +3367,6 @@
 
     .login-panel__guest h2,
     .login-panel__actions button,
-    .summary h2,
     .card-tab,
     .missmama-claim-header,
     .missives-header,
@@ -3681,7 +3654,7 @@
       .summary {
         width: min(375px, 93.75%);
         height: 238px;
-        padding: 58px 27px 20px;
+        padding: 20px 27px;
         justify-self: center;
       }
 
