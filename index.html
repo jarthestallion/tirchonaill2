@@ -2242,6 +2242,14 @@
       background-image: linear-gradient(#d3c18c, #d3c18c);
     }
 
+    .locations__places--five-places {
+      background-size: 2px 100%, 2px calc(2.5em + 7px);
+    }
+
+    .locations__places--pasture {
+      background-size: 2px calc(3.75em + 14px), 2px 100%;
+    }
+
     .locations__place-groups {
       display: grid;
       gap: 12px;
@@ -2335,6 +2343,7 @@
       .locations__places {
         grid-template-columns: minmax(0, 1fr);
         background-image: linear-gradient(#d3c18c, #d3c18c);
+        background-size: 2px 100%;
         background-position: 10px 0;
       }
 
@@ -4244,7 +4253,7 @@
             <h3><a role="link" data-village-forum="east" aria-disabled="true" title="Forum link coming soon">Dwyrainol</a></h3>
             <a class="locations__subtitle" role="link" data-village-forum="east" aria-disabled="true" title="Forum link coming soon">The eastern side <i class="fa-solid fa-tree" aria-hidden="true"></i></a>
             <p class="locations__description">Explore the eastern side of the village, from its moon gate and forests to the pasture and watchtower.</p>
-            <ul class="locations__places">
+            <ul class="locations__places locations__places--pasture">
               <li>east moon gate</li><li>perygl Forest</li><li>dirgel Forest</li><li>graveyard</li><li>pasture</li><li>wooden watchtower</li>
             </ul>
           </div>
@@ -4365,7 +4374,7 @@
             <h3><a role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon">Trails</a></h3>
             <a class="locations__subtitle" role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-tree" aria-hidden="true"></i> The Trails of Uladh</a>
             <p class="locations__description">Travel the valleys, hills, prairies, and paths that connect Uladh.</p>
-            <ul class="locations__places">
+            <ul class="locations__places locations__places--five-places">
               <li>Osana Sail</li><li>Corrib Valley</li><li>Blago Prairie</li><li>Gairech Hills</li><li>Morva Aisle</li>
             </ul>
           </div>
@@ -4383,7 +4392,7 @@
             <h3><a role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon">Settlements</a></h3>
             <a class="locations__subtitle" role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-landmark" aria-hidden="true"></i> The Settlements of Uladh</a>
             <p class="locations__description">Visit the towns and cities of Uladh, from Dunbarton to Emain Macha.</p>
-            <ul class="locations__places">
+            <ul class="locations__places locations__places--five-places">
               <li>Emain Macha</li><li>Bangor</li><li>Tara</li><li>Taillteann</li><li>Dunbarton</li>
             </ul>
           </div>
