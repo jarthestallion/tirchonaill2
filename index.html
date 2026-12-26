@@ -3089,10 +3089,39 @@
       color: #393a3b;
     }
 
-    .universe .recent-thread {
-      min-height: 0;
-      row-gap: 6px;
-      padding-block: 9px;
+    .universe__recent {
+      display: grid;
+      width: 100%;
+      max-width: 190px;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid rgba(238, 235, 225, .2);
+      border-radius: 14px;
+      background: rgba(40, 42, 42, .88);
+      text-align: left;
+    }
+
+    .universe__recent .recent-thread__avatar {
+      width: 28px;
+      height: 28px;
+    }
+
+    .universe__recent-details {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .universe__recent .recent-thread__title,
+    .universe__recent .recent-thread__meta,
+    .universe__recent .recent-thread__count {
+      font-size: 9px;
+    }
+
+    .universe__recent .recent-thread__count {
+      grid-column: 1 / -1;
+      text-align: center;
     }
 
     @media (max-width: 1250px) {
@@ -4480,28 +4509,19 @@
                 <a href="#">First link</a>
                 <a href="#">Link back</a>
               </div>
+              <article class="universe__recent" aria-label="Recent advertisement thread">
+                <span class="recent-thread__avatar" aria-hidden="true"></span>
+                <div class="universe__recent-details">
+                  <h5 class="recent-thread__title">No recent thread yet</h5>
+                  <p class="recent-thread__meta">Awaiting updates</p>
+                </div>
+                <p class="recent-thread__count">&mdash; posts, &mdash; threads</p>
+              </article>
             </div>
           </section>
           </div>
         </div>
       </div>
-      <section class="recent-threads" aria-label="Recent miscellaneous threads">
-        <article class="recent-thread">
-          <span class="recent-thread__avatar" aria-hidden="true"></span>
-          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">site proposals</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
-        </article>
-        <article class="recent-thread">
-          <span class="recent-thread__avatar" aria-hidden="true"></span>
-          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">advertisements</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
-        </article>
-        <article class="recent-thread">
-          <span class="recent-thread__avatar" aria-hidden="true"></span>
-          <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
-          <div class="recent-thread__footer"><span class="recent-thread__tag">archives</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
-        </article>
-      </section>
     </section>
     <footer class="board-footer" aria-labelledby="board-footer-title">
       <img class="board-footer__figure" src="assets/images/backgrounds/girl%20figure.png" alt="">
