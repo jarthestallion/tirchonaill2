@@ -25,32 +25,29 @@ The preview uses `skin/templates/thread-preview-content.html`,
 `python3 scripts/build-thread-preview.py` after changing those files or the
 index header and footer.
 
-The third post previews Aisling's relationship chart, inspired by the supplied
-reference with compact face icons instead of full figures. Twenty sample
-characters are grouped in collapsible member-group sections, then sorted by the
-sum of Affection, Trust, Admiration, Attraction and Loath (descending;
-alphabetical names break ties). Sample portraits are reused. All scores
-are integers from 0 to 10; zero is neutral, and Loath contributes to the total
-just like the other stats. Each selected character has a relationship blurb and
-symbol-labeled meters; zero-value stats, numerical scores and totals are not
-displayed. The highest total is selected and its group opened initially.
-The relationship symbols are locally hosted Phosphor Icons (MIT license in
-`assets/images/icons/phosphor/LICENSE`).
-The chart also has example platonic and romantic requirement lists and an
-editable custom note above the groups. These are sample text, not live profile
-data: connect them to the posting character's confirmed JCink profile fields
-when those fields and the supported integration are available.
+The third post previews an editable six-tab Character Connections journal.
+`skin/templates/relationship-chart.html` is the example post HTML; the scoped
+stylesheet and script are `skin/css/relationship-chart.css` and
+`skin/javascript/relationship-chart.js`. Install the stylesheet and script once
+in the skin, then use the HTML in posts where DoHTML is permitted or adapt it to
+approved custom BBCode. The tab script supports multiple independent journals;
+without JavaScript, all sections remain readable.
 
-`skin/templates/relationship-chart.html` is the editable player HTML example:
-add or copy a face button within its group and change its name, accessible label,
-portrait class, `data-blurb`, and five `data-*` scores. Update the group count in
-the summary when adding or removing characters. The scoped CSS and JavaScript are in
-`skin/css/relationship-chart.css` and `skin/javascript/relationship-chart.js`.
-Install those assets once in the skin rather than including scripts in player
-posts. Multiple charts are independent. Invalid scores display an error.
-For JCink deployment, confirm whether player HTML is enabled or map this
-structure to approved custom BBCode; no JCink tags or automatic account data
-are assumed. Use absolute hosted image URLs for the deployed skin.
+Edit names, text, sample portrait URLs and placeholder links in the post HTML.
+For an ordinary portrait, remove the sample `--portrait-size` and
+`--portrait-position` overrides to use a centered cover crop.
+Copy a relationship card into any category; edit each `meter` value from 0 to
+100 and its fallback text. The displayed percentages are synchronized on load.
+Copy list items for gifts, optionally adding an image, and copy wanted cards
+or table rows for more entries. Replace a wanted card's silhouette icon with an
+image inside its silhouette container. Update Fate Card counters manually and
+replace the Fate Card and wanted-ad placeholder links with real URLs.
+
+Checkboxes are interactive only in the current page view: they do not save.
+To record an aspiration, edit the post HTML and add `checked` to its input.
+No information is loaded from an account or stored by the journal. In the
+preview, the journal inherits the enclosing post's member-group color;
+standalone posts can set `--connections-group` on the journal section.
 
 This is not a paste-ready JCink template. The
 [JCink HTML template documentation](https://jcink.com/wiki/jfh-html-templates)

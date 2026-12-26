@@ -3592,8 +3592,8 @@
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
 <link rel="stylesheet" href="skin/css/thread-preview.css?v=cf78d9101193">
-<link rel="stylesheet" href="skin/css/relationship-chart.css?v=fc0078a10d4a">
-<script src="skin/javascript/relationship-chart.js?v=b6afe1a1aea5" defer></script>
+<link rel="stylesheet" href="skin/css/relationship-chart.css?v=c84ad809d8ba">
+<script src="skin/javascript/relationship-chart.js?v=45439ed2acec" defer></script>
 </head>
 
 <body>
@@ -4014,83 +4014,173 @@
                 </div>
                 <div class="thread-post__text">
                   <p>Aisling opened her journal to a page of familiar names. Some friendships had grown quietly over cups of tea; others were still stories waiting to begin.</p>
-                  <!-- POST CODE EXAMPLE: Edit each character's name, group, face, blurb and five 0-10 scores. -->
-<section class="relationship-chart" aria-label="Aisling's relationships">
+                  <!-- CHARACTER CONNECTIONS: edit the text and URLs; copy cards or list items as needed. -->
+<section class="relationship-chart" aria-label="Character connections">
   <header class="relationship-chart__header">
-    <p>Aisling's circle</p>
-    <h3>Relationships</h3>
-    <span>0 is neutral &middot; 10 is strongest</span>
+    <p><i class="fa-solid fa-book-open" aria-hidden="true"></i> a character journal</p>
+    <h3>Aisling's connections</h3>
+    <span>Friendship, stories &amp; everything in between</span>
   </header>
-  <div class="relationship-chart__layout">
-    <div class="relationship-chart__groups">
-      <section class="relationship-chart__requirements" aria-label="Aisling's relationship requirements">
-        <h4>Relationship requirements</h4>
-        <div class="relationship-chart__requirement-lists">
-          <div>
-            <h5>Platonic</h5>
-            <ul><li>Good conversation</li><li>Kindness</li><li>A sense of adventure</li></ul>
-          </div>
-          <div>
-            <h5>Romantic</h5>
-            <ul><li>Patience</li><li>Honesty</li><li>A love of stories</li></ul>
-          </div>
-        </div>
-        <p class="relationship-chart__note">Aisling is happiest getting to know someone over a warm cup of tea.</p>
+
+  <div class="relationship-chart__tabs" role="tablist" aria-label="Character connections">
+    <button type="button" role="tab" data-tab="overview"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Overview</button>
+    <button type="button" role="tab" data-tab="relationships"><i class="fa-solid fa-heart" aria-hidden="true"></i> Relationships</button>
+    <button type="button" role="tab" data-tab="gifts"><i class="fa-solid fa-gift" aria-hidden="true"></i> Gift Guide</button>
+    <button type="button" role="tab" data-tab="fate"><i class="fa-solid fa-star" aria-hidden="true"></i> Fate Cards</button>
+    <button type="button" role="tab" data-tab="wanted"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Wanted Connections</button>
+    <button type="button" role="tab" data-tab="memories"><i class="fa-solid fa-book" aria-hidden="true"></i> Memories &amp; Threads</button>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="overview">
+    <div class="relationship-chart__intro">
+      <div class="relationship-chart__portrait" role="img" aria-label="Aisling's portrait" style="--portrait-image: url('https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/jooki.jpg'); --portrait-size: 500% auto; --portrait-position: 15% 44%"></div>
+      <div>
+        <p class="relationship-chart__eyebrow">a little about</p>
+        <h4>Aisling O'Rourke</h4>
+        <dl class="relationship-chart__facts">
+          <div><dt>Faceclaim</dt><dd>Placeholder</dd></div><div><dt>Age</dt><dd>Placeholder</dd></div>
+          <div><dt>Species</dt><dd>Placeholder</dd></div><div><dt>Occupation</dt><dd>Placeholder</dd></div>
+          <div><dt>Location</dt><dd>Gorllewinol</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="relationship-chart__grid">
+      <section class="relationship-chart__box">
+        <h5><i class="fa-solid fa-star" aria-hidden="true"></i> Personality &amp; story</h5>
+        <p><strong>Personality:</strong> A steady soul who values trust, warmth, and a little laughter.</p>
+        <p><strong>Biography:</strong> Add a little of your character's story here.</p>
       </section>
-      <details class="relationship-chart__group" data-group="Canol">
-        <summary>Canol <span>5 characters</span></summary>
-        <div class="relationship-chart__faces">
-          <button type="button" class="relationship-chart__face" data-name="Cillian Flanagan" data-blurb="Aisling admires his craft and is slowly getting to know the person behind it." data-affection="3" data-trust="2" data-admiration="4" data-attraction="0" data-loath="0" aria-label="Cillian Flanagan" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--cillian" aria-hidden="true"></span><span>Cillian</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Rowan Alby" data-blurb="A trusted friend whose steady presence has helped Aisling feel at home in the village." data-affection="7" data-trust="9" data-admiration="8" data-attraction="2" data-loath="0" aria-label="Rowan Alby" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--rowan" aria-hidden="true"></span><span>Rowan</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Aedan Bell" data-blurb="Their easy conversations usually end with a new story to tell." data-affection="4" data-trust="5" data-admiration="3" data-attraction="0" data-loath="0" aria-label="Aedan Bell" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--niall" aria-hidden="true"></span><span>Aedan</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Fiona Shea" data-blurb="A friendly acquaintance who always has an interesting bit of village news." data-affection="4" data-trust="3" data-admiration="3" data-attraction="1" data-loath="0" aria-label="Fiona Shea" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--maeve" aria-hidden="true"></span><span>Fiona</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Liam Ward" data-blurb="They have only met in passing, but Aisling hopes to learn more about him." data-affection="1" data-trust="1" data-admiration="2" data-attraction="0" data-loath="0" aria-label="Liam Ward" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--gavin" aria-hidden="true"></span><span>Liam</span></button>
-        </div>
-      </details>
-      <details class="relationship-chart__group" data-group="Dwyrainol">
-        <summary>Dwyrainol <span>4 characters</span></summary>
-        <div class="relationship-chart__faces">
-          <button type="button" class="relationship-chart__face" data-name="Éire Galvin" data-blurb="Aisling loves listening to Éire's songs and wonders where the road might take them next." data-affection="4" data-trust="3" data-admiration="6" data-attraction="5" data-loath="0" aria-label="Éire Galvin" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--eire" aria-hidden="true"></span><span>Éire</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Eamon Reid" data-blurb="They trade stories whenever their paths happen to cross." data-affection="3" data-trust="4" data-admiration="3" data-attraction="0" data-loath="0" aria-label="Eamon Reid" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--cillian" aria-hidden="true"></span><span>Eamon</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Keira Ryan" data-blurb="Keira's bright spirit makes even a quiet afternoon memorable." data-affection="5" data-trust="4" data-admiration="5" data-attraction="1" data-loath="0" aria-label="Keira Ryan" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--brenna" aria-hidden="true"></span><span>Keira</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Saoirse Vale" data-blurb="A new acquaintance with a thoughtful perspective Aisling appreciates." data-affection="2" data-trust="2" data-admiration="4" data-attraction="0" data-loath="0" aria-label="Saoirse Vale" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--maeve" aria-hidden="true"></span><span>Saoirse</span></button>
-        </div>
-      </details>
-      <details class="relationship-chart__group" data-group="Gorllewinol">
-        <summary>Gorllewinol <span>3 characters</span></summary>
-        <div class="relationship-chart__faces">
-          <button type="button" class="relationship-chart__face" data-name="Brenna Vale" data-blurb="Their story has yet to begin." data-affection="0" data-trust="0" data-admiration="0" data-attraction="0" data-loath="0" aria-label="Brenna Vale" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--brenna" aria-hidden="true"></span><span>Brenna</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Gavin Moore" data-blurb="A misunderstanding has left Aisling wary, though there may be more to the story." data-affection="1" data-trust="0" data-admiration="2" data-attraction="0" data-loath="8" aria-label="Gavin Moore" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--gavin" aria-hidden="true"></span><span>Gavin</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Mara Flynn" data-blurb="A kind neighbor and a welcome companion on the way home." data-affection="5" data-trust="6" data-admiration="4" data-attraction="0" data-loath="0" aria-label="Mara Flynn" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--eire" aria-hidden="true"></span><span>Mara</span></button>
-        </div>
-      </details>
-      <details class="relationship-chart__group" data-group="Merventel">
-        <summary>Merventel <span>4 characters</span></summary>
-        <div class="relationship-chart__faces">
-          <button type="button" class="relationship-chart__face" data-name="Maeve Byrne" data-blurb="A dear friend and confidante; Aisling trusts Maeve with the stories she tells no one else." data-affection="9" data-trust="8" data-admiration="7" data-attraction="4" data-loath="0" aria-label="Maeve Byrne" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--maeve" aria-hidden="true"></span><span>Maeve</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Caoimhe Woods" data-blurb="Aisling treasures their quiet talks and shared cups of tea." data-affection="6" data-trust="5" data-admiration="4" data-attraction="0" data-loath="0" aria-label="Caoimhe Woods" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--brenna" aria-hidden="true"></span><span>Caoimhe</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Hollis Quinn" data-blurb="Hollis has a talent for asking the questions no one else thinks to ask." data-affection="3" data-trust="4" data-admiration="5" data-attraction="0" data-loath="0" aria-label="Hollis Quinn" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--rowan" aria-hidden="true"></span><span>Hollis</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Orla Quinn" data-blurb="An old acquaintance with whom Aisling is beginning to reconnect." data-affection="3" data-trust="2" data-admiration="3" data-attraction="0" data-loath="0" aria-label="Orla Quinn" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--eire" aria-hidden="true"></span><span>Orla</span></button>
-        </div>
-      </details>
-      <details class="relationship-chart__group" data-group="Deheuol">
-        <summary>Deheuol <span>4 characters</span></summary>
-        <div class="relationship-chart__faces">
-          <button type="button" class="relationship-chart__face" data-name="Niall Keane" data-blurb="A reliable merchant, though Aisling suspects he enjoys a bargain a little too much." data-affection="2" data-trust="5" data-admiration="3" data-attraction="0" data-loath="1" aria-label="Niall Keane" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--niall" aria-hidden="true"></span><span>Niall</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Dara Flynn" data-blurb="A cheerful friend who never lets a story end too soon." data-affection="6" data-trust="5" data-admiration="4" data-attraction="1" data-loath="0" aria-label="Dara Flynn" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--rowan" aria-hidden="true"></span><span>Dara</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Iona Hayes" data-blurb="Aisling admires Iona's patience and gentle sense of humor." data-affection="5" data-trust="5" data-admiration="6" data-attraction="0" data-loath="0" aria-label="Iona Hayes" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--maeve" aria-hidden="true"></span><span>Iona</span></button>
-          <button type="button" class="relationship-chart__face" data-name="Ronan Bell" data-blurb="Their meetings are brief, but always pleasant." data-affection="2" data-trust="2" data-admiration="2" data-attraction="0" data-loath="0" aria-label="Ronan Bell" aria-pressed="false"><span class="relationship-chart__avatar relationship-chart__avatar--cillian" aria-hidden="true"></span><span>Ronan</span></button>
-        </div>
-      </details>
+      <section class="relationship-chart__box">
+        <h5><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Plotting preferences</h5>
+        <p><strong>Interested in:</strong> Add favorite plot types here.</p>
+        <p><strong>Goals:</strong> Add current goals here. <strong>Conflicts:</strong> Add personal conflicts here.</p>
+        <p><strong>Potential connections:</strong> Add ideas here. <strong>Availability:</strong> Open to new plots.</p>
+      </section>
     </div>
-    <div class="relationship-chart__detail" aria-live="polite" aria-atomic="true">
-      <span class="relationship-chart__selected-face" aria-hidden="true"></span>
-      <p class="relationship-chart__selected-group"></p>
-      <h4 class="relationship-chart__selected-name">Select a face</h4>
-      <p class="relationship-chart__blurb"></p>
-      <dl class="relationship-chart__stats"></dl>
-      <p class="relationship-chart__empty" hidden>No relationship stats yet.</p>
+    <div class="relationship-chart__tags" aria-label="Plot categories"><span>Romance</span><span>Friendship</span><span>Family</span><span>Enemies</span><span>Rivalries</span><span>Adventure</span><span>Professional connections</span></div>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="relationships">
+    <p class="relationship-chart__lead">Every connection has a story. Copy a card into any category and edit each meter's value from 0 to 100.</p>
+    <details class="relationship-chart__category" open>
+      <summary><i class="fa-solid fa-heart" aria-hidden="true"></i> Romance</summary>
+      <p class="relationship-chart__options">Crush &middot; Secret admirer &middot; Mutual attraction &middot; Flirting &middot; Dating &middot; Situationship &middot; Exes &middot; Engaged &middot; Married &middot; Complicated</p>
+      <!-- Copy this entire card into any category. Edit each meter value independently. -->
+      <article class="relationship-chart__card">
+        <div class="relationship-chart__card-heading">
+          <div class="relationship-chart__avatar" role="img" aria-label="Character portrait" style="--portrait-image: url('https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/people.png'); --portrait-size: 700% auto; --portrait-position: 42% 32%"></div>
+          <div><p class="relationship-chart__eyebrow">relationship title</p><h5>Character name</h5><p>A little description of this connection.</p></div>
+        </div>
+        <dl class="relationship-chart__story">
+          <div><dt>How they met</dt><dd>Add their first meeting.</dd></div>
+          <div><dt>Current dynamic</dt><dd>Describe their relationship now.</dd></div>
+          <div><dt>Shared history</dt><dd>Add a memory or milestone.</dd></div>
+          <div><dt>Future possibilities</dt><dd>Add an idea for a future plot.</dd></div>
+        </dl>
+        <div class="relationship-chart__stats">
+          <label>Affection <meter min="0" max="100" value="60">60%</meter><span class="relationship-chart__value">60%</span></label>
+          <label>Trust <meter min="0" max="100" value="75">75%</meter><span class="relationship-chart__value">75%</span></label>
+          <label>Respect <meter min="0" max="100" value="80">80%</meter><span class="relationship-chart__value">80%</span></label>
+          <label>Familiarity <meter min="0" max="100" value="50">50%</meter><span class="relationship-chart__value">50%</span></label>
+          <label>Tension <meter min="0" max="100" value="20">20%</meter><span class="relationship-chart__value">20%</span></label>
+        </div>
+        <div class="relationship-chart__tags"><a href="#">Character profile</a><a href="#">Roleplay threads</a></div>
+      </article>
+    </details>
+    <details class="relationship-chart__category">
+      <summary><i class="fa-solid fa-people-group" aria-hidden="true"></i> Friendship</summary>
+      <p class="relationship-chart__options">Acquaintances &middot; Friends &middot; Best friends &middot; Childhood friends &middot; Confidants &middot; Roommates &middot; Partners in crime &middot; Colleagues &middot; Mentors &middot; Found family</p>
+      <p>Copy a relationship card here for each friend.</p>
+    </details>
+    <details class="relationship-chart__category">
+      <summary><i class="fa-solid fa-house" aria-hidden="true"></i> Family</summary>
+      <p class="relationship-chart__options">Parents &middot; Siblings &middot; Cousins &middot; Extended family &middot; Spouses &middot; Children &middot; Adopted family &middot; Estranged relatives</p>
+      <p>Copy a relationship card here for each family member.</p>
+    </details>
+    <details class="relationship-chart__category">
+      <summary><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Enemies &amp; Rivals</summary>
+      <p class="relationship-chart__options">Rivals &middot; Competitors &middot; Personal enemies &middot; Political adversaries &middot; Former friends &middot; Betrayers &middot; Nemeses &middot; Frenemies &middot; Unwilling allies</p>
+      <p>Copy a relationship card here for each rival.</p>
+    </details>
+    <details class="relationship-chart__category">
+      <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i> Relationship requirements</summary>
+      <div class="relationship-chart__requirements">
+        <section><h5>Romance</h5><ol><li>Mutual romantic interest.</li><li>At least one meaningful thread establishing romantic chemistry or emotional development.</li><li>Agreement from both members to establish the relationship.</li></ol></section>
+        <section><h5>Friendship</h5><ol><li>An established reason for the characters to know each other.</li><li>At least one meaningful interaction or thread.</li><li>Agreement on the general nature of the friendship.</li></ol></section>
+        <section><h5>Enemies</h5><ol><li>An identifiable reason for conflict or antagonism.</li><li>At least one meaningful interaction or thread.</li><li>Agreement that the characters have an antagonistic relationship.</li></ol></section>
+      </div>
+    </details>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="gifts">
+    <p class="relationship-chart__lead">Little things that make their day &mdash; or perhaps don't.</p>
+    <!-- Copy list items for more gifts; optionally add <img src="IMAGE-URL" alt=""> before a gift name. -->
+    <div class="relationship-chart__gifts">
+      <section><h5><i class="fa-solid fa-heart" aria-hidden="true"></i> Loved</h5><p>Gifts they absolutely adore.</p><ul><li>Favorite gift</li></ul></section>
+      <section><h5><i class="fa-solid fa-star" aria-hidden="true"></i> Liked</h5><p>Gifts they genuinely enjoy.</p><ul><li>Favorite gift</li></ul></section>
+      <section><h5><i class="fa-solid fa-leaf" aria-hidden="true"></i> Neutral</h5><p>Gifts they don't particularly mind.</p><ul><li>Ordinary gift</li></ul></section>
+      <section><h5><i class="fa-solid fa-cloud" aria-hidden="true"></i> Disliked</h5><p>Gifts they'd rather not receive.</p><ul><li>Unwelcome gift</li></ul></section>
+      <section><h5><i class="fa-solid fa-bolt" aria-hidden="true"></i> Hated</h5><p>Gifts they strongly dislike.</p><ul><li>Least favorite gift</li></ul></section>
     </div>
+    <section class="relationship-chart__box">
+      <h5><i class="fa-solid fa-seedling" aria-hidden="true"></i> Favorite things</h5>
+      <dl class="relationship-chart__facts">
+        <div><dt>Birthday</dt><dd>Placeholder</dd></div><div><dt>Favorite season</dt><dd>Placeholder</dd></div>
+        <div><dt>Favorite food</dt><dd>Placeholder</dd></div><div><dt>Favorite flowers</dt><dd>Placeholder</dd></div>
+        <div><dt>Favorite activities</dt><dd>Placeholder</dd></div><div><dt>Hobbies</dt><dd>Placeholder</dd></div>
+        <div><dt>Pet peeves</dt><dd>Placeholder</dd></div><div><dt>Conversation topics</dt><dd>Placeholder</dd></div>
+        <div><dt>Special gestures</dt><dd>Placeholder</dd></div>
+      </dl>
+    </section>
+    <section class="relationship-chart__box">
+      <h5>Gift history</h5><p>A narrative reference, not an inventory or currency mechanic.</p>
+      <div class="relationship-chart__table"><table><thead><tr><th>Gift</th><th>Given by</th><th>Date or thread</th><th>Reaction</th></tr></thead><tbody><tr><td>Placeholder</td><td>Character</td><td><a href="#">Thread or date</a></td><td>Reaction</td></tr></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="fate">
+    <div class="relationship-chart__grid relationship-chart__fate">
+      <section class="relationship-chart__box"><h5>Positive Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
+      <section class="relationship-chart__box"><h5>Negative Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
+      <section class="relationship-chart__box"><h5>Bonus Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
+    </div>
+    <p><a class="relationship-chart__link" href="#">Complete Fate Card list</a></p>
+    <h4>Future aspirations</h4><p class="relationship-chart__lead">Optional narrative goals, not guaranteed rewards.</p>
+    <div class="relationship-chart__aspirations">
+      <fieldset><legend>Romance</legend><label><input type="checkbox"> Find a lifelong companion</label><label><input type="checkbox"> Get married</label><label><input type="checkbox"> Reconcile with an ex</label><label><input type="checkbox"> Experience unrequited love</label></fieldset>
+      <fieldset><legend>Friendship</legend><label><input type="checkbox"> Find a lifelong friend</label><label><input type="checkbox"> Establish a found family</label><label><input type="checkbox"> Reconcile with an estranged friend</label></fieldset>
+      <fieldset><legend>Family</legend><label><input type="checkbox"> Reunite with a family member</label><label><input type="checkbox"> Discover a family secret</label><label><input type="checkbox"> Establish a family of their own</label></fieldset>
+      <fieldset><legend>Personal</legend><label><input type="checkbox"> Overcome a personal fear</label><label><input type="checkbox"> Discover their origins</label><label><input type="checkbox"> Find a sense of belonging</label></fieldset>
+      <fieldset><legend>Professional</legend><label><input type="checkbox"> Master a talent</label><label><input type="checkbox"> Establish a business</label><label><input type="checkbox"> Become a mentor</label></fieldset>
+      <fieldset><legend>Adventure</legend><label><input type="checkbox"> Explore a dungeon</label><label><input type="checkbox"> Travel beyond Tir Chonaill</label><label><input type="checkbox"> Discover an ancient secret</label></fieldset>
+    </div>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="wanted">
+    <p class="relationship-chart__lead">Stories waiting for the right person. Copy a card for each wanted connection.</p>
+    <!-- Replace the silhouette icon with an img element when artwork is available. -->
+    <article class="relationship-chart__wanted">
+      <div class="relationship-chart__silhouette" aria-hidden="true"><i class="fa-solid fa-user-large"></i></div>
+      <div><p class="relationship-chart__eyebrow">relationship type</p><h5>Wanted connection</h5>
+        <p><strong>Character concept:</strong> Add a brief concept here.</p><p><strong>Background:</strong> Suggest a shared past.</p>
+        <p><strong>Dynamic:</strong> Describe their potential relationship.</p><p><strong>Preferences:</strong> Add any requirements here.</p>
+        <a class="relationship-chart__link relationship-chart__wanted-link" href="#">View wanted advertisement <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+    <p class="relationship-chart__options">Ideas: missing sibling &middot; childhood best friend &middot; former mentor &middot; estranged parent &middot; former romantic partner &middot; longstanding rival &middot; secret admirer &middot; traveling companion &middot; business partner</p>
+  </div>
+
+  <div class="relationship-chart__panel" data-panel="memories">
+    <div class="relationship-chart__grid">
+      <section class="relationship-chart__box"><h5><i class="fa-solid fa-heart" aria-hidden="true"></i> Shared memories</h5><p>Add important moments, inside jokes, and milestones.</p></section>
+      <section class="relationship-chart__box"><h5><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Relationship timeline</h5><ol><li>Date &mdash; an important development.</li></ol></section>
+      <section class="relationship-chart__box"><h5><i class="fa-solid fa-key" aria-hidden="true"></i> Secrets &amp; promises</h5><p>Add secrets, promises, or debts shared between characters.</p></section>
+    </div>
+    <section class="relationship-chart__box">
+      <h5><i class="fa-solid fa-book-open" aria-hidden="true"></i> Thread tracker</h5>
+      <div class="relationship-chart__table"><table><thead><tr><th>Thread</th><th>Participants</th><th>Relationship</th><th>Status</th></tr></thead><tbody><tr><td><a href="#">Thread title</a></td><td>Character names</td><td>Connection</td><td>Open</td></tr></tbody></table></div>
+      <p>Statuses: Open &middot; Completed &middot; Dropped</p>
+    </section>
   </div>
 </section>
 

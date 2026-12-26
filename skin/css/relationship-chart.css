@@ -1,148 +1,134 @@
-/* POST CODE: relationship chart, scoped independently of the thread layout. */
+/* CHARACTER CONNECTIONS: install once in the skin stylesheet. */
 .relationship-chart {
-  --relationship-accent: #cab771;
+  --connections-group: var(--thread-group, #817184);
+  --connections-red: #a45b67;
+  --connections-blue: #507191;
+  --connections-yellow: #cccc66;
   margin: 24px 0 0;
-  padding: 22px;
+  padding: clamp(14px, 3vw, 24px);
   border: 1px solid #797b78;
   border-radius: 24px;
   outline: 1px solid rgba(238, 235, 225, .2);
   outline-offset: -6px;
   background: #393b3a;
   color: #f2f0ec;
-  font: 12px/1.5 "Open Sans", Arial, sans-serif;
+  font: 12px/1.6 "Open Sans", Arial, sans-serif;
 }
-.relationship-chart .relationship-chart__header { margin-bottom: 22px; text-align: center; }
-.relationship-chart .relationship-chart__header p,
-.relationship-chart .relationship-chart__selected-group { margin: 0; color: #cab771; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-.relationship-chart .relationship-chart__header h3 { margin: 4px 0; font: 400 26px/1.2 "Old Standard Italic", Georgia, serif; }
+.relationship-chart, .relationship-chart * { box-sizing: border-box; }
+.relationship-chart a { color: inherit; }
+.relationship-chart a:focus-visible, .relationship-chart button:focus-visible, .relationship-chart summary:focus-visible, .relationship-chart input:focus-visible { outline: 2px solid var(--connections-yellow); outline-offset: 3px; }
+.relationship-chart__header { padding: 2px 0 18px; text-align: center; }
+.relationship-chart .relationship-chart__header p, .relationship-chart .relationship-chart__eyebrow { margin: 0; color: #e3d6af; font: 700 10px/1.4 "Open Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.relationship-chart .relationship-chart__header h3 { margin: 5px 0; color: #fff; font: italic 28px/1.15 "Old Standard Italic", Georgia, serif; }
 .relationship-chart .relationship-chart__header > span { color: #cbc9c2; font-size: 10px; }
-.relationship-chart__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; }
-.relationship-chart__groups { min-width: 0; }
-.relationship-chart__requirements {
-  margin-bottom: 14px;
-  padding: 12px;
-  border: 1px solid #676a67;
-  border-radius: 12px;
-  background: #454746;
-}
-.relationship-chart .relationship-chart__requirements h4 {
-  margin: 0 0 10px;
-  color: #e3d6af;
-  font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.relationship-chart__requirement-lists { display: grid; gap: 10px; }
-.relationship-chart .relationship-chart__requirements h5 {
-  margin: 0 0 4px;
-  color: #f0a2a8;
-  font: 700 11px/1.3 "Open Sans", Arial, sans-serif;
-}
-.relationship-chart__requirements ul { margin: 0; padding-left: 16px; font-size: 11px; }
-.relationship-chart .relationship-chart__note {
-  margin: 10px 0 0;
-  padding: 8px;
-  border: 1px solid #676a67;
-  border-radius: 8px;
-  color: #e4e0d6;
-  font: italic 11px/1.4 "Old Standard Italic", Georgia, serif;
-  overflow-wrap: anywhere;
-}
-.relationship-chart__group[data-group="Canol"] { --relationship-accent: #84966D; }
-.relationship-chart__group[data-group="Dwyrainol"] { --relationship-accent: #c4774f; }
-.relationship-chart__group[data-group="Gorllewinol"] { --relationship-accent: #817184; }
-.relationship-chart__group[data-group="Merventel"] { --relationship-accent: #91bbd2; }
-.relationship-chart__group[data-group="Deheuol"] { --relationship-accent: #648782; }
-.relationship-chart .relationship-chart__group summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 9px 10px;
-  border-left: 4px solid var(--relationship-accent);
-  border-radius: 5px;
+.relationship-chart__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.relationship-chart__tabs button {
+  flex: 1 1 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(238, 235, 225, .4);
+  border-radius: 18px;
   background: #454746;
   color: #f2f0ec;
-  font: 700 11px/1.4 "Open Sans", Arial, sans-serif;
-  letter-spacing: .06em;
-  cursor: pointer;
-  list-style: none;
-}
-.relationship-chart__group summary::-webkit-details-marker { display: none; }
-.relationship-chart__group summary::after { content: "+"; color: #e3d6af; font-size: 15px; }
-.relationship-chart__group[open] summary::after { content: "−"; }
-.relationship-chart__group summary span { margin-left: auto; color: #cbc9c2; font-size: 9px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
-.relationship-chart__group summary:focus-visible { outline: 2px solid #cab771; outline-offset: 3px; }
-.relationship-chart__group + .relationship-chart__group { margin-top: 8px; }
-.relationship-chart__faces { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0 8px; }
-.relationship-chart__face {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  width: 64px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #cbc9c2;
-  font: 10px/1.4 "Open Sans", Arial, sans-serif;
+  font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
   cursor: pointer;
 }
-.relationship-chart__avatar,
-.relationship-chart__selected-face {
-  display: block;
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--relationship-accent);
-  border-radius: 50%;
-  background-color: #676a67;
-  background-size: 300% auto;
-  box-sizing: border-box;
+.relationship-chart__tabs button i { margin-right: 3px; }
+.relationship-chart__tabs button[aria-selected="true"] { border-color: var(--connections-yellow); background: var(--connections-group); color: #fff; box-shadow: inset 0 -3px var(--connections-yellow); }
+.relationship-chart__tabs button:hover { background: var(--connections-red); }
+.relationship-chart__panel[hidden] { display: none; }
+.relationship-chart__panel { min-width: 0; }
+.relationship-chart .relationship-chart__panel h4 { margin: 0 0 12px; color: #fff; font: italic 24px/1.2 "Old Standard Italic", Georgia, serif; }
+.relationship-chart .relationship-chart__panel h5 { margin: 0 0 8px; color: #fff; font: italic 18px/1.2 "Old Standard Italic", Georgia, serif; }
+.relationship-chart .relationship-chart__panel p { margin: 0 0 9px; }
+.relationship-chart .relationship-chart__panel p:last-child { margin-bottom: 0; }
+.relationship-chart__lead, .relationship-chart__options { color: #d7d4cb; }
+.relationship-chart__intro { display: grid; grid-template-columns: minmax(100px, 145px) minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 14px; }
+.relationship-chart__portrait {
+  min-height: 180px;
+  border: 4px solid var(--connections-group);
+  border-radius: 20px;
+  background-color: #555;
+  background-image: var(--portrait-image);
+  background-position: var(--portrait-position, center);
+  background-size: var(--portrait-size, cover);
 }
-.relationship-chart__avatar--rowan { background-image: url("../../assets/images/backgrounds/people.png"); background-size: 700% auto; background-position: 42% 32%; }
-.relationship-chart__avatar--cillian { background-image: url("../../assets/images/backgrounds/people.png"); background-size: 700% auto; background-position: 66% 2%; }
-.relationship-chart__avatar--maeve { background-image: url("../../assets/images/backgrounds/jooki.jpg"); background-size: 500% auto; background-position: 15% 44%; }
-.relationship-chart__avatar--niall { background-image: url("../../assets/images/backgrounds/jooki.jpg"); background-size: 700% auto; background-position: 48% 11%; }
-.relationship-chart__avatar--eire { background-image: url("../../assets/images/backgrounds/--%20main%20figure.png"); background-size: 600% auto; background-position: 28% 6%; }
-.relationship-chart__avatar--brenna { background-image: url("../../assets/images/backgrounds/--%20main%20figure.png"); background-size: 600% auto; background-position: 42% 16%; }
-.relationship-chart__avatar--gavin { background-image: url("../../assets/images/backgrounds/people.png"); background-size: 700% auto; background-position: 17% 17%; }
-.relationship-chart__face:is(:hover, [aria-pressed="true"]) { color: #f0a2a8; }
-.relationship-chart__face[aria-pressed="true"] .relationship-chart__avatar { box-shadow: 0 0 0 2px #393b3a, 0 0 0 3px #cab771; }
-.relationship-chart__face:focus-visible { outline: 2px solid #cab771; outline-offset: 5px; border-radius: 8px; }
-.relationship-chart__detail { min-width: 0; padding: 20px 16px; border: 1px solid #676a67; border-radius: 18px; background: #454746; text-align: center; align-self: start; }
-.relationship-chart__selected-face { width: 72px; height: 72px; margin: 0 auto 14px; }
-.relationship-chart .relationship-chart__selected-name { margin: 5px 0; font: 400 20px/1.2 "Old Standard Italic", Georgia, serif; overflow-wrap: anywhere; }
-.relationship-chart .relationship-chart__blurb { margin: 14px 0 20px; color: #e4e0d6; font: italic 14px/1.5 "Old Standard Italic", Georgia, serif; overflow-wrap: anywhere; }
-.relationship-chart .relationship-chart__blurb:empty { display: none; }
-.relationship-chart .relationship-chart__empty { margin: 0; color: #cbc9c2; font-size: 11px; }
-.relationship-chart__stats { display: grid; gap: 14px; margin: 0; text-align: left; }
-.relationship-chart__stat { display: grid; gap: 5px; }
-.relationship-chart__stat dt {
-  color: #e3d6af;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+.relationship-chart__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; }
+.relationship-chart__facts div, .relationship-chart__story div { min-width: 0; }
+.relationship-chart dt { color: #e3d6af; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.relationship-chart dd { margin: 0; overflow-wrap: anywhere; }
+.relationship-chart__grid, .relationship-chart__aspirations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.relationship-chart__box, .relationship-chart__aspirations fieldset, .relationship-chart__card {
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 15px;
+  border: 1px solid #737571;
+  border-radius: 18px;
+  background: #454746;
 }
-.relationship-chart__symbol {
+.relationship-chart__grid .relationship-chart__box { margin: 0; }
+.relationship-chart__box h5 i { color: var(--connections-yellow); margin-right: 4px; }
+.relationship-chart__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.relationship-chart__tags span, .relationship-chart__tags a, .relationship-chart__link {
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-  vertical-align: -3px;
-  background: #e3a7af;
-  mask: center / contain no-repeat;
+  padding: 4px 10px;
+  border: 1px solid rgba(238, 235, 225, .5);
+  border-radius: 999px;
+  background: var(--connections-blue);
+  color: #fff;
+  font: 700 10px/1.3 "Open Sans", Arial, sans-serif;
+  text-decoration: none;
 }
-.relationship-chart__symbol--affection { mask-image: url("../../assets/images/icons/phosphor/flower.svg"); }
-.relationship-chart__symbol--trust { mask-image: url("../../assets/images/icons/phosphor/shield-check.svg"); }
-.relationship-chart__symbol--admiration { mask-image: url("../../assets/images/icons/phosphor/crown.svg"); }
-.relationship-chart__symbol--attraction { mask-image: url("../../assets/images/icons/phosphor/sparkle.svg"); }
-.relationship-chart__symbol--loath { mask-image: url("../../assets/images/icons/phosphor/sword.svg"); }
-.relationship-chart__stat dd { margin: 0; }
-.relationship-chart__stat meter { display: block; width: 100%; height: 12px; accent-color: #a45b67; }
-.relationship-chart__stat meter::-webkit-meter-bar { background: #343536; border: 0; border-radius: 10px; }
-.relationship-chart__stat meter::-webkit-meter-optimum-value { background: #a45b67; border-radius: 10px; }
-.relationship-chart__stat meter::-moz-meter-bar { background: #a45b67; border-radius: 10px; }
-.relationship-chart__error { color: #f0a2a8; }
+.relationship-chart__tags a:hover, .relationship-chart__link:hover { background: var(--connections-red); }
+.relationship-chart__category { margin: 8px 0; }
+.relationship-chart__category summary { padding: 9px 12px; border-left: 4px solid var(--connections-group); border-radius: 5px; background: #454746; color: #fff; font-weight: 700; cursor: pointer; }
+.relationship-chart__category summary i { color: var(--connections-yellow); margin-right: 5px; }
+.relationship-chart .relationship-chart__category > p { margin: 10px 4px; }
+.relationship-chart__card { margin: 10px 0; }
+.relationship-chart__card-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.relationship-chart__avatar { flex: 0 0 70px; width: 70px; height: 70px; border: 3px solid var(--connections-group); border-radius: 50%; background-color: #676a67; background-image: var(--portrait-image); background-position: var(--portrait-position, center); background-size: var(--portrait-size, cover); }
+.relationship-chart__story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.relationship-chart__stats { display: grid; gap: 6px; }
+.relationship-chart__stats label { display: grid; grid-template-columns: 80px minmax(0, 1fr) 36px; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; }
+.relationship-chart__stats meter { width: 100%; height: 12px; accent-color: var(--meter-color, var(--connections-red)); }
+.relationship-chart__stats label:nth-child(2) { --meter-color: #91bbd2; }
+.relationship-chart__stats label:nth-child(3) { --meter-color: #cccc66; }
+.relationship-chart__stats label:nth-child(4) { --meter-color: #84966d; }
+.relationship-chart__stats label:nth-child(5) { --meter-color: #c4774f; }
+.relationship-chart__stats meter::-webkit-meter-bar { border: 0; border-radius: 10px; background: #343536; }
+.relationship-chart__stats meter::-webkit-meter-optimum-value { border-radius: 10px; background: var(--meter-color, var(--connections-red)); }
+.relationship-chart__stats meter::-moz-meter-bar { border-radius: 10px; background: var(--meter-color, var(--connections-red)); }
+.relationship-chart__value { text-align: right; }
+.relationship-chart__requirements { display: grid; gap: 10px; padding: 12px; }
+.relationship-chart__requirements ol, .relationship-chart__box ol { margin: 0; padding-left: 20px; }
+.relationship-chart__gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+.relationship-chart__gifts section { min-width: 0; padding: 12px; border: 1px solid #737571; border-top: 4px solid var(--connections-group); border-radius: 12px; background: #454746; }
+.relationship-chart__gifts section:nth-child(1) { border-top-color: var(--connections-red); }
+.relationship-chart__gifts section:nth-child(2) { border-top-color: var(--connections-yellow); }
+.relationship-chart__gifts section:nth-child(4) { border-top-color: var(--connections-blue); }
+.relationship-chart__gifts section:nth-child(5) { border-top-color: #c4774f; }
+.relationship-chart__gifts ul { margin: 8px 0 0; padding-left: 18px; }
+.relationship-chart__gifts img { max-width: 40px; height: auto; vertical-align: middle; }
+.relationship-chart__table { max-width: 100%; overflow-x: auto; }
+.relationship-chart table { width: 100%; border-collapse: collapse; text-align: left; }
+.relationship-chart th, .relationship-chart td { padding: 7px; border-bottom: 1px solid #737571; overflow-wrap: anywhere; }
+.relationship-chart th { color: #e3d6af; font-size: 10px; text-transform: uppercase; }
+.relationship-chart td a { text-decoration: underline; }
+.relationship-chart__fate { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.relationship-chart__fate h5 span { color: var(--connections-yellow); }
+.relationship-chart__aspirations fieldset { margin: 0; }
+.relationship-chart__aspirations legend { padding: 0 4px; color: #e3d6af; font-weight: 700; }
+.relationship-chart__aspirations label { display: flex; align-items: baseline; gap: 6px; margin: 4px 0; }
+.relationship-chart__aspirations input { accent-color: var(--connections-red); }
+.relationship-chart__wanted { position: relative; display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr); gap: 16px; padding: 14px; border: 1px solid #737571; border-radius: 18px; background: #454746; }
+.relationship-chart__wanted:focus-within, .relationship-chart__wanted:hover { border-color: var(--connections-yellow); }
+.relationship-chart__wanted-link::after { position: absolute; inset: 0; content: ""; }
+.relationship-chart__silhouette { display: grid; min-height: 180px; place-items: end center; overflow: hidden; border-radius: 14px; background: var(--connections-group); color: #171717; font-size: 110px; line-height: 1; }
+.relationship-chart__silhouette img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 600px) {
-  .relationship-chart { padding: 20px 14px; }
-  .relationship-chart__layout { grid-template-columns: minmax(0, 1fr); }
+  .relationship-chart { padding: 18px 12px; }
+  .relationship-chart__intro { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
+  .relationship-chart__portrait { min-height: 135px; }
+  .relationship-chart__grid, .relationship-chart__aspirations, .relationship-chart__fate { grid-template-columns: minmax(0, 1fr); }
+  .relationship-chart__wanted { grid-template-columns: 85px minmax(0, 1fr); gap: 10px; }
+  .relationship-chart__silhouette { min-height: 130px; font-size: 70px; }
 }
