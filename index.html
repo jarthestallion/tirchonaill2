@@ -1693,9 +1693,10 @@
     .character-applications {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      gap: 8px;
       min-width: 0;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
       outline: 1px solid rgba(238, 235, 225, .55);
       outline-offset: -4px;
@@ -1704,7 +1705,7 @@
       font-size: 12px;
       font-weight: 600;
       letter-spacing: .025em;
-      text-align: center;
+      text-align: right;
       text-decoration: none;
       text-transform: uppercase;
     }
@@ -4080,7 +4081,7 @@
             <div class="orange-shared-art" aria-hidden="true">
               <img src="assets/images/backgrounds/doki-doki-2024.jpg" alt="">
             </div>
-            <a class="character-applications" href="#">Character applications</a>
+            <a class="character-applications" href="#">Character applications <i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
             <div class="orange-top-container">
               <div class="missives-header">Missives</div>
             </div>
