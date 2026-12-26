@@ -50,6 +50,15 @@ class IndexSkinTests(unittest.TestCase):
             '<div class="development-header"><a href="https://tirchon.jcink.net/index.php?showforum=44">Development</a></div>',
             result,
         )
+        for label, forum_id in (
+            ("Journals", 45), ("Wanted ads", 46), ("Party", 47),
+            ("Familial", 48), ("Romantic", 49), ("Platonic", 50),
+        ):
+            with self.subTest(label=label):
+                self.assertIn(
+                    f'<a href="https://tirchon.jcink.net/index.php?showforum={forum_id}">{label}</a>',
+                    result,
+                )
         self.assertNotIn("Long title goes here, something goes here", result)
         self.assertNotIn("By Bettlejuice", result)
 
