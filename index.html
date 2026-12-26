@@ -2231,6 +2231,10 @@
       font: italic 17px/1.25 "Old Standard Italic", Georgia, serif;
     }
 
+    .locations__places--single-column {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .locations__place-groups {
       display: grid;
       gap: 12px;
@@ -4329,7 +4333,7 @@
             <h3><a role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon">South Marches</a></h3>
             <a class="locations__subtitle" role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> The Southern Marches of Uladh</a>
             <p class="locations__description">Explore Sen Mag and the plains, marketplace, and castle of the south marches.</p>
-            <ul class="locations__places">
+            <ul class="locations__places locations__places--single-column">
               <li>Sen Mag Plains</li><li>Sen Mag Marketplace</li><li>Sen Mag Castle</li>
             </ul>
           </div>
