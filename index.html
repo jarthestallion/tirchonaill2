@@ -1004,11 +1004,21 @@
       padding: 22px 35px;
       overflow: hidden;
       border: 0;
-      border-bottom: 3px solid var(--yellow);
       border-radius: 30px;
       outline: 1px solid #808080;
       outline-offset: -8px;
       background: var(--panel);
+    }
+
+    .summary::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 8px;
+      border-radius: 30px 30px 0 0;
+      background: var(--yellow);
+      content: "";
     }
 
     .summary__copy {
