@@ -2125,6 +2125,19 @@
       align-items: stretch;
     }
 
+    .outside .locations__tabs {
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    .outside .locations__panel {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    }
+
+    .outside .locations__art {
+      order: -1;
+    }
+
     .locations__info {
       position: relative;
       z-index: 1;
@@ -2189,6 +2202,11 @@
     .locations__subtitle:focus-visible {
       outline: 2px solid var(--yellow);
       outline-offset: 3px;
+    }
+
+    .outside .locations__subtitle {
+      transform: translateX(-50px);
+      text-align: left;
     }
 
     .locations__description {
@@ -2258,12 +2276,17 @@
         width: 100%;
       }
 
-      .locations__panel {
+      .locations__panel,
+      .outside .locations__panel {
         grid-template-columns: minmax(0, 1fr);
       }
 
       .locations__subtitle {
         width: 100%;
+      }
+
+      .outside .locations__subtitle {
+        transform: none;
       }
     }
 
