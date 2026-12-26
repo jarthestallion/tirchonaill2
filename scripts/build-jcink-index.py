@@ -29,6 +29,26 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def exclude_preview_from_base_links(match):
+    selectors = match.group(1).split(",")
+    return ", ".join(
+        selector.strip() + ":not(:where(.tc-preview *))" for selector in selectors
+    ) + " {"
+
+
+stylesheet_start = skin.index("<stylesheet>") + len("<stylesheet>")
+stylesheet_end = skin.index("</stylesheet>", stylesheet_start)
+base_css = skin[stylesheet_start:stylesheet_end]
+for pattern in (
+    r"(?m)^(a:link\s*,\s*a:visited\s*,\s*a:active)\s*\{",
+    r"(?m)^(a:hover)\s*\{",
+):
+    base_css, count = re.subn(pattern, exclude_preview_from_base_links, base_css)
+    if count != 1:
+        raise ValueError("Expected the base skin's default JCink link styles")
+skin = skin[:stylesheet_start] + base_css + skin[stylesheet_end:]
+
+
 style = home.split("<style>", 1)[1].split("</style>", 1)[0]
 fonts, style = style.split("    :root {", 1)
 variables, style = style.split("    }", 1)

@@ -23,6 +23,9 @@ Create an index-only test skin from a full JCink skin export with
 as a **new** skin set under Admin CP → Skins & Templates → Manage Skin Sets; do
 not overwrite the active skin. The original board header, advertising, engine
 tags, and copyright remain in the export. Other pages retain the base skin.
+The builder expects the default JCink link rules in the supplied base export
+and stops if they are missing, rather than producing a skin with conflicting
+link styles.
 
 The index uses the forums and statistics rendered for the current visitor.
 Unconnected activity and group counts remain placeholders, and links to forums

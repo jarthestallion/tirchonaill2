@@ -8,7 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts/build-jcink-index.py"
 BASE = """<skin><skinname>Base</skinname>
-<stylesheet>/* existing styles */</stylesheet>
+<stylesheet>
+a:link, a:visited, a:active { color: #550464; text-decoration: underline; }
+a:hover { color: gray; }
+</stylesheet>
 <wrappers><html><head><% CSS %><% JAVASCRIPT %></head><body>
 <{LOGO}><% BOARD HEADER %><% NAVIGATION %><% DSHOUTBOX %>
 <% BOARD %><% SKIN_SELECTOR %><% COPYRIGHT %>
@@ -35,6 +38,9 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('<div id="tc-index-board"><% BOARD %></div>', result)
         self.assertIn('<div id="tc-shoutbox-output"><% DSHOUTBOX %></div>', result)
         self.assertIn("@scope (.tc-preview)", result)
+        self.assertIn("a:link:not(:where(.tc-preview *))", result)
+        self.assertIn("a:visited:not(:where(.tc-preview *))", result)
+        self.assertIn("a:hover:not(:where(.tc-preview *))", result)
         self.assertIn("tc-native-suppressed", result)
         self.assertIn("This forum is not available to your account.", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
@@ -53,6 +59,19 @@ class IndexSkinTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(source.read_text(), BASE)
+
+    def test_rejects_unknown_base_link_styles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "base.xml"
+            output = Path(directory) / "test.xml"
+            source.write_text(BASE.replace("a:hover { color: gray; }", ""))
+            result = subprocess.run(
+                ["python3", str(BUILDER), str(source), str(output)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Expected the base skin's default JCink link styles", result.stderr)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":
