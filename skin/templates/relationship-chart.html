@@ -10,9 +10,8 @@
     <button type="button" role="tab" data-tab="overview"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Overview</button>
     <button type="button" role="tab" data-tab="relationships"><i class="fa-solid fa-heart" aria-hidden="true"></i> Relationships</button>
     <button type="button" role="tab" data-tab="gifts"><i class="fa-solid fa-gift" aria-hidden="true"></i> Gift Guide</button>
-    <button type="button" role="tab" data-tab="fate"><i class="fa-solid fa-star" aria-hidden="true"></i> Fate Cards</button>
     <button type="button" role="tab" data-tab="wanted"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Plot Hooks</button>
-    <button type="button" role="tab" data-tab="memories"><i class="fa-solid fa-book" aria-hidden="true"></i> Memories &amp; Threads</button>
+    <button type="button" role="tab" data-tab="arc"><i class="fa-solid fa-book" aria-hidden="true"></i> Character Arc</button>
   </div>
 
   <div class="relationship-chart__panel" data-panel="overview">
@@ -101,6 +100,8 @@
 
   <div class="relationship-chart__panel" data-panel="gifts">
     <p class="relationship-chart__lead">Little things that make their day &mdash; or perhaps don't.</p>
+    <details class="relationship-chart__category">
+      <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i> Relationship requirements</summary>
       <section class="relationship-chart__personal-requirements" aria-label="Aisling's relationship requirements">
         <h4>Relationship requirements</h4>
         <div class="relationship-chart__requirement-lists">
@@ -115,8 +116,6 @@
         </div>
         <p class="relationship-chart__note">Aisling is happiest getting to know someone over a warm cup of tea.</p>
       </section>
-    <details class="relationship-chart__category">
-      <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i> Relationship requirements</summary>
       <div class="relationship-chart__requirements">
         <section><h5>Romance</h5><ol><li>Mutual romantic interest.</li><li>At least one meaningful thread establishing romantic chemistry or emotional development.</li><li>Agreement from both members to establish the relationship.</li></ol></section>
         <section><h5>Friendship</h5><ol><li>An established reason for the characters to know each other.</li><li>At least one meaningful interaction or thread.</li><li>Agreement on the general nature of the friendship.</li></ol></section>
@@ -129,40 +128,17 @@
       <section><h5><i class="fa-solid fa-star" aria-hidden="true"></i> Liked</h5><p>Gifts they genuinely enjoy.</p><ul><li>Favorite gift</li></ul></section>
       <section><h5><i class="fa-solid fa-leaf" aria-hidden="true"></i> Neutral</h5><p>Gifts they don't particularly mind.</p><ul><li>Ordinary gift</li></ul></section>
       <section><h5><i class="fa-solid fa-cloud" aria-hidden="true"></i> Disliked</h5><p>Gifts they'd rather not receive.</p><ul><li>Unwelcome gift</li></ul></section>
-      <section><h5><i class="fa-solid fa-bolt" aria-hidden="true"></i> Hated</h5><p>Gifts they strongly dislike.</p><ul><li>Least favorite gift</li></ul></section>
     </div>
     <section class="relationship-chart__box">
       <h5><i class="fa-solid fa-seedling" aria-hidden="true"></i> Favorite things</h5>
       <dl class="relationship-chart__facts">
         <div><dt>Birthday</dt><dd>Placeholder</dd></div><div><dt>Favorite season</dt><dd>Placeholder</dd></div>
-        <div><dt>Favorite food</dt><dd>Placeholder</dd></div><div><dt>Favorite flowers</dt><dd>Placeholder</dd></div>
+        <div><dt>Favorite food</dt><dd>Placeholder</dd></div>
         <div><dt>Favorite activities</dt><dd>Placeholder</dd></div><div><dt>Hobbies</dt><dd>Placeholder</dd></div>
         <div><dt>Pet peeves</dt><dd>Placeholder</dd></div><div><dt>Conversation topics</dt><dd>Placeholder</dd></div>
         <div><dt>Special gestures</dt><dd>Placeholder</dd></div>
       </dl>
     </section>
-    <section class="relationship-chart__box">
-      <h5>Gift history</h5><p>A narrative reference, not an inventory or currency mechanic.</p>
-      <div class="relationship-chart__table"><table><thead><tr><th>Gift</th><th>Given by</th><th>Date or thread</th><th>Reaction</th></tr></thead><tbody><tr><td>Placeholder</td><td>Character</td><td><a href="#">Thread or date</a></td><td>Reaction</td></tr></tbody></table></div>
-    </section>
-  </div>
-
-  <div class="relationship-chart__panel" data-panel="fate">
-    <div class="relationship-chart__grid relationship-chart__fate">
-      <section class="relationship-chart__box"><h5>Positive Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
-      <section class="relationship-chart__box"><h5>Negative Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
-      <section class="relationship-chart__box"><h5>Bonus Fate Cards <span>0</span></h5><p>Add cards here.</p></section>
-    </div>
-    <p><a class="relationship-chart__link" href="#">Complete Fate Card list</a></p>
-    <h4>Future aspirations</h4><p class="relationship-chart__lead">Optional narrative goals, not guaranteed rewards.</p>
-    <div class="relationship-chart__aspirations">
-      <fieldset><legend>Romance</legend><label><input type="checkbox"> Find a lifelong companion</label><label><input type="checkbox"> Get married</label><label><input type="checkbox"> Reconcile with an ex</label><label><input type="checkbox"> Experience unrequited love</label></fieldset>
-      <fieldset><legend>Friendship</legend><label><input type="checkbox"> Find a lifelong friend</label><label><input type="checkbox"> Establish a found family</label><label><input type="checkbox"> Reconcile with an estranged friend</label></fieldset>
-      <fieldset><legend>Family</legend><label><input type="checkbox"> Reunite with a family member</label><label><input type="checkbox"> Discover a family secret</label><label><input type="checkbox"> Establish a family of their own</label></fieldset>
-      <fieldset><legend>Personal</legend><label><input type="checkbox"> Overcome a personal fear</label><label><input type="checkbox"> Discover their origins</label><label><input type="checkbox"> Find a sense of belonging</label></fieldset>
-      <fieldset><legend>Professional</legend><label><input type="checkbox"> Master a talent</label><label><input type="checkbox"> Establish a business</label><label><input type="checkbox"> Become a mentor</label></fieldset>
-      <fieldset><legend>Adventure</legend><label><input type="checkbox"> Explore a dungeon</label><label><input type="checkbox"> Travel beyond Tir Chonaill</label><label><input type="checkbox"> Discover an ancient secret</label></fieldset>
-    </div>
   </div>
 
   <div class="relationship-chart__panel" data-panel="wanted">
@@ -186,16 +162,25 @@
     <p class="relationship-chart__options">Ideas: missing sibling &middot; childhood best friend &middot; former mentor &middot; estranged parent &middot; former romantic partner &middot; longstanding rival &middot; secret admirer &middot; traveling companion &middot; business partner</p>
   </div>
 
-  <div class="relationship-chart__panel" data-panel="memories">
+  <div class="relationship-chart__panel" data-panel="arc">
     <div class="relationship-chart__grid">
-      <section class="relationship-chart__box"><h5><i class="fa-solid fa-heart" aria-hidden="true"></i> Shared memories</h5><p>Add important moments, inside jokes, and milestones.</p></section>
-      <section class="relationship-chart__box"><h5><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Relationship timeline</h5><ol><li>Date &mdash; an important development.</li></ol></section>
+      <section class="relationship-chart__box"><h5><i class="fa-solid fa-heart" aria-hidden="true"></i> Memorable memories</h5><p>Add important moments, inside jokes, and milestones.</p></section>
       <section class="relationship-chart__box"><h5><i class="fa-solid fa-key" aria-hidden="true"></i> Secrets &amp; promises</h5><p>Add secrets, promises, or debts shared between characters.</p></section>
     </div>
+    <h4>Aspirations</h4><p class="relationship-chart__lead">Optional narrative goals, not guaranteed rewards.</p>
+    <div class="relationship-chart__aspirations">
+      <fieldset><legend>Romance</legend><label><input type="checkbox"> Find a lifelong companion</label><label><input type="checkbox"> Get married</label><label><input type="checkbox"> Reconcile with an ex</label><label><input type="checkbox"> Experience unrequited love</label></fieldset>
+      <fieldset><legend>Friendship</legend><label><input type="checkbox"> Find a lifelong friend</label><label><input type="checkbox"> Establish a found family</label><label><input type="checkbox"> Reconcile with an estranged friend</label></fieldset>
+      <fieldset><legend>Family</legend><label><input type="checkbox"> Reunite with a family member</label><label><input type="checkbox"> Discover a family secret</label><label><input type="checkbox"> Establish a family of their own</label></fieldset>
+      <fieldset><legend>Personal</legend><label><input type="checkbox"> Overcome a personal fear</label><label><input type="checkbox"> Discover their origins</label><label><input type="checkbox"> Find a sense of belonging</label></fieldset>
+      <fieldset><legend>Professional</legend><label><input type="checkbox"> Master a talent</label><label><input type="checkbox"> Establish a business</label><label><input type="checkbox"> Become a mentor</label></fieldset>
+      <fieldset><legend>Adventure</legend><label><input type="checkbox"> Explore a dungeon</label><label><input type="checkbox"> Travel beyond Tir Chonaill</label><label><input type="checkbox"> Discover an ancient secret</label></fieldset>
+    </div>
+    <!-- Copy this entry for each Fate Card. Replace the placeholder link with a thread URL. -->
     <section class="relationship-chart__box">
-      <h5><i class="fa-solid fa-book-open" aria-hidden="true"></i> Thread tracker</h5>
-      <div class="relationship-chart__table"><table><thead><tr><th>Thread</th><th>Participants</th><th>Relationship</th><th>Status</th></tr></thead><tbody><tr><td><a href="#">Thread title</a></td><td>Character names</td><td>Connection</td><td>Open</td></tr></tbody></table></div>
-      <p>Statuses: Open &middot; Completed &middot; Dropped</p>
+      <h5><i class="fa-solid fa-star" aria-hidden="true"></i> Fate Card name</h5>
+      <p><a class="relationship-chart__link" href="#">Link to thread</a></p>
+      <p>Describe what happened in the thread here.</p>
     </section>
   </div>
 </section>

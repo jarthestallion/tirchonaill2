@@ -25,7 +25,7 @@ The preview uses `skin/templates/thread-preview-content.html`,
 `python3 scripts/build-thread-preview.py` after changing those files or the
 index header and footer.
 
-The third post previews an editable six-tab Character Connections journal.
+The third post previews an editable five-tab Character Connections journal.
 `skin/templates/relationship-chart.html` is the example post HTML; the scoped
 stylesheet and script are `skin/css/relationship-chart.css` and
 `skin/javascript/relationship-chart.js`. Install the stylesheet and script once
@@ -49,9 +49,10 @@ Zero-value stats are hidden. The original relationship description and sample
 requirements in the Gift Guide are editable text, not live profile data.
 Copy list items for gifts, optionally adding an image. The Plot Hooks tab has
 separate panels for open plot ideas and linked wanted ads; copy either as needed.
-Copy table rows for more entries. Replace a wanted card's silhouette icon with an
-image inside its silhouette container. Update Fate Card counters manually and
-replace the Fate Card and wanted-ad placeholder links with real URLs.
+Replace a wanted card's silhouette icon with an image inside its silhouette
+container. In Character Arc, copy the Fate Card entry for additional cards and
+replace its thread link and description. Replace wanted-ad placeholder links
+with real URLs.
 
 Checkboxes are interactive only in the current page view: they do not save.
 To record an aspiration, edit the post HTML and add `checked` to its input.
