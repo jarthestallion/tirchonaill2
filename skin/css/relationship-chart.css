@@ -210,6 +210,10 @@
 .relationship-chart__stat meter::-moz-meter-bar { background: #a45b67; border-radius: 10px; }
 .relationship-chart .relationship-chart__panel .relationship-chart__selected-name { margin: 5px 0; font: 400 20px/1.2 "Old Standard Italic", Georgia, serif; }
 .relationship-chart .relationship-chart__panel .relationship-chart__blurb { margin: 14px 0 20px; color: #e4e0d6; font: italic 14px/1.5 "Old Standard Italic", Georgia, serif; }
+.relationship-chart__type-label { display: grid; justify-items: center; gap: 5px; margin-top: 10px; color: #e3d6af; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.relationship-chart__type { max-width: 100%; padding: 5px 9px; border: 1px solid #aeb1aa; border-radius: 999px; background: #507191; color: #fff; font: 700 11px/1.3 "Open Sans", Arial, sans-serif; }
+.relationship-chart__type:focus-visible { outline: 2px solid #cccc66; outline-offset: 3px; }
+.relationship-chart .relationship-chart__panel .relationship-chart__type-note { margin: 5px 0 0; color: #cbc9c2; font-size: 9px; }
 .relationship-chart__requirements { display: grid; gap: 10px; padding: 12px; }
 .relationship-chart__requirements ol, .relationship-chart__box ol { margin: 0; padding-left: 20px; }
 .relationship-chart__gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }

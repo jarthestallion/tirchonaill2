@@ -4,12 +4,19 @@
     const stats = ["affection", "trust", "admiration", "attraction", "loath"];
     const faces = [...chart.querySelectorAll(".relationship-chart__face")];
     const scores = new Map();
+    const typeInput = chart.querySelector(".relationship-chart__type");
+    const tags = new Map();
+    let selectedFace = null;
     for (const face of faces) {
       const values = stats.map((stat) => Number(face.dataset[stat]));
       const invalid = stats.find((stat, index) => !face.dataset[stat]?.trim() ||
         !Number.isInteger(values[index]) || values[index] < 0 || values[index] > 10);
-      if (invalid) {
-        const message = `${face.dataset.name}: ${invalid} must be an integer from 0 to 10`;
+      const tag = face.dataset.relationship || "";
+      const invalidTag = ![...typeInput.options].some((option) => option.value === tag);
+      if (invalid || invalidTag) {
+        const message = invalid
+          ? `${face.dataset.name}: ${invalid} must be an integer from 0 to 10`
+          : `${face.dataset.name}: invalid relationship tag "${tag}"`;
         console.error("Invalid relationship chart:", message);
         const notice = document.createElement("p");
         notice.className = "relationship-chart__error";
@@ -19,6 +26,7 @@
         return;
       }
       scores.set(face, values);
+      tags.set(face, tag);
     }
 
     const total = (face) => scores.get(face).reduce((sum, value) => sum + value, 0);
@@ -28,10 +36,12 @@
     }
 
     function selectFace(face) {
+      selectedFace = face;
       faces.forEach((button) => button.setAttribute("aria-pressed", String(button === face)));
       const group = face.closest(".relationship-chart__group");
       chart.querySelector(".relationship-chart__selected-group").textContent = group.dataset.group;
       chart.querySelector(".relationship-chart__selected-name").textContent = face.dataset.name;
+      typeInput.value = tags.get(face);
       chart.querySelector(".relationship-chart__blurb").textContent = face.dataset.blurb || "";
       const avatar = face.querySelector(".relationship-chart__avatar").cloneNode();
       avatar.classList.add("relationship-chart__selected-face");
@@ -62,6 +72,9 @@
         list.append(row);
       });
     }
+    typeInput.addEventListener("change", () => {
+      if (selectedFace) tags.set(selectedFace, typeInput.value);
+    });
     faces.forEach((face) => face.addEventListener("click", () => selectFace(face)));
     if (faces.length) {
       const first = [...faces].sort((a, b) => total(b) - total(a) ||
