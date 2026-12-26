@@ -47,3 +47,25 @@ guide = guide.replace(
 
 destination = root / "skin/webpages/guidebook-jcink.html"
 destination.write_text(guide, encoding="utf-8")
+
+style_start = guide.index("<style>\n")
+style_end = guide.index("</style>", style_start) + len("</style>")
+style_block = guide[style_start:style_end]
+imports = re.findall(r'^\s*@import url\("([^"]+)"\);\s*$', style_block, re.MULTILINE)
+if len(imports) != 2:
+    raise ValueError("Expected the two guidebook font and icon imports")
+css = re.sub(r'^\s*@import url\("[^"]+"\);\s*$', "", style_block, flags=re.MULTILINE)
+css = css.removeprefix("<style>\n").removesuffix("</style>").lstrip("\n")
+(root / "skin/css/guidebook-jcink.css").write_text(
+    "/* JCINK SECTION: Add to the skin stylesheet. */\n" + css,
+    encoding="utf-8",
+)
+
+links = "\n".join(
+    f'<link rel="stylesheet" href="{url.replace("&", "&amp;")}">'
+    for url in imports
+)
+split_guide = guide[:style_start] + links + guide[style_end:]
+(root / "skin/webpages/guidebook-jcink-split.html").write_text(
+    split_guide, encoding="utf-8"
+)
