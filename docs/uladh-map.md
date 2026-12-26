@@ -18,4 +18,9 @@ The sixth planned forum is Eastern Lands, covering the Continent of Iria and
 the Island of Belfast. Its dots appear on the existing Map of Erinn and use the
 corresponding Outside of Tir Chonaill images.
 
+The hamburger menu lists these six forums by heading, with places shown as
+plain text. Its `data-outside-forum` headings need real forum URLs before they
+can become links; remove `aria-disabled` and the placeholder title when adding
+each `href`.
+
 Run `python3 scripts/build-guidebook-preview.py` after editing the guidebook.
