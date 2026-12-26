@@ -2126,17 +2126,17 @@
     }
 
     .outside .locations__tabs {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      display: flex;
+      justify-content: flex-start;
       gap: 6px;
       width: 100%;
       margin: 16px 0 0;
     }
 
     .outside .locations__tabs button {
-      min-width: 0;
+      flex: 1 1 auto;
       padding-inline: 8px;
-      white-space: normal;
+      white-space: nowrap;
     }
 
     .outside .locations__panel {
@@ -4260,7 +4260,7 @@
         <div class="locations__panel" id="outside-northern-marches" role="tabpanel" aria-labelledby="outside-tab-northern-marches">
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">North Marches</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> North Marches</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> The Northern Marches</a>
             <p class="locations__description">Explore the northern regions of Uladh, from Abb Neagh and Cuilin to Dugald Aisle.</p>
             <div class="locations__place-groups">
               <ul class="locations__places" aria-label="Abb Neagh locations">
@@ -4286,7 +4286,7 @@
         <div class="locations__panel" id="outside-southern-marches" role="tabpanel" aria-labelledby="outside-tab-southern-marches" hidden>
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon">South Marches</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> South Marches</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> The Southern Marches</a>
             <p class="locations__description">Explore Sen Mag and the plains, marketplace, and castle of the south marches.</p>
             <ul class="locations__places">
               <li>Sen Mag</li><li>Sen Mag Plains</li><li>Sen Mag Marketplace</li><li>Sen Mag Castle</li>
@@ -4304,7 +4304,7 @@
         <div class="locations__panel" id="outside-trails" role="tabpanel" aria-labelledby="outside-tab-trails" hidden>
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon">Trails</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-tree" aria-hidden="true"></i> Trails</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-tree" aria-hidden="true"></i> The Trails of Uladh</a>
             <p class="locations__description">Travel the valleys, hills, prairies, and paths that connect Uladh.</p>
             <ul class="locations__places">
               <li>Osana Sail</li><li>Corrib Valley</li><li>Blago Prairie</li><li>Gairech Hills</li><li>Morva Aisle</li>
@@ -4322,7 +4322,7 @@
         <div class="locations__panel" id="outside-settlements" role="tabpanel" aria-labelledby="outside-tab-settlements" hidden>
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon">Settlements</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Settlements</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Settlements of the Uladh</a>
             <p class="locations__description">Visit the towns and cities of Uladh, from Dunbarton to Emain Macha.</p>
             <ul class="locations__places">
               <li>Emain Macha</li><li>Bangor</li><li>Tara</li><li>Taillteann</li><li>Dunbarton</li>
@@ -4340,7 +4340,7 @@
         <div class="locations__panel" id="outside-ports" role="tabpanel" aria-labelledby="outside-tab-ports" hidden>
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="ports" aria-disabled="true" title="Forum link coming soon">Ports</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="ports" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-anchor" aria-hidden="true"></i> Ports</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="ports" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-anchor" aria-hidden="true"></i> Ports of Uladh</a>
             <p class="locations__description">Explore the coastal ports of Uladh.</p>
             <ul class="locations__places">
               <li>Port Cobb</li><li>Port Ceann</li>
@@ -4358,7 +4358,7 @@
         <div class="locations__panel" id="outside-eastern-lands" role="tabpanel" aria-labelledby="outside-tab-eastern-lands" hidden>
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="eastern-lands" aria-disabled="true" title="Forum link coming soon">Eastern Lands</a></h3>
-            <a class="locations__subtitle" role="link" data-outside-forum="eastern-lands" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-compass" aria-hidden="true"></i> Eastern Lands</a>
+            <a class="locations__subtitle" role="link" data-outside-forum="eastern-lands" aria-disabled="true" title="Forum link coming soon"><i class="fa-solid fa-compass" aria-hidden="true"></i> The Lands Outside of Uladh</a>
             <p class="locations__description">Journey beyond Uladh to the continent of Iria and the island of Belfast.</p>
             <ul class="locations__places">
               <li>Continent of Iria</li><li>Island of Belfast</li>
@@ -4374,12 +4374,12 @@
           </div>
         </div>
         <div class="locations__tabs" role="tablist" aria-label="Outside locations">
-          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">The Northern Marches</button>
-          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">The Southern Marches</button>
-          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">The Trails of Uladh</button>
-          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements of Uladh</button>
-          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports of Uladh</button>
-          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">The Lands Outside of Uladh</button>
+          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">North Marches</button>
+          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">South Marches</button>
+          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">Trails</button>
+          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements</button>
+          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports</button>
+          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">Eastern Lands</button>
         </div>
       </div>
     </section>

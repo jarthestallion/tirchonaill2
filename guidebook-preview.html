@@ -6956,12 +6956,12 @@
       "Marketplace_29.webp": ["Island of Belfast"]
     };
     const outsideForumSettings = {
-      "North Marches": { key: "northern-marches", icon: "fa-school-flag" },
-      "South Marches": { key: "southern-marches", icon: "fa-school-flag" },
-      "Trails": { key: "trails", icon: "fa-tree" },
-      "Settlements": { key: "settlements", icon: "fa-landmark" },
-      "Ports": { key: "ports", icon: "fa-anchor" },
-      "Eastern Lands": { key: "eastern-lands", icon: "fa-compass" }
+      "North Marches": { key: "northern-marches", icon: "fa-school-flag", label: "The Northern Marches" },
+      "South Marches": { key: "southern-marches", icon: "fa-school-flag", label: "The Southern Marches" },
+      "Trails": { key: "trails", icon: "fa-tree", label: "The Trails of Uladh" },
+      "Settlements": { key: "settlements", icon: "fa-landmark", label: "Settlements of the Uladh" },
+      "Ports": { key: "ports", icon: "fa-anchor", label: "Ports of Uladh" },
+      "Eastern Lands": { key: "eastern-lands", icon: "fa-compass", label: "The Lands Outside of Uladh" }
     };
     const villageMapLocations = [
       ["Sidhe Sneachta", 3, 7.3, "The snowy mountain region north of Tir Chonaill."],
@@ -7130,7 +7130,7 @@
           const forumSettings = !color && outsideForumSettings[area];
           outsideButton.hidden = !forumSettings;
           if (forumSettings) {
-            outsideButton.querySelector("span").textContent = area;
+            outsideButton.querySelector("span").textContent = forumSettings.label;
             outsideButton.dataset.outsideForum = forumSettings.key;
             const icon = outsideButton.querySelector("i");
             icon.className = `fa-solid ${forumSettings.icon}`;
