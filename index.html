@@ -2126,8 +2126,17 @@
     }
 
     .outside .locations__tabs {
-      margin-right: auto;
-      margin-left: 0;
+      display: flex;
+      justify-content: flex-start;
+      gap: 6px;
+      width: 100%;
+      margin: 0 0 16px;
+    }
+
+    .outside .locations__tabs button {
+      flex: 1 1 auto;
+      padding-inline: 8px;
+      white-space: nowrap;
     }
 
     .outside .locations__panel {
@@ -2291,6 +2300,15 @@
     }
 
     @media (max-width: 500px) {
+      .outside .locations__tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .outside .locations__tabs button {
+        white-space: normal;
+      }
+
       .locations__places {
         grid-template-columns: minmax(0, 1fr);
       }
