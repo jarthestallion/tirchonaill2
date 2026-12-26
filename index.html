@@ -2257,6 +2257,14 @@
     }
 
     .locations__places li::before {
+      width: 0;
+      height: 1em;
+      border-left: 2px solid #d3c18c;
+      content: "";
+      flex-shrink: 0;
+    }
+
+    .locations__places li::after {
       content: "▸";
       flex-shrink: 0;
       font-style: normal;
