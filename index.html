@@ -1991,7 +1991,7 @@
       bottom: 0;
       left: 50%;
       display: block;
-      width: min(100%, max(40%, 110px));
+      width: min(100%, max(32%, 104px));
       margin: 0;
       padding: 7px 8px;
       border-radius: 24px 24px 0 0;
@@ -2951,7 +2951,7 @@
       position: relative;
       display: flex;
       min-width: 0;
-      min-height: 260px;
+      min-height: 240px;
       flex-direction: column;
       overflow: hidden;
       border-radius: 26px;
@@ -3013,7 +3013,7 @@
     .universe__archives a,
     .universe__advertise a {
       display: block;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border: 1px solid rgba(238, 235, 225, .55);
       border-radius: 999px;
     }
@@ -3054,9 +3054,9 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px;
       align-items: center;
-      gap: 12px;
-      min-height: 85px;
-      padding: 12px;
+      gap: 8px;
+      min-height: 75px;
+      padding: 9px 12px;
       border-radius: 22px;
       background: rgba(93, 94, 92, .6);
       text-align: center;
@@ -3087,6 +3087,12 @@
       border-radius: 50%;
       background: var(--rose);
       color: #393a3b;
+    }
+
+    .universe .recent-thread {
+      min-height: 0;
+      row-gap: 6px;
+      padding-block: 9px;
     }
 
     @media (max-width: 1250px) {
@@ -3130,7 +3136,7 @@
       }
 
       .universe__column {
-        min-height: 190px;
+        min-height: 180px;
         background-size: cover;
         background-position: center;
       }
