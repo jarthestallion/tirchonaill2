@@ -40,8 +40,8 @@ In the Relationships tab, copy a face button into a member group and edit its
 name, accessible label, portrait class, `data-blurb`, `data-relationship`,
 and five `data-*` scores. Set `data-relationship` to a comma-separated list
 of `Romance`, `Friendship`, `Rival`, `Enemy`, and/or `Family`; leave it empty
-for an untagged character. The pills allow multiple tags during the current
-view, but do not save changes: edit `data-relationship` to record them.
+for an untagged character. The pills display the author's preset tags and are
+not interactive.
 Scores are integers from 0 to 10 for Affection, Trust, Admiration, Attraction,
 and Loath. Update the group count when adding or removing faces. Faces sort by
 total score, with names breaking ties; the highest is initially selected.

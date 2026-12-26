@@ -4,10 +4,9 @@
     const stats = ["affection", "trust", "admiration", "attraction", "loath"];
     const faces = [...chart.querySelectorAll(".relationship-chart__face")];
     const scores = new Map();
-    const typeButtons = [...chart.querySelectorAll("[data-relationship-type]")];
-    const availableTypes = new Set(typeButtons.map((button) => button.dataset.relationshipType));
+    const typeList = chart.querySelector(".relationship-chart__types");
+    const availableTypes = new Set(["Romance", "Friendship", "Rival", "Enemy", "Family"]);
     const tags = new Map();
-    let selectedFace = null;
     for (const face of faces) {
       const values = stats.map((stat) => Number(face.dataset[stat]));
       const invalid = stats.find((stat, index) => !face.dataset[stat]?.trim() ||
@@ -27,7 +26,7 @@
         return;
       }
       scores.set(face, values);
-      tags.set(face, new Set(faceTags));
+      tags.set(face, [...new Set(faceTags)]);
     }
 
     const total = (face) => scores.get(face).reduce((sum, value) => sum + value, 0);
@@ -37,14 +36,16 @@
     }
 
     function selectFace(face) {
-      selectedFace = face;
       faces.forEach((button) => button.setAttribute("aria-pressed", String(button === face)));
       const group = face.closest(".relationship-chart__group");
       chart.querySelector(".relationship-chart__selected-group").textContent = group.dataset.group;
       chart.querySelector(".relationship-chart__selected-name").textContent = face.dataset.name;
-      typeButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(tags.get(face).has(button.dataset.relationshipType)));
-      });
+      typeList.replaceChildren(...tags.get(face).map((tag) => {
+        const pill = document.createElement("span");
+        pill.textContent = tag;
+        return pill;
+      }));
+      typeList.hidden = tags.get(face).length === 0;
       chart.querySelector(".relationship-chart__blurb").textContent = face.dataset.blurb || "";
       const avatar = face.querySelector(".relationship-chart__avatar").cloneNode();
       avatar.classList.add("relationship-chart__selected-face");
@@ -75,16 +76,6 @@
         list.append(row);
       });
     }
-    typeButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        if (!selectedFace) return;
-        const selected = tags.get(selectedFace);
-        const type = button.dataset.relationshipType;
-        if (selected.has(type)) selected.delete(type);
-        else selected.add(type);
-        button.setAttribute("aria-pressed", String(selected.has(type)));
-      });
-    });
     faces.forEach((face) => face.addEventListener("click", () => selectFace(face)));
     if (faces.length) {
       const first = [...faces].sort((a, b) => total(b) - total(a) ||
