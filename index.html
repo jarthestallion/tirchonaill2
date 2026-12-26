@@ -2130,7 +2130,7 @@
       justify-content: flex-start;
       gap: 6px;
       width: 100%;
-      margin: 0 0 16px;
+      margin: 16px 0 0;
     }
 
     .outside .locations__tabs button {
@@ -4247,14 +4247,6 @@
     <section class="character-section outside" aria-labelledby="outside-title">
       <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
       <div class="character-catalog">
-        <div class="locations__tabs" role="tablist" aria-label="Outside locations">
-          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">Northern Marches</button>
-          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">Southern Marches</button>
-          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">Trails</button>
-          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements</button>
-          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports</button>
-          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">Eastern Lands</button>
-        </div>
         <div class="locations__panel" id="outside-northern-marches" role="tabpanel" aria-labelledby="outside-tab-northern-marches">
           <div class="locations__info">
             <h3><a role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">Northern Marches</a></h3>
@@ -4362,6 +4354,14 @@
               <div class="recent-thread__footer"><span class="recent-thread__tag">eastern lands</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
             </div>
           </div>
+        </div>
+        <div class="locations__tabs" role="tablist" aria-label="Outside locations">
+          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">Northern Marches</button>
+          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">Southern Marches</button>
+          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">Trails</button>
+          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements</button>
+          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports</button>
+          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">Eastern Lands</button>
         </div>
       </div>
     </section>
