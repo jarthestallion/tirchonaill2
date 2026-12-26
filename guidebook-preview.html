@@ -6879,7 +6879,7 @@
     locationDialog.setAttribute("closedby", "any");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
-    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><a class="guidebook-map__outside-forum" role="link" hidden><span></span> <i aria-hidden="true"></i></a><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><a class="guidebook-map__outside-forum" role="link" hidden><i aria-hidden="true"></i> <span></span></a><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector(".guidebook-map__close").addEventListener("click", () => locationDialog.close());
     const majorSettlements = new Set([
