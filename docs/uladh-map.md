@@ -11,12 +11,15 @@ not guessed.
 
 `uladhForums` groups the location dots under the five planned Uladh forums;
 these labels are not links until real forum URLs are available. `uladhArtwork`
-maps locations to the images used by the Outside of Tir Chonaill section.
-Castle and marketplace dots use their parent area's image.
+maps locations to their chosen images. Castle and marketplace dots use their
+parent area's image.
 
 The sixth planned forum is Eastern Lands, covering the Continent of Iria and
-the Island of Belfast. Its dots appear on the existing Map of Erinn and use the
-corresponding Outside of Tir Chonaill images.
+the Island of Belfast. Its dots appear on the existing Map of Erinn with their
+chosen images.
+
+The Outside of Tir Chonaill homepage section uses six tabs and reuses the
+Inside section's layout. Each panel's `--location-art` selects its image.
 
 The hamburger menu lists these six forums by heading, with places shown as
 plain text. Its `data-outside-forum` headings need real forum URLs before they

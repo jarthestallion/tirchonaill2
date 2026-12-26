@@ -2140,6 +2140,10 @@
       white-space: nowrap;
     }
 
+    .outside .locations__info h3 {
+      white-space: normal;
+    }
+
     .locations__info h3::before,
     .locations__info h3::after,
     .outside__copy h3::before,
@@ -4202,101 +4206,121 @@
     <section class="character-section outside" aria-labelledby="outside-title">
       <h2 class="character-section__eyebrow" id="outside-title">Outside Of Tir Chonaill</h2>
       <div class="character-catalog">
-        <div class="outside__layout" id="outside-dugald" role="tabpanel" aria-labelledby="outside-tab-dugald" hidden>
-          <div class="outside__art">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Pathway" title="Pathway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 17l2-2m-1 5 2-1M4 5l2-2M4 3l2 2"></path></svg></span><span class="outside__marker" role="img" aria-label="Castle" title="Castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V9l3-4 3 4v3h2V7l2-3 2 3v5h2V9l3-4 3 4v12H2zm7 0v-4a3 3 0 0 1 6 0v4M5 5V2m0 0 3 1-3 1m14 1V2m0 0 3 1-3 1M5 13v2m14-2v2"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dugald</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
+        <div class="locations__tabs" role="tablist" aria-label="Outside locations">
+          <button type="button" role="tab" id="outside-tab-northern-marches" aria-controls="outside-northern-marches" aria-selected="true">The Northern Marches</button>
+          <button type="button" role="tab" id="outside-tab-southern-marches" aria-controls="outside-southern-marches" aria-selected="false" tabindex="-1">The Southern Marches</button>
+          <button type="button" role="tab" id="outside-tab-trails" aria-controls="outside-trails" aria-selected="false" tabindex="-1">Trails</button>
+          <button type="button" role="tab" id="outside-tab-settlements" aria-controls="outside-settlements" aria-selected="false" tabindex="-1">Settlements</button>
+          <button type="button" role="tab" id="outside-tab-ports" aria-controls="outside-ports" aria-selected="false" tabindex="-1">Ports</button>
+          <button type="button" role="tab" id="outside-tab-eastern-lands" aria-controls="outside-eastern-lands" aria-selected="false" tabindex="-1">Eastern Lands</button>
+        </div>
+        <div class="locations__panel" id="outside-northern-marches" role="tabpanel" aria-labelledby="outside-tab-northern-marches">
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">Northern Marches</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="northern-marches" aria-disabled="true" title="Forum link coming soon">The Northern Marches <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></a>
+            <p class="locations__description">Explore the northern regions of Uladh, from Abb Neagh and Cuilin to Dugald Aisle.</p>
+            <ul class="locations__places">
+              <li>Abb Neagh</li><li>Abb Neagh Castle</li><li>Abb Neagh Marketplace</li><li>Cuilin</li><li>Sliab Cuilin</li><li>Cuilin Castle</li><li>Cuilin Marketplace</li><li>Dugald</li><li>Dugald Castle</li><li>Dugald Marketplace</li><li>Dugald Aisle</li>
+            </ul>
           </div>
-          <div class="outside__copy"><h3>Dugald</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-dunbarton" role="tabpanel" aria-labelledby="outside-tab-dunbarton">
-          <div class="outside__art">
-            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Dunbarton</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/abb%20neagh.jpg')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the northern marches</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
           </div>
-          <div class="outside__copy"><h3>Dunbarton</h3><p>Location details coming soon.</p></div>
         </div>
-        <div class="outside__layout" id="outside-cuilin" role="tabpanel" aria-labelledby="outside-tab-cuilin" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Pathway" title="Pathway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 17l2-2m-1 5 2-1M4 5l2-2M4 3l2 2"></path></svg></span><span class="outside__marker" role="img" aria-label="Castle" title="Castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V9l3-4 3 4v3h2V7l2-3 2 3v5h2V9l3-4 3 4v12H2zm7 0v-4a3 3 0 0 1 6 0v4M5 5V2m0 0 3 1-3 1m14 1V2m0 0 3 1-3 1M5 13v2m14-2v2"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Cuilin</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Cuilin</h3><p>Location details coming soon.</p></div>
+        <div class="locations__panel" id="outside-southern-marches" role="tabpanel" aria-labelledby="outside-tab-southern-marches" hidden>
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon">Southern Marches</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="southern-marches" aria-disabled="true" title="Forum link coming soon">The Southern Marches <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></a>
+            <p class="locations__description">Explore Sen Mag and the plains, marketplace, and castle of the southern marches.</p>
+            <ul class="locations__places">
+              <li>Sen Mag</li><li>Sen Mag Plains</li><li>Sen Mag Marketplace</li><li>Sen Mag Castle</li>
+            </ul>
+          </div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/plains%20deg%20mag.jpg')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">the southern marches</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
+          </div>
         </div>
-        <div class="outside__layout" id="outside-port-cobh" role="tabpanel" aria-labelledby="outside-tab-port-cobh" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Port Cobh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Port Cobh</h3><p>Location details coming soon.</p></div>
+        <div class="locations__panel" id="outside-trails" role="tabpanel" aria-labelledby="outside-tab-trails" hidden>
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon">Trails</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="trails" aria-disabled="true" title="Forum link coming soon">Trails <i class="fa-solid fa-tree" aria-hidden="true"></i></a>
+            <p class="locations__description">Travel the valleys, hills, prairies, and paths that connect Uladh.</p>
+            <ul class="locations__places">
+              <li>Osana Sail</li><li>Corrib Valley</li><li>Blago Prairie</li><li>Gairech Hills</li><li>Morva Aisle</li>
+            </ul>
+          </div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/Osna%20Sail.jpg')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">trails</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
+          </div>
         </div>
-        <div class="outside__layout" id="outside-emain-macha" role="tabpanel" aria-labelledby="outside-tab-emain-macha" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Emain Macha</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Emain Macha</h3><p>Location details coming soon.</p></div>
+        <div class="locations__panel" id="outside-settlements" role="tabpanel" aria-labelledby="outside-tab-settlements" hidden>
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon">Settlements</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="settlements" aria-disabled="true" title="Forum link coming soon">Settlements <i class="fa-solid fa-landmark" aria-hidden="true"></i></a>
+            <p class="locations__description">Visit the towns and cities of Uladh, from Dunbarton to Emain Macha.</p>
+            <ul class="locations__places">
+              <li>Emain Macha</li><li>Bangor</li><li>Tara</li><li>Taillteann</li><li>Dunbarton</li>
+            </ul>
+          </div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/dunbarton.jpg')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">settlements</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
+          </div>
         </div>
-        <div class="outside__layout" id="outside-sen-mag" role="tabpanel" aria-labelledby="outside-tab-sen-mag" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Pathway" title="Pathway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 17l2-2m-1 5 2-1M4 5l2-2M4 3l2 2"></path></svg></span><span class="outside__marker" role="img" aria-label="Castle" title="Castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V9l3-4 3 4v3h2V7l2-3 2 3v5h2V9l3-4 3 4v12H2zm7 0v-4a3 3 0 0 1 6 0v4M5 5V2m0 0 3 1-3 1m14 1V2m0 0 3 1-3 1M5 13v2m14-2v2"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Sen Mag</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Sen Mag</h3><p>Location details coming soon.</p></div>
+        <div class="locations__panel" id="outside-ports" role="tabpanel" aria-labelledby="outside-tab-ports" hidden>
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="ports" aria-disabled="true" title="Forum link coming soon">Ports</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="ports" aria-disabled="true" title="Forum link coming soon">Ports <i class="fa-solid fa-anchor" aria-hidden="true"></i></a>
+            <p class="locations__description">Explore the coastal ports of Uladh.</p>
+            <ul class="locations__places">
+              <li>Port Cobb</li><li>Port Ceann</li>
+            </ul>
+          </div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/portcobh.jpg')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">ports</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
+          </div>
         </div>
-        <div class="outside__layout" id="outside-bangor" role="tabpanel" aria-labelledby="outside-tab-bangor" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Bangor</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Bangor</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-abb-neagh" role="tabpanel" aria-labelledby="outside-tab-abb-neagh" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Pathway" title="Pathway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 3c-3 3 3 4 0 7s-3 4-5 5-2 4-2 6M16 17l2-2m-1 5 2-1M4 5l2-2M4 3l2 2"></path></svg></span><span class="outside__marker" role="img" aria-label="Castle" title="Castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V9l3-4 3 4v3h2V7l2-3 2 3v5h2V9l3-4 3 4v12H2zm7 0v-4a3 3 0 0 1 6 0v4M5 5V2m0 0 3 1-3 1m14 1V2m0 0 3 1-3 1M5 13v2m14-2v2"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Abb Neagh</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Abb Neagh</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-tailteann" role="tabpanel" aria-labelledby="outside-tab-tailteann" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tailteann</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Tailteann</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-tara" role="tabpanel" aria-labelledby="outside-tab-tara" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Tara</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Tara</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-iria" role="tabpanel" aria-labelledby="outside-tab-iria" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Iria</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Iria</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-port-ceann" role="tabpanel" aria-labelledby="outside-tab-port-ceann" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Port Ceann</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Port Ceann</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-corrib-valley" role="tabpanel" aria-labelledby="outside-tab-corrib-valley" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Corrib Valley</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Corrib Valley</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-osna-sail" role="tabpanel" aria-labelledby="outside-tab-osna-sail" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Osna Sail</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Osna Sail</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-gairech-hills" role="tabpanel" aria-labelledby="outside-tab-gairech-hills" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Gairech Hills</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Gairech Hills</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-morva-aisle" role="tabpanel" aria-labelledby="outside-tab-morva-aisle" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Morva Aisle</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Morva Aisle</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-blago-prairie" role="tabpanel" aria-labelledby="outside-tab-blago-prairie" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Blago Prairie</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Blago Prairie</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__layout" id="outside-belfast" role="tabpanel" aria-labelledby="outside-tab-belfast" hidden>
-          <div class="outside__art"><div class="outside__markers"><span class="outside__marker" role="img" aria-label="Dice value not yet available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 0L8 9l4 13 4-13-4-7zM3.5 7L8 9h8l4.5-2M3.5 17L8 9m12.5 8L16 9"></path></svg></span><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15M5.5 14l1.5-1.5m-1.5 0L7 14m10-4 1.5 1.5m-1.5 0 1.5-1.5"></path></svg></span><span class="outside__marker" role="img" aria-label="Dungeon" title="Dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V12a10 10 0 0 1 20 0v9M6 21v-9a6 6 0 0 1 12 0v9M2 21h20M12 2v4M3 9l4 2m14-2-4 2M8 8l-2-3m10 3 2-3M9 21v-7a3 3 0 0 1 6 0v7"></path></svg></span></div><div class="recent-thread outside__thread"><span class="recent-thread__avatar" aria-hidden="true"></span><div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div><div class="recent-thread__footer"><span class="recent-thread__tag">Belfast</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div></div></div>
-          <div class="outside__copy"><h3>Belfast</h3><p>Location details coming soon.</p></div>
-        </div>
-        <div class="outside__tabs" role="tablist" aria-label="Outside locations">
-          <button type="button" role="tab" id="outside-tab-dugald" aria-controls="outside-dugald" aria-selected="false" tabindex="-1">Dugald</button>
-          <button type="button" role="tab" id="outside-tab-cuilin" aria-controls="outside-cuilin" aria-selected="false" tabindex="-1">Cuilin</button>
-          <button type="button" role="tab" id="outside-tab-dunbarton" aria-controls="outside-dunbarton" aria-selected="true">Dunbarton</button>
-          <button type="button" role="tab" id="outside-tab-tailteann" aria-controls="outside-tailteann" aria-selected="false" tabindex="-1">Tailteann</button>
-          <button type="button" role="tab" id="outside-tab-port-cobh" aria-controls="outside-port-cobh" aria-selected="false" tabindex="-1">Port Cobh</button>
-          <button type="button" role="tab" id="outside-tab-osna-sail" aria-controls="outside-osna-sail" aria-selected="false" tabindex="-1">Osna Sail</button>
-          <button type="button" role="tab" id="outside-tab-abb-neagh" aria-controls="outside-abb-neagh" aria-selected="false" tabindex="-1">Abb Neagh</button>
-          <button type="button" role="tab" id="outside-tab-gairech-hills" aria-controls="outside-gairech-hills" aria-selected="false" tabindex="-1">Gairech Hills</button>
-          <button type="button" role="tab" id="outside-tab-emain-macha" aria-controls="outside-emain-macha" aria-selected="false" tabindex="-1">Emain Macha</button>
-          <button type="button" role="tab" id="outside-tab-sen-mag" aria-controls="outside-sen-mag" aria-selected="false" tabindex="-1">Sen Mag</button>
-          <button type="button" role="tab" id="outside-tab-corrib-valley" aria-controls="outside-corrib-valley" aria-selected="false" tabindex="-1">Corrib Valley</button>
-          <button type="button" role="tab" id="outside-tab-blago-prairie" aria-controls="outside-blago-prairie" aria-selected="false" tabindex="-1">Blago Prairie</button>
-          <button type="button" role="tab" id="outside-tab-bangor" aria-controls="outside-bangor" aria-selected="false" tabindex="-1">Bangor</button>
-          <button type="button" role="tab" id="outside-tab-tara" aria-controls="outside-tara" aria-selected="false" tabindex="-1">Tara</button>
-          <button type="button" role="tab" id="outside-tab-morva-aisle" aria-controls="outside-morva-aisle" aria-selected="false" tabindex="-1">Morva Aisle</button>
-          <button type="button" role="tab" id="outside-tab-port-ceann" aria-controls="outside-port-ceann" aria-selected="false" tabindex="-1">Port Ceann</button>
-          <button type="button" role="tab" id="outside-tab-belfast" aria-controls="outside-belfast" aria-selected="false" tabindex="-1">Belfast</button>
-          <button type="button" role="tab" id="outside-tab-iria" aria-controls="outside-iria" aria-selected="false" tabindex="-1">Iria</button>
+        <div class="locations__panel" id="outside-eastern-lands" role="tabpanel" aria-labelledby="outside-tab-eastern-lands" hidden>
+          <div class="locations__info">
+            <h3><a role="link" data-outside-forum="eastern-lands" aria-disabled="true" title="Forum link coming soon">Eastern Lands</a></h3>
+            <a class="locations__subtitle" role="link" data-outside-forum="eastern-lands" aria-disabled="true" title="Forum link coming soon">Eastern Lands <i class="fa-solid fa-globe" aria-hidden="true"></i></a>
+            <p class="locations__description">Journey beyond Uladh to the continent of Iria and the island of Belfast.</p>
+            <ul class="locations__places">
+              <li>Continent of Iria</li><li>Island of Belfast</li>
+            </ul>
+          </div>
+          <div class="locations__art" style="--location-art: url('assets/images/backgrounds/iria.png')">
+            <div class="outside__markers"><span class="outside__marker" role="img" aria-label="Location map coming soon" title="Location map coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"></path></svg></span></div>
+            <div class="recent-thread locations__thread">
+              <span class="recent-thread__avatar" aria-hidden="true"></span>
+              <div><h4 class="recent-thread__title">No recent thread yet</h4><p class="recent-thread__meta">Awaiting updates</p></div>
+              <div class="recent-thread__footer"><span class="recent-thread__tag">eastern lands</span><span class="recent-thread__count">&mdash; posts, &mdash; threads</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -4458,7 +4482,7 @@
       }
     });
 
-    document.querySelectorAll(".locations__tabs, .outside__tabs").forEach((tablist) => {
+    document.querySelectorAll(".locations__tabs").forEach((tablist) => {
       const tabs = [...tablist.querySelectorAll("[role='tab']")];
 
       function selectTab(selectedTab) {
@@ -4486,35 +4510,6 @@
       });
     });
 
-    function fitOutsideTitles() {
-      document.querySelectorAll(".outside__copy").forEach((copy) => {
-        const heading = copy.querySelector("h3");
-        if (!heading) return;
-
-        heading.style.fontSize = "";
-        const baseSize = parseFloat(getComputedStyle(heading).fontSize);
-        const availableWidth = copy.clientWidth;
-        if (!baseSize || !availableWidth) return;
-
-        if (heading.scrollWidth <= availableWidth) return;
-
-        let low = 20;
-        let high = baseSize;
-        while (high - low > .5) {
-          const testSize = (low + high) / 2;
-          heading.style.fontSize = `${testSize}px`;
-          if (heading.scrollWidth <= availableWidth) low = testSize;
-          else high = testSize;
-        }
-        heading.style.fontSize = `${low}px`;
-      });
-    }
-
-    const outsideCopies = document.querySelectorAll(".outside__copy");
-    const outsideTitleObserver = new ResizeObserver(fitOutsideTitles);
-    outsideCopies.forEach((copy) => outsideTitleObserver.observe(copy));
-    document.fonts.ready.then(fitOutsideTitles);
-    document.fonts.addEventListener("loadingdone", fitOutsideTitles);
   </script>
 </body>
 </html>
