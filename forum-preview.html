@@ -451,6 +451,11 @@
       background: rgba(255, 255, 255, .035);
     }
 
+    .site-menu__muse-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
     .site-menu__roleplay {
       margin-top: 12px;
     }
@@ -632,6 +637,26 @@
 
       .site-menu__column > .site-menu__group {
         flex: 1;
+      }
+
+      .site-menu__column:last-child > .site-menu__category:first-child {
+        flex: 0 0 auto;
+      }
+
+      .site-menu__column:last-child > .site-menu__muse-panel {
+        flex: 1;
+      }
+
+      .site-menu__muse-panel .site-menu__muse {
+        flex: 1;
+        width: auto;
+        max-width: none;
+        min-height: 110px;
+        justify-content: space-evenly;
+        align-content: center;
+        margin: 4px;
+        padding: 12px;
+        border-radius: 10px;
       }
 
       .site-menu__column:first-child > .site-menu__group {
@@ -3892,8 +3917,10 @@
               <a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a><a href="https://tirchon.jcink.net/index.php?showforum=38">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
               <a href="https://tirchon.jcink.net/index.php?showforum=32">Site Proposals</a><a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>
             </div>
+          </section>
+          <section class="site-menu__group site-menu__category site-menu__muse-panel">
+            <h2><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Muse</h2>
             <nav class="site-menu__muse" aria-label="Muse links">
-              <span>Muse</span>
               <a class="site-menu__icon-link" href="https://pin.it/4a3rcL6ru" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (opens in a new tab)" title="Pinterest (opens in a new tab)">P</a>
               <a class="site-menu__icon-link" href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p" target="_blank" rel="noopener noreferrer" aria-label="Playlist (opens in a new tab)" title="Playlist (opens in a new tab)">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 8l10-2"></path><ellipse cx="6.5" cy="18.5" rx="2.5" ry="1.5"></ellipse><ellipse cx="16.5" cy="16.5" rx="2.5" ry="1.5"></ellipse></svg>

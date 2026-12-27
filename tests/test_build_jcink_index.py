@@ -33,8 +33,10 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn('class="fa-solid fa-bell"', menu)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
-                miscellaneous = menu.split('> Miscellaneous</h2>', 1)[1].split("</section>", 1)[0]
-                self.assertIn('<nav class="site-menu__muse"', miscellaneous)
+                self.assertIn(
+                    '</div>\n          </section>\n          <section class="site-menu__group site-menu__category site-menu__muse-panel">',
+                    menu,
+                )
 
     def test_build_preserves_jcink_tags_and_connects_index(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -93,8 +95,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('<input type="hidden" name="forums" value="all">', menu)
         self.assertIn('name="keywords" aria-label="Search the forum"', menu)
         self.assertIn('class="fa-solid fa-magnifying-glass"', menu)
-        miscellaneous = menu.split('> Miscellaneous</h2>', 1)[1].split('</section>', 1)[0]
-        self.assertIn('<nav class="site-menu__muse"', miscellaneous)
+        self.assertIn('<section class="site-menu__group site-menu__category site-menu__muse-panel">', menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
