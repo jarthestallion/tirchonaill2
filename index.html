@@ -1409,24 +1409,24 @@
       margin: 24px auto 0;
     }
 
-    .recent-threads.recent-threads--character {
+    .recent-threads.recent-threads--spacious {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
     }
 
-    .recent-threads--character > .recent-thread {
+    .recent-threads--spacious > .recent-thread {
       min-height: 120px;
       padding: 18px 20px;
       column-gap: 14px;
       row-gap: 12px;
     }
 
-    .recent-threads--character .recent-thread__title {
+    .recent-threads--spacious .recent-thread__title {
       font-size: 12px;
       line-height: 1.4;
       overflow-wrap: anywhere;
     }
 
-    .recent-threads--character .recent-thread__footer {
+    .recent-threads--spacious .recent-thread__footer {
       padding-left: 0;
     }
 
@@ -1843,6 +1843,10 @@
 
     .development-items > div:first-child {
       padding-bottom: 20px;
+    }
+
+    .development-items > div:first-child > * {
+      transform: translateY(-5px);
     }
 
     .development-items > div:first-child h3 {
@@ -4188,7 +4192,7 @@
         </div>
       </div>
 
-      <section class="recent-threads recent-threads--character" aria-label="Recent character threads">
+      <section class="recent-threads recent-threads--spacious" aria-label="Recent character threads">
         <article class="recent-thread">
           <img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">
           <div>
@@ -4272,7 +4276,7 @@
           </div>
         </div>
       </div>
-      <section class="recent-threads" aria-label="Recent notice board threads">
+      <section class="recent-threads recent-threads--spacious" aria-label="Recent notice board threads">
         <article class="recent-thread">
           <span class="recent-thread__avatar" aria-hidden="true"></span>
           <div><h3 class="recent-thread__title">No recent thread yet</h3><p class="recent-thread__meta">Awaiting updates</p></div>
