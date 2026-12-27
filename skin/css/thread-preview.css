@@ -74,6 +74,10 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+.thread-display .thread-display__buttons button:is(:hover, :focus-visible) {
+  background: var(--blue, #5c7185);
+  opacity: 1;
+}
 .thread-display .thread-display__notice {
   margin: 10px 0 28px;
   color: var(--thread-muted);
