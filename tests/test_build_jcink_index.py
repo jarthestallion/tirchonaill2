@@ -62,6 +62,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
+        self.assertIn('href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p" aria-label="Playlist"', menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
