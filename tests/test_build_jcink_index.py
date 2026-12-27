@@ -33,6 +33,8 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn(MAIL_ICON, menu)
                 self.assertIn('data-tc-notifications', menu)
                 self.assertIn(BELL_ICON, menu)
+                self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', text)
+                self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
                 self.assertIn(
@@ -69,6 +71,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn(MAIL_ICON, result)
         self.assertIn(BELL_ICON, result)
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
+        self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', result)
+        self.assertIn("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/member-photo-placeholder.svg", result)
         self.assertIn('class="site-menu__profile-photo" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/member-photo-placeholder.svg"', result)
         self.assertIn('data-tc-online-avatars', result)
         self.assertIn('avatar.title = name;', result)

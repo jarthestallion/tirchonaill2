@@ -849,14 +849,21 @@
     }
 
     .login-panel__portrait {
-      display: grid;
+      position: relative;
+      display: block;
       width: 54px;
       height: 54px;
-      place-items: center;
       border: 1px solid rgba(211, 193, 140, .4);
       border-radius: 50%;
-      color: #d3c18c;
-      font: italic 18px "Old Standard Italic", Georgia, serif;
+      overflow: hidden;
+      background: url("assets/images/backgrounds/member-photo-placeholder.svg") center / cover no-repeat;
+    }
+
+    .login-panel__portrait > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .login-panel__intro {
@@ -4169,7 +4176,7 @@
             <button type="button" disabled>Register</button>
           </div>
         </div>
-        <div class="login-panel__portrait" aria-hidden="true">TC</div>
+        <div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>
       </div>
       <div class="login-panel__intro">
         <p>The site combines original worldbuilding with familiar elements from animanga, such as the MMO Mabinogi. Members can explore a diverse range of plot interests, including slice-of-life, interpersonal, adventure, and shonen action. 21+ to join.</p>
