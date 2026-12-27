@@ -1418,15 +1418,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    @media (min-width: 621px) {
-      /* Below 860 / .75, the row would exceed the 75%-wide panel. */
-      @container recent-panels (width < 1146.667px) {
-        .recent-threads.recent-threads--spacious {
-          display: none;
-        }
-      }
-    }
-
     .recent-threads--spacious > .recent-thread {
       min-height: 120px;
       padding: 18px 20px;
@@ -1442,6 +1433,21 @@
 
     .recent-threads--spacious .recent-thread__footer {
       padding-left: 0;
+    }
+
+    /* Stack before the row exceeds the 75%-wide panel above it. */
+    @container recent-panels (width < 1146.667px) {
+      .recent-threads.recent-threads--spacious {
+        width: 75%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .recent-threads--spacious > .recent-thread {
+        min-height: 80px;
+        padding: 10px 16px;
+        row-gap: 6px;
+      }
     }
 
     .recent-thread {
@@ -3757,7 +3763,7 @@
       .recent-threads.recent-threads--spacious {
         width: 75%;
         grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
+        gap: 12px;
       }
 
       .recent-thread {
