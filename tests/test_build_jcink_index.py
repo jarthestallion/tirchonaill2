@@ -49,10 +49,13 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
-                self.assertIn(
-                    '</div>\n          </section>\n          <section class="site-menu__group site-menu__category site-menu__muse-panel">',
-                    menu,
-                )
+                miscellaneous = menu.split("> Miscellaneous</h2>", 1)[1].split("</section>", 1)[0]
+                self.assertIn("<h3>Muse</h3>", miscellaneous)
+                self.assertNotIn("site-menu__muse-panel", menu)
+                for label in ("Pinterest", "Playlist", "Wikipedia", "Writing Resources"):
+                    self.assertIn(f">{label}</a>", miscellaneous)
+                self.assertIn('href="https://pin.it/4a3rcL6ru"', miscellaneous)
+                self.assertIn('href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p"', miscellaneous)
 
     def test_build_preserves_jcink_tags_and_connects_index(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -112,10 +115,12 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-join">Application Guide</a>', menu)
-        muse = menu.split('<nav class="site-menu__muse"', 1)[1].split("</nav>", 1)[0]
+        muse = menu.split("<h3>Muse</h3>", 1)[1].split("</div>", 1)[0]
         self.assertIn('href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p"', muse)
         self.assertIn('href="https://pin.it/4a3rcL6ru"', muse)
         self.assertEqual(muse.count('target="_blank" rel="noopener noreferrer"'), 4)
+        self.assertIn('aria-disabled="true" target="_blank" rel="noopener noreferrer">Wikipedia</a>', muse)
+        self.assertIn('aria-disabled="true" target="_blank" rel="noopener noreferrer">Writing Resources</a>', muse)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>', menu)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=46">Wanted Ads</a>', menu)
         self.assertIn('<form class="site-menu__search" action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post" role="search">', menu)
@@ -123,7 +128,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('<input type="hidden" name="forums" value="all">', menu)
         self.assertIn('name="keywords" aria-label="Search the forum"', menu)
         self.assertIn('class="fa-solid fa-magnifying-glass"', menu)
-        self.assertIn('<section class="site-menu__group site-menu__category site-menu__muse-panel">', menu)
+        self.assertNotIn("site-menu__muse-panel", menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
