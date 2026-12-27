@@ -1410,7 +1410,8 @@
     }
 
     .recent-threads.recent-threads--spacious {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      width: clamp(75%, 860px, 100%);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .recent-threads--spacious > .recent-thread {
@@ -3466,6 +3467,10 @@
       .recent-threads {
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       }
+
+      .recent-threads.recent-threads--spacious {
+        gap: 12px;
+      }
     }
 
     @media (max-width: 1400px) {
@@ -3734,6 +3739,12 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
         margin-top: 20px;
+      }
+
+      .recent-threads.recent-threads--spacious {
+        width: 75%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
       }
 
       .recent-thread {
