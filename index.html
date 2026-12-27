@@ -1117,6 +1117,10 @@
       margin: 2.8px auto 81px;
     }
 
+    .character-section--recent {
+      container: recent-panels / inline-size;
+    }
+
     .page-continuation > .character-section:first-child {
       margin-top: 52.8px;
     }
@@ -1412,6 +1416,15 @@
     .recent-threads.recent-threads--spacious {
       width: clamp(75%, 860px, 100%);
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: 621px) {
+      /* Below 860 / .75, the row would exceed the 75%-wide panel. */
+      @container recent-panels (width < 1146.667px) {
+        .recent-threads.recent-threads--spacious {
+          display: none;
+        }
+      }
     }
 
     .recent-threads--spacious > .recent-thread {
@@ -4099,7 +4112,7 @@
       </div>
     </header>
     <div class="page-continuation">
-    <section class="character-section" aria-labelledby="character-section-title">
+    <section class="character-section character-section--recent" aria-labelledby="character-section-title">
       <p class="character-section__eyebrow">Character Creation</p>
       <div class="character-catalog">
         <div class="character-catalog__layout">
@@ -4239,7 +4252,7 @@
         </article>
       </section>
     </section>
-    <section class="character-section notice-board" aria-labelledby="notice-board-title">
+    <section class="character-section character-section--recent notice-board" aria-labelledby="notice-board-title">
       <h2 class="character-section__eyebrow" id="notice-board-title">The Notice Board</h2>
       <div class="character-catalog notice-board__panel">
         <div class="notice-board__layout">
