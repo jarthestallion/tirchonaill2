@@ -34,3 +34,8 @@ when available. The custom index requires a browser supporting CSS `@scope` and
 the standard JCink board statistics markup; otherwise the base index remains
 visible. Check the imported test skin while logged in and logged out before
 making it active.
+
+The menu's notification and message icons use the links and unread counts
+rendered by JCink's board header. Enable the Alert System in Admin CP → System
+Settings → General Configuration for alerts. Icons are unavailable when their
+native links are absent, and the static preview has no live account data.

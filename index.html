@@ -297,6 +297,25 @@
       color: #fff !important;
     }
 
+    .site-menu__account .site-menu__indicator {
+      width: 30px;
+      min-width: 30px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .site-menu__account .site-menu__indicator[aria-disabled="true"] {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .site-menu__account .site-menu__indicator.has-alerts,
+    .site-menu__account .site-menu__indicator.has-alerts:hover {
+      border-color: #ef5963;
+      color: #ef5963;
+    }
+
     .site-menu__extras {
       display: flex;
       flex: none;
@@ -3773,11 +3792,11 @@
             <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
             <button class="site-menu__account-action" type="button" disabled>Log in</button>
             <button class="site-menu__account-action" type="button" disabled>Register</button>
-            <a href="#" aria-label="Messages" title="Messages">
-              Messages
+            <a class="site-menu__indicator" data-tc-messages aria-label="Messages unavailable" aria-disabled="true" title="Messages unavailable">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             </a>
-            <a href="#" aria-label="Notifications" title="Notifications">
-              Notifications
+            <a class="site-menu__indicator" data-tc-notifications aria-label="Notifications unavailable" aria-disabled="true" title="Notifications unavailable">
+              <i class="fa-solid fa-bell" aria-hidden="true"></i>
             </a>
           </div>
           <nav class="site-menu__muse" aria-label="Muse links">
@@ -4626,6 +4645,10 @@
     siteMenu.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (!link) return;
+      if (link.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        return;
+      }
       if (link.getAttribute("href") === "#") {
         event.preventDefault();
         return;

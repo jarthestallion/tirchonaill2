@@ -107,6 +107,42 @@
   if (members && membersTarget) membersTarget.textContent = `${members[1]} members`;
 
   const userLinks = document.getElementById("userlinks");
+  function findNativeLink(container, act, code) {
+    return [...(container?.querySelectorAll("a[href]") || [])].find((link) => {
+      const url = new URL(link.href, location.href);
+      const params = new URLSearchParams([...url.searchParams].map(([key, value]) => [key.toLowerCase(), value]));
+      return (params.get("act") || "").toLowerCase() === act
+        && (!code || (params.get("code") || "").toLowerCase() === code);
+    });
+  }
+  function connectIndicator(selector, nativeLink, name, countPattern) {
+    const indicator = preview.querySelector(selector);
+    if (!indicator || !nativeLink) return;
+    function updateIndicator() {
+      const count = nativeLink.textContent.match(countPattern);
+      const unread = count ? Number((count[1] || count[2]).replace(/,/g, "")) : null;
+      const label = unread === null ? name : `${name}: ${unread} unread`;
+      indicator.href = nativeLink.href;
+      indicator.removeAttribute("aria-disabled");
+      indicator.classList.toggle("has-alerts", unread > 0);
+      indicator.setAttribute("aria-label", label);
+      indicator.title = label;
+    }
+    updateIndicator();
+    new MutationObserver(updateIndicator).observe(nativeLink, {
+      childList: true, characterData: true, subtree: true, attributes: true,
+      attributeFilter: ["href"],
+    });
+  }
+  connectIndicator(
+    "[data-tc-notifications]", findNativeLink(document.getElementById("submenu"), "usercp", "alerts"),
+    "Notifications", /(?:\(\s*([\d,]+)\s*\)|([\d,]+)\s+(?:new\s+|unread\s+)?alerts?)/i,
+  );
+  connectIndicator(
+    "[data-tc-messages]", findNativeLink(userLinks, "msg"),
+    "Messages", /(?:\(\s*([\d,]+)\s*\)|([\d,]+)\s+(?:new|unread)\s+(?:private\s+)?messages?)/i,
+  );
+
   const logout = userLinks && [...userLinks.querySelectorAll("a[href]")]
     .find((link) => /log\s*out/i.test(link.textContent));
   if (logout) {
