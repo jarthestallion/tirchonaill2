@@ -59,6 +59,9 @@ class IndexSkinTests(unittest.TestCase):
         self.assertEqual(menu.count("<details"), 2)
         self.assertIn("<summary>Inside Tir Chonaill</summary>", menu)
         self.assertIn("<summary>Outside Tir Chonaill</summary>", menu)
+        self.assertIn('href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop"', menu)
+        self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
+        self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
