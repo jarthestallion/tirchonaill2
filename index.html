@@ -1445,8 +1445,21 @@
 
       .recent-threads--spacious > .recent-thread {
         min-height: 80px;
-        padding: 10px 16px;
+        padding: 10px calc(clamp(32px, 6cqw, 64px) + 28px) 10px 16px;
         row-gap: 6px;
+      }
+
+      .recent-threads--spacious > .recent-thread::before {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        width: clamp(32px, 6cqw, 64px);
+        height: clamp(32px, 6cqw, 64px);
+        background: url("assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+        opacity: .3;
+        transform: translateY(-50%);
+        content: "";
+        pointer-events: none;
       }
     }
 
