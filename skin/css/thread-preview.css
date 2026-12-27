@@ -639,16 +639,7 @@
 @media (max-width: 700px) {
   .thread-display .thread-post__heading,
   .thread-display .thread-post__layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .thread-display .thread-post__profile {
-    position: static;
-    display: grid;
-    grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
-    gap: 10px 14px;
-    align-items: start;
-    padding-top: 4px;
-  }
-  .thread-display .thread-post__portrait { grid-column: 1 / -1; }
-  .thread-display .thread-post__profile-links { margin: -20px 0 0; }
+  .thread-display .thread-post__profile { display: none; }
   .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
   .thread-display .thread-post__text { line-height: 1.85; }

@@ -3731,7 +3731,7 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
-<link rel="stylesheet" href="skin/css/thread-preview.css?v=4f36523d43fc">
+<link rel="stylesheet" href="skin/css/thread-preview.css?v=a47a474beff2">
 <link rel="stylesheet" href="skin/css/relationship-chart.css?v=1eab2a4b0294">
 <script src="skin/javascript/relationship-chart.js?v=c7f88d759ef0" defer></script>
 </head>
@@ -4427,6 +4427,11 @@
             button.addEventListener("click", () => {
               document.getElementById(button.getAttribute("aria-controls")).showModal();
             });
+          });
+          window.matchMedia("(max-width: 700px)").addEventListener("change", (event) => {
+            if (event.matches) {
+              document.querySelectorAll(".thread-post__profile dialog[open]").forEach((dialog) => dialog.close());
+            }
           });
         </script>
     </div>

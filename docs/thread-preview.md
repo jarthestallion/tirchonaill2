@@ -16,6 +16,8 @@ must be connected to the appropriate JCink fields when the live templates are
 integrated.
 The inventory displays Rowan's example Ability Points; the other characters'
 point totals are not set in the preview.
+At screen widths of 700px or less, the mini-profile portrait and its journal,
+inventory, and badge icons are hidden; post content and writer details remain.
 
 Thread/post counts overlay the role on hover or keyboard focus; the location
 stays visible and the panel does not move.

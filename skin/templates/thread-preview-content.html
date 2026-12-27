@@ -257,6 +257,11 @@
               document.getElementById(button.getAttribute("aria-controls")).showModal();
             });
           });
+          window.matchMedia("(max-width: 700px)").addEventListener("change", (event) => {
+            if (event.matches) {
+              document.querySelectorAll(".thread-post__profile dialog[open]").forEach((dialog) => dialog.close());
+            }
+          });
         </script>
     </div>
     <nav class="thread-display__return" aria-label="Return navigation"><a href="forum-preview.html">Return to The Village Center</a><a href="#post-1">Back to the first post</a></nav>
