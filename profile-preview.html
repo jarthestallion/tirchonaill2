@@ -247,8 +247,9 @@
       display: flex;
       min-width: 0;
       max-width: 100%;
-      flex: 1 0 max-content;
-      align-items: flex-start;
+      flex: 1 1 480px;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
     }
 
@@ -298,6 +299,59 @@
       color: #fff !important;
     }
 
+    .site-menu__account .site-menu__indicator {
+      width: 30px;
+      min-width: 30px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .site-menu__account .site-menu__indicator[aria-disabled="true"] {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .site-menu__account .site-menu__indicator.has-alerts,
+    .site-menu__account .site-menu__indicator.has-alerts:hover {
+      border-color: #ef5963;
+      color: #ef5963;
+    }
+
+    .site-menu__search {
+      display: flex;
+      flex: 1 1 160px;
+      min-width: 120px;
+      max-width: 240px;
+      height: 36px;
+      border: 1px solid rgba(238, 235, 225, .2);
+      border-radius: 20px;
+    }
+
+    .site-menu__search input {
+      width: 100%;
+      min-width: 0;
+      padding: 0 0 0 12px;
+      border: 0;
+      background: transparent;
+      color: #eee8dc;
+      font: 12px "Open Sans", sans-serif;
+    }
+
+    .site-menu__search button {
+      width: 36px;
+      flex: 0 0 36px;
+      border: 0;
+      background: transparent;
+      color: #d3c18c;
+      cursor: pointer;
+    }
+
+    .site-menu__search :focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: -2px;
+    }
+
     .site-menu__extras {
       display: flex;
       flex: none;
@@ -308,9 +362,12 @@
 
     .site-menu__muse {
       display: flex;
-      flex: none;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 8px 4px 4px;
       padding: 4px 6px 4px 12px;
       border: 1px solid rgba(238, 235, 225, .2);
       border-radius: 24px;
@@ -398,31 +455,7 @@
       margin-top: 12px;
     }
 
-    .site-menu__category > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .site-menu__category > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .site-menu__category > summary::after {
-      color: var(--yellow);
-      content: "+";
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .site-menu__category[open] > summary::after {
-      content: "-";
-    }
-
-    .site-menu__category > summary h2 {
+    .site-menu__category > h2 {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -434,7 +467,7 @@
       text-transform: uppercase;
     }
 
-    .site-menu__category > summary h2 i {
+    .site-menu__category > h2 i {
       width: 18px;
       color: var(--yellow);
       text-align: center;
@@ -3771,39 +3804,36 @@
             <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
             <button class="site-menu__account-action" type="button" disabled>Log in</button>
             <button class="site-menu__account-action" type="button" disabled>Register</button>
-            <a href="#" aria-label="Messages" title="Messages">
-              Messages
+            <a class="site-menu__indicator" data-tc-messages aria-label="Messages unavailable" aria-disabled="true" title="Messages unavailable">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             </a>
-            <a href="#" aria-label="Notifications" title="Notifications">
-              Notifications
+            <a class="site-menu__indicator" data-tc-notifications aria-label="Notifications unavailable" aria-disabled="true" title="Notifications unavailable">
+              <i class="fa-solid fa-bell" aria-hidden="true"></i>
             </a>
           </div>
-          <nav class="site-menu__muse" aria-label="Muse links">
-            <span>Muse</span>
-            <a class="site-menu__icon-link" href="#" aria-label="Pinterest" title="Pinterest">P</a>
-            <a class="site-menu__icon-link" href="#" aria-label="Playlist" title="Playlist">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 8l10-2"></path><ellipse cx="6.5" cy="18.5" rx="2.5" ry="1.5"></ellipse><ellipse cx="16.5" cy="16.5" rx="2.5" ry="1.5"></ellipse></svg>
-            </a>
-            <a class="site-menu__icon-link" href="#" aria-label="Mabinogi Wikipedia" title="Mabinogi Wikipedia">W</a>
-            <a class="site-menu__icon-link" href="#" aria-label="Document" title="Document">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14h6M9 17h4"></path></svg>
-            </a>
-          </nav>
+          <form class="site-menu__search" action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post" role="search">
+            <input type="hidden" name="forums" value="all">
+            <input type="search" name="keywords" aria-label="Search the forum" placeholder="Search..." required>
+            <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          </form>
         </div>
         <div class="site-menu__extras">
           <a class="site-menu__icon-link" href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"></path></svg>
           </a>
-          <a class="site-menu__icon-link" href="#" aria-label="Announcements" title="Announcements">
+          <a class="site-menu__icon-link" href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 4V6L7 10H3zM7 14l2 6h3l-1.5-4.5M20 9v6"></path></svg>
+          </a>
+          <a class="site-menu__icon-link" href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg>
           </a>
           <button class="site-menu__close" type="button" aria-label="Close navigation">&times;</button>
         </div>
       </div>
       <div class="site-menu__columns">
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2>
             <div class="site-menu__subgroups">
               <section>
                 <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">The Story</a></h3>
@@ -3820,15 +3850,11 @@
                 <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Mechanics</a></h3>
               </section>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2></summary>
-            <div class="site-menu__links">
-              <a href="https://tirchon.jcink.net/index.php?c=3">Character Creation Forums</a>
-              <a href="https://tirchon.jcink.net/index.php?showforum=43">Applications Forum</a>
-            </div>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2>
             <div class="site-menu__subgroups site-menu__character-groups">
               <section>
                 <h3><a href="https://tirchon.jcink.net/index.php?showforum=3">Claims</a></h3>
@@ -3842,11 +3868,11 @@
                 <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=4">Missives</a><a href="https://tirchon.jcink.net/index.php?showforum=46">Wanted Ads</a><a href="#">Journals</a></div>
               </section>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2>
             <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=17">Village Attributes</a><a href="https://tirchon.jcink.net/index.php?showforum=24">Events</a><a href="https://tirchon.jcink.net/index.php?act=calendar">Site Calendar</a></div>
             <div class="site-menu__subgroups">
               <h3><a href="https://tirchon.jcink.net/index.php?showforum=18">Quests</a></h3>
@@ -3855,20 +3881,31 @@
                 <a href="https://tirchon.jcink.net/index.php?showforum=23">Dice Rolls</a><a href="https://tirchon.jcink.net/index.php?showforum=22">Inventory &amp; Transactions</a>
               </div>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
             <div class="site-menu__links">
-              <a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a><a href="#">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
-              <a href="https://tirchon.jcink.net/index.php?showforum=32">Site Proposals</a><a href="#">Site Codes</a>
+              <a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a><a href="https://tirchon.jcink.net/index.php?showforum=38">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
+              <a href="https://tirchon.jcink.net/index.php?showforum=32">Site Proposals</a><a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>
             </div>
-          </details>
+            <nav class="site-menu__muse" aria-label="Muse links">
+              <span>Muse</span>
+              <a class="site-menu__icon-link" href="https://pin.it/4a3rcL6ru" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (opens in a new tab)" title="Pinterest (opens in a new tab)">P</a>
+              <a class="site-menu__icon-link" href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p" target="_blank" rel="noopener noreferrer" aria-label="Playlist (opens in a new tab)" title="Playlist (opens in a new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 8l10-2"></path><ellipse cx="6.5" cy="18.5" rx="2.5" ry="1.5"></ellipse><ellipse cx="16.5" cy="16.5" rx="2.5" ry="1.5"></ellipse></svg>
+              </a>
+              <a class="site-menu__icon-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Mabinogi Wikipedia" title="Mabinogi Wikipedia">W</a>
+              <a class="site-menu__icon-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Document" title="Document">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14h6M9 17h4"></path></svg>
+              </a>
+            </nav>
+          </section>
         </div>
       </div>
-      <details class="site-menu__group site-menu__roleplay site-menu__category" open>
-        <summary><h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2></summary>
+      <section class="site-menu__group site-menu__roleplay site-menu__category">
+        <h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2>
         <details class="site-menu__accordion">
           <summary>Inside Tir Chonaill</summary>
           <div class="site-menu__locations">
@@ -3903,7 +3940,7 @@
               </div>
             </section>
           </div>
-        </details>
+        </section>
         <details class="site-menu__accordion">
           <summary>Outside Tir Chonaill</summary>
           <div class="site-menu__locations site-menu__outside-links">

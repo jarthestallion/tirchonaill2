@@ -19,6 +19,23 @@ a:hover { color: gray; }
 
 
 class IndexSkinTests(unittest.TestCase):
+    def test_preview_menus_share_search_and_account_controls(self):
+        for page in [ROOT / "index.html", *ROOT.glob("*-preview.html")]:
+            with self.subTest(page=page.name):
+                text = page.read_text()
+                menu = text.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(
+                    '\n  </nav>\n  <main', 1
+                )[0]
+                self.assertEqual(menu.count("<details"), 2)
+                self.assertIn('data-tc-messages', menu)
+                self.assertIn('class="fa-solid fa-envelope"', menu)
+                self.assertIn('data-tc-notifications', menu)
+                self.assertIn('class="fa-solid fa-bell"', menu)
+                self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
+                self.assertIn('name="keywords"', menu)
+                miscellaneous = menu.split('> Miscellaneous</h2>', 1)[1].split("</section>", 1)[0]
+                self.assertIn('<nav class="site-menu__muse"', miscellaneous)
+
     def test_build_preserves_jcink_tags_and_connects_index(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "base.xml"
@@ -72,6 +89,12 @@ class IndexSkinTests(unittest.TestCase):
         self.assertEqual(muse.count('target="_blank" rel="noopener noreferrer"'), 4)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>', menu)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=46">Wanted Ads</a>', menu)
+        self.assertIn('<form class="site-menu__search" action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post" role="search">', menu)
+        self.assertIn('<input type="hidden" name="forums" value="all">', menu)
+        self.assertIn('name="keywords" aria-label="Search the forum"', menu)
+        self.assertIn('class="fa-solid fa-magnifying-glass"', menu)
+        miscellaneous = menu.split('> Miscellaneous</h2>', 1)[1].split('</section>', 1)[0]
+        self.assertIn('<nav class="site-menu__muse"', miscellaneous)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
