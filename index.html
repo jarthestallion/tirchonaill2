@@ -3180,11 +3180,11 @@
       text-transform: uppercase;
     }
 
-    .universe__layout a:hover:not(:where(.universe__column--archives *, .universe__column--advertise *)) {
+    .universe__layout a:hover:not(:where(.universe__column--community *, .universe__column--archives *, .universe__column--advertise *)) {
       color: var(--yellow);
     }
 
-    .universe__links a:hover {
+    .universe__links a:hover:not(:where(.universe__column--community *)) {
       background: #a56460;
       color: #fff;
     }
