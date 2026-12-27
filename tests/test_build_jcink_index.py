@@ -3,6 +3,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,18 @@ a:hover { color: gray; }
 
 
 class IndexSkinTests(unittest.TestCase):
+    def assert_roleplay_accordions(self, menu):
+        roleplay = menu.split('<section class="site-menu__group site-menu__roleplay', 1)[1]
+        roleplay = '<section class="site-menu__group site-menu__roleplay' + roleplay.split(
+            '\n    </div>', 1
+        )[0]
+        panel = ElementTree.fromstring(roleplay)
+        accordions = panel.findall("./details")
+        self.assertEqual([item.findtext("summary") for item in accordions],
+                         ["Inside Tir Chonaill", "Outside Tir Chonaill"])
+        self.assertEqual(len(accordions[0].findall(".//a[@data-village-forum]")), 5)
+        self.assertEqual(len(accordions[1].findall(".//a[@data-outside-forum]")), 6)
+
     def test_preview_menus_share_search_and_account_controls(self):
         for page in [ROOT / "index.html", *ROOT.glob("*-preview.html")]:
             with self.subTest(page=page.name):
@@ -29,6 +42,7 @@ class IndexSkinTests(unittest.TestCase):
                     '\n  </nav>\n  <main', 1
                 )[0]
                 self.assertEqual(menu.count("<details"), 2)
+                self.assert_roleplay_accordions(menu)
                 self.assertIn('data-tc-messages', menu)
                 self.assertIn(MAIL_ICON, menu)
                 self.assertIn('data-tc-notifications', menu)
@@ -107,10 +121,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertEqual(menu.count("<details"), 2)
         self.assertIn("<summary>Inside Tir Chonaill</summary>", menu)
         self.assertIn("<summary>Outside Tir Chonaill</summary>", menu)
-        roleplay_start = menu.index('<section class="site-menu__group site-menu__roleplay')
-        roleplay_end = menu.rindex("</section>")
-        roleplay = menu[roleplay_start:roleplay_end]
-        self.assertIn("<summary>Outside Tir Chonaill</summary>", roleplay)
+        self.assert_roleplay_accordions(menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
