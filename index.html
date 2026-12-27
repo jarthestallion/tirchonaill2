@@ -420,31 +420,7 @@
       margin-top: 12px;
     }
 
-    .site-menu__category > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .site-menu__category > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .site-menu__category > summary::after {
-      color: var(--yellow);
-      content: "+";
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .site-menu__category[open] > summary::after {
-      content: "-";
-    }
-
-    .site-menu__category > summary h2 {
+    .site-menu__category > h2 {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -456,7 +432,7 @@
       text-transform: uppercase;
     }
 
-    .site-menu__category > summary h2 i {
+    .site-menu__category > h2 i {
       width: 18px;
       color: var(--yellow);
       text-align: center;
@@ -487,6 +463,10 @@
 
     .site-menu__links .site-menu__nowrap {
       white-space: nowrap;
+    }
+
+    .site-menu__links .site-menu__application {
+      text-transform: uppercase;
     }
 
     .site-menu__links a::before,
@@ -3859,8 +3839,8 @@
       </div>
       <div class="site-menu__columns">
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guidebook</h2>
             <div class="site-menu__subgroups">
               <section>
                 <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">The Story</a></h3>
@@ -3877,15 +3857,13 @@
                 <h3><a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">Mechanics</a></h3>
               </section>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Character Creation</h2>
             <div class="site-menu__links">
-              <a href="https://tirchon.jcink.net/index.php?c=3">Character Creation Forums</a>
-              <a href="https://tirchon.jcink.net/index.php?showtopic=2">Character Applications</a>
-              <a href="https://tirchon.jcink.net/index.php?showforum=43">Applications Forum</a>
+              <a class="site-menu__application" href="https://tirchon.jcink.net/index.php?showtopic=2">CHARACTER APPLICATIONS</a>
             </div>
             <div class="site-menu__subgroups site-menu__character-groups">
               <section>
@@ -3900,11 +3878,11 @@
                 <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=4">Missives</a><a href="#">Wanted Ads</a><a href="#">Journals</a></div>
               </section>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2>
             <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=17">Village Attributes</a><a href="https://tirchon.jcink.net/index.php?showforum=24">Events</a><a href="https://tirchon.jcink.net/index.php?act=calendar">Site Calendar</a></div>
             <div class="site-menu__subgroups">
               <h3><a href="https://tirchon.jcink.net/index.php?showforum=18">Quests</a></h3>
@@ -3913,20 +3891,20 @@
                 <a href="https://tirchon.jcink.net/index.php?showforum=23">Dice Rolls</a><a href="https://tirchon.jcink.net/index.php?showforum=22">Inventory &amp; Transactions</a>
               </div>
             </div>
-          </details>
+          </section>
         </div>
         <div class="site-menu__column">
-          <details class="site-menu__group site-menu__category" open>
-            <summary><h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2></summary>
+          <section class="site-menu__group site-menu__category">
+            <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
             <div class="site-menu__links">
               <a href="#">Member Directory</a><a href="https://tirchon.jcink.net/index.php?showforum=38">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
               <a href="https://tirchon.jcink.net/index.php?showforum=32">Site Proposals</a><a href="#">Site Codes</a>
             </div>
-          </details>
+          </section>
         </div>
       </div>
-      <details class="site-menu__group site-menu__roleplay site-menu__category" open>
-        <summary><h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2></summary>
+      <section class="site-menu__group site-menu__roleplay site-menu__category">
+        <h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roleplay Forums</h2>
         <details class="site-menu__accordion">
           <summary>Inside Tir Chonaill</summary>
           <div class="site-menu__locations">
@@ -3961,7 +3939,7 @@
               </div>
             </section>
           </div>
-        </details>
+        </section>
         <details class="site-menu__accordion">
           <summary>Outside Tir Chonaill</summary>
           <div class="site-menu__locations site-menu__outside-links">
@@ -4652,17 +4630,6 @@
   <script>
     const navToggle = document.querySelector(".site-nav__toggle");
     const siteMenu = document.getElementById("site-menu");
-    const mobileMenu = window.matchMedia("(max-width: 999px)");
-
-    function setMenuCategoryDefaults(event) {
-      siteMenu.querySelectorAll(".site-menu__category").forEach((category) => {
-        category.open = !event.matches;
-      });
-    }
-
-    setMenuCategoryDefaults(mobileMenu);
-    mobileMenu.addEventListener("change", setMenuCategoryDefaults);
-
     function closeSiteMenu() {
       siteMenu.hidden = true;
       navToggle.setAttribute("aria-expanded", "false");

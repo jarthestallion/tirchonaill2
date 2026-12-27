@@ -50,6 +50,15 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
         self.assertIn('<a data-tc-nav-logout hidden>Log out</a>', result)
         self.assertIn("navLogout.href = logout.href;", result)
+        menu = result.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(
+            '<main class="scene">', 1
+        )[0]
+        self.assertIn('class="site-menu__application" href="https://tirchon.jcink.net/index.php?showtopic=2">CHARACTER APPLICATIONS</a>', menu)
+        self.assertNotIn("Character Creation Forums", menu)
+        self.assertNotIn("Applications Forum", menu)
+        self.assertEqual(menu.count("<details"), 2)
+        self.assertIn("<summary>Inside Tir Chonaill</summary>", menu)
+        self.assertIn("<summary>Outside Tir Chonaill</summary>", menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
