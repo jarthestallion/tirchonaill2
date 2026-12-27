@@ -3281,8 +3281,15 @@
     @media (max-width: 950px) {
       .notice-board__layout {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "heading" "description" "village" "event";
+        gap: 0;
       }
 
+      .notice-board__status { display: contents; }
+      .notice-board__status h3 { grid-area: heading; }
+      .notice-board__status > p { grid-area: description; margin-bottom: 32px; }
+      .notice-board__village { grid-area: village; margin-bottom: 32px; }
+      .notice-board__event { grid-area: event; }
     }
 
     @media (max-width: 500px) {
