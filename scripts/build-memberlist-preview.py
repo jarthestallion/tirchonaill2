@@ -39,7 +39,7 @@ for index, (alias, name, group) in enumerate(sample_members):
     location = escape(locations[index % len(locations)])
     cards.append(f'''        <article class="memberlist-card memberlist-card--{group.lower()}" data-group="{group}" data-name="{name}" data-alias="{alias}">
           <div class="memberlist-card__art memberlist-card__art--{portrait}"><span>{group}</span></div>
-          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">Role: {role}</p><h3><a href="profile-preview.html">{name}</a></h3><p class="memberlist-card__writer">Played by {alias}</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>Main location: {location}</span></div></div>
+          <div class="memberlist-card__body"><p class="memberlist-card__eyebrow">{role}</p><h3><a href="profile-preview.html">{name}</a></h3><p class="memberlist-card__writer">{alias}</p><p class="memberlist-card__quote">A story waiting to be told.</p><div class="memberlist-card__footer"><span>{location}</span></div></div>
         </article>''')
 content = content.replace("        <!-- ADDITIONAL SAMPLE MEMBERS -->", "\n".join(cards))
 
