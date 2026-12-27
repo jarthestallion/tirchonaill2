@@ -3283,10 +3283,11 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "heading" "description" "village" "event";
         gap: 0;
+        container-type: inline-size;
       }
 
       .notice-board__status { display: contents; }
-      .notice-board__status h3 { grid-area: heading; }
+      .notice-board__status h3 { grid-area: heading; font-size: min(68px, 9cqw); }
       .notice-board__status > p { grid-area: description; margin-bottom: 32px; }
       .notice-board__village { grid-area: village; margin-bottom: 32px; }
       .notice-board__event { grid-area: event; }
