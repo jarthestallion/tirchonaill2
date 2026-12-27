@@ -146,6 +146,11 @@
   const logout = userLinks && [...userLinks.querySelectorAll("a[href]")]
     .find((link) => /log\s*out/i.test(link.textContent));
   if (logout) {
+    const navLogout = preview.querySelector("[data-tc-nav-logout]");
+    if (navLogout) {
+      navLogout.href = logout.href;
+      navLogout.hidden = false;
+    }
     preview.querySelectorAll("a[data-tc-login]").forEach((link) => {
       link.href = logout.href;
       link.textContent = "Log out";

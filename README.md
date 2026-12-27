@@ -30,7 +30,8 @@ link styles.
 The index uses the forums and statistics rendered for the current visitor.
 Unconnected activity and group counts remain placeholders, and links to forums
 not present in the rendered index are disabled. Log out uses JCink's own link
-when available. The custom index requires a browser supporting CSS `@scope` and
+when available and appears after Recent Clicks for signed-in members. The custom
+index requires a browser supporting CSS `@scope` and
 the standard JCink board statistics markup; otherwise the base index remains
 visible. Check the imported test skin while logged in and logged out before
 making it active.

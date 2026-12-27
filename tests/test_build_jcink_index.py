@@ -48,6 +48,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('class="fa-solid fa-bell"', result)
         self.assertIn('class="fa-solid fa-envelope"', result)
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
+        self.assertIn('<a data-tc-nav-logout hidden>Log out</a>', result)
+        self.assertIn("navLogout.href = logout.href;", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)

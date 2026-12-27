@@ -192,6 +192,10 @@
       white-space: nowrap;
     }
 
+    .site-nav__items a[hidden] {
+      display: none;
+    }
+
     .site-nav__items a::after {
       position: absolute;
       right: 50%;
@@ -3781,6 +3785,7 @@
       <a href="memberlist-preview.html">Members</a>
       <a href="#">Recent Topics</a>
       <a href="#">Recent Clicks</a>
+      <a data-tc-nav-logout hidden>Log out</a>
     </div>
     <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" aria-controls="site-menu" aria-expanded="false">
       <span></span><span></span><span></span>
