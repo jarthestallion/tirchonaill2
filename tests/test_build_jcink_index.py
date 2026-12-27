@@ -50,6 +50,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
         self.assertIn('<a data-tc-nav-logout hidden>Log out</a>', result)
         self.assertIn("navLogout.href = logout.href;", result)
+        for label in ("Member Directory", "Member directory"):
+            self.assertIn(f'<a href="https://tirchon.jcink.net/index.php?showforum=40">{label}</a>', result)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=getactive">Recent Topics</a>', result)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Online&amp;CODE=listall&amp;sort_key=click">Recent Clicks</a>', result)
         menu = result.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(
