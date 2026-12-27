@@ -33,6 +33,18 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn(MAIL_ICON, menu)
                 self.assertIn('data-tc-notifications', menu)
                 self.assertIn(BELL_ICON, menu)
+                notification_end = menu.index("</a>", menu.index("data-tc-notifications"))
+                divider = menu.index('class="site-menu__icon-divider"')
+                quick_links_start = menu.index('<div class="site-menu__quick-links">')
+                quick_links = menu[quick_links_start:].split("</div>", 1)[0]
+                self.assertLess(notification_end, divider)
+                self.assertLess(divider, quick_links_start)
+                self.assertEqual(quick_links.count('class="site-menu__icon-link"'), 3)
+                for destination in ("Site Shop", "Updates", "Site Calendar"):
+                    self.assertIn(f'title="{destination}"', quick_links)
+                style = text.split("<style>", 1)[1].split("</style>", 1)[0]
+                self.assertIn("transition: color .18s ease, border-color .18s ease, transform .18s ease;", style)
+                self.assertIn("transform: translateY(-2px);", style)
                 self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', text)
                 self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
