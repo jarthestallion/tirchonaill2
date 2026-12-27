@@ -2361,6 +2361,25 @@
       background-image: none;
     }
 
+    #outside-northern-marches .locations__place-groups {
+      grid-template-columns: max-content max-content;
+      gap: 12px 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      font-size: clamp(12px, 4.5cqw, 17px);
+    }
+
+    #outside-northern-marches .locations__place-groups .locations__places {
+      font-size: inherit;
+      padding-left: 2px;
+      white-space: nowrap;
+    }
+
+    #outside-northern-marches .locations__place-groups li {
+      gap: 3px;
+      padding-left: 2px;
+    }
+
     .locations__places li {
       display: flex;
       align-items: baseline;
@@ -4469,7 +4488,7 @@
             <h3>North Marches</h3>
             <a class="locations__subtitle" href="https://tirchon.jcink.net/index.php?showforum=11" data-outside-forum="northern-marches"><i class="fa-solid fa-school-flag" aria-hidden="true"></i> The Northern Marches of Uladh</a>
             <p class="locations__description">Explore the northern regions of Uladh, from Abb Neagh and Cuilin to Dugald Aisle.</p>
-            <div class="locations__place-groups">
+            <div class="locations__place-groups" role="region" aria-label="Northern Marches locations" tabindex="0">
               <ul class="locations__places" aria-label="Abb Neagh locations">
                 <li>Abb Neagh</li><li>Abb Neagh Castle</li><li>Abb Neagh Marketplace</li>
               </ul>
