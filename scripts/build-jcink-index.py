@@ -72,6 +72,13 @@ for asset in set(assets):
 style = re.sub(r"""(?<=['"])assets/""", public_root + "assets/", style)
 content = re.sub(r"""(?<=['"])assets/""", public_root + "assets/", content)
 
+footer_start = content.index('<div class="board-footer__links"')
+footer_end = content.index("</div>", footer_start)
+footer_links = content[footer_start:footer_end].replace(
+    'href="https://tirchon.jcink.net/index.php?', 'href="index.php?'
+)
+content = content[:footer_start] + footer_links + content[footer_end:]
+
 content = content.replace("guidebook-preview.html", guide_url)
 content = re.sub(r"memberlist-preview\.html\?Group=[A-Za-z]+", "index.php?act=Members", content)
 content = content.replace("memberlist-preview.html", "index.php?act=Members")

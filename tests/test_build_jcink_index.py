@@ -67,6 +67,16 @@ class IndexSkinTests(unittest.TestCase):
                     f'<a href="https://tirchon.jcink.net/index.php?showforum={forum_id}">{label}</a>',
                     result,
                 )
+        footer = result.split('<div class="board-footer__links"', 1)[1].split("</div>", 1)[0]
+        for label, url in (
+            ("Last click", "index.php?act=Online&amp;CODE=listall&amp;sort_key=click"),
+            ("Member list", "index.php?act=Members"),
+            ("Active threads", "index.php?act=Search&amp;CODE=getactive"),
+            ("Search", "index.php?act=Search"),
+            ("Top posters", "index.php?act=Members&amp;max_results=10&amp;sort_key=posts&amp;sort_order=desc"),
+        ):
+            with self.subTest(footer_link=label):
+                self.assertIn(f'<a href="{url}">{label}</a>', footer)
         self.assertNotIn("Long title goes here, something goes here", result)
         self.assertNotIn("By Bettlejuice", result)
 
