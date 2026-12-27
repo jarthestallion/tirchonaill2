@@ -3124,6 +3124,13 @@
       text-transform: lowercase;
     }
 
+    .universe__column h4 a {
+      display: grid;
+      width: 100%;
+      min-height: 35px;
+      place-items: center;
+    }
+
     .universe__card-body {
       display: flex;
       flex: 1;
@@ -3152,13 +3159,11 @@
       text-transform: uppercase;
     }
 
-    .universe__layout a:hover {
+    .universe__layout a:hover:not(:where(.universe__column--archives *, .universe__column--advertise *)) {
       color: var(--yellow);
     }
 
-    .universe__links a:hover,
-    .universe__archives a:hover,
-    .universe__advertise a:hover {
+    .universe__links a:hover {
       background: #a56460;
       color: #fff;
     }
@@ -4589,7 +4594,7 @@
           </div>
           <div class="universe__cards">
           <section class="universe__column universe__column--community" aria-label="Community">
-            <h4>Community</h4>
+            <h4><a href="https://tirchon.jcink.net/index.php?showforum=40">Community</a></h4>
             <div class="universe__card-body">
               <div class="universe__links">
                 <a href="#">Member directory</a>
