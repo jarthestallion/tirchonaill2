@@ -61,6 +61,17 @@ class IndexSkinTests(unittest.TestCase):
         self.assertEqual(
             result.count('href="https://tirchon.jcink.net/index.php?showforum=38"'), 4
         )
+        guest_links = result.split('<div class="login-panel__links"', 1)[1].split("</div>", 1)[0]
+        for label, destination in (
+            ("RULES", "act=Pages&amp;pid=1#guide-rules"),
+            ("CLAIMS", "showforum=3"),
+            ("CODES", "showforum=44"),
+            ("WANTED ADS", "showforum=46"),
+            ("SHOP", "act=store"),
+            ("DISCORD", "showforum=38"),
+        ):
+            with self.subTest(guest_link=label):
+                self.assertIn(f'<a href="https://tirchon.jcink.net/index.php?{destination}">{label}</a>', guest_links)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)
