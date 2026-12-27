@@ -96,12 +96,8 @@ class IndexSkinTests(unittest.TestCase):
             '<div class="development-header"><a href="https://tirchon.jcink.net/index.php?showforum=5">Development</a></div>',
             result,
         )
-        self.assertIn(
-            '<a class="character-applications" href="https://tirchon.jcink.net/index.php?showforum=45">Journals <i class="fa-solid fa-pen-nib" aria-hidden="true"></i></a>',
-            result,
-        )
         for label, forum_id in (
-            ("Wanted ads", 46), ("Party", 47),
+            ("Journals", 45), ("Wanted ads", 46), ("Party", 47),
             ("Familial", 48), ("Romantic", 49), ("Platonic", 50),
             ("Antagonistic", 51),
         ):
