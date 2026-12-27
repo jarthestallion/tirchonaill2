@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts/build-jcink-index.py"
+MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>'
+BELL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>'
 BASE = """<skin><skinname>Base</skinname>
 <stylesheet>
 a:link, a:visited, a:active { color: #550464; text-decoration: underline; }
@@ -28,9 +30,9 @@ class IndexSkinTests(unittest.TestCase):
                 )[0]
                 self.assertEqual(menu.count("<details"), 2)
                 self.assertIn('data-tc-messages', menu)
-                self.assertIn('class="fa-solid fa-envelope"', menu)
+                self.assertIn(MAIL_ICON, menu)
                 self.assertIn('data-tc-notifications', menu)
-                self.assertIn('class="fa-solid fa-bell"', menu)
+                self.assertIn(BELL_ICON, menu)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
                 self.assertIn(
@@ -64,8 +66,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn("This forum is not available to your account.", result)
         self.assertIn('data-tc-notifications aria-label="Notifications unavailable" aria-disabled="true"', result)
         self.assertIn('data-tc-messages aria-label="Messages unavailable" aria-disabled="true"', result)
-        self.assertIn('class="fa-solid fa-bell"', result)
-        self.assertIn('class="fa-solid fa-envelope"', result)
+        self.assertIn(MAIL_ICON, result)
+        self.assertIn(BELL_ICON, result)
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
         self.assertIn('class="site-menu__profile-photo" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/member-photo-placeholder.svg"', result)
         self.assertIn('data-tc-online-avatars', result)
@@ -86,9 +88,14 @@ class IndexSkinTests(unittest.TestCase):
         self.assertEqual(menu.count("<details"), 2)
         self.assertIn("<summary>Inside Tir Chonaill</summary>", menu)
         self.assertIn("<summary>Outside Tir Chonaill</summary>", menu)
+        roleplay_start = menu.index('<section class="site-menu__group site-menu__roleplay')
+        roleplay_end = menu.rindex("</section>")
+        roleplay = menu[roleplay_start:roleplay_end]
+        self.assertIn("<summary>Outside Tir Chonaill</summary>", roleplay)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
+        self.assertIn('href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-join">Application Guide</a>', menu)
         muse = menu.split('<nav class="site-menu__muse"', 1)[1].split("</nav>", 1)[0]
         self.assertIn('href="https://youtube.com/playlist?list=RDi43f50ipbvc&amp;playnext=1&amp;si=HAXvBTw8Sx06U_7p"', muse)
         self.assertIn('href="https://pin.it/4a3rcL6ru"', muse)
@@ -96,6 +103,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>', menu)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=46">Wanted Ads</a>', menu)
         self.assertIn('<form class="site-menu__search" action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post" role="search">', menu)
+        self.assertLess(menu.index('href="https://tirchon.jcink.net/index.php?act=store"'), menu.index('<form class="site-menu__search"'))
         self.assertIn('<input type="hidden" name="forums" value="all">', menu)
         self.assertIn('name="keywords" aria-label="Search the forum"', menu)
         self.assertIn('class="fa-solid fa-magnifying-glass"', menu)
