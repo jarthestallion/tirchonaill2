@@ -63,7 +63,8 @@ class IndexSkinTests(unittest.TestCase):
                 style = text.split("<style>", 1)[1].split("</style>", 1)[0]
                 self.assertIn("transition: color .18s ease, border-color .18s ease, transform .18s ease;", style)
                 self.assertIn("transform: translateY(-2px);", style)
-                self.assertIn("color: var(--rose);", style)
+                self.assertIn("color: var(--yellow);", style)
+                self.assertIn("font-weight: 700;", style)
                 self.assertIn("letter-spacing: .12em;", style)
                 self.assertIn("gap: 8px;", style)
                 self.assertIn("justify-content: flex-start;", style)
