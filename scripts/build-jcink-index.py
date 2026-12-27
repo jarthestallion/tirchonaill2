@@ -123,12 +123,6 @@ content = content.replace(
     "&mdash; online &nbsp; &mdash; members &nbsp; &mdash; guests",
     "Online counts unavailable",
 )
-avatar_start = content.index('          <div class="board-footer__box board-footer__avatars"')
-avatar_end = content.index("</div>", avatar_start) + len("</div>")
-content = content[:avatar_start] + (
-    '          <div class="board-footer__box board-footer__names" data-tc-online>'
-    "Online list unavailable</div>"
-) + content[avatar_end:]
 content = content.replace(
     "<p>Member activity will appear here.</p>",
     '<p data-tc-online-today>Online today unavailable</p>',

@@ -67,6 +67,10 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('class="fa-solid fa-bell"', result)
         self.assertIn('class="fa-solid fa-envelope"', result)
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
+        self.assertIn('class="site-menu__profile-photo" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/member-photo-placeholder.svg"', result)
+        self.assertIn('data-tc-online-avatars', result)
+        self.assertIn('avatar.title = name;', result)
+        self.assertIn('memberPhoto?.getAttribute("src") ? memberPhoto.src : placeholder', result)
         self.assertIn('<a data-tc-nav-logout hidden>Log out</a>', result)
         self.assertIn("navLogout.href = logout.href;", result)
         for label in ("Member Directory", "Member directory"):

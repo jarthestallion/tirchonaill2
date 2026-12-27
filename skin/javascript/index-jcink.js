@@ -90,8 +90,27 @@
     caption.textContent = `${members} members · ${guests} guests · ${anonymous} anonymous`;
   }
   const online = boardStats.querySelector(".thin");
-  const onlineTarget = preview.querySelector("[data-tc-online]");
-  if (online && onlineTarget) onlineTarget.replaceChildren(...[...online.childNodes].map((node) => node.cloneNode(true)));
+  const onlineAvatars = preview.querySelector("[data-tc-online-avatars]");
+  if (online && onlineAvatars) {
+    const placeholder = onlineAvatars.querySelector("img")?.src;
+    const avatars = [...online.querySelectorAll("a[href*='showuser=']")].flatMap((member) => {
+      const nameContent = member.cloneNode(true);
+      nameContent.querySelectorAll("img").forEach((image) => image.remove());
+      const name = nameContent.textContent.trim();
+      if (!name) return [];
+      const avatar = document.createElement("a");
+      avatar.href = member.href;
+      avatar.title = name;
+      avatar.setAttribute("aria-label", name);
+      const photo = document.createElement("img");
+      const memberPhoto = member.querySelector("img[src]");
+      photo.src = memberPhoto?.getAttribute("src") ? memberPhoto.src : placeholder;
+      photo.alt = "";
+      avatar.append(photo);
+      return [avatar];
+    });
+    onlineAvatars.replaceChildren(...avatars);
+  }
   const todayTarget = preview.querySelector("[data-tc-online-today]");
   const todayLinks = boardStats.querySelectorAll("#mot a[href*='showuser=']");
   if (todayTarget && todayLinks.length) {

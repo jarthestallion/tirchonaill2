@@ -290,8 +290,15 @@
       height: 44px !important;
       border-color: rgba(211, 193, 140, .4) !important;
       border-radius: 50% !important;
-      color: #d3c18c !important;
-      font: italic 16px "Old Standard Italic", Georgia, serif !important;
+      overflow: hidden;
+      padding: 0 !important;
+    }
+
+    .site-menu__profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .site-menu__account-action {
@@ -2535,11 +2542,20 @@
       gap: 10px;
     }
 
-    .board-footer__avatars span {
+    .board-footer__avatars > a,
+    .board-footer__avatars > span {
+      display: block;
       aspect-ratio: 1;
       border-radius: 14px;
       background: #5c7185;
-      opacity: .7;
+      overflow: hidden;
+    }
+
+    .board-footer__avatars img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .board-footer__names {
@@ -3828,7 +3844,9 @@
       <div class="site-menu__controls">
         <div class="site-menu__account-muse">
           <div class="site-menu__account" aria-label="Account controls">
-            <a class="site-menu__profile" href="#" aria-label="Profile">TC</a>
+            <a class="site-menu__profile" href="#" aria-label="Profile">
+              <img class="site-menu__profile-photo" src="assets/images/backgrounds/member-photo-placeholder.svg" alt="">
+            </a>
             <button class="site-menu__account-action" type="button" disabled>Log in</button>
             <button class="site-menu__account-action" type="button" disabled>Register</button>
             <a class="site-menu__indicator" data-tc-messages aria-label="Messages unavailable" aria-disabled="true" title="Messages unavailable">
@@ -4159,9 +4177,9 @@
       <div class="board-footer__content">
         <section aria-label="Online now">
           <p class="board-footer__caption">&mdash; online &nbsp; &mdash; members &nbsp; &mdash; guests</p>
-          <div class="board-footer__box board-footer__avatars" aria-label="Online member avatars will appear here">
-            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <div class="board-footer__box board-footer__avatars" data-tc-online-avatars aria-label="Online member profile photos">
+            <span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span>
+            <span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span><span aria-hidden="true"><img src="assets/images/backgrounds/member-photo-placeholder.svg" alt=""></span>
           </div>
         </section>
         <section aria-label="Online today">
