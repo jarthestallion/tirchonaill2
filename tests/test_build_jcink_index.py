@@ -65,6 +65,8 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn("transform: translateY(-2px);", style)
                 self.assertIn("color: var(--rose);", style)
                 self.assertIn("letter-spacing: .12em;", style)
+                self.assertIn("gap: 8px;", style)
+                self.assertIn("justify-content: flex-start;", style)
                 self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', text)
                 self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
