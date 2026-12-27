@@ -58,6 +58,9 @@ class IndexSkinTests(unittest.TestCase):
             '<a class="notice-board__event-label" href="https://tirchon.jcink.net/index.php?showforum=24">current event</a>',
             result,
         )
+        self.assertEqual(
+            result.count('href="https://tirchon.jcink.net/index.php?showforum=38"'), 4
+        )
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)
