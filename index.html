@@ -1707,14 +1707,13 @@
     }
 
     .character-orange {
-      --applications-height: 30px;
       --orange-gap: 9px;
-      --orange-top-height: calc(112.5px - var(--applications-height) - var(--orange-gap));
+      --orange-top-height: 112.5px;
       --orange-padding-top: 4px;
       position: relative;
       display: grid;
       grid-area: orange;
-      grid-template-rows: var(--applications-height) var(--orange-top-height) 1fr;
+      grid-template-rows: var(--orange-top-height) 1fr;
       align-content: start;
       gap: var(--orange-gap);
       min-width: 0;
@@ -1728,8 +1727,8 @@
       inset: var(--orange-padding-top) 0 0;
       background: #3e5b55;
       mask-image: var(--panel-mask), var(--panel-mask);
-      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--applications-height) - var(--orange-top-height) - var(--orange-gap) - var(--orange-gap));
-      mask-position: 0 calc(var(--applications-height) + var(--orange-gap)), bottom;
+      mask-size: 100% var(--orange-top-height), 100% calc(100% - var(--orange-top-height) - var(--orange-gap));
+      mask-position: top, bottom;
       mask-repeat: no-repeat;
       pointer-events: none;
     }
@@ -1741,36 +1740,6 @@
       object-fit: cover;
       object-position: center 30%;
       filter: grayscale(.375) brightness(.6625) contrast(.6625);
-    }
-
-    .character-applications {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      min-width: 0;
-      padding: 4px 14px;
-      border-radius: 999px;
-      outline: 1px solid rgba(238, 235, 225, .55);
-      outline-offset: -4px;
-      background: var(--rose);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .025em;
-      text-align: right;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .character-applications:hover,
-    .character-applications:focus-visible {
-      background: #b66b77;
-    }
-
-    .character-applications:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
     }
 
     .orange-top-container,
@@ -4206,7 +4175,6 @@
             <div class="orange-shared-art" aria-hidden="true">
               <img src="assets/images/backgrounds/doki-doki-2024.jpg" alt="">
             </div>
-            <a class="character-applications" href="https://tirchon.jcink.net/index.php?showtopic=2">Character applications <i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
             <div class="orange-top-container">
               <div class="missives-header"><a href="https://tirchon.jcink.net/index.php?showforum=4">Missives</a></div>
             </div>
