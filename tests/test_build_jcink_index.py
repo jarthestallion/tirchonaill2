@@ -53,7 +53,7 @@ class IndexSkinTests(unittest.TestCase):
         menu = result.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(
             '<main class="scene">', 1
         )[0]
-        self.assertIn('class="site-menu__application" href="https://tirchon.jcink.net/index.php?showtopic=2">CHARACTER APPLICATIONS</a>', menu)
+        self.assertIn('<a href="https://tirchon.jcink.net/index.php?showtopic=2">Character Applications</a>', menu)
         self.assertNotIn("Character Creation Forums", menu)
         self.assertNotIn("Applications Forum", menu)
         self.assertEqual(menu.count("<details"), 2)
