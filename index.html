@@ -2394,6 +2394,16 @@
         width: 100%;
       }
 
+      .locations:not(.outside) .locations__tabs {
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .locations:not(.outside) .locations__tabs button {
+        padding-inline: 8px;
+        font-size: 11px;
+      }
+
       .locations__panel,
       .outside .locations__panel {
         grid-template-columns: minmax(0, 1fr);
@@ -2432,6 +2442,15 @@
     }
 
     @media (max-width: 500px) {
+      .locations:not(.outside) .locations__tabs {
+        gap: 2px;
+      }
+
+      .locations:not(.outside) .locations__tabs button {
+        padding: 5px 6px;
+        font-size: 10px;
+      }
+
       #location-center .locations__places {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         background-image:
