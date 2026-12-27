@@ -71,6 +71,7 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('href="https://pin.it/4a3rcL6ru"', muse)
         self.assertEqual(muse.count('target="_blank" rel="noopener noreferrer"'), 4)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>', menu)
+        self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=46">Wanted Ads</a>', menu)
         self.assertIn(
             '<a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>',
             result,
