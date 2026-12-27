@@ -56,6 +56,10 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertEqual(quick_links.count('class="site-menu__icon-link"'), 3)
                 for destination in ("Site Shop", "Updates", "Site Calendar"):
                     self.assertIn(f'title="{destination}"', quick_links)
+                self.assertEqual(
+                    re.findall(r'title="([^"]+)"', quick_links),
+                    ["Updates", "Site Calendar", "Site Shop"],
+                )
                 style = text.split("<style>", 1)[1].split("</style>", 1)[0]
                 self.assertIn("transition: color .18s ease, border-color .18s ease, transform .18s ease;", style)
                 self.assertIn("transform: translateY(-2px);", style)
