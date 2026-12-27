@@ -8,3 +8,4 @@ the arc artwork and page content. Preview styling is not a JCink integration.
 - `member-group-palette.md` — member group colours and hex codes.
 - `jcink-memberlist-filters.txt` — supplied member list filtering and sorting reference.
 - `memberlist-preview.md` — member directory preview and JCink integration notes.
+- `jcink-url-reference.md` — supplied JCink URL and route reference.
