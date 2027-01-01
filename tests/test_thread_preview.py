@@ -114,7 +114,7 @@ class ThreadPreviewTests(unittest.TestCase):
         parser = ArcParser()
         parser.feed(source)
         self.assertEqual(parser.aspiration_count, 3)
-        self.assertEqual(parser.aspiration_checkboxes, 3)
+        self.assertEqual(parser.aspiration_checkboxes, 0)
         self.assertEqual(parser.aspiration_categories, 0)
         self.assertEqual(parser.fate_cards, 2)
         self.assertEqual(parser.duplicate_requirements, 0)

@@ -70,8 +70,6 @@ container. In Character Arc, edit or copy aspiration list items and Fate Card
 entries, replacing each card's thread link and description. Replace wanted-ad
 placeholder links with real URLs.
 
-Checkboxes are interactive only in the current page view: they do not save.
-To record an aspiration, edit the post HTML and add `checked` to its input.
 No information is loaded from an account or stored by the journal. In the
 preview, the journal inherits the enclosing post's member-group color;
 standalone posts can set `--connections-group` and

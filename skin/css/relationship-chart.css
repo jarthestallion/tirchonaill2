@@ -229,10 +229,9 @@
 .relationship-chart__gifts section:nth-child(4) { border-top-color: var(--connections-blue); }
 .relationship-chart__gifts ul { margin: 8px 0 0; padding-left: 18px; }
 .relationship-chart__gifts img { max-width: 40px; height: auto; vertical-align: middle; }
+.relationship-chart .relationship-chart__panel .relationship-chart__aspirations-heading { margin-top: 28px; }
 .relationship-chart__aspirations { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .relationship-chart__aspirations li { padding: 10px 16px; border: 1px solid #737571; border-radius: 999px; background: #454746; }
-.relationship-chart__aspirations label { display: flex; align-items: baseline; gap: 8px; }
-.relationship-chart__aspirations input { flex: 0 0 auto; accent-color: var(--connections-red); }
 .relationship-chart__wanted { position: relative; display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr); gap: 16px; padding: 14px; border: 1px solid #737571; border-radius: 18px; background: #454746; }
 .relationship-chart__wanted:focus-within, .relationship-chart__wanted:hover { border-color: var(--connections-yellow); }
 .relationship-chart__wanted-link::after { position: absolute; inset: 0; content: ""; }
