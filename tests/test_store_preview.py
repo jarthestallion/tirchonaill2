@@ -83,6 +83,12 @@ class StorePreviewTests(unittest.TestCase):
         for category in ("bourg", "adventure", "progression"):
             self.assertIn(f'href="#{category}"', self.page)
 
+    def test_shop_reuses_guidebook_layout(self):
+        self.assertIn('class="guidebook-page__layout"', self.page)
+        self.assertIn('class="guidebook-page__sidebar"', self.page)
+        self.assertIn('class="guidebook-page__article" id="categories"', self.page)
+        self.assertIn('class="guidebook-shell__heading">Site Shop', self.page)
+
 
 if __name__ == "__main__":
     unittest.main()

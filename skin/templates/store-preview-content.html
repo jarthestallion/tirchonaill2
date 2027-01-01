@@ -1,97 +1,89 @@
 <!-- DESIGN PREVIEW ONLY: Site Shop, not a live JCink store. -->
-<div class="forum-display thread-display store-display">
-  <div class="forum-display__inner store-display__inner">
-    <p class="forum-display__pill store-display__pill">Site Shop</p>
-    <nav class="store-display__breadcrumbs forum-display__breadcrumbs" aria-label="Breadcrumb">
+<div class="guidebook-shell store-display">
+  <div class="guidebook-shell__art" aria-hidden="true"></div>
+  <div class="guidebook-shell__body">
+    <p class="guidebook-shell__heading">Site Shop</p>
+    <nav class="forum-display__breadcrumbs store-display__breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Tir Chonaill</a></li>
         <li><span aria-current="page">Site Shop</span></li>
       </ol>
     </nav>
+    <div class="guidebook-page">
+      <div class="guidebook-page__top" aria-hidden="true"></div>
+      <div class="guidebook-page__layout">
+        <aside class="guidebook-page__sidebar" aria-labelledby="store-menu">
+          <p class="guidebook-page__brand" id="store-menu">tir chonaill <span>site shop</span></p>
+          <p class="store-display__welcome">Welcome, Guest</p>
+          <nav class="store-display__menu" aria-label="Shop menu">
+            <section class="guidebook-page__group" aria-labelledby="store-personal">
+              <h3 id="store-personal">Personal Links</h3>
+              <ul>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#bank">Bank</a></li>
+                <li><a href="#send-money">Send Money</a></li>
+                <li><a href="#send-item">Send an Item</a></li>
+              </ul>
+            </section>
+            <section class="guidebook-page__group" aria-labelledby="store-shop-links">
+              <h3 id="store-shop-links">Shop Categories</h3>
+              <ul>
+                <li><a href="#categories" aria-current="page">Shop</a></li>
+                <li><a href="#recent">Recent Purchases</a></li>
+              </ul>
+            </section>
+            <section class="guidebook-page__group" aria-labelledby="store-stats">
+              <h3 id="store-stats">Stats</h3>
+              <ul>
+                <li><a href="#richest-members">Richest Members</a></li>
+                <li><a href="#richest-bank-members">Richest Bank Members</a></li>
+                <li><a href="#richest-overall-members">Richest Overall Members</a></li>
+                <li><a href="#other-stats">Other Stats</a></li>
+              </ul>
+            </section>
+            <section class="guidebook-page__group" aria-labelledby="store-misc">
+              <h3 id="store-misc">Misc Links</h3>
+              <ul>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#posting-points">Posting Points</a></li>
+              </ul>
+            </section>
+            <section class="guidebook-page__group" aria-labelledby="store-staff">
+              <h3 id="store-staff">Staff</h3>
+              <p class="store-display__staff-note">Staff controls shown for preview only.</p>
+              <ul>
+                <li><a href="#fine-members">Fine Members</a></li>
+                <li><a href="#edit-points">Edit Points</a></li>
+                <li><a href="#edit-inventory">Edit Inventory</a></li>
+              </ul>
+            </section>
+          </nav>
+        </aside>
 
-    <div class="character-catalog store-display__layout">
-      <aside class="site-menu__group store-display__sidebar" aria-labelledby="store-menu">
-        <h2 id="store-menu">Shop Menu</h2>
-        <p class="store-display__welcome">Welcome, Guest</p>
-        <nav class="store-display__menu" aria-label="Shop menu">
-          <section aria-labelledby="store-personal">
-            <h3 id="store-personal">Personal Links</h3>
-            <ul class="site-menu__links">
-              <li><a href="#inventory">Inventory</a></li>
-              <li><a href="#bank">Bank</a></li>
-              <li><a href="#send-money">Send Money</a></li>
-              <li><a href="#send-item">Send an Item</a></li>
-            </ul>
-          </section>
-          <section aria-labelledby="store-shop-links">
-            <h3 id="store-shop-links">Shop Categories</h3>
-            <ul class="site-menu__links">
-              <li><a href="#categories" aria-current="page">Shop</a></li>
-              <li><a href="#recent">Recent Purchases</a></li>
-            </ul>
-          </section>
-          <section aria-labelledby="store-stats">
-            <h3 id="store-stats">Stats</h3>
-            <ul class="site-menu__links">
-              <li><a href="#richest-members">Richest Members</a></li>
-              <li><a href="#richest-bank-members">Richest Bank Members</a></li>
-              <li><a href="#richest-overall-members">Richest Overall Members</a></li>
-              <li><a href="#other-stats">Other Stats</a></li>
-            </ul>
-          </section>
-          <section aria-labelledby="store-misc">
-            <h3 id="store-misc">Misc Links</h3>
-            <ul class="site-menu__links">
-              <li><a href="#quiz">Quiz</a></li>
-              <li><a href="#posting-points">Posting Points</a></li>
-            </ul>
-          </section>
-          <section aria-labelledby="store-staff">
-            <h3 id="store-staff">Staff</h3>
-            <p class="store-display__staff-note">Staff controls shown for preview only.</p>
-            <ul class="site-menu__links">
-              <li><a href="#fine-members">Fine Members</a></li>
-              <li><a href="#edit-points">Edit Points</a></li>
-              <li><a href="#edit-inventory">Edit Inventory</a></li>
-            </ul>
-          </section>
-        </nav>
-      </aside>
+        <div class="guidebook-page__content">
+          <article class="guidebook-page__article" id="categories">
+            <h1 data-section="The Site Shop"><span class="guidebook-page__title">Shop Categories</span></h1>
+            <p>Browse provisions, resources, and opportunities gathered for life and adventure in Erinn.</p>
 
-      <section class="store-display__content" id="categories" aria-labelledby="store-title">
-        <header class="store-display__intro">
-          <h1 class="character-yellow-header" id="store-title">The Site Shop</h1>
-          <p class="chara-yellow-para">Browse provisions, resources, and opportunities gathered for life and adventure in Erinn.</p>
-        </header>
-
-        <div class="store-display__catalog" aria-label="Shop categories">
-          <div class="store-display__catalog-heading" aria-hidden="true">
-            <span>Category Name</span><span>Category Description</span>
-          </div>
-          <section class="store-display__category" id="bourg" aria-labelledby="store-bourg">
-            <div class="store-display__category-name"><h2 id="store-bourg"><a href="#bourg">Bourg</a></h2></div>
-            <div class="store-display__category-details">
+            <section class="store-display__category" id="bourg" aria-labelledby="store-bourg">
+              <h2 id="store-bourg"><a href="#bourg">Bourg</a></h2>
               <p>Resources and opportunities for life in the village.</p>
               <ul><li>Sources</li><li>Ateliers</li><li>Events</li></ul>
-            </div>
-          </section>
-          <section class="store-display__category" id="adventure" aria-labelledby="store-adventure">
-            <div class="store-display__category-name"><h2 id="store-adventure"><a href="#adventure">Adventure</a></h2></div>
-            <div class="store-display__category-details">
+            </section>
+            <section class="store-display__category" id="adventure" aria-labelledby="store-adventure">
+              <h2 id="store-adventure"><a href="#adventure">Adventure</a></h2>
               <p>Supplies and story items for journeys beyond the village.</p>
               <ul><li>Dungeon Scrolls</li><li>Eweca Crystal</li><li>Narrative Items</li></ul>
-            </div>
-          </section>
-          <section class="store-display__category" id="progression" aria-labelledby="store-progression">
-            <div class="store-display__category-name"><h2 id="store-progression"><a href="#progression">Progression</a></h2></div>
-            <div class="store-display__category-details">
+            </section>
+            <section class="store-display__category" id="progression" aria-labelledby="store-progression">
+              <h2 id="store-progression"><a href="#progression">Progression</a></h2>
               <p>Opportunities to develop your character's talents.</p>
               <ul><li>Talent Upgrades</li></ul>
-            </div>
-          </section>
+            </section>
+          </article>
         </div>
-      </section>
+      </div>
     </div>
-    <p class="thread-display__notice">Design preview only. Shop links, categories, and staff controls are not connected to JCink.</p>
+    <p class="store-display__notice">Design preview only. Shop links, categories, and staff controls are not connected to JCink.</p>
   </div>
 </div>

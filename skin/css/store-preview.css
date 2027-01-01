@@ -1,198 +1,119 @@
-/* DESIGN PREVIEW ONLY: Site Shop inside the shared forum shell. */
-.store-display__layout {
-  --shop-gap: 24px;
-  --shop-link-bg: rgba(40, 42, 42, .85);
-  display: grid;
-  grid-template-columns: minmax(160px, 20%) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--shop-gap);
-  width: 100%;
-  margin-top: 36px;
+/* DESIGN PREVIEW ONLY: Site Shop using the guidebook layout. */
+.store-display.guidebook-shell {
+  z-index: 3;
+  margin-top: 590px;
+  background: transparent;
 }
 
-.store-display__sidebar,
-.store-display__content {
-  min-width: 0;
+.store-display__breadcrumbs {
+  width: min(100%, calc(75% + 150px));
+  margin: 0 auto 36px;
+  padding: 10px 0;
+  border-bottom: 1px solid #737570;
 }
 
-.store-display__sidebar > h2 {
-  margin: 0;
-  padding: 8px 4px 4px;
-  color: var(--yellow);
-  font: 700 12px/1.35 "Old Standard TT", Georgia, serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.store-display__welcome {
-  margin: 0 4px 8px;
-  color: var(--thread-muted);
-  font: italic 14px/1.4 "Old Standard Italic", Georgia, serif;
-}
-
-.store-display__menu {
-  display: grid;
-  gap: 6px;
-}
-
-.store-display__menu h3 {
-  margin: 0;
-  padding: 8px 4px 4px;
-  color: #d8d8d8;
-  font-size: 10px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
-.store-display__menu ul {
-  margin: 0;
-  padding: 0 4px 6px;
-  list-style: none;
-}
-
-.store-display__menu a[aria-current],
-.store-display__menu a:focus-visible {
-  color: var(--yellow);
-}
-
-.store-display__staff-note {
-  margin: 0 8px 4px;
-  color: var(--thread-muted);
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-.store-display__intro {
-  container-type: inline-size;
-  margin-bottom: var(--shop-gap);
-}
-
-.store-display__intro p {
-  margin-bottom: 0;
-  text-align: left;
-}
-
-.store-display__catalog {
-  display: grid;
-  gap: 12px;
-}
-
-.store-display__catalog-heading,
-.store-display__category {
-  display: grid;
-  grid-template-columns: minmax(125px, 34%) minmax(0, 1fr);
-  gap: 16px;
-}
-
-.store-display__catalog-heading {
-  padding: 10px 18px;
-  border-radius: 16px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.store-display__category {
-  min-height: 135px;
-  align-items: stretch;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background: var(--shop-link-bg);
-}
-
-.store-display__category-name {
-  position: relative;
-  display: grid;
-  min-height: 120px;
-  place-items: end center;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(rgba(35, 40, 39, .32), rgba(35, 40, 39, .32)), url("../../assets/images/backgrounds/dugald_marketplace.jpg") center / cover no-repeat;
-  outline: 1px solid #808080;
-  outline-offset: -5px;
-}
-
-.store-display__category-name h2 {
-  width: 85%;
-  margin: 0;
-  border-radius: 22px 22px 0 0;
-  background: var(--rose);
-  color: #fff;
-  font: italic 22px/1.1 "Old Standard Italic", Georgia, serif;
-  text-align: center;
-  text-transform: lowercase;
-}
-
-.store-display__category-name a {
-  display: block;
-  padding: 8px 4px;
-  color: inherit;
-}
-
-.store-display__category-name a:is(:hover, :focus-visible) {
-  color: var(--yellow);
-}
-
-.store-display__category-details {
-  align-self: center;
-  min-width: 0;
-  padding: 10px 8px 10px 0;
-}
-
-.store-display__category-details p {
-  margin: 0 0 12px;
-  line-height: 1.5;
-}
-
-.store-display__category-details ul {
+.store-display__breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.store-display__category-details li {
-  padding: 4px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
+.store-display__breadcrumbs li + li::before {
+  margin-right: 8px;
+  color: #e3d6af;
+  content: "\2727";
+}
+
+.store-display__breadcrumbs a:hover {
+  color: #cab771;
+}
+
+.store-display .guidebook-page__brand {
+  margin-bottom: 14px;
+}
+
+.store-display__welcome {
+  margin: 0 0 32px;
+  color: var(--guidebook-ink);
+  font: italic 14px/1.4 "Old Standard TT", Georgia, serif;
+}
+
+.store-display__menu .guidebook-page__group h3 {
+  margin: 0 0 12px;
+  padding: 0 6px;
+  color: var(--guidebook-ink);
+  font: 700 14px/1.3 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
-  line-height: 1.4;
   text-transform: uppercase;
 }
 
-@media (max-width: 800px) {
-  .store-display__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.store-display__staff-note {
+  margin: 0 12px 8px;
+  color: var(--guidebook-ink);
+  font-size: 11px;
+  line-height: 1.4;
+}
 
-  .store-display__menu {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.store-display__category h2 a {
+  color: inherit;
+  text-decoration: none;
+}
 
-  .store-display__content {
-    grid-row: 1;
+.store-display__category h2 a:is(:hover, :focus-visible) {
+  color: var(--guidebook-gold);
+}
+
+.store-display__category ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-display__category li {
+  padding: 5px 12px;
+  border: 1px solid rgba(238, 235, 225, .55);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.store-display__notice {
+  width: min(100%, calc(75% + 150px));
+  margin: 10px auto 0;
+  color: #cbc9c2;
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-align: right;
+}
+
+@media (min-width: 801px) and (max-width: 1280px) {
+  .store-display.guidebook-shell {
+    margin-top: 615px;
   }
 }
 
-@media (max-width: 500px) {
-  .store-display__catalog-heading {
-    display: none;
+@media (max-width: 800px) {
+  .store-display.guidebook-shell {
+    margin-top: calc(clamp(200px, 70vw, 460px) + 50px);
+  }
+}
+
+@media (max-width: 700px) {
+  .store-display__breadcrumbs,
+  .store-display__notice {
+    width: 100%;
   }
 
-  .store-display__category {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-
-  .store-display__category-details {
-    padding: 10px;
+  .store-display .guidebook-page__article p {
+    text-align: left;
   }
 }

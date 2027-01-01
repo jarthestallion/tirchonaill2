@@ -8,6 +8,8 @@ import re
 root = Path(__file__).resolve().parent.parent
 home = (root / "index.html").read_text(encoding="utf-8")
 content = (root / "skin/templates/store-preview-content.html").read_text(encoding="utf-8")
+guide = (root / "skin/webpages/guidebook.html").read_text(encoding="utf-8")
+guide_style = guide[guide.index("<style>") : guide.index("</style>") + len("</style>")]
 
 start = home.index('    <header class="header-arc">')
 end = home.index('    <footer class="board-footer"', start)
@@ -21,7 +23,7 @@ style_links = "\n".join(
     f'<link rel="stylesheet" href="{path}?v={sha256((root / path).read_bytes()).hexdigest()[:12]}">'
     for path in stylesheets
 )
-home = home.replace("</head>", style_links + "\n</head>", 1)
+home = home.replace("</head>", guide_style + "\n" + style_links + "\n</head>", 1)
 
 menu_start = home.index('    <div class="site-menu" id="site-menu" hidden>')
 menu_end = home.index("\n  </nav>\n  <main", menu_start)
