@@ -230,6 +230,22 @@ class IndexSkinTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(source.read_text(), BASE)
 
+    def test_skin_name_can_be_set_and_keeps_required_sections(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "base.xml"
+            output = Path(directory) / "skin.xml"
+            source.write_text(BASE.replace("</wrappers>", "</wrappers><templates></templates>"))
+            result = subprocess.run(
+                ["python3", str(BUILDER), str(source), str(output), "--name", "Tir & Chonaill"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            skin = output.read_text()
+            self.assertIn("<skinname>Tir &amp; Chonaill</skinname>", skin)
+            for tag in ("stylesheet", "wrappers", "templates"):
+                self.assertEqual(skin.count(f"<{tag}>"), 1)
+                self.assertEqual(skin.count(f"</{tag}>"), 1)
+
     def test_rejects_unknown_base_link_styles(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "base.xml"

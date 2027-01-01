@@ -43,3 +43,13 @@ are static sample pages: nothing on them posts, searches or reads forum data.
 4. Verify hosted asset paths and test each page as a guest, member, and staff
    member, including mobile layout and existing posting and moderation flows.
    Keep the active skin unchanged until the test skin has been checked.
+
+## Installing the skin XML
+
+`skin/export/tir-chonaill-skin.xml` is a complete skin file (stylesheet, wrappers
+and templates) built from the reference export with the redesigned home page.
+In Admin CP, choose the skin XML upload to install it as a new skin, then
+preview it before applying it to the board. Regenerate it with
+`python3 scripts/build-jcink-index.py "original/Jcink Forum Hosting Purple-Full.xml" skin/export/tir-chonaill-skin.xml --name "Tir Chonaill"`.
+A skin file cannot carry Webpage Maker pages, so the other previews still need
+the pasted pages above.

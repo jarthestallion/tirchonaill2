@@ -2,6 +2,7 @@
 """Build an index test skin from a full JCink skin export."""
 
 import argparse
+from html import escape
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -10,6 +11,7 @@ root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path, help="Full JCink skin export")
 parser.add_argument("output", type=Path, help="New test-skin file")
+parser.add_argument("--name", default="Tir Chonaill - index test", help="Skin name shown in the Admin CP")
 args = parser.parse_args()
 if args.input.resolve() == args.output.resolve():
     parser.error("Input and output must be different files")
@@ -195,7 +197,8 @@ skin = replace_once(
     "</head>",
 )
 skin, count = re.subn(
-    r"(<skinname>).*?(</skinname>)", r"\g<1>Tir Chonaill - index test\g<2>",
+    r"(<skinname>).*?(</skinname>)",
+    lambda match: match[1] + escape(args.name, quote=False) + match[2],
     skin, count=1, flags=re.DOTALL,
 )
 if count != 1:
