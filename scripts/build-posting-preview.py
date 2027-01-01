@@ -36,6 +36,7 @@ for new_topic in (False, True):
     if new_topic:
         title = "Start a New Topic"
         filename = "new-topic-preview.html"
+        content = content.replace('<p class="posting-display__pill">Replying to Canon Families</p>', '<p class="posting-display__pill">New Topic</p>', 1)
         content = content.replace("Write Your Reply", title, 1)
         content = content.replace(">Replying to</p>", ">Posting in</p>", 1)
         content = content.replace('<h2 id="composer-title">Canon Families</h2>', '<h2 id="composer-title">Claims</h2>', 1)

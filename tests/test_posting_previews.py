@@ -16,6 +16,7 @@ class PostingPreviewTests(unittest.TestCase):
 
     def test_reply_shows_conversation_without_topic_fields(self):
         self.assertIn("<h1>Write Your Reply</h1>", self.reply)
+        self.assertIn('<p class="posting-display__pill">Replying to Canon Families</p>', self.reply)
         self.assertIn("> Add Reply</button>", self.reply)
         self.assertIn('id="recent-posts-title"', self.reply)
         self.assertNotIn('name="topic_title"', self.reply)
@@ -24,6 +25,7 @@ class PostingPreviewTests(unittest.TestCase):
 
     def test_new_topic_has_topic_fields_without_reply_history(self):
         self.assertIn("<h1>Start a New Topic</h1>", self.topic)
+        self.assertIn('<p class="posting-display__pill">New Topic</p>', self.topic)
         self.assertIn("> Post Topic</button>", self.topic)
         self.assertIn('name="topic_title"', self.topic)
         self.assertIn('name="topic_description"', self.topic)
@@ -37,7 +39,6 @@ class PostingPreviewTests(unittest.TestCase):
     def test_both_keep_shared_posting_design(self):
         for page in (self.reply, self.topic):
             with self.subTest(page=page[page.index("<title>"):page.index("</title>")]):
-                self.assertIn('<p class="posting-display__pill">Posting</p>', page)
                 self.assertIn('class="posting-display__breadcrumbs forum-display__breadcrumbs"', page)
                 self.assertIn('id="posting-body"', page)
 
