@@ -3,7 +3,7 @@
   --shop-gap: 24px;
   --shop-link-bg: rgba(40, 42, 42, .85);
   display: grid;
-  grid-template-columns: minmax(190px, 26%) minmax(0, 1fr);
+  grid-template-columns: minmax(160px, 20%) minmax(0, 1fr);
   align-items: start;
   gap: var(--shop-gap);
   width: 100%;
@@ -15,83 +15,51 @@
   min-width: 0;
 }
 
-.store-display__portrait {
-  height: 150px;
-}
-
-.store-display__portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(.7) brightness(.85);
-}
-
-.store-display__portrait h2 {
+.store-display__sidebar > h2 {
   margin: 0;
+  padding: 8px 4px 4px;
+  color: var(--yellow);
+  font: 700 12px/1.35 "Old Standard TT", Georgia, serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .store-display__welcome {
-  margin: 12px 0;
+  margin: 0 4px 8px;
   color: var(--thread-muted);
-  font: italic 18px/1.4 "Old Standard Italic", Georgia, serif;
-  text-align: center;
+  font: italic 14px/1.4 "Old Standard Italic", Georgia, serif;
 }
 
 .store-display__menu {
   display: grid;
-  gap: 16px;
+  gap: 6px;
 }
 
 .store-display__menu h3 {
-  margin: 0 0 8px;
-  padding: 6px 12px;
-  border-radius: 14px;
-  background: var(--blue);
-  font: italic 18px/1.2 "Old Standard Italic", Georgia, serif;
-  text-align: center;
-  text-transform: lowercase;
-}
-
-.store-display__menu ul {
-  display: grid;
-  gap: 5px;
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.store-display__menu a {
-  display: block;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #68766d;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: center;
+  padding: 8px 4px 4px;
+  color: #d8d8d8;
+  font-size: 10px;
+  letter-spacing: .04em;
   text-transform: uppercase;
 }
 
-.store-display__menu a[aria-current] {
-  background: var(--yellow);
-  color: #343734;
+.store-display__menu ul {
+  margin: 0;
+  padding: 0 4px 6px;
+  list-style: none;
 }
 
-.store-display__menu a:is(:hover, :focus-visible) {
-  background: var(--rose);
-  color: #fff;
+.store-display__menu a[aria-current],
+.store-display__menu a:focus-visible {
+  color: var(--yellow);
 }
 
 .store-display__staff-note {
-  margin: 0 2px 8px;
+  margin: 0 8px 4px;
   color: var(--thread-muted);
   font-size: 10px;
   line-height: 1.4;
-  text-align: center;
 }
 
 .store-display__intro {
