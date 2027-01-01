@@ -137,8 +137,12 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('memberPhoto?.getAttribute("src") ? memberPhoto.src : placeholder', result)
         self.assertIn('<a data-tc-nav-logout hidden>Log out</a>', result)
         self.assertIn("navLogout.href = logout.href;", result)
-        for label in ("Member Directory", "Member directory"):
-            self.assertIn(f'<a href="https://tirchon.jcink.net/index.php?showforum=40">{label}</a>', result)
+        self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a>', result)
+        community = result.split('<section class="universe__column universe__column--community"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=44" data-tc-direct-link>Site codes</a>', community)
+        self.assertIn('if (link.hasAttribute("data-tc-direct-link")) return;', result)
+        self.assertNotIn(">Member directory</a>", community)
+        self.assertIn('<a href="https://discord.gg/KTfE4EPDY">Discord</a>', community)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=getactive">Recent Topics</a>', result)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Online&amp;CODE=listall&amp;sort_key=click">Recent Clicks</a>', result)
         menu = result.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(
@@ -179,9 +183,10 @@ class IndexSkinTests(unittest.TestCase):
             '<a class="notice-board__event-label" href="https://tirchon.jcink.net/index.php?showforum=24">current event</a>',
             result,
         )
-        self.assertEqual(
-            result.count('href="https://tirchon.jcink.net/index.php?showforum=38"'), 4
-        )
+        self.assertEqual(result.count('href="https://discord.gg/KTfE4EPDY"'), 5)
+        self.assertNotIn('href="https://tirchon.jcink.net/index.php?showforum=38"', result)
+        self.assertIn('<a href="https://discord.gg/KTfE4EPDY">Discord</a>', menu)
+        self.assertIn('announced on <a href="https://discord.gg/KTfE4EPDY">Discord</a>', result)
         guest_links = result.split('<div class="login-panel__links"', 1)[1].split("</div>", 1)[0]
         for label, destination in (
             ("RULES", "act=Pages&amp;pid=1#guide-rules"),
@@ -189,10 +194,10 @@ class IndexSkinTests(unittest.TestCase):
             ("CODES", "showforum=44"),
             ("WANTED ADS", "showforum=46"),
             ("SHOP", "act=store"),
-            ("DISCORD", "showforum=38"),
         ):
             with self.subTest(guest_link=label):
                 self.assertIn(f'<a href="https://tirchon.jcink.net/index.php?{destination}">{label}</a>', guest_links)
+        self.assertIn('<a href="https://discord.gg/KTfE4EPDY">DISCORD</a>', guest_links)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00", result)
         self.assertIn("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1", result)

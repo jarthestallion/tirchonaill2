@@ -47,6 +47,7 @@
       .filter(Boolean)
   );
   preview.querySelectorAll("a[href*='showforum=']").forEach((link) => {
+    if (link.hasAttribute("data-tc-direct-link")) return;
     const id = new URL(link.href, location.href).searchParams.get("showforum");
     if (id && !visibleForums.has(id)) {
       link.removeAttribute("href");
