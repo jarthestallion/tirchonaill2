@@ -166,9 +166,14 @@ class ThreadPreviewTests(unittest.TestCase):
         panels = re.findall(r'<section class="thread-post__claims-group" id="([^"]+)"[^>]*>(.*?)</section>', neighborhoods, re.S)
         self.assertEqual([re.search(r"<h3>(.*?)</h3>", p).group(1) for _, p in panels],
                          ["Harvest King Side", "Harvest Goddess Hill"])
+        expected_ranges = {
+            "neighborhood-king": ["001&ndash;075", "101&ndash;175"],
+            "neighborhood-goddess": ["201&ndash;275", "301&ndash;375"],
+        }
         for panel_id, panel in panels:
             self.assertIn(f'aria-controls="{panel_id}"', neighborhoods)
             self.assertEqual(panel.count('class="thread-post__claims--merventel"'), 2)
+            self.assertEqual(re.findall(r"<h4>(.*?)</h4>", panel), expected_ranges[panel_id])
 
         guide = (ROOT / "skin/webpages/guidebook.html").read_text(encoding="utf-8")
         guide = guide.split('id="guide-affiliations">', 1)[1].split("</article>", 1)[0]
