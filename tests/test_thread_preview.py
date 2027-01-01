@@ -154,7 +154,7 @@ class ThreadPreviewTests(unittest.TestCase):
                 for group, label in entries:
                     self.assertIn(group, groups)
                     self.assertEqual(group, label.lower())
-                if name == "Outlander":
+                if name == "Outlanders":
                     self.assertIn("fa-compass", panel)
                 else:
                     self.assertEqual(re.search(r"<svg.*?</svg>", panel).group(), icons[name])

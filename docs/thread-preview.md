@@ -10,7 +10,7 @@ example characters. Edit the group panels in `skin/templates/thread-preview-cont
 the tabs use `skin/javascript/claims-tabs.js` and show all groups without JavaScript.
 The entries and staff label are preview content, not live claims or permission checks.
 The next staff post previews canon-family claims, with a tab for each guidebook
-family, an Outlander tab, and example household, Laureled, and Telluric entries. Edit its markup in
+family, an Outlanders tab, and example household, Laureled, and Telluric entries. Edit its markup in
 `skin/templates/canon-families-post.html`; set each entry's
 `thread-post__claims--...` class to the character's member group. Family
 assignments and claims are examples, not live data.
