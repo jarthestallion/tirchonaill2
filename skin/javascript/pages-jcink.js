@@ -95,6 +95,24 @@
     inner.append(board);
     panel.append(inner);
     scene.append(panel);
+
+    // JCink only prints board statistics on the index, so other pages read them from there.
+    const footer = index.querySelector(".board-footer");
+    if (footer) {
+      const wrap = document.createElement("div");
+      wrap.className = "page-continuation tc-page-footer";
+      wrap.append(footer);
+      scene.append(wrap);
+      fetch(new URL("index.php?act=idx", location.href).href, { credentials: "same-origin" })
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const stats = new DOMParser().parseFromString(await response.text(), "text/html")
+            .querySelector("#boardstats");
+          if (!stats) throw new Error("No board statistics on the index.");
+          fillBoardFooter(stats, footer);
+        })
+        .catch((error) => console.warn("Could not load board statistics:", error));
+    }
     shell.append(scene);
     index.remove();
     document.documentElement.classList.add("tc-pages-active");

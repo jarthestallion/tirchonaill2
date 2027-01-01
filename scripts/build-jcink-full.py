@@ -114,7 +114,7 @@ def main():
     # A guidebook bundled in the skin opens in a dialog; no Webpage Maker write is needed.
     guidebook = '<template id="tc-guidebook-source">\n' + guidebook + "\n</template>\n"
     scripts = "\n".join(read("skin/javascript/" + filename) for filename in (
-        "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
+        "board-footer.js", "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
     ))
     script = "<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n" + scripts + "\n});\n</script>"
     skin = skin.replace("</body>", guidebook + script + "\n</body>", 1)

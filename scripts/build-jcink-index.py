@@ -24,7 +24,10 @@ if args.input.resolve() == args.output.resolve():
 home = (root / "index.html").read_text(encoding="utf-8")
 skin = args.input.read_text(encoding="utf-8")
 base_skin = skin
-integration = (root / "skin/javascript/index-jcink.js").read_text(encoding="utf-8")
+integration = "\n".join(
+    (root / "skin/javascript" / name).read_text(encoding="utf-8")
+    for name in ("board-footer.js", "index-jcink.js")
+)
 public_root = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 guide_url = "https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1"
 login_url = "https://tirchon.jcink.net/index.php?act=Login&amp;CODE=00"
