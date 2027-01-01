@@ -3227,7 +3227,7 @@
     addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
     addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
-    function setupMapPan(article, mapViewport) {
+    function setupMapPan(article, mapViewport, maxZoom = 3) {
       const map = mapViewport.querySelector(".guidebook-map");
       const zoomOut = article.querySelector('[data-map-zoom="out"]');
       const zoomIn = article.querySelector('[data-map-zoom="in"]');
@@ -3238,11 +3238,11 @@
       function setMapZoom(nextZoom) {
         const centerX = (mapViewport.scrollLeft + mapViewport.clientWidth / 2) / mapViewport.scrollWidth;
         const centerY = (mapViewport.scrollTop + mapViewport.clientHeight / 2) / mapViewport.scrollHeight;
-        mapZoom = Math.max(1, Math.min(3, nextZoom));
+        mapZoom = Math.max(1, Math.min(maxZoom, nextZoom));
         map.style.width = (mapZoom * 100) + "%";
         mapViewport.classList.toggle("guidebook-map__viewport--zoomed", mapZoom > 1 || mapViewport.scrollHeight > mapViewport.clientHeight);
         zoomOut.disabled = mapZoom === 1;
-        zoomIn.disabled = mapZoom === 3;
+        zoomIn.disabled = mapZoom === maxZoom;
         zoomLevel.textContent = Math.round(mapZoom * 100) + "%";
         mapViewport.scrollLeft = centerX * mapViewport.scrollWidth - mapViewport.clientWidth / 2;
         mapViewport.scrollTop = centerY * mapViewport.scrollHeight - mapViewport.clientHeight / 2;
@@ -3282,7 +3282,7 @@
     const uladhZoom = uladhArticle.querySelector(".guidebook-map__zoom");
     const uladhHelp = uladhArticle.querySelector(".guidebook-map__uladh-help");
     const uladhMap = document.getElementById("uladh-map");
-    setupMapPan(uladhArticle, uladhDetail);
+    setupMapPan(uladhArticle, uladhDetail, 5);
     uladhDetail.addEventListener("dblclick", (event) => {
       if (event.button !== 0) return;
       event.preventDefault();

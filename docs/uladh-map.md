@@ -10,7 +10,8 @@ design-only forum preview.
 
 The eye button switches to a marker-free detailed map, hides the sidebar, and
 provides zoom, scrolling, keyboard panning, and drag controls. Double-click to
-zoom in or right-click to zoom out; the toolbar buttons also control zoom.
+zoom in or right-click to zoom out; the toolbar buttons also control zoom,
+up to 500%.
 Labels mark locations identifiable on the detailed map. Select the eye again
 to return to the location map and navigation.
 
