@@ -516,6 +516,10 @@
     gap: 16px;
   }
 
+  #guide-people .guidebook-beings-category__items > p {
+    margin: 0;
+  }
+
   #guide-people .guidebook-beings-subpanel {
     padding: clamp(14px, 2vw, 20px);
   }
@@ -637,6 +641,12 @@
     border-radius: 999px;
     background: #343536;
     color: #d3c18c;
+  }
+
+  #guide-bourg .guidebook-bourg__category-icon-slot {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
   }
 
   .guidebook-custom {
