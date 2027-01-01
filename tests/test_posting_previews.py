@@ -21,8 +21,10 @@ class PostingPreviewTests(unittest.TestCase):
         self.assertIn('id="recent-posts-title"', self.reply)
         self.assertNotIn('name="topic_title"', self.reply)
         self.assertNotIn('name="topic_description"', self.reply)
-        for icon in ("nsfw", "trigger-warning"):
-            self.assertIn(f'type="checkbox" name="post_icon" value="{icon}"', self.reply)
+        self.assertIn('type="checkbox" name="post_icon" value="nsfw"', self.reply)
+        self.assertIn('id="posting-trigger-warning" type="checkbox" name="post_icon" value="trigger-warning"', self.reply)
+        self.assertIn('name="trigger_warning" type="text"', self.reply)
+        self.assertNotIn('name="chapter"', self.reply)
         for icon in ("open", "closed", "chapter-1", "chapter-2", "chapter-3"):
             self.assertNotIn(f'value="{icon}"', self.reply)
 
@@ -35,8 +37,13 @@ class PostingPreviewTests(unittest.TestCase):
         self.assertNotIn('id="recent-posts-title"', self.topic)
         self.assertIn("Select any that apply.", self.topic)
         self.assertIn("<span>Required</span>", self.topic)
-        for icon in ("nsfw", "trigger-warning", "open", "closed", "chapter-1", "chapter-2", "chapter-3"):
+        for icon in ("nsfw", "trigger-warning", "open", "closed"):
             self.assertIn(f'type="checkbox" name="post_icon" value="{icon}"', self.topic)
+        self.assertIn('name="trigger_warning" type="text"', self.topic)
+        self.assertIn('name="chapter" type="text" inputmode="numeric" pattern="[0-9]+"', self.topic)
+        self.assertIn("enter 1 for the thread's Chapter One pill", self.topic)
+        for icon in ("chapter-1", "chapter-2", "chapter-3"):
+            self.assertNotIn(f'value="{icon}"', self.topic)
         self.assertNotIn('value="none"', self.topic)
 
     def test_both_keep_shared_posting_design(self):

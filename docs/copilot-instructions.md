@@ -355,6 +355,7 @@ Add the viewport meta, then `@media` rules. Wrap wide tables in a scroll contain
 
 ## 16. Project-Specific Notes (fill in / keep updated)
 
+- Posting: when Trigger warning is selected on a topic or reply, let the writer enter the specific warning and display it with that post's warning icon. A new topic accepts a chapter number in digits rather than a fixed chapter list; map it to the thread's top pill using words (for example, `1` displays `Chapter One`). The current posting and thread pages are visual previews only: confirm a supported JCink storage and rendering mechanism before implementing persistence, without inventing template tags.
 - Forum name: Tir Chonaill
 - Reference design: see `/design/` (homepage/index screenshot)
 - Dark palette: _to be filled in from design_

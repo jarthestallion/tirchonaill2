@@ -78,14 +78,23 @@
           </legend>
           <p id="post-icons-help" class="posting-display__icons-help">Select any that apply.</p>
           <label><input type="checkbox" name="post_icon" value="nsfw"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> NSFW</label>
-          <label><input type="checkbox" name="post_icon" value="trigger-warning"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Trigger warning</label>
+          <label><input id="posting-trigger-warning" type="checkbox" name="post_icon" value="trigger-warning"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Trigger warning</label>
           <!-- NEW TOPIC ICONS START -->
           <label><input type="checkbox" name="post_icon" value="open"><i class="fa-solid fa-key" aria-hidden="true"></i> OPEN</label>
           <label><input type="checkbox" name="post_icon" value="closed"><i class="fa-solid fa-lock" aria-hidden="true"></i> CLOSED</label>
-          <label><input type="checkbox" name="post_icon" value="chapter-1"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 1</label>
-          <label><input type="checkbox" name="post_icon" value="chapter-2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 2</label>
-          <label><input type="checkbox" name="post_icon" value="chapter-3"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 3</label>
           <!-- NEW TOPIC ICONS END -->
+          <div class="posting-display__icon-details posting-display__warning-details">
+            <label for="posting-warning-text">Trigger warning details</label>
+            <input id="posting-warning-text" name="trigger_warning" type="text" aria-describedby="posting-warning-help" placeholder="e.g. violence">
+            <p id="posting-warning-help">Describe the content readers should be warned about.</p>
+          </div>
+          <!-- NEW TOPIC CHAPTER START -->
+          <div class="posting-display__icon-details">
+            <label for="posting-chapter">Chapter number</label>
+            <input id="posting-chapter" name="chapter" type="text" inputmode="numeric" pattern="[0-9]+" aria-describedby="posting-chapter-help" placeholder="e.g. 1">
+            <p id="posting-chapter-help">Use digits only. For example, enter 1 for the thread's Chapter One pill.</p>
+          </div>
+          <!-- NEW TOPIC CHAPTER END -->
         </fieldset>
 
         <div class="posting-display__submit-row">

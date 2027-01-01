@@ -139,7 +139,7 @@ class ThreadPreviewTests(unittest.TestCase):
         actions = post.split('class="thread-post__actions"', 1)[1].split("</div>", 1)[0]
         self.assertNotIn("thread-post__content-warnings", actions)
         self.assertIn('<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> NSFW', warnings.group(1))
-        self.assertIn('<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Trigger warning', warnings.group(1))
+        self.assertIn('<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Trigger warning: violence', warnings.group(1))
 
     def test_family_claims_match_guidebook_icons_and_member_groups(self):
         subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
