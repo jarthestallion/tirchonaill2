@@ -4847,7 +4847,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid #737570; border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 10px 0; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2727"; }
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .forum-display .forum-display__breadcrumbs li > :is(a, span) { border-color: #737570; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #CAB771; text-decoration: underline; }
@@ -4861,6 +4861,13 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .forum-display__section-title { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
 .forum-display .forum-display__section-title h2 { margin: 0; color: #f2f0ec; font: italic 400 28px/1.2 "Old Standard Italic", Georgia, serif; }
 .forum-display .forum-display__section-title > span { color: #e3d6af; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.forum-display .forum-display__new-topic {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 3px 14px;
+  border: 1px solid #808080; border-radius: 15px; background: #414243;
+  color: #fff; font: 600 11px/1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: .8px; text-decoration: none; text-transform: uppercase;
+}
+.forum-display .forum-display__new-topic:hover { background: #292a2b; color: #fff; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
 .forum-display .forum-row__marker::before { background-image: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png"); }
@@ -8924,8 +8931,17 @@ html.tc-pages-active #logo { display: none; }
 .tc-thread__latest { display: grid; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
 .tc-thread__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 8px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-transform: uppercase; }
 .tc-live-content .forum-display__breadcrumbs ol { align-items: center; }
-.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 24px auto; padding: 12px 22px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
-.tc-live-content .tc-forum-actions * { border: 0; background: transparent !important; }
+.tc-forum-page .forum-display__breadcrumbs li > :is(a,span) { color: #f2f0ec; }
+.tc-forum-page .tc-forum-intro h1 { color: #f2f0ec; }
+.tc-forum-page .tc-forum-description { max-width: 560px; color: #e4e0d6; }
+.tc-forum-page .tc-forum-description:empty { display: none; }
+.tc-forum-page #topic-list > .maintitle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: #969793; }
+.tc-forum-page #topic-list > .maintitle .forum-display__new-topic { color: #fff; }
+.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 18px auto; padding: 5px 14px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
+.tc-live-content .tc-forum-actions :is(table,tbody,tr,td) { border: 0; border-spacing: 0; padding: 0; background: transparent !important; }
+.tc-forum-page .tc-native-content :is(input,select) { padding: 4px 10px; min-height: 28px; }
+.tc-forum-page .tc-native-content :is(input[type=submit],input[type=button],button,.button-large) { padding: 4px 12px; }
+.tc-forum-page .tc-native-content form { max-width: 100%; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
 @media(max-width:700px) {
@@ -14488,7 +14504,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (params.has("showuser")) title = "Viewing Profile";
     else if (params.has("showtopic")) { title = "Viewing Thread"; panel.classList.add("thread-display"); }
     else if (act === "post") { title = "Writing a Post"; panel.classList.add("tc-native-posting"); }
-    else if (params.has("showforum")) title = "Viewing Forum";
+    else if (params.has("showforum")) { title = "Viewing Forum"; panel.classList.add("tc-forum-page"); }
     else if (act === "members") title = params.get("sort_key") === "posts" ? "Top Posters" : "Member List";
     else if (act === "online") title = "Recent Clicks";
     else if (act === "calendar") title = "Calendar";
@@ -14549,6 +14565,75 @@ document.addEventListener('DOMContentLoaded', () => {
     shell.append(scene);
     index.remove();
     document.documentElement.classList.add("tc-pages-active");
+    if (params.has("showforum")) {
+      const topicList = board.querySelector("#topic-list");
+      const nativeTitle = topicList?.querySelector(".maintitle");
+      if (nativeTitle) {
+        const intro = document.createElement("header");
+        intro.className = "forum-display__intro tc-forum-intro";
+        const heading = document.createElement("h1");
+        const forumId = params.get("showforum");
+        const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
+          const link = item.querySelector(".locations__subtitle[href]");
+          return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
+        });
+        const name = locationPanel?.querySelector("h3")?.textContent.trim() || nativeTitle.textContent.trim();
+        for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
+          const span = document.createElement("span");
+          span.textContent = text;
+          if (ornamental) {
+            span.className = "forum-display__ornament";
+            span.setAttribute("aria-hidden", "true");
+          }
+          heading.append(span, document.createTextNode(" "));
+        }
+        const description = document.createElement("div");
+        description.className = "tc-forum-description";
+        intro.append(heading, description);
+        inner.insertBefore(intro, board);
+
+        // Forum descriptions are exposed on parent listing rows, not topic-list templates.
+        const urls = [...(navi?.querySelectorAll("a[href]") || [])].reverse()
+          .map((link) => new URL(link.href, location.href))
+          .filter((url) => url.origin === location.origin
+            && /\/(?:index\.php)?$/i.test(url.pathname)
+            && ![...url.searchParams.keys()].some((key) => key.toLowerCase() === "act")
+            && url.searchParams.get("showforum") !== forumId);
+        urls.push(new URL("index.php", location.href));
+        (async () => {
+          for (const url of new Map(urls.map((item) => [item.href, item])).values()) {
+            try {
+              const response = await fetch(url.href, { credentials: "same-origin" });
+              if (!response.ok) {
+                console.warn("Could not load a forum listing:", response.status, url.href);
+                continue;
+              }
+              const page = new DOMParser().parseFromString(await response.text(), "text/html");
+              const row = [...page.querySelectorAll("tr.forum-row")].find((item) => {
+                const link = item.querySelector("a.tooltip[href]");
+                return link && new URL(link.getAttribute("href"), url).searchParams.get("showforum") === forumId;
+              });
+              const source = row?.querySelector(".forum-desc");
+              if (source) {
+                description.replaceChildren(...[...source.childNodes].map((node) => node.cloneNode(true)));
+                return;
+              }
+            } catch (error) {
+              console.warn("Could not read a forum listing:", url.href, error);
+            }
+          }
+          console.warn("Forum description was not found in an accessible listing.", forumId);
+        })();
+      }
+
+      const newTopic = [...board.querySelectorAll("a[href]")].find((link) =>
+        /new\s+topic/i.test(link.textContent + " " + (link.querySelector("img")?.alt || "") + " " + link.title));
+      if (newTopic && nativeTitle) {
+        newTopic.classList.add("forum-display__new-topic");
+        newTopic.replaceChildren(document.createTextNode("New Topic"));
+        nativeTitle.append(newTopic);
+      }
+    }
     const toggle = shell.querySelector(".site-nav__toggle");
     const menu = shell.querySelector(".site-menu");
     const close = shell.querySelector(".site-menu__close");

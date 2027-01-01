@@ -7,7 +7,7 @@
 .forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid #737570; border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 10px 0; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "\2727"; }
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .forum-display .forum-display__breadcrumbs li > :is(a, span) { border-color: #737570; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #CAB771; text-decoration: underline; }
@@ -21,6 +21,13 @@
 .forum-display .forum-display__section-title { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
 .forum-display .forum-display__section-title h2 { margin: 0; color: #f2f0ec; font: italic 400 28px/1.2 "Old Standard Italic", Georgia, serif; }
 .forum-display .forum-display__section-title > span { color: #e3d6af; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.forum-display .forum-display__new-topic {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 3px 14px;
+  border: 1px solid #808080; border-radius: 15px; background: #414243;
+  color: #fff; font: 600 11px/1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: .8px; text-decoration: none; text-transform: uppercase;
+}
+.forum-display .forum-display__new-topic:hover { background: #292a2b; color: #fff; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
 .forum-display .forum-row__marker::before { background-image: url("../../assets/images/backgrounds/mabinogi%20symbol.png"); }

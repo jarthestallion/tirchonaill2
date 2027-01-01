@@ -64,6 +64,22 @@ class FullSkinTests(unittest.TestCase):
         self.assertEqual(post.count(quick_edit), 1)
         self.assertEqual(post.count('id="pid_'), 1)
 
+    def test_forum_page_keeps_native_controls_and_uses_forum_listing(self):
+        wrapper = re.search(r"<wrappers>(.*?)</wrappers>", self.skin, re.S)[1]
+        self.assertIn('item.querySelector(".locations__subtitle[href]")', wrapper)
+        self.assertIn('row?.querySelector(".forum-desc")', wrapper)
+        self.assertIn('credentials: "same-origin"', wrapper)
+        self.assertIn('nativeTitle.append(newTopic)', wrapper)
+        self.assertIn("<!-- |forum_name| -->", self.templates["topic_list_head"])
+        self.assertIn("<!-- |description| -->", self.templates["forum_row"])
+        self.assertIn('background: #414243;', self.skin)
+        self.assertIn('li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }', self.skin)
+
+    def test_forum_preview_has_a_new_topic_link(self):
+        preview = (ROOT / "forum-preview.html").read_text()
+        self.assertIn('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>', preview)
+        self.assertNotIn("Find your next story", preview)
+
     def test_skin_includes_native_route_adapters_and_guidebook_not_mock_posts(self):
         wrapper = re.search(r"<wrappers>(.*?)</wrappers>", self.skin, re.S)[1]
         for route in ("members", "online", "calendar", "store", "search", "stats", "post"):

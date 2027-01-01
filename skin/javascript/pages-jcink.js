@@ -37,7 +37,7 @@
     if (params.has("showuser")) title = "Viewing Profile";
     else if (params.has("showtopic")) { title = "Viewing Thread"; panel.classList.add("thread-display"); }
     else if (act === "post") { title = "Writing a Post"; panel.classList.add("tc-native-posting"); }
-    else if (params.has("showforum")) title = "Viewing Forum";
+    else if (params.has("showforum")) { title = "Viewing Forum"; panel.classList.add("tc-forum-page"); }
     else if (act === "members") title = params.get("sort_key") === "posts" ? "Top Posters" : "Member List";
     else if (act === "online") title = "Recent Clicks";
     else if (act === "calendar") title = "Calendar";
@@ -98,6 +98,75 @@
     shell.append(scene);
     index.remove();
     document.documentElement.classList.add("tc-pages-active");
+    if (params.has("showforum")) {
+      const topicList = board.querySelector("#topic-list");
+      const nativeTitle = topicList?.querySelector(".maintitle");
+      if (nativeTitle) {
+        const intro = document.createElement("header");
+        intro.className = "forum-display__intro tc-forum-intro";
+        const heading = document.createElement("h1");
+        const forumId = params.get("showforum");
+        const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
+          const link = item.querySelector(".locations__subtitle[href]");
+          return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
+        });
+        const name = locationPanel?.querySelector("h3")?.textContent.trim() || nativeTitle.textContent.trim();
+        for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
+          const span = document.createElement("span");
+          span.textContent = text;
+          if (ornamental) {
+            span.className = "forum-display__ornament";
+            span.setAttribute("aria-hidden", "true");
+          }
+          heading.append(span, document.createTextNode(" "));
+        }
+        const description = document.createElement("div");
+        description.className = "tc-forum-description";
+        intro.append(heading, description);
+        inner.insertBefore(intro, board);
+
+        // Forum descriptions are exposed on parent listing rows, not topic-list templates.
+        const urls = [...(navi?.querySelectorAll("a[href]") || [])].reverse()
+          .map((link) => new URL(link.href, location.href))
+          .filter((url) => url.origin === location.origin
+            && /\/(?:index\.php)?$/i.test(url.pathname)
+            && ![...url.searchParams.keys()].some((key) => key.toLowerCase() === "act")
+            && url.searchParams.get("showforum") !== forumId);
+        urls.push(new URL("index.php", location.href));
+        (async () => {
+          for (const url of new Map(urls.map((item) => [item.href, item])).values()) {
+            try {
+              const response = await fetch(url.href, { credentials: "same-origin" });
+              if (!response.ok) {
+                console.warn("Could not load a forum listing:", response.status, url.href);
+                continue;
+              }
+              const page = new DOMParser().parseFromString(await response.text(), "text/html");
+              const row = [...page.querySelectorAll("tr.forum-row")].find((item) => {
+                const link = item.querySelector("a.tooltip[href]");
+                return link && new URL(link.getAttribute("href"), url).searchParams.get("showforum") === forumId;
+              });
+              const source = row?.querySelector(".forum-desc");
+              if (source) {
+                description.replaceChildren(...[...source.childNodes].map((node) => node.cloneNode(true)));
+                return;
+              }
+            } catch (error) {
+              console.warn("Could not read a forum listing:", url.href, error);
+            }
+          }
+          console.warn("Forum description was not found in an accessible listing.", forumId);
+        })();
+      }
+
+      const newTopic = [...board.querySelectorAll("a[href]")].find((link) =>
+        /new\s+topic/i.test(link.textContent + " " + (link.querySelector("img")?.alt || "") + " " + link.title));
+      if (newTopic && nativeTitle) {
+        newTopic.classList.add("forum-display__new-topic");
+        newTopic.replaceChildren(document.createTextNode("New Topic"));
+        nativeTitle.append(newTopic);
+      }
+    }
     const toggle = shell.querySelector(".site-nav__toggle");
     const menu = shell.querySelector(".site-menu");
     const close = shell.querySelector(".site-menu__close");

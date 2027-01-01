@@ -49,3 +49,9 @@ The menu's notification and message icons use the links and unread counts
 rendered by JCink's board header. Enable the Alert System in Admin CP → System
 Settings → General Configuration for alerts. Icons are unavailable when their
 native links are absent, and the static preview has no live account data.
+
+On forum pages, the title uses the matching index location name when available,
+otherwise the JCink forum name. The description is read from the visitor's
+accessible parent or index forum listing; if no listing is available, the title
+remains visible and no description is invented. New Topic uses JCink's own
+permission-dependent link.

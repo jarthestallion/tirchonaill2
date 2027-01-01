@@ -71,8 +71,17 @@ html.tc-pages-active #logo { display: none; }
 .tc-thread__latest { display: grid; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
 .tc-thread__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 8px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-transform: uppercase; }
 .tc-live-content .forum-display__breadcrumbs ol { align-items: center; }
-.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 24px auto; padding: 12px 22px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
-.tc-live-content .tc-forum-actions * { border: 0; background: transparent !important; }
+.tc-forum-page .forum-display__breadcrumbs li > :is(a,span) { color: #f2f0ec; }
+.tc-forum-page .tc-forum-intro h1 { color: #f2f0ec; }
+.tc-forum-page .tc-forum-description { max-width: 560px; color: #e4e0d6; }
+.tc-forum-page .tc-forum-description:empty { display: none; }
+.tc-forum-page #topic-list > .maintitle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: #969793; }
+.tc-forum-page #topic-list > .maintitle .forum-display__new-topic { color: #fff; }
+.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 18px auto; padding: 5px 14px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
+.tc-live-content .tc-forum-actions :is(table,tbody,tr,td) { border: 0; border-spacing: 0; padding: 0; background: transparent !important; }
+.tc-forum-page .tc-native-content :is(input,select) { padding: 4px 10px; min-height: 28px; }
+.tc-forum-page .tc-native-content :is(input[type=submit],input[type=button],button,.button-large) { padding: 4px 12px; }
+.tc-forum-page .tc-native-content form { max-width: 100%; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
 @media(max-width:700px) {

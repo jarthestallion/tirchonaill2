@@ -2731,8 +2731,9 @@
 
     .board-footer__affiliates {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
-      overflow-x: auto;
       padding: 20px 0;
     }
 
@@ -3268,11 +3269,7 @@
       color: var(--yellow);
     }
 
-    .universe__links a:hover:not(:where(.universe__column--community *)) {
-      background: #a56460;
-      color: #fff;
-    }
-
+    .universe__links a:is(:hover, :focus-visible),
     .universe__archives a:is(:hover, :focus-visible),
     .universe__advertise a:is(:hover, :focus-visible) {
       background: #a56460;
@@ -3927,7 +3924,7 @@
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="skin/css/forum-row.css?v=1e40c0b57d61">
-<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=1c94e9fd8644">
 </head>
 
 <body>
@@ -4059,7 +4056,7 @@
           <section class="site-menu__group site-menu__category">
             <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Miscellaneous</h2>
             <div class="site-menu__links">
-              <a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a><a href="https://tirchon.jcink.net/index.php?showforum=38">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
+              <a href="https://tirchon.jcink.net/index.php?showforum=40">Member Directory</a><a href="https://discord.gg/KTfE4EPDY">Discord</a><a href="https://tirchon.jcink.net/index.php?showforum=36">Advertisements</a><a href="https://tirchon.jcink.net/index.php?showforum=27">Archives</a>
               <a href="https://tirchon.jcink.net/index.php?showforum=32">Site Proposals</a><a href="https://tirchon.jcink.net/index.php?showforum=44">Site Codes</a>
             </div>
             <div class="site-menu__subgroups">
@@ -4177,7 +4174,7 @@
       <div class="login-panel__links" aria-label="Guidebook sections">
         <a href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-rules">RULES</a><a href="https://tirchon.jcink.net/index.php?showforum=3">CLAIMS</a>
         <a href="https://tirchon.jcink.net/index.php?showforum=44">CODES</a><a href="https://tirchon.jcink.net/index.php?showforum=46">WANTED ADS</a>
-        <a href="https://tirchon.jcink.net/index.php?act=store">SHOP</a><a href="https://tirchon.jcink.net/index.php?showforum=38">DISCORD</a>
+        <a href="https://tirchon.jcink.net/index.php?act=store">SHOP</a><a href="https://discord.gg/KTfE4EPDY">DISCORD</a>
       </div>
       <p class="login-panel__note" id="login-note">Sign-in and other links are not connected in this preview.</p>
       <a class="card-tab card-tab--yellow" href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1">guidebook</a>
@@ -4356,7 +4353,7 @@
       </div>
     </section>
     <section class="forum-display__section forum-display__board" aria-labelledby="threads-title">
-      <div class="forum-display__section-title"><h2 id="threads-title">The Village Center Threads</h2><span>Find your next story</span></div>
+      <div class="forum-display__section-title"><h2 id="threads-title">The Village Center Threads</h2><a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a></div>
       <div class="forum-display__rows">
         <article class="forum-display__thread forum-display__thread--new" id="thread-201">
   <div class="forum-display__thread-marker" aria-hidden="true"></div>
