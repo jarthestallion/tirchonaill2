@@ -545,6 +545,10 @@
     gap: 16px;
   }
 
+  #guide-religion .guidebook-religion-category__items > p {
+    margin: 0;
+  }
+
   #guide-religion .guidebook-religion-subpanel {
     padding: clamp(14px, 2vw, 20px);
   }
@@ -561,11 +565,18 @@
   }
 
   #guide-religion .guidebook-religion-subpanel h4 {
-    justify-self: start;
-    margin: 18px 0 8px;
-    color: #d3c18c;
-    font: 700 15px/1.3 "Old Standard TT", Georgia, serif;
+    display: table;
+    max-width: 100%;
+    margin: 18px auto 8px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(52, 53, 54, .7);
+    color: #e5e0d4;
+    font: 700 14.5px/1.3 "Old Standard TT", Georgia, serif;
     letter-spacing: .04em;
+    text-align: center;
+    text-transform: uppercase;
   }
 
   .guidebook-religion__tenets {
