@@ -492,6 +492,10 @@
     stroke-width: 1.7;
   }
 
+  .guidebook-family__icon i {
+    font-size: 22px;
+  }
+
   .guidebook-family .guidebook-family__header h2 {
     margin: 0;
     font-family: "Old Standard TT", Georgia, serif;
