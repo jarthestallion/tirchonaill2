@@ -18,19 +18,19 @@
   padding: 45px 12px 40px;
   text-align: center;
 }
-.thread-display .thread-display__eyebrow {
+.thread-display :is(.thread-display__eyebrow, .thread-post__content-warnings) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 18px;
-  margin: 0 0 14px;
   color: #d3c18c;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-.thread-display .thread-display__eyebrow i { margin-right: 5px; }
+.thread-display .thread-display__eyebrow { margin: 0 0 14px; }
+.thread-display :is(.thread-display__eyebrow, .thread-post__content-warnings) i { margin-right: 5px; }
 .thread-display .thread-display__intro h1 {
   margin: 0;
   color: #f2f0ec;
@@ -221,22 +221,8 @@
   font-size: 22px;
 }
 .thread-display .thread-post__content-warnings {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
   padding: 12px 20px 0;
-}
-.thread-display .thread-post__warning-icon {
-  display: grid;
-  width: 17px;
-  height: 17px;
-  place-items: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #e3d6af;
-  font-size: 7px;
 }
 .thread-display .thread-post__text {
   color: #f2f0ec;
