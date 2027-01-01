@@ -278,10 +278,13 @@
       <article class="guidebook-page__article" id="guide-people">
         <h1>Beings of Erinn</h1>
         <div class="guidebook-customs">
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-category">
+            <h2 id="beings-kind" class="guidebook-mana__divider"><span class="guidebook-mana__pill">Kind</span></h2>
+            <div class="guidebook-beings-category__items">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2M8 14l4 3 4-3"/></svg></span>
-              <h2>Humans</h2>
+              <h3 id="kind-humankind" data-being-name="Humankind">Humankind</h3>
             </div>
             <p>Humans are the traditional, round-eared people of Uladh. Their rich history is filled with fantastical tales of strange creatures, brave knights, and powerful mages who shaped the lands as people know them today. Hard-working folk live among the hills, plains, and woodlands of the continent's temperate climate, building comfortable cottages, log cabins, lavish manors, and castles from stone, plaster, and timber.</p>
             <p>Hair colors beyond ginger, brown, and black are found only in Tir Chonaill. By far the most populous kind, humans live throughout the continent in towns, villages, and cities, each with its own stories and traditions. Their faith often unites them: the tale of Morrighan's sacrifice and Lymilark's love are prominent features of the Church of Lymilark.</p>
@@ -292,10 +295,10 @@
             </ul>
           </section>
 
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l3 3 4-9 4 9 3-3v12M8 15h2m4 0h2"/></svg></span>
-              <h2>Giants</h2>
+              <h3 id="kind-giantkind" data-being-name="Giantkind">Giantkind</h3>
             </div>
             <p>Giants are a people whose size does justice to their namesake. They were a rare sight in Uladh until recent history, having come from the frigid continent of Iria. Tall and sturdy, they first made their homes in the redwood forests of Physis. After their war with the Elves earned the scorn of their goddess Irinid, the land was cursed with an eternal winter that still grips their forests. Sled dogs help them cross the deep snows, where snowfall is nearly constant.</p>
             <p>Their lone capital, Vales, is known for metalwork, decorative stone carving, and fine alcohol; Giants themselves are known for strength and valor. They have adapted to an ancient curse that gradually weakened in recent years. Though its influence has faded, the saying “A Giant never forgets” remains part of their culture.</p>
@@ -306,10 +309,10 @@
             </ul>
           </section>
 
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 10 3 4l2 10a7 7 0 1 0 14 0l2-10-6 6M9 14h.01M15 14h.01M10 18c1.2.8 2.8.8 4 0"/></svg></span>
-              <h2>Elves</h2>
+              <h3 id="kind-elvenkind" data-being-name="Elvenkind">Elvenkind</h3>
             </div>
             <p>Known for grace and dexterity, Elves are slender, delicate-featured people with pointed ears, now a more common sight in Uladh. They originated across the waves. Their capital, Filia, is built around a glistening oasis in Connous, the easternmost part of Iria. Connous was once a green prairie filled with life, but its grasses gave way to barren sand after their patron goddess Irinid punished the Elves for their war against the Giants. Today the land is harsh, scorched by the sun and bereft of rain.</p>
             <p>Filia's terracotta buildings are decorated with colorful banners and cheerful paints, with parapets built around their roofs. After an ancient curse caused them to lose their memories, Elves adapted how they preserve and share knowledge. Rather than relying on libraries, they use a massive crystal ball at the heart of their capital. Their ancient memory tower has since been dismantled and the curse weakened, but the saying “An Elf never lies” remains part of their culture.</p>
@@ -320,10 +323,10 @@
             </ul>
           </section>
 
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10 4 4l7 3m6 3 3-6-7 3M5 13a7 7 0 0 0 14 0c0-3.5-3-6-7-6s-7 2.5-7 6zm4 1h.01M15 14h.01M10 18h4"/></svg></span>
-              <h2>Fomors</h2>
+              <h3 id="kind-fomorkind" data-being-name="Fomorkind">Fomorkind</h3>
             </div>
             <p>A fairly recent addition to the kinds of Erinn, Fomors were once seen as an unholy, wretched union of man and beast, twisted into being by the dark god Cichol. They were the driving force behind Uladh's long-past Fomorian War. Like their human neighbors, they were rescued when the goddess Morrighan was sent on their behalf. She broke the fetters pressed upon their psyches, freeing them from Cichol's enslavement and allowing them to live in peace.</p>
             <p>Today, Fomors are treated as equals among the kinds. Predominantly human in appearance, their varied traits give each individual a unique presence: animal ears, tails, scales, or horns, though none with wings have been born. Settling alongside their human cousins, they have adopted human culture and made homes in towns and villages throughout Uladh.</p>
@@ -332,6 +335,8 @@
               <li><strong>Lifespan.</strong> 80 years.</li>
               <li><strong>Height.</strong> 5–6 feet.</li>
             </ul>
+          </section>
+            </div>
           </section>
 
           <section class="guidebook-custom">
@@ -366,29 +371,30 @@
             <p>In Iria, these spirits are worshipped and revered as gods. In Uladh, Tir Chonaill is the only known settlement that maintains reverence for one: the Harvest Goddess, Dannu, whose connection to the land's ancestors remains deeply woven into its customs.</p>
           </section>
 
-          <section class="guidebook-custom">
-            <div class="guidebook-family__header">
-              <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3c2 0 3 1 5 1s3-1 5-1c-1 4 0 7-2 10-1 2-1 4-1 7h-4c0-3 0-5-1-7C7 10 8 7 7 3z"/><path d="M8 5c1 3 2 5 4 7 2-2 3-4 4-7"/></svg></span>
-              <h2>Beasts &amp; Monsters</h2>
-            </div>
+          <section class="guidebook-custom guidebook-beings-category">
+            <h2 id="beings-beasts" class="guidebook-mana__divider"><span class="guidebook-mana__pill">Beasts &amp; Monsters</span></h2>
+            <div class="guidebook-beings-category__items">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <p>Beasts is an umbrella term encompassing monsters (aggressive) and other mythical creatures (non-aggressive). Monsters are imbued with Cichol's divine magic and depend on high concentrations of mana to survive. Unlike animals, they can access mana within themselves and beyond their bodies. They are drawn to places where mana gathers in abundance, particularly dungeons and ancient sites steeped in Erinn's history. Many existed before the First Gods, while others have manifested over time.</p>
           </section>
 
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-6 3-10 9-10l5-5-1 7c2 2 2 5 1 8m-14-1 3 2 3-2m-5-4h.01M15 13h.01M13 17c1 .7 2 .7 3 0"/></svg></span>
-              <h2>Unicorns</h2>
+              <h3 id="beast-unicorns" data-being-name="Unicorns">Unicorns</h3>
             </div>
             <p>Unicorns are increasingly rare, having been hunted by humans for their remarkable healing and magical properties. They are closely associated with the First Gods, and legends tell of the three goddesses riding unicorns into battle. Their horns are highly prized and used to craft Succor Arts equipment, including rods, staves, and wands. Regarded as sacred creatures by some, their dwindling numbers have made sightings increasingly uncommon.</p>
           </section>
 
-          <section class="guidebook-custom">
+          <section class="guidebook-custom guidebook-beings-subpanel">
             <div class="guidebook-family__header">
               <span class="guidebook-family__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c4-1 6-4 8-9 2 3 4 5 8 5l2 3-4 2-2 5-4-3-4 3v-5l-4-1zm8-5h.01"/></svg></span>
-              <h2>Dragons</h2>
+              <h3 id="beast-dragons" data-being-name="Dragons">Dragons</h3>
             </div>
             <p>Dragons are ancient, intelligent, and immensely powerful beings, said to be as old as the primordial spirits. They are exceedingly rare in Uladh, though occasional sightings are reported across Iria. Known for guarding treasure, their motives and behavior are often unpredictable to the kinds of Erinn; communicating with them frequently requires divination.</p>
             <p>Dragon size varies greatly by age and kind, from that of a horse to enormous creatures capable of dwarfing villages. They can live for thousands of years, spending their younger years within hierarchical dragon societies before retreating into solitude as they grow older. They are ancient enemies of the Elves and Giants and are believed to seek the shards, the Heart of Courcle, and other relics of the ancient past.</p>
+          </section>
+            </div>
           </section>
 
           <section class="guidebook-custom">
@@ -408,9 +414,124 @@
       </article>
       <article class="guidebook-page__article" id="guide-religion">
         <h1>Religions</h1>
-        <p>Placeholder text for religion.</p>
-        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
-        <h2>The Subheader</h2><p>Placeholder text for this section.</p>
+        <div class="guidebook-customs">
+          <section class="guidebook-custom guidebook-religion-category">
+            <h2 id="religion-lymilark" class="guidebook-mana__divider"><span class="guidebook-mana__pill">The Church of Lymilark</span></h2>
+            <div class="guidebook-religion-category__items">
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <p>The prominent religion of Uladh is the Church of Lymilark. Its humble churches and grand cathedrals feature in each one of the continent's settlements, save for the impoverished mining town of Bangor - though it is not for lack of effort. The Church emphasizes love, forgiveness, and reliance on the gods to step forward when matters spiral out of mortal control.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>Tenets</h3>
+                <div class="guidebook-religion__tenets">
+                  <blockquote>"Thou shalt avoid harming another. Ask thyself whether anyone has suffered wounds at thy hands, even unknowingly, and repent of thy sins. The wounded are also beloved by our gods. Who art thou, a mere mortal, to attack thy kind and bring them harm? Consider the heart of Lymilark."</blockquote>
+                  <blockquote>"Fighting begetteth fighting, and fighting begetteth yet more fighting. Therefore, strive to live in harmony and understanding rather than conflict. Embrace and love one another instead of harboring jealousy and envy. For endless strife shall bring about the ruin of all."</blockquote>
+                  <blockquote>"Love is made possible only when thy heart is emptied, allowing the divine order to fill it. Remember these words, and endeavor to love."</blockquote>
+                  <blockquote>"When thou hatest another, thy hatred wounds not the hated, but thine own soul. To bear the pain of a wounded soul, however fleeting, is a great burden."</blockquote>
+                  <blockquote>"Why dost thou turn away from what is plainly true? Face the truth and follow it with obedience, for it is the righteous path."</blockquote>
+                </div>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>The Highmost</h3>
+                <h4>Aton Cimeni</h4>
+                <p><strong>Creator God of Erinn.</strong> The mysterious god who serves as the designer of all life on Erinn. His power surpasses any other god, as does his wisdom.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>The World Tree</h3>
+                <h4>YAGGRASIL</h4>
+                <p>Yaggrasil is not worshiped, but revered as the embodiment of the world and reality itself. She represents the land, nature, and all living things. Yaggrasil was the name of Erinn before the first gods.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>The First Gods</h3>
+                <h4>Lymilark — Goddess of Love</h4>
+                <p>As the embodiment of love, she is the chief advocate for the protection and care of the people of Erinn. In her many stained-glass depictions featured in churches throughout Uladh, she is shown as a gentle maiden with long, flaxen hair, garbed in simple white robes.</p>
+
+                <h4>Hymerark — Goddess of Freedom</h4>
+                <p>She is favored by thieves and travelers and is also known as the "Goddess of Second Chances," encouraging forgiveness toward those who show regret for having misused the freedoms granted them.</p>
+
+                <h4>Jeamiderark — Goddess of Peace</h4>
+                <p>A goddess who speaks out against those who would disrupt the peace of Erinn, arguing in favor of the victim that transgressors should see punishment for tipping the even scale.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>Goddesses of War</h3>
+                <h4>Macha — Goddess of Destruction</h4>
+                <p>One of the three goddesses of war, her strong emotions and brutal nature are kept in check by the goddesses of love, freedom, and peace. Her rage against Cichol was so great that her appearance to reclaim Morrighan destroyed many relics of the primordial time. She inspires the people of Emain to claim the goddess's name for their own in hopes that she might spare them the same fate.</p>
+
+                <h4>Morrighan — Goddess of Vengeance</h4>
+                <p>One of the three goddesses of war, her immeasurable sadness deepens with each unrighteous death. She acts in retribution for those who have wrongly lost their lives, fueled by blinding grief. She is restrained by the laws of love, freedom, and peace, preventing her from dragging the world into despair.</p>
+
+                <h4>Neamhain — Goddess of Light</h4>
+                <p>One of the three goddesses of war, while her sisters rely on emotion, Neamhain's strength lies in logic. A knowledgeable goddess who peers into the very heart of a person's motivations, she reveals knowledge at the behest of Lymilark, Hymerark, and Jeamiderark so that the people of Erinn might not be blind to the truth.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>Evil Gods</h3>
+                <h4>Cichol — God of Fomors</h4>
+                <p>A terrible god that came to hate Lymilark, Hymerark, and Jeamiderark for their love of Erinn's people. Not wanting to see any of them ascend to join the gods in Falias, he descended to the planet with magical scrolls that fused man and beast into a new breed of life: the Fomors. He controlled the Fomors for generations, pitting them against the humans of Uladh relentlessly until he was subdued by Morrighan's efforts.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="guidebook-custom guidebook-religion-category">
+            <h2 id="religion-irinis" class="guidebook-mana__divider"><span class="guidebook-mana__pill">Children of Irinid</span></h2>
+            <div class="guidebook-religion-category__items">
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <p>Where the people of Uladh render their worship to the goddess Lymilark, the people of Iria pay homage to the spirit of luminaries: Irinid.</p>
+                <p>Like the Church of Uladh, their stories give mention of the Creator Aton Cimeni, a powerful spirit that entrusted YAGGRASIL's magic to Irinid so she might create a new land and a new people. It was the spirit Irinid who shaped the continent of Iria, granted it its lush plains, fruitful jungles, and thriving wood. Irinid also breathed life into the Elves and Giants, forming people from clay and settling them in the jungles of Courcle.</p>
+                <p>When a war between the Elves and Giants sparked, Irinid fled away from the people of Iria. It is hoped that with the war having subsided, the goddess might return to restore the blighted land. People hold festivals and offer fruits, vegetables, game, and livestock in sanctified flame or reflective bodies of water as gifts toward the goddess's light.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>Recognized Gods</h3>
+                <h4>Aton Cimeni — Spirit of Creation</h4>
+                <p>The mysterious spirit that entrusted Irinid with his magic of creation. He manifests when all the Summon Spirits come together, allowing their summoner to bend time, space, and gravity to their will and rewrite the laws of reality.</p>
+                <p>A sleepy spirit who always wants to rest. It is Aton Cimeni's power that keeps the natural processes of the world running smoothly, and it takes much out of him. He is highly knowledgeable, able to search through time for answers to difficult questions and easily able to relate the workings of the world itself. Talking, like everything else, makes him tired.</p>
+
+                <h4>YAGGRASIL — Mother Goddess</h4>
+                <p>Those who respect and care for the natural world often pay homage to the Mother Goddess, honoring her through their stewardship of the land and its resources.</p>
+
+                <h4>Irinid — Spirit of Luminaries</h4>
+                <p>A goddess said to shine like the sun and the moons. After the war, she retreated to the heavens, leaving her people with the promise that she would one day return.</p>
+
+                <h4>Metus — Spirit of Shadows</h4>
+                <p>A mysterious spirit that is revered as a lesser god in Iria.</p>
+
+                <h4>Aengus — Summon Spirit of Wind</h4>
+                <p>A mysterious spirit that is revered as a lesser god in Iria.</p>
+
+                <h4>Manannan — Summon Spirit of Water</h4>
+                <p>A mysterious spirit that is revered as a lesser god in Iria.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="guidebook-custom guidebook-religion-category">
+            <h2 id="religion-tuatha" class="guidebook-mana__divider"><span class="guidebook-mana__pill">Tuatha de Danann</span></h2>
+            <div class="guidebook-religion-category__items">
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <p>An archaic religion lost to time, the Tuatha de Danann were a tribe of humans who, like the Children of Irinid, held a strong belief in the spirits of the land. They were led by the Harvest King, a mortal who fell in love with the Harvest Goddess. He was the creator of bardship—the musical magic—and is remembered in old tales as her beloved.</p>
+                <p>The Harvest Goddess is said to be the favored daughter of YAGGRASIL, the Mother Goddess. While much of the Tuatha de Danann's beliefs have been forgotten, the majority of modern holidays predate the founding of the Church of Lymilark, suggesting that these celebrations may once have been held in honor of the old gods.</p>
+                <p>The Ciar and Alby families are believed to be the only families in Tir Chonaill who still carry the blood of the Harvest King. Both hold ancient lineages whose ancestors intermingled with the tribe, preserving their heritage through generations of descendants.</p>
+                <p>The Celebration of the Harvest is rumored to be held in her name and is celebrated across the continent of Uladh once each year, honoring Tir Chonaill. Locals of the humble farming village credit their fine crops to her influence to this day, while some elders believe it was the Harvest Goddess who spared their ancestors from a gruesome fate at the claws of the Fomors.</p>
+                <p>It is said that when the raths were infiltrated during the Fomorian War, those who escaped to hide in the woods never found themselves without food—a blessing attributed to the Harvest Goddess.</p>
+              </section>
+
+              <section class="guidebook-custom guidebook-religion-subpanel">
+                <h3>Recognized Spirits</h3>
+                <h4>Dannu — “The Harvest Goddess”</h4>
+                <p><strong>Summon Spirit of Earth.</strong> Beloved by the people of Tir Chonaill, the Harvest Goddess has been part of the village's culture since its very beginning. Praised as the source of the fertile soil and plentiful crops of the humble settlement, Uladh's Celebration of the Harvest is held in her honor.</p>
+
+                <h4>Goibne — Summon Spirit of Metal</h4>
+                <p>A mysterious spirit found only in the most ancient of Uladhan fables.</p>
+              </section>
+            </div>
+          </section>
+        </div>
       </article>
       <article class="guidebook-page__article" id="guide-settlements">
         <h1>Uladh Settlements</h1>
@@ -2156,6 +2277,8 @@
 
       const subheadings = selected.id === "guide-bourg"
         ? [...selected.querySelectorAll("h2, h3[data-talent-name]")]
+        : selected.id === "guide-people"
+        ? [...selected.querySelectorAll("h2, h3[data-being-name]")]
         : [...selected.querySelectorAll("h2")];
       if (timelineArticle !== selected.id) {
         timelineArticle = selected.id;
@@ -2287,9 +2410,13 @@
           });
         } else if (selected.id === "guide-people") {
           const nestedGroups = {
+            "Kind": ["Humankind", "Giantkind", "Elvenkind", "Fomorkind"],
             "Beasts & Monsters": ["Unicorns", "Dragons"]
           };
-          const groupedChildren = new Set(nestedGroups["Beasts & Monsters"]);
+          const groupedChildren = new Set([
+            ...nestedGroups["Kind"],
+            ...nestedGroups["Beasts & Monsters"]
+          ]);
           const makeLinkItem = (subheading) => {
             const item = document.createElement("li");
             const sectionLink = document.createElement("a");
