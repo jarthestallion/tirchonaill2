@@ -73,6 +73,14 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
+                mechanics = menu.split(">Mechanics</a></h3>", 1)[1].split("</section>", 1)[0]
+                self.assertEqual(
+                    re.findall(r'<a href="([^"]+)">([^<]+)</a>', mechanics),
+                    [
+                        ("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-quick-start", "Quick Start"),
+                        ("https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-mechanics", "Full Guide"),
+                    ],
+                )
                 notice = menu.split("> Notice Board</h2>", 1)[1].split("</section>", 1)[0]
                 self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=52">Updates</a>', notice)
                 miscellaneous = menu.split("> Miscellaneous</h2>", 1)[1].split("</section>", 1)[0]
