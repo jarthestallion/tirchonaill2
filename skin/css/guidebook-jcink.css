@@ -698,6 +698,19 @@
     text-transform: uppercase;
   }
 
+  #guide-bourg .guidebook-talent-ranks__heading {
+    display: block;
+    margin: 0 0 4px;
+  }
+
+  #guide-bourg .guidebook-talent-ranks__heading small {
+    display: block;
+    color: #d3c18c;
+    font: 700 11px/1.2 "Open Sans", Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
   .guidebook-bourg__talent-icon {
     flex: 0 0 42px;
     width: 42px;
