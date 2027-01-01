@@ -276,7 +276,7 @@
 .thread-display .thread-post__family-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .thread-display .thread-post__family-icon i { font-size: 22px; }
 .thread-display .thread-post__claims-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs {
+.thread-display :is(#post-staff, #post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs {
   justify-content: center;
   padding: 14px;
   border-radius: 16px;
