@@ -37,8 +37,8 @@
   box-sizing: border-box; height: 22px; min-height: 0; margin: 0; padding: 0 8px; border: 1px solid #808080;
   border-radius: 999px; background: #414243; color: #fff; font: 600 10px/20px "Open Sans",Arial,sans-serif;
 }
-.forum-display .tc-forum-toolbar input[type=text] { width: 120px; }
-.forum-display .tc-forum-toolbar select { width: 145px; max-width: 100%; text-align: center; }
+.forum-display .tc-forum-toolbar input[type=text] { width: 150px; }
+.forum-display .tc-forum-toolbar select { width: 181.25px; max-width: 100%; text-align: center; }
 .forum-display .tc-forum-toolbar :is(input[type=submit],input[type=button],button) { width: auto; padding: 0 6px; }
 .forum-display .tc-forum-active { font-size: 11.05px; text-align: center; text-transform: uppercase; }
 .forum-display .tc-forum-active * { font-size: inherit !important; text-align: center !important; text-transform: inherit; }
@@ -56,12 +56,12 @@
 }
 .forum-display .tc-forum-toolbar__group--moderation,
 .forum-display .tc-forum-toolbar__group--moderation :is(form,div,td) { text-align: center; }
-.forum-display .tc-forum-toolbar__group--moderation { flex-basis: 100%; order: 1; justify-content: center; font-size: 9.75px; }
+.forum-display .tc-forum-toolbar__group--moderation { flex-basis: 100%; order: 1; justify-content: center; font-size: 12.1875px; }
 .forum-display .tc-forum-moderation-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
 .forum-display .tc-forum-toolbar__group--moderation :is(select,input[type=submit],input[type=button],button) {
-  height: 16.5px; padding: 0 4px; font-size: 9px; line-height: 14.5px;
+  height: 20.625px; padding: 0 5px; font-size: 11.25px; line-height: 18.125px;
 }
-.forum-display .tc-forum-toolbar__group--moderation select { width: 108.75px; text-align-last: center; }
+.forum-display .tc-forum-toolbar__group--moderation select { width: 135.9375px; text-align-last: center; }
 .forum-display .tc-forum-toolbar__group--moderation :is(a,label,span,div,td) { font-size: inherit; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
