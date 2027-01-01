@@ -62,26 +62,28 @@ test("redirect rows are not counted as forums or treated as missing counts", asy
   assert.equal(target.textContent, "12 visible threads");
 });
 
-test("signed-in header uses the member name and adds one control panel pill below it", () => {
+test("signed-in header reveals navigation UCP and links both photos to the member profile", () => {
   const { context } = setup();
-  let controlPanel;
+  const controlPanel = { hidden: true };
   const accountClasses = new Set();
   const heading = {
     classList: { add() {} },
     parentElement: { classList: { add: (name) => accountClasses.add(name) } },
-    insertAdjacentElement(position, element) {
-      assert.equal(position, "afterend");
-      assert.equal(controlPanel, undefined);
-      controlPanel = element;
-    },
   };
-  context.document = { createElement(tag) { assert.equal(tag, "a"); return {}; } };
   const actions = {};
   const note = {};
+  const photos = Array.from({ length: 2 }, () => ({
+    attributes: { "aria-disabled": "true" },
+    removeAttribute(name) { delete this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+  }));
   const root = { querySelector: (selector) => ({
     "#login-heading": heading, ".login-panel__actions": actions, "#login-note": note,
-    ".login-panel__control-panel": controlPanel,
-  })[selector] };
+    "[data-tc-nav-ucp]": controlPanel,
+  })[selector], querySelectorAll(selector) {
+    assert.equal(selector, ".login-panel__portrait, .site-menu__profile");
+    return photos;
+  } };
   const userLinks = { querySelectorAll: () => [
     { href: "https://forum.example/index.php?showuser=5", textContent: " Maeve " },
   ] };
@@ -89,9 +91,12 @@ test("signed-in header uses the member name and adds one control panel pill belo
   assert.equal(heading.textContent, "Welcome, Maeve");
   assert.equal(actions.hidden, true);
   assert.ok(accountClasses.has("login-panel__account"));
-  assert.equal(controlPanel.textContent, "User Control Panel");
-  assert.equal(controlPanel.href, "index.php?act=UserCP&CODE=00");
-  assert.equal(controlPanel.className, "login-panel__control-panel");
+  assert.equal(controlPanel.hidden, false);
+  for (const photo of photos) {
+    assert.equal(photo.href, "https://forum.example/index.php?showuser=5");
+    assert.equal(photo.attributes["aria-label"], "View Maeve's profile");
+    assert.equal(photo.attributes["aria-disabled"], undefined);
+  }
   context.showSignedInHeader(root, userLinks);
 });
 
@@ -116,9 +121,9 @@ test("recent threads show four results and the arrows navigate without wrapping"
   })[selector] };
   const rows = Array.from({ length: 6 }, (_, index) => {
     const link = { getAttribute: () => `?showtopic=${index + 1}`, textContent: `Topic ${index + 1}` };
-    const cells = Array.from({ length: 10 }, () => ({}));
+    const cells = Array.from({ length: index % 2 ? 10 : 8 }, () => ({}));
     cells[2] = { querySelectorAll: () => [link] };
-    cells[9] = { querySelectorAll: () => [{ textContent: "Maeve" }], childNodes: [{ nodeType: 3, textContent: "Today" }] };
+    cells[cells.length - 1] = { querySelectorAll: () => [{ textContent: "Maeve" }], childNodes: [{ nodeType: 3, textContent: "Today" }] };
     return { cells };
   });
   let request;
@@ -152,3 +157,41 @@ test("recent threads show four results and the arrows navigate without wrapping"
   previous.listeners.click();
   assert.deepEqual(titles(), ["Topic 2", "Topic 3", "Topic 4", "Topic 5"]);
 });
+
+for (const empty of [true, false]) {
+  test(`recent activity ${empty ? "recognizes a native empty result" : "does not mistake script text for an empty result"}`, async () => {
+    const panel = {};
+    const list = {};
+    const footer = { querySelector: (selector) => ({
+      ".board-footer__latest p": panel,
+      "[data-tc-recent-list]": list,
+      "[data-tc-recent-prev]": {},
+      "[data-tc-recent-next]": {},
+    })[selector] };
+    const message = "There were no active topics during those date ranges";
+    const results = {
+      textContent: empty ? message : `Unrecognized results; script contains ${message}`,
+      querySelectorAll(selector) {
+        assert.equal(selector, "script,style");
+        return [{ remove() { results.textContent = empty ? message : "Unrecognized results"; } }];
+      },
+    };
+    const context = {
+      URL, URLSearchParams, location: new URL("https://forum.example/index.php"),
+      fetch: async () => ({ ok: true, text: async () => "" }),
+      DOMParser: class {
+        parseFromString() {
+          return { querySelectorAll: () => [], querySelector: () => ({ cloneNode: () => results }) };
+        }
+      },
+      console: { warn() {} },
+    };
+    vm.createContext(context);
+    vm.runInContext(source, context);
+    context.loadRecentFooterTopic(footer);
+    await new Promise(setImmediate);
+    const expected = empty ? "No active threads in the last week" : "Recent thread activity unavailable";
+    assert.equal(panel.textContent, expected);
+    assert.equal(list.textContent, expected);
+  });
+}

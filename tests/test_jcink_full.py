@@ -97,6 +97,15 @@ class FullSkinTests(unittest.TestCase):
         stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", self.skin, re.S)[1]
         self.assertNotIn("\\", stylesheet)
 
+    def test_ucp_precedes_logout_in_top_navigation(self):
+        wrapper = re.search(r"<wrappers>(.*?)</wrappers>", self.skin, re.S)[1]
+        self.assertIn(
+            '<a href="index.php?act=UserCP&amp;CODE=00" data-tc-nav-ucp hidden>UCP</a>\n'
+            '      <a data-tc-nav-logout hidden>Log out</a>',
+            wrapper,
+        )
+        self.assertNotIn("login-panel__control-panel", self.skin)
+
     def test_forum_preview_has_a_new_topic_link(self):
         preview = (ROOT / "forum-preview.html").read_text()
         self.assertIn('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>', preview)

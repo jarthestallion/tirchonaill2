@@ -1589,31 +1589,17 @@ img.attach { border:2px outset #555;padding:2px }
     .login-panel__account { align-self: center; }
     .login-panel__guest h2.login-panel__welcome {
       overflow: hidden;
-      margin: 0 0 6px 4px;
+      margin: 0 0 0 4px;
       font-size: 14.3px;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .login-panel__control-panel {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 4px;
-      padding: 2px 6px;
-      border: 1px solid rgba(238, 235, 225, .16);
-      border-radius: 999px;
-      background: #414243;
-      color: #fff;
-      font: 600 8px/12px "Open Sans", sans-serif;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .login-panel__control-panel:hover { background: var(--rose); text-decoration: none; }
-
     .login-panel__actions {
       display: flex;
       gap: 6px;
     }
+    .login-panel__actions[hidden] { display: none; }
 
     .login-panel__actions :is(button, a) {
       padding: 7px 10px;
@@ -1631,7 +1617,7 @@ img.attach { border:2px outset #555;padding:2px }
 
     .login-panel__portrait {
       position: relative;
-      top: 5px;
+      top: 0;
       left: -4px;
       display: block;
       width: 54px;
@@ -4812,7 +4798,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-row .forum-row__latest { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 12px; align-items: center; min-width: 0; text-align: right; }
 .forum-row .forum-row__latest > div { grid-column: 1; grid-row: 1; min-width: 0; }
 .forum-row .forum-row__latest > .forum-row__avatar { grid-column: 2; grid-row: 1; }
-.forum-row .forum-row__avatar { display: block; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: var(--row-blue); }
+.forum-row .forum-row__avatar { display: block; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: var(--row-blue) url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center / cover no-repeat; }
 .forum-row .forum-row__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .forum-row .forum-row__avatar img:not([src]),
 .forum-row .forum-row__avatar img[src=""] { display: none; }
@@ -4975,7 +4961,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .forum-display__thread-main a:hover { color: #CAB771; text-decoration: underline; }
 .forum-display .forum-display__thread-main p { margin: 0; overflow-wrap: anywhere; }
 .forum-display .forum-display__thread-latest { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 12px; align-items: center; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
-.forum-display .forum-display__thread-avatar { width: 42px; height: 42px; border-radius: 50%; background: #5c7185; }
+.forum-display .forum-display__thread-avatar { width: 42px; height: 42px; border-radius: 50%; background: #5c7185 url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center / cover no-repeat; }
 .forum-display .forum-display__thread-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 6px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
 .forum-display .forum-display__board { position: relative; overflow: hidden; padding: 70px 24px 32px; border-radius: 38px; background: #454746; }
 .forum-display .forum-display__board::before { position: absolute; top: 0; left: 0; right: 0; height: 42px; border-radius: 38px 38px 0 0; background: #CAB771; content: ""; }
@@ -9020,7 +9006,9 @@ html.tc-pages-active #logo { display: none; }
 .tc-thread__main { min-width: 0; overflow-wrap: anywhere; }
 .tc-thread__main h3 { margin: 0; font: italic 400 22px/1.25 "Old Standard TT",Georgia,serif; }
 .tc-thread__main p { margin: 4px 0 0; color: #eeece5; }
-.tc-thread__latest { display: grid; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
+.tc-thread__latest { display: grid; grid-template-columns: minmax(0,1fr) 42px; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
+.tc-thread__latest > div { display: grid; }
+.tc-thread__avatar { display: block; width: 42px; height: 42px; border-radius: 50%; background: #5c7185 url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center / cover no-repeat; }
 .tc-thread__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 8px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-transform: uppercase; }
 .tc-live-content .forum-display__breadcrumbs ol { align-items: center; }
 .tc-forum-page .forum-display__breadcrumbs li > :is(a,span) { color: #f2f0ec; }
@@ -9160,6 +9148,7 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
       <a href="index.php?act=Members">Members</a>
       <a href="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=getactive">Recent Topics</a>
       <a href="https://tirchon.jcink.net/index.php?act=Online&amp;CODE=listall&amp;sort_key=click">Recent Clicks</a>
+      <a href="index.php?act=UserCP&amp;CODE=00" data-tc-nav-ucp hidden>UCP</a>
       <a data-tc-nav-logout hidden>Log out</a>
     </div>
     <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" aria-controls="site-menu" aria-expanded="false">
@@ -9372,7 +9361,7 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
             <a data-tc-register href="https://tirchon.jcink.net/index.php?act=Reg&amp;CODE=00">Register</a>
           </div>
         </div>
-        <div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>
+        <a class="login-panel__portrait" aria-label="Profile" aria-disabled="true"><!-- |avatar| --></a>
       </div>
       <div class="login-panel__intro">
         <p>The site combines original worldbuilding with familiar elements from animanga, such as the MMO Mabinogi. Members can explore a diverse range of plot interests, including slice-of-life, interpersonal, adventure, and shonen action. 21+ to join.</p>
@@ -10201,7 +10190,7 @@ function loadRecentFooterTopic(footer) {
       const topics = [];
       const seen = new Set();
       for (const row of rows) {
-        if (row.cells.length < 10) continue;
+        if (row.cells.length < 8) continue;
         const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
           const url = new URL(link.getAttribute("href"), indexUrl);
           return url.origin === location.origin && url.searchParams.has("showtopic")
@@ -10212,13 +10201,15 @@ function loadRecentFooterTopic(footer) {
         const id = url.searchParams.get("showtopic");
         if (seen.has(id)) continue;
         seen.add(id);
-        const last = row.cells[9];
+        const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
         topics.push({ href: url.href, title: title.textContent.trim(), author, date });
       }
       if (!topics.length) {
-        if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+        const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
+        results.querySelectorAll("script,style").forEach((node) => node.remove());
+        if (!/there were no active topics during those date ranges/i.test(results.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
         panel.textContent = "No active threads in the last week";
@@ -10326,12 +10317,14 @@ function showSignedInHeader(root, userLinks) {
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
     heading.parentElement.classList.add("login-panel__account");
-    if (!root.querySelector(".login-panel__control-panel")) {
-      const controlPanel = document.createElement("a");
-      controlPanel.className = "login-panel__control-panel";
-      controlPanel.href = "index.php?act=UserCP&CODE=00";
-      controlPanel.textContent = "User Control Panel";
-      heading.insertAdjacentElement("afterend", controlPanel);
+  }
+  const controlPanel = root.querySelector("[data-tc-nav-ucp]");
+  if (controlPanel) controlPanel.hidden = false;
+  if (member) {
+    for (const photo of root.querySelectorAll(".login-panel__portrait, .site-menu__profile")) {
+      photo.href = member.href;
+      photo.removeAttribute("aria-disabled");
+      photo.setAttribute("aria-label", `View ${member.textContent.trim()}'s profile`);
     }
   }
   if (actions) actions.hidden = true;
@@ -14824,7 +14817,7 @@ function loadRecentFooterTopic(footer) {
       const topics = [];
       const seen = new Set();
       for (const row of rows) {
-        if (row.cells.length < 10) continue;
+        if (row.cells.length < 8) continue;
         const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
           const url = new URL(link.getAttribute("href"), indexUrl);
           return url.origin === location.origin && url.searchParams.has("showtopic")
@@ -14835,13 +14828,15 @@ function loadRecentFooterTopic(footer) {
         const id = url.searchParams.get("showtopic");
         if (seen.has(id)) continue;
         seen.add(id);
-        const last = row.cells[9];
+        const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
         topics.push({ href: url.href, title: title.textContent.trim(), author, date });
       }
       if (!topics.length) {
-        if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+        const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
+        results.querySelectorAll("script,style").forEach((node) => node.remove());
+        if (!/there were no active topics during those date ranges/i.test(results.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
         panel.textContent = "No active threads in the last week";
@@ -14949,12 +14944,14 @@ function showSignedInHeader(root, userLinks) {
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
     heading.parentElement.classList.add("login-panel__account");
-    if (!root.querySelector(".login-panel__control-panel")) {
-      const controlPanel = document.createElement("a");
-      controlPanel.className = "login-panel__control-panel";
-      controlPanel.href = "index.php?act=UserCP&CODE=00";
-      controlPanel.textContent = "User Control Panel";
-      heading.insertAdjacentElement("afterend", controlPanel);
+  }
+  const controlPanel = root.querySelector("[data-tc-nav-ucp]");
+  if (controlPanel) controlPanel.hidden = false;
+  if (member) {
+    for (const photo of root.querySelectorAll(".login-panel__portrait, .site-menu__profile")) {
+      photo.href = member.href;
+      photo.removeAttribute("aria-disabled");
+      photo.setAttribute("aria-label", `View ${member.textContent.trim()}'s profile`);
     }
   }
   if (actions) actions.hidden = true;
@@ -15970,8 +15967,11 @@ function showSignedInHeader(root, userLinks) {
           <p class="desc"><!-- |topic_desc| --></p>
         </div>
         <div class="tc-thread__latest">
-          <span><!-- |last_post| --></span>
-          <span><a href='<!-- |last_post_url| -->'>Last post by</a> <b><!-- |last_poster| --></b></span>
+          <div>
+            <span><!-- |last_post| --></span>
+            <span><a href='<!-- |last_post_url| -->'>Last post by</a> <b><!-- |last_poster| --></b></span>
+          </div>
+          <span class="tc-thread__avatar" aria-hidden="true"></span>
         </div>
         <div class="tc-thread__footer">
           <span>Started by <!-- |starter| --></span>

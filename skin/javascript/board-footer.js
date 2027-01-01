@@ -81,7 +81,7 @@ function loadRecentFooterTopic(footer) {
       const topics = [];
       const seen = new Set();
       for (const row of rows) {
-        if (row.cells.length < 10) continue;
+        if (row.cells.length < 8) continue;
         const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
           const url = new URL(link.getAttribute("href"), indexUrl);
           return url.origin === location.origin && url.searchParams.has("showtopic")
@@ -92,13 +92,15 @@ function loadRecentFooterTopic(footer) {
         const id = url.searchParams.get("showtopic");
         if (seen.has(id)) continue;
         seen.add(id);
-        const last = row.cells[9];
+        const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
         topics.push({ href: url.href, title: title.textContent.trim(), author, date });
       }
       if (!topics.length) {
-        if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+        const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
+        results.querySelectorAll("script,style").forEach((node) => node.remove());
+        if (!/there were no active topics during those date ranges/i.test(results.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
         panel.textContent = "No active threads in the last week";

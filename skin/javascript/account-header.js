@@ -11,12 +11,14 @@ function showSignedInHeader(root, userLinks) {
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
     heading.parentElement.classList.add("login-panel__account");
-    if (!root.querySelector(".login-panel__control-panel")) {
-      const controlPanel = document.createElement("a");
-      controlPanel.className = "login-panel__control-panel";
-      controlPanel.href = "index.php?act=UserCP&CODE=00";
-      controlPanel.textContent = "User Control Panel";
-      heading.insertAdjacentElement("afterend", controlPanel);
+  }
+  const controlPanel = root.querySelector("[data-tc-nav-ucp]");
+  if (controlPanel) controlPanel.hidden = false;
+  if (member) {
+    for (const photo of root.querySelectorAll(".login-panel__portrait, .site-menu__profile")) {
+      photo.href = member.href;
+      photo.removeAttribute("aria-disabled");
+      photo.setAttribute("aria-label", `View ${member.textContent.trim()}'s profile`);
     }
   }
   if (actions) actions.hidden = true;

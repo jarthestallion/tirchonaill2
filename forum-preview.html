@@ -822,31 +822,17 @@
     .login-panel__account { align-self: center; }
     .login-panel__guest h2.login-panel__welcome {
       overflow: hidden;
-      margin: 0 0 6px 4px;
+      margin: 0 0 0 4px;
       font-size: 14.3px;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .login-panel__control-panel {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 4px;
-      padding: 2px 6px;
-      border: 1px solid rgba(238, 235, 225, .16);
-      border-radius: 999px;
-      background: #414243;
-      color: #fff;
-      font: 600 8px/12px "Open Sans", sans-serif;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .login-panel__control-panel:hover { background: var(--rose); text-decoration: none; }
-
     .login-panel__actions {
       display: flex;
       gap: 6px;
     }
+    .login-panel__actions[hidden] { display: none; }
 
     .login-panel__actions button {
       padding: 7px 10px;
@@ -864,7 +850,7 @@
 
     .login-panel__portrait {
       position: relative;
-      top: 5px;
+      top: 0;
       left: -4px;
       display: block;
       width: 54px;
@@ -3975,8 +3961,8 @@
     }
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,400;1,700&amp;display=swap">
-<link rel="stylesheet" href="skin/css/forum-row.css?v=1e40c0b57d61">
-<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=1202c05e9d15">
+<link rel="stylesheet" href="skin/css/forum-row.css?v=14beb4e03d5e">
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=0a40d0a6cd97">
 </head>
 
 <body>
@@ -4006,6 +3992,7 @@
       <a href="memberlist-preview.html">Members</a>
       <a href="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=getactive">Recent Topics</a>
       <a href="https://tirchon.jcink.net/index.php?act=Online&amp;CODE=listall&amp;sort_key=click">Recent Clicks</a>
+      <a href="index.php?act=UserCP&amp;CODE=00" data-tc-nav-ucp hidden>UCP</a>
       <a data-tc-nav-logout hidden>Log out</a>
     </div>
     <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" aria-controls="site-menu" aria-expanded="false">
@@ -4218,7 +4205,7 @@
             <button type="button" disabled>Register</button>
           </div>
         </div>
-        <div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>
+        <a class="login-panel__portrait" aria-label="Profile" aria-disabled="true"><!-- |avatar| --></a>
       </div>
       <div class="login-panel__intro">
         <p>The site combines original worldbuilding with familiar elements from animanga, such as the MMO Mabinogi. Members can explore a diverse range of plot interests, including slice-of-life, interpersonal, adventure, and shonen action. 21+ to join.</p>
