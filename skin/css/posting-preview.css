@@ -402,20 +402,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding-top: 15px;
-}
-
-.posting-display__submit-row p {
-  margin: 0;
-  color: #bfb9b1;
-  font-size: 9px;
-}
-
-.posting-display__submit-row p i {
-  margin-right: 4px;
-  color: var(--rose);
 }
 
 .posting-display__submit-row > div {
