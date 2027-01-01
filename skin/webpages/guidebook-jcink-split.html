@@ -1877,6 +1877,7 @@
         if (area === "North Marches" || area === "South Marches") {
           point.classList.add("guidebook-map__point--marches");
         }
+        if (area === "Ports") point.classList.add("guidebook-map__point--port");
         point.style.left = x + "%";
         point.style.top = y + "%";
         if (color) point.style.setProperty("--village-group-color", color);

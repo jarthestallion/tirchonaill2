@@ -1159,6 +1159,11 @@
     border-color: #d7edff;
     background: #2879b8;
   }
+  #uladh-map .guidebook-map__point--port::before,
+  #uladh-detail-map .guidebook-map__point--port::before {
+    border-color: #f2f2f2;
+    background: #d3d3d3;
+  }
   .guidebook-map__point:hover::before {
     background: #fff2bc;
   }
