@@ -1,0 +1,88 @@
+import re
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILDER = ROOT / "scripts/build-jcink-full.py"
+EXPORT = ROOT / "skin/export/tir-chonaill-full.xml"
+
+
+class FullSkinTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "full.xml"
+            subprocess.run(["python3", str(BUILDER), str(output)], check=True, cwd=ROOT)
+            cls.skin = output.read_text()
+        cls.templates = dict(re.findall(r"<item name='([^']+)'>(.*?)</item>", re.search(
+            r"<templates>(.*?)</templates>", cls.skin, re.S
+        )[1], re.S))
+
+    def test_committed_download_matches_builder(self):
+        self.assertEqual(EXPORT.read_text(), self.skin)
+
+    def test_native_sections_and_required_outputs_are_present(self):
+        for name in ("cat_head", "forum_row", "subf_head", "redirect_row",
+                     "topic_row", "topic_list_head", "board_stats", "mini_profile",
+                     "post_row", "profile", "memberlist_head", "memberlist_row"):
+            self.assertIn(name, self.templates)
+        for name, token in (
+            ("cat_head", "<% FORUM_ROWS %>"),
+            ("subf_head", "<% FORUM_ROWS %>"),
+            ("topic_list_head", "<% TOPIC_ROWS %>"),
+            ("topic_list_head", "<% ANNOUNCEMENTS %>"),
+            ("topic_list_head", "<!-- |mod_form_end| -->"),
+            ("memberlist_head", "<% MEMBERLIST_ROWS %>"),
+        ):
+            self.assertIn(token, self.templates[name])
+
+    def test_member_form_and_permission_dependent_post_controls_survive(self):
+        header = self.templates["memberlist_head"]
+        for token in ("<form action='index.php' method='post'>",
+                      "name='act' value='Members'", 'name="name_box"',
+                      "<!-- |pages| -->", "<!-- |group_dropdown| -->",
+                      "<!-- |search_input| -->", "<!-- |order_dropdown| -->",
+                      "<!-- |sortby_dropdown| -->", "<!-- |max_dropdown| -->",
+                      "<!-- |photoonly_checkbox| -->"):
+            self.assertIn(token, header)
+        post = self.templates["post_row"]
+        for token in ("report_link", "delete_button", "edit_button", "quote_button",
+                      "mod_checkbox", "attachment", "ip_address", "pm", "email"):
+            self.assertIn("<!-- |" + token + "| -->", post)
+        anchor = "<a name='entry<!-- |pid| -->'></a>"
+        quick_edit = '<div id="pid_<!-- |pid| -->"><!-- THE POST <!-- |pid| --> --><div class=\'postcolor\'><!-- |post| --></div><!-- |signature| --><!-- THE POST --></div>'
+        self.assertEqual(post.count(anchor), 1)
+        self.assertEqual(post.count(quick_edit), 1)
+        self.assertEqual(post.count('id="pid_'), 1)
+
+    def test_skin_includes_native_route_adapters_and_guidebook_not_mock_posts(self):
+        wrapper = re.search(r"<wrappers>(.*?)</wrappers>", self.skin, re.S)[1]
+        for route in ("members", "online", "calendar", "store", "search", "stats", "post"):
+            self.assertIn('"' + route + '"', wrapper)
+        self.assertIn('<template id="tc-guidebook-source">', wrapper)
+        for filename in ("profile-preview.css", "memberlist-preview.css", "posting-preview.css",
+                         "search-preview.css", "calendar-preview.css", "store-preview.css",
+                         "activity-preview.css"):
+            self.assertIn("/* " + filename + " */", self.skin)
+        for sample in ("A little room for another story", "Rowan Alby", "Jar Jar"):
+            self.assertNotIn(sample, "".join(self.templates.values()))
+        self.assertNotIn("-forum_posts[4]", self.templates["board_stats"])
+
+    def test_actual_custom_field_numbers_and_plain_text_alias(self):
+        fields = json.loads((ROOT / "original/Tir Chonaill-pfields-01-01-2027.json").read_text())
+        for name in ("profile", "mini_profile", "memberlist_row"):
+            for field in re.findall(r"<!-- \|field_(\d+)\| -->", self.templates[name]):
+                self.assertIn(field, fields)
+        self.assertIn("<dt>Played by</dt><dd><!-- |field_22| --></dd>", self.templates["profile"])
+        self.assertIn('data-tc-alias><!-- |field_22| --></p>', self.templates["memberlist_row"])
+        self.assertIn("<!-- |field_43| -->", self.templates["profile"])
+        self.assertIn("<!-- |field_44| -->", self.templates["mini_profile"])
+        self.assertIn('name="name_box"', self.templates["memberlist_head"])
+
+
+if __name__ == "__main__":
+    unittest.main()

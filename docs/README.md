@@ -13,3 +13,4 @@ the arc artwork and page content. Preview styling is not a JCink integration.
 - `jcink-member-legend.md` — group legend setup, supported template scope, JSON properties, and display examples.
 - `jcink-mini-profile.md` — supplied mini profile tutorial, custom-field setup, box styling, and safe conditional-display guidance.
 - `jcink-deployment.md` — skin XML install, Webpage Maker pages, and preview integration boundaries.
+- `jcink-live-skin.md` — expanded live skin export, page coverage, supplied field mappings, and remaining preview differences.

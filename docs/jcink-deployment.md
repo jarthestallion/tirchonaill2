@@ -1,5 +1,9 @@
 # JCink deployment preparation
 
+For the expanded live export `skin/export/tir-chonaill-full.xml`, see
+`jcink-live-skin.md`. The original `tir-chonaill-skin.xml` described below is
+the index-only export; it must not be presented as the all-page integration.
+
 The GitHub Pages previews are design examples, not live JCink templates. Do
 not paste a complete preview page into the active skin or expose its sample
 members, posts, counts, or controls as real data.

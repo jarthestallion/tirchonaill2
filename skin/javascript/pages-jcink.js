@@ -1,0 +1,338 @@
+/* JCINK SECTION: Board Wrapper - native page presentation and content options. */
+(() => {
+  const board = document.getElementById("tc-index-board");
+  const index = document.getElementById("tc-index-preview");
+  if (!board || !index) {
+    console.error("Tir Chonaill page shell could not find the native board output.");
+    return;
+  }
+  const params = new URLSearchParams(location.search);
+  const act = (params.get("act") || "").toLowerCase();
+  const code = (params.get("CODE") || "").toLowerCase();
+  const isIndex = /\/(?:index\.php)?$/i.test(location.pathname)
+    && ![...params.keys()].some((key) => /^show/i.test(key))
+    && (!act || act === "idx");
+
+  if (!isIndex) {
+    const shell = document.createElement("div");
+    shell.id = "tc-live-shell";
+    shell.className = "tc-preview";
+    const scene = document.createElement("main");
+    scene.className = "scene";
+    for (const selector of [".image-filter-definitions", ".site-nav"]) {
+      const node = index.querySelector(selector);
+      if (node) shell.append(node);
+    }
+    for (const selector of [".header-background", ".scene-wordmark", ".login-panel", ".header-figure"]) {
+      const node = index.querySelector(selector);
+      if (node) scene.append(node);
+    }
+    const panel = document.createElement("section");
+    panel.className = "forum-display tc-live-content";
+    const inner = document.createElement("div");
+    inner.className = "forum-display__inner";
+    const pill = document.createElement("p");
+    pill.className = "forum-display__pill";
+    let title = "Tir Chonaill";
+    if (params.has("showuser")) title = "Viewing Profile";
+    else if (params.has("showtopic")) { title = "Viewing Thread"; panel.classList.add("thread-display"); }
+    else if (act === "post") { title = "Writing a Post"; panel.classList.add("tc-native-posting"); }
+    else if (params.has("showforum")) title = "Viewing Forum";
+    else if (act === "members") title = params.get("sort_key") === "posts" ? "Top Posters" : "Member List";
+    else if (act === "online") title = "Recent Clicks";
+    else if (act === "calendar") title = "Calendar";
+    else if (act === "store") title = "Shop";
+    else if (act === "search") title = code === "getactive" ? "Active Threads" : code === "getnew" ? "Recent Topics" : "Search";
+    else if (act === "stats") title = "Top Posters";
+    pill.textContent = title;
+    inner.append(pill);
+    if (["online", "members", "stats", "search"].includes(act)) {
+      const nav = document.createElement("nav");
+      nav.className = "tc-activity-nav";
+      nav.setAttribute("aria-label", "Activity pages");
+      for (const [label, url] of [
+        ["Recent Clicks", "index.php?act=Online&CODE=listall&sort_key=click"],
+        ["Active Threads", "index.php?act=Search&CODE=getactive"],
+        ["Recent Topics", "index.php?act=Search&CODE=getnew"],
+        ["Top Posters", "index.php?act=Members&max_results=10&sort_key=posts&sort_order=desc"],
+      ]) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = label;
+        nav.append(link);
+      }
+      inner.append(nav);
+    }
+    const navi = document.getElementById("navi");
+    if (navi) inner.append(navi);
+    board.classList.add("tc-native-content");
+    index.before(shell);
+    inner.append(board);
+    panel.append(inner);
+    scene.append(panel);
+    shell.append(scene);
+    index.remove();
+    document.documentElement.classList.add("tc-pages-active");
+    const toggle = shell.querySelector(".site-nav__toggle");
+    const menu = shell.querySelector(".site-menu");
+    const close = shell.querySelector(".site-menu__close");
+    function closeMenu() {
+      if (menu && toggle) {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    }
+    if (toggle && menu) toggle.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      toggle.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    if (close) close.addEventListener("click", closeMenu);
+    if (menu) menu.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      if (link.getAttribute("aria-disabled") === "true") event.preventDefault();
+      closeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu && !menu.hidden) {
+        closeMenu();
+        toggle?.focus();
+      }
+    });
+    const logout = [...document.querySelectorAll("#userlinks a[href]")]
+      .find((link) => /log\s*out/i.test(link.textContent));
+    if (logout) {
+      shell.querySelectorAll("[data-tc-login]").forEach((link) => {
+        link.href = logout.href;
+        link.textContent = "Log out";
+      });
+      shell.querySelectorAll("[data-tc-register]").forEach((link) => { link.hidden = true; });
+      const navLogout = shell.querySelector("[data-tc-nav-logout]");
+      if (navLogout) { navLogout.href = logout.href; navLogout.hidden = false; }
+      const heading = shell.querySelector("#login-heading");
+      if (heading) heading.textContent = "Welcome back";
+      const note = shell.querySelector("#login-note");
+      if (note) note.textContent = "You are signed in.";
+    }
+  }
+
+  const groupColors = {
+    canol: "#84966D", dwyrainol: "#C4774F", gorllewinol: "#817184",
+    merventel: "#91BBD2", deheuol: "#648782",
+  };
+  board.querySelectorAll("[data-tc-group]").forEach((label) => {
+    const host = label.closest(".tc-native-profile,.memberlist-card,.thread-post");
+    if (!host) return;
+    const color = groupColors[label.textContent.trim().toLowerCase()] || "#797b78";
+    host.style.setProperty("--profile-group", color);
+    host.style.setProperty("--member-group", color);
+    host.style.setProperty("--thread-group", color);
+  });
+  board.querySelectorAll("[data-tc-image-host]").forEach((host) => {
+    const source = host.querySelector("[data-tc-image-url]");
+    const value = source?.textContent.trim();
+    if (!value) return;
+    let url;
+    try {
+      url = new URL(value, location.href);
+    } catch {
+      console.error("Character image URL is invalid.", host);
+      return;
+    }
+    if (!["https:", "http:"].includes(url.protocol)) {
+      console.error("Character image URL must use HTTP or HTTPS.", host);
+      return;
+    }
+    const image = host.querySelector("img") || document.createElement("img");
+    image.src = url.href;
+    image.alt = "";
+    if (!image.parentNode) host.prepend(image);
+    host.classList.add("tc-custom-image");
+  });
+  const aliasFilter = board.querySelector("[data-tc-alias-filter]");
+  if (aliasFilter) aliasFilter.addEventListener("input", () => {
+    const value = aliasFilter.value.trim().toLocaleLowerCase();
+    board.querySelectorAll(".tc-member-card").forEach((card) => {
+      card.hidden = !card.querySelector("[data-tc-alias]")?.textContent.toLocaleLowerCase().includes(value);
+    });
+  });
+  const icons = {
+    "Sorcery": "sorcery", "Succor Arts": "succor-arts", "Bardship": "bardship",
+    "Close Combat": "close-ranged-combat", "Ranged Combat": "ranged-combat",
+    "Shielding": "shielding", "Harvesting": "harvesting", "Fishing": "fishing",
+    "Mining": "mining", "Forestry": "forestry", "Husbandry": "husbandry",
+    "Glyphwright": "glyphwright", "Glymphwright": "glyphwright", "Medicine": "medicine",
+    "Culinary Arts": "culinary-arts", "Smithing": "smithing", "Ornamenting": "ornamenting",
+    "Construction": "construction", "Tailoring": "tailoring",
+  };
+  board.querySelectorAll("[data-tc-talent]").forEach((row) => {
+    const name = row.querySelector("span")?.textContent.trim();
+    if (!name) { row.hidden = true; return; }
+    if (icons[name]) {
+      const image = document.createElement("img");
+      image.src = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/" + icons[name] + ".png";
+      image.alt = "";
+      row.prepend(image);
+    }
+  });
+  const groupSource = board.querySelector("#tc-member-groups");
+  if (groupSource && isIndex) {
+    let groups;
+    try {
+      groups = JSON.parse(groupSource.textContent);
+    } catch {
+      console.error("JCink returned invalid member legend JSON.");
+    }
+    if (groups && typeof groups === "object") {
+      document.querySelectorAll(".purple-membergroups[data-group]").forEach((tile) => {
+        const group = Object.values(groups).find((item) => item.title === tile.dataset.group);
+        const count = tile.querySelector("span");
+        if (group && typeof group.total === "number" && typeof group.url === "string") {
+          tile.href = group.url;
+          if (count) count.textContent = String(group.total);
+          tile.setAttribute("aria-label", group.title + ": " + group.total + " members");
+        } else {
+          if (count) count.textContent = "Not enabled";
+          console.warn("Member legend data is not available for " + tile.dataset.group + ".");
+        }
+      });
+    }
+  }
+
+  // Standard BBCode carries this metadata with the post, including without JS.
+  if (act === "post") {
+    const editors = [...board.querySelectorAll("form textarea")];
+    if (editors.length !== 1) {
+      console.warn("Content options were not added: a unique native post editor was not found.");
+    } else {
+      const editor = editors[0];
+      const form = editor.form;
+      const options = document.createElement("fieldset");
+      options.className = "tc-post-options";
+      options.innerHTML = '<legend>Post content options</legend>'
+        + '<label><input type="checkbox" data-nsfw> NSFW</label>'
+        + '<label><input type="checkbox" data-trigger> Trigger warning</label>'
+        + '<label data-warning-label hidden>What is the warning? <input data-warning type="text" maxlength="200"></label>'
+        + '<label data-chapter-label>Chapter number <input data-chapter type="text" inputmode="numeric" pattern="[0-9]+" maxlength="3"></label>'
+        + '<p>Enter a specific warning when selected. Use digits for chapters: 1 displays Chapter One. Options are saved as readable text at the start of your post; edit that text to change existing options.</p>';
+      editor.after(options);
+      const trigger = options.querySelector("[data-trigger]");
+      const warning = options.querySelector("[data-warning]");
+      trigger.addEventListener("change", () => {
+        options.querySelector("[data-warning-label]").hidden = !trigger.checked;
+        warning.required = trigger.checked;
+        if (!trigger.checked) warning.value = "";
+      });
+      const chapter = options.querySelector("[data-chapter]");
+      if (params.has("t") || code.includes("reply") || code.includes("edit")) {
+        options.querySelector("[data-chapter-label]").hidden = true;
+        chapter.disabled = true;
+      }
+      form.addEventListener("submit", (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          form.reportValidity();
+          return;
+        }
+        const lines = [];
+        if (chapter.value && !chapter.disabled) lines.push(`[b]Chapter ${chapter.value}[/b]`);
+        if (options.querySelector("[data-nsfw]").checked) lines.push("[b]NSFW[/b]");
+        if (trigger.checked) {
+          const text = warning.value.trim();
+          if (!text || /[\r\n\[\]]/.test(text)) {
+            event.preventDefault();
+            warning.setCustomValidity("Enter a warning without line breaks or BBCode brackets.");
+            warning.reportValidity();
+            return;
+          }
+          lines.push(`[b]Trigger warning: ${text}[/b]`);
+        }
+        if (lines.length) {
+          editor.value = lines.join("\n") + "\n\n" + editor.value;
+          editor.dispatchEvent(new Event("input", { bubbles: true }));
+          options.querySelectorAll("input").forEach((input) => {
+            if (input.type === "checkbox") input.checked = false;
+            else input.value = "";
+          });
+          warning.required = false;
+          options.querySelector("[data-warning-label]").hidden = true;
+        }
+      });
+      warning.addEventListener("input", () => warning.setCustomValidity(""));
+    }
+  }
+
+  const numbers = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+    "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+  function chapterName(number) {
+    if (number < 20) return numbers[number];
+    if (number < 100) return ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"][Math.floor(number / 10)]
+      + (number % 10 ? "-" + numbers[number % 10] : "");
+    return numbers[Math.floor(number / 100)] + " Hundred" + (number % 100 ? " " + chapterName(number % 100) : "");
+  }
+  board.querySelectorAll(".thread-post").forEach((post, index) => {
+    const content = post.querySelector(".postcolor");
+    const warnings = post.querySelector(".thread-post__content-warnings");
+    if (!content || !warnings) return;
+    const metadata = [];
+    for (const line of content.innerText.split("\n").slice(0, 5)) {
+      const text = line.trim();
+      if (/^NSFW$|^Trigger warning: .+/i.test(text)) {
+        const flag = document.createElement("span");
+        const icon = document.createElement("i");
+        icon.className = /^NSFW$/i.test(text) ? "fa-solid fa-triangle-exclamation" : "fa-solid fa-circle-exclamation";
+        icon.setAttribute("aria-hidden", "true");
+        flag.append(icon, document.createTextNode(" " + text));
+        warnings.append(flag);
+        warnings.hidden = false;
+        metadata.push(text);
+      } else if (index === 0 && /^Chapter [0-9]{1,3}$/.test(text)) {
+        const pill = document.querySelector(".tc-live-content .forum-display__pill");
+        if (pill) pill.textContent = "Chapter " + chapterName(Number(text.split(" ")[1]));
+        metadata.push(text);
+      } else if (text) break;
+    }
+    if (metadata.length) {
+      for (const node of content.children) {
+        if (["B", "STRONG"].includes(node.tagName) && metadata.includes(node.textContent.trim())) {
+          node.setAttribute("data-tc-meta", "");
+          if (node.nextElementSibling?.tagName === "BR") node.nextElementSibling.setAttribute("data-tc-meta", "");
+        } else if (node.tagName !== "BR") break;
+      }
+    }
+  });
+
+  const source = document.getElementById("tc-guidebook-source");
+  let dialog;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || !source || !link.href.includes("act=Pages") || !/[?&]pid=1(?:[&#]|$)/.test(link.href)) return;
+    if (new URL(link.href).origin !== location.origin) return;
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.id = "tc-guidebook-dialog";
+      dialog.setAttribute("aria-label", "Guidebook");
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "Close guidebook";
+      close.addEventListener("click", () => dialog.close());
+      dialog.append(close, source.content.cloneNode(true));
+      document.body.append(dialog);
+      dialog.querySelectorAll("script").forEach((script) => {
+        const executable = document.createElement("script");
+        executable.textContent = script.textContent;
+        script.replaceWith(executable);
+      });
+    }
+    dialog.showModal();
+    const hash = new URL(link.href).hash;
+    if (hash) {
+      const target = dialog.querySelector('[id="' + CSS.escape(hash.slice(1)) + '"]');
+      const article = target?.closest(".guidebook-page__article");
+      if (article) dialog.querySelector('a[href="#' + CSS.escape(article.id) + '"]')?.click();
+      target?.scrollIntoView();
+    }
+  });
+})();

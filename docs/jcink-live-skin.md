@@ -1,0 +1,95 @@
+# Expanded live JCink skin export
+
+Upload `skin/export/tir-chonaill-full.xml` under **Admin CP > Skins and
+Templates > Manage Skin Sets > Create new skin set**. It is named
+**Tir Chonaill - All Pages**, so it can be tested separately from the existing
+index skin. Do not make it the default until it has been checked on the board.
+
+This is a live-page integration, not the static preview Webpage Maker bundle.
+Its twelve HTML templates use JCink member/topic/post output. It keeps native
+forms, pagination, announcements, permission-dependent moderation controls,
+the post permalink anchor and the Quick Edit content boundary.
+
+## Coverage and differences from the previews
+
+| Area | Integration |
+| --- | --- |
+| Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. |
+| Forum/topic lists | Native category, subforum, forum and topic templates with the shared themed shell and table styling. The static preview's sample topics are not copied. |
+| Thread | Custom post cards and mini profiles, actual post content and native action buttons. |
+| Main Profile | Custom profile layout, real character fields, writer details, talents, titles, photo, awards, contact links and native comment form. |
+| Member directory | Actual member cards; native search/group/sort/page controls remain intact. Writer alias filtering is explicitly limited to the current page. |
+| New topic/reply | Native editor and submission form, themed controls, optional warning/chapter metadata. |
+| Search, calendar, shop | Native page bodies/forms under the shared theme. These retain built-in structure rather than reproducing every element of the static previews. |
+| Recent clicks, active threads, recent topics, top posters | Native Online/Search/Members routes, shared theme and activity navigation; no sample counts or rows. Recent Topics uses JCink's unread-post route (`getnew`), not an invented newest-topic API. |
+| Guidebook | Existing guidebook content and interactions bundled in an accessible dialog opened by normal guidebook-link clicks. No Webpage Maker installation is needed for the dialog. |
+| Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
+
+This is **not** yet a pixel-for-pixel conversion of every static preview.
+The profile tracker links to native member-post search rather than loading a
+third-party automatic tracker. Native calendar/shop/search/activity structures
+remain in use, and existing real forum records remain authoritative.
+
+## Board configuration
+
+The supplied field definitions are preserved at
+`original/Tir Chonaill-pfields-01-01-2027.json`. The builder checks that every
+custom field it references exists in that definition export.
+
+- Enable **use of Custom Profile Field variables in templates**.
+- Keep the field numbers from the supplied export. The skin does not create or
+  renumber fields, and does not contain member-entered field values.
+- For group counts, enable the Group Name Indicator and resynchronize totals
+  once, as described in `jcink-member-legend.md`.
+- Calendar and shop still depend on the board's own feature settings and
+  permissions.
+
+Key field mappings:
+
+| Fields | Meaning |
+| --- | --- |
+| 1, 2, 4, 5, 6, 7 | Full character name, birthdate, character age, kind, faith, role. |
+| 8, 9, 10 | Village location, postal address, associations. |
+| 11-16 | Expression, build, eyes, height, hair, appearance description. |
+| 17-20 | Personality, relationship status, destiny, freeform profile content. |
+| 22-26 | Plain-text writer alias, writer age, pronouns, timezone, content warnings. |
+| 27-31 and 32-36 | Five talents and their corresponding ranks. |
+| 37-41 | Five titles. |
+| 42, 43, 44 | Face claim, banner image URL, mini profile image URL. |
+
+Aliases are plain text, not separate member profiles. Image URLs are read from
+the rendered fields, checked for HTTP/HTTPS protocols, and assigned through DOM
+APIs rather than interpolated into executable JavaScript.
+
+## Post content options
+
+NSFW and trigger warning options are available when a unique native textarea
+editor is found. A selected trigger warning requires specific text. New-topic
+chapter input uses digits and supports up to three digits.
+
+These values are saved as standard readable BBCode at the beginning of the
+post, not as invented JCink database fields. The thread adapter renders the
+warning icons and a chapter pill (for example, `1` becomes `Chapter One`).
+Without JavaScript, the saved metadata remains readable in the post body.
+Existing metadata can be edited in the native post editor. It is not
+automatically mapped back to the option checkboxes on edit.
+
+If the editor cannot be identified uniquely, the adapter logs a warning and
+does not interfere with native posting.
+
+## Regeneration
+
+```
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-jcink-full.py skin/export/tir-chonaill-full.xml
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/jcink_skin.py skin/export/tir-chonaill-full.xml
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_jcink_full.py
+```
+
+Assets are hosted from the public repository; publish them before installation.
+The export is checked against native-page browser fixtures, not an actual
+JCink Admin CP import. Posting, Quick Edit, permissions, media, guidebook links,
+and each page must still be tested on the new skin before activating it.
+
+Dedicated automated review, CodeQL and secret-scanning tools were unavailable
+in this session. A local credential-pattern check is not a substitute for
+those tools.

@@ -1,0 +1,35 @@
+<!-- JCINK SECTION: HTML Templates - Post Row. -->
+<article class="thread-post group<!-- |g_id| --> <!-- |post_class| -->">
+  <a name='entry<!-- |pid| -->'></a>
+  <div class="thread-post__heading">
+    <h2><!-- |name_prefix| --><span class='<!-- |name_css| -->'><!-- |name| --></span><!-- |name_suffix| --></h2>
+  </div>
+  <div class="thread-post__layout">
+    <div class="thread-post__main">
+      <div class="thread-post__date">
+        <!-- |post_icon| -->
+        <a href="#" onclick="link_to_post(<!-- |pid| -->); return false;">Posted on:</a>
+        <!-- |post_date| -->
+      </div>
+      <div class="thread-post__card">
+        <div class="thread-post__content-warnings" hidden></div>
+        <div class="thread-post__body">
+          <div class="thread-post__actions post-buttons-top">
+            <!-- |report_link| --><!-- |delete_button| --><!-- |edit_button| --><!-- |quote_button| -->
+            <!-- |mod_checkbox| -->
+          </div>
+          <div class="thread-post__text <!-- |post_css| -->">
+            <div id="pid_<!-- |pid| -->"><!-- THE POST <!-- |pid| --> --><div class='postcolor'><!-- |post| --></div><!-- |signature| --><!-- THE POST --></div>
+            <div class="tc-attachments"><!-- |attachment| --></div>
+          </div>
+        </div>
+      </div>
+      <div class="post-buttons-bottom">
+        <!-- |pm| --><!-- |email| --><!-- |website| --><!-- |gtalk| --><!-- |aim| --><!-- |yahoo| --><!-- |msn| -->
+        <span class="ip_address"><!-- |ip_address| --></span>
+        <a href='javascript:scroll(0,0);'><{P_UP}></a>
+      </div>
+    </div>
+    <aside class="thread-post__profile miniprofile"><!-- |mini_profile| --></aside>
+  </div>
+</article>
