@@ -297,48 +297,7 @@
 }
 
 .posting-display__writing-area {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 13px;
   padding: 14px;
-}
-
-.posting-display__smilies {
-  align-self: stretch;
-  padding: 11px 10px;
-  border: 1px solid rgba(238, 235, 225, .16);
-  border-radius: 10px;
-  background: rgba(55, 56, 57, .76);
-  text-align: center;
-}
-
-.posting-display__smilies p {
-  margin: 0 0 11px;
-  color: #e3d6af;
-  font: italic 400 14px/1.2 "Old Standard Italic", Georgia, serif;
-}
-
-.posting-display__smiley-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-  color: #d7c58c;
-  font-size: 18px;
-}
-
-.posting-display__smilies button {
-  padding: 4px 7px;
-  border: 0;
-  background: transparent;
-  color: #c9c4ba;
-  font: 9px "Open Sans", Arial, sans-serif;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.posting-display__smilies button:hover {
-  color: var(--yellow);
 }
 
 .posting-display__text-entry {
@@ -623,29 +582,6 @@
     width: calc(100% - 40px);
   }
 
-  .posting-display__writing-area {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .posting-display__smilies {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 10px;
-    text-align: left;
-  }
-
-  .posting-display__smilies p,
-  .posting-display__smiley-grid {
-    margin: 0;
-  }
-
-  .posting-display__smiley-grid {
-    display: flex;
-    justify-content: center;
-  }
-
   .posting-display__settings {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -688,16 +624,6 @@
 
   .posting-display__text-entry textarea {
     min-height: 230px;
-  }
-
-  .posting-display__smilies {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-  }
-
-  .posting-display__smilies p {
-    margin-bottom: 3px;
   }
 
   .posting-display__submit-row {
