@@ -13,17 +13,24 @@
       <div><p class="forum-display__eyebrow">The Village Center</p><h1 id="forum-page-title"><span class="forum-display__ornament" aria-hidden="true">O</span> Canol <span class="forum-display__ornament" aria-hidden="true">P</span></h1></div>
       <p>From early market mornings to a last drink at the inn, the heart of Tir Chonaill is always full of stories.</p>
     </header>
-    <section class="forum-display__section" aria-label="Subforums">
-      <div class="forum-display__grid">
-        <!-- PREVIEW SUBFORUM ROWS -->
-      </div>
-    </section>
     <section class="forum-display__section forum-display__board" aria-labelledby="threads-title">
       <div class="forum-display__section-title"><h2 id="threads-title">The Village Center Threads</h2><a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a></div>
       <div class="forum-display__rows">
         <!-- PREVIEW THREADS -->
       </div>
+      <div class="tc-forum-sort">Showing 1 of 1 topics sorted by
+        <select aria-label="Sort by"><option>last post date</option></select> in
+        <select aria-label="Sort order"><option>descending order</option></select> from
+        <select aria-label="Time period"><option>the beginning</option></select>
+        <button type="button">Go</button>
+      </div>
     </section>
+    <div class="tc-forum-toolbar">
+      <a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>
+      <form><input type="text" aria-label="Search this forum" placeholder="Search this forum"><input type="submit" value="Go"></form>
+      <div class="tc-forum-toolbar__group"><select aria-label="Topic moderation"><option>» Topic Moderation Options «</option></select><button type="button">Go</button></div>
+      <div class="tc-forum-toolbar__group"><select aria-label="Forum jump"><option> - the village center</option></select><button type="button">Go</button></div>
+    </div>
     <nav class="forum-display__breadcrumbs forum-display__return" aria-label="Return navigation"><a href="index.html">Return to Tir Chonaill</a><a href="#forum-page-title">Back to The Village Center</a></nav>
   </div>
 </div>

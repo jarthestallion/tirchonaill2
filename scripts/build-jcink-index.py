@@ -26,7 +26,7 @@ skin = args.input.read_text(encoding="utf-8")
 base_skin = skin
 integration = "\n".join(
     (root / "skin/javascript" / name).read_text(encoding="utf-8")
-    for name in ("board-footer.js", "index-jcink.js")
+    for name in ("board-footer.js", "account-header.js", "index-jcink.js")
 )
 public_root = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 guide_url = "https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1"
@@ -161,11 +161,16 @@ content = content.replace(
 )
 content = content.replace(
     '<p class="board-footer__total">&mdash; threads</p>',
-    '<p class="board-footer__total">Thread total unavailable</p>',
+    '<p class="board-footer__total" data-tc-total-threads>Thread total unavailable</p>',
 )
 content = content.replace(
     '<p class="board-footer__total">&mdash; posts</p>',
     '<p class="board-footer__total" data-tc-total-posts>Post total unavailable</p>',
+)
+content = replace_once(
+    content,
+    '<div class="board-footer__credits">Powered by Invision Power Board (Jcink.com Forum Hosting) &copy; 2026 IPS, Inc.<br>Page creation time: 0.2752 &middot; Mobile Version &middot; Privacy Policy</div>',
+    '<div class="board-footer__credits"></div>',
 )
 
 css = (
@@ -186,6 +191,11 @@ html.tc-index-active body { margin: 0; background: #343536; }
 html.tc-index-active #wrapper { width: 100%; margin: 0; padding: 0; background: #343536; box-shadow: none; }
 html.tc-index-active #innerwrapper { padding: 0; }
 .tc-native-suppressed { display: none !important; }
+.board-footer__credits #tc-copyright, .board-footer__credits #tc-copyright :is(div,table,tbody,tr,td,span,p) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+.board-footer__credits #tc-copyright { color: inherit; margin: 0; padding: 0; }
+.board-footer__credits #tc-copyright a { color: inherit; }
 """
 )
 markup = (
@@ -213,6 +223,8 @@ skin = replace_once(
     skin, "<% DSHOUTBOX %>", '<div id="tc-shoutbox-output"><% DSHOUTBOX %></div>'
 )
 skin = replace_once(skin, "<% BOARD %>", '<div id="tc-index-board"><% BOARD %></div>')
+skin = replace_once(skin, "<% COPYRIGHT %>", '<div id="tc-copyright"><% COPYRIGHT %></div>')
+skin = re.sub(r'(?m)^[ \t]*(<div id="tc-copyright">)', r'    \1', skin, count=1)
 skin = replace_once(skin, "</body>", script + "</body>")
 # Hide the default JCink layout until the DOMContentLoaded adapters have run.
 # The class is added by script, so visitors without JavaScript are not blocked.

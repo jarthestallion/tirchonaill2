@@ -1,5 +1,107 @@
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
+function moveBoardCopyright(footer) {
+  const credits = footer.querySelector(".board-footer__credits");
+  const copyright = document.getElementById("tc-copyright");
+  if (credits && copyright) credits.replaceChildren(copyright);
+}
+
+async function fillVisibleThreadTotal(indexPage, footer) {
+  const target = footer.querySelector("[data-tc-total-threads]");
+  if (!target) return;
+  const counts = new Map();
+  const expected = new Set();
+  const queued = new Set();
+  const pending = [];
+  function collect(page) {
+    for (const row of page.querySelectorAll("tr.forum-row")) {
+      if (row.cells.length < 5) continue;
+      const link = row.cells[1].querySelector("a.tooltip[href]");
+      if (!link) continue;
+      const url = new URL(link.getAttribute("href"), location.href);
+      const id = url.searchParams.get("showforum");
+      if (url.origin !== location.origin || !id) continue;
+      const rawCount = row.cells[2].textContent.trim();
+      if (!/^[\d,]+$/.test(rawCount)) throw new Error(`Invalid topic count for forum ${id}`);
+      counts.set(id, Number(rawCount.replace(/,/g, "")));
+      const children = [...row.cells[1].querySelectorAll("a[href]")].map((child) => {
+        const childUrl = new URL(child.getAttribute("href"), location.href);
+        const childId = childUrl.searchParams.get("showforum");
+        return childUrl.origin === location.origin && childId !== id ? childId : null;
+      }).filter(Boolean);
+      children.forEach((childId) => expected.add(childId));
+      if (children.length && !queued.has(id)) {
+        queued.add(id);
+        pending.push(url.href);
+      }
+    }
+  }
+  try {
+    collect(indexPage);
+    if (!counts.size) throw new Error("No forum topic counts on the index.");
+    while (pending.length) {
+      const urls = pending.splice(0, 4);
+      const pages = await Promise.all(urls.map(async (url) => {
+        const response = await fetch(url, { credentials: "same-origin" });
+        if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+        return new DOMParser().parseFromString(await response.text(), "text/html");
+      }));
+      pages.forEach(collect);
+    }
+    if ([...expected].some((id) => !counts.has(id))) throw new Error("Some listed subforum counts could not be found.");
+    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
+  } catch (error) {
+    target.textContent = "Thread total unavailable";
+    console.warn("Could not calculate visible thread total:", error);
+  }
+}
+
+function loadRecentFooterTopic(footer) {
+  const panel = footer.querySelector(".board-footer__latest p");
+  if (!panel) return;
+  const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
+  fetch(indexUrl.href, { credentials: "same-origin" })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const rows = page.querySelectorAll("#tc-index-board tr");
+      for (const row of rows) {
+        if (row.cells.length < 10) continue;
+        const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
+          const url = new URL(link.getAttribute("href"), indexUrl);
+          return url.origin === location.origin && url.searchParams.has("showtopic")
+            && url.searchParams.get("view") !== "getnewpost" && link.textContent.trim();
+        });
+        if (!title) continue;
+        const last = row.cells[9];
+        const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
+        const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
+        const heading = document.createElement("strong");
+        const link = document.createElement("a");
+        link.href = new URL(title.getAttribute("href"), indexUrl).href;
+        link.textContent = title.textContent.trim();
+        heading.append(link);
+        panel.replaceChildren(heading, document.createElement("br"),
+          document.createTextNode([author && `By ${author}`, date].filter(Boolean).join(" · ")));
+        return;
+      }
+      if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+        throw new Error("Active-topic results were not recognized.");
+      }
+      panel.textContent = "No active threads in the last 24 hours";
+    })
+    .catch((error) => {
+      panel.textContent = "Recent thread activity unavailable";
+      console.warn("Could not load recent thread activity:", error);
+    });
+}
+
 function fillBoardFooter(boardStats, footer) {
+  const newest = boardStats.querySelector("#tc-newest-member");
+  const welcome = footer.querySelector(".board-footer__caption--welcome");
+  if (newest && welcome && newest.textContent.trim()) {
+    welcome.replaceChildren(document.createTextNode("welcome to the village, "),
+      ...[...newest.childNodes].map((node) => node.cloneNode(true)));
+  }
   const onlineCounts = boardStats.querySelectorAll("#activeusers-stats b");
   const caption = footer.querySelector(".board-footer__caption");
   if (caption && onlineCounts.length >= 3) {

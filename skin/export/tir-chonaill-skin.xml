@@ -1585,6 +1585,14 @@ img.attach { border:2px outset #555;padding:2px }
       font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
+    .login-panel__guest > div:first-child { min-width: 0; }
+    .login-panel__guest h2.login-panel__welcome {
+      overflow: hidden;
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .login-panel__actions {
       display: flex;
       gap: 6px;
@@ -4698,6 +4706,11 @@ html.tc-index-active body { margin: 0; background: #343536; }
 html.tc-index-active #wrapper { width: 100%; margin: 0; padding: 0; background: #343536; box-shadow: none; }
 html.tc-index-active #innerwrapper { padding: 0; }
 .tc-native-suppressed { display: none !important; }
+.board-footer__credits #tc-copyright, .board-footer__credits #tc-copyright :is(div,table,tbody,tr,td,span,p) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+.board-footer__credits #tc-copyright { color: inherit; margin: 0; padding: 0; }
+.board-footer__credits #tc-copyright a { color: inherit; }
 
 </stylesheet>
 
@@ -5587,7 +5600,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
             <p><strong>Activity not connected</strong><br>Not connected</p>
           </div>
           <p class="board-footer__total" data-tc-total-members>Member total unavailable</p>
-          <p class="board-footer__total">Thread total unavailable</p>
+          <p class="board-footer__total" data-tc-total-threads>Thread total unavailable</p>
           <p class="board-footer__total" data-tc-total-posts>Post total unavailable</p>
         </section>
       </div>
@@ -5602,7 +5615,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
         <span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
       </div>
-      <p class="board-footer__credits">Forum credits and hosting information</p>
+      <div class="board-footer__credits"></div>
     </footer>
     </div>
   </main>
@@ -5616,7 +5629,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 	    	<div id="skin_selector">
 	    	    <% SKIN_SELECTOR %>
 	    	</div>
-	    	<% COPYRIGHT %>
+    <div id="tc-copyright"><% COPYRIGHT %></div>
 	    	<script>$('#logo a img[src="style_images/1/spacer.gif"]').replaceWith('<!-- |board_name| -->');</script>
 	    </div>
 	</div>
@@ -5726,7 +5739,109 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts.addEventListener("loadingdone", fitOutsideHeadings);
   
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
+function moveBoardCopyright(footer) {
+  const credits = footer.querySelector(".board-footer__credits");
+  const copyright = document.getElementById("tc-copyright");
+  if (credits && copyright) credits.replaceChildren(copyright);
+}
+
+async function fillVisibleThreadTotal(indexPage, footer) {
+  const target = footer.querySelector("[data-tc-total-threads]");
+  if (!target) return;
+  const counts = new Map();
+  const expected = new Set();
+  const queued = new Set();
+  const pending = [];
+  function collect(page) {
+    for (const row of page.querySelectorAll("tr.forum-row")) {
+      if (row.cells.length < 5) continue;
+      const link = row.cells[1].querySelector("a.tooltip[href]");
+      if (!link) continue;
+      const url = new URL(link.getAttribute("href"), location.href);
+      const id = url.searchParams.get("showforum");
+      if (url.origin !== location.origin || !id) continue;
+      const rawCount = row.cells[2].textContent.trim();
+      if (!/^[\d,]+$/.test(rawCount)) throw new Error(`Invalid topic count for forum ${id}`);
+      counts.set(id, Number(rawCount.replace(/,/g, "")));
+      const children = [...row.cells[1].querySelectorAll("a[href]")].map((child) => {
+        const childUrl = new URL(child.getAttribute("href"), location.href);
+        const childId = childUrl.searchParams.get("showforum");
+        return childUrl.origin === location.origin && childId !== id ? childId : null;
+      }).filter(Boolean);
+      children.forEach((childId) => expected.add(childId));
+      if (children.length && !queued.has(id)) {
+        queued.add(id);
+        pending.push(url.href);
+      }
+    }
+  }
+  try {
+    collect(indexPage);
+    if (!counts.size) throw new Error("No forum topic counts on the index.");
+    while (pending.length) {
+      const urls = pending.splice(0, 4);
+      const pages = await Promise.all(urls.map(async (url) => {
+        const response = await fetch(url, { credentials: "same-origin" });
+        if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+        return new DOMParser().parseFromString(await response.text(), "text/html");
+      }));
+      pages.forEach(collect);
+    }
+    if ([...expected].some((id) => !counts.has(id))) throw new Error("Some listed subforum counts could not be found.");
+    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
+  } catch (error) {
+    target.textContent = "Thread total unavailable";
+    console.warn("Could not calculate visible thread total:", error);
+  }
+}
+
+function loadRecentFooterTopic(footer) {
+  const panel = footer.querySelector(".board-footer__latest p");
+  if (!panel) return;
+  const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
+  fetch(indexUrl.href, { credentials: "same-origin" })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const rows = page.querySelectorAll("#tc-index-board tr");
+      for (const row of rows) {
+        if (row.cells.length < 10) continue;
+        const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
+          const url = new URL(link.getAttribute("href"), indexUrl);
+          return url.origin === location.origin && url.searchParams.has("showtopic")
+            && url.searchParams.get("view") !== "getnewpost" && link.textContent.trim();
+        });
+        if (!title) continue;
+        const last = row.cells[9];
+        const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
+        const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
+        const heading = document.createElement("strong");
+        const link = document.createElement("a");
+        link.href = new URL(title.getAttribute("href"), indexUrl).href;
+        link.textContent = title.textContent.trim();
+        heading.append(link);
+        panel.replaceChildren(heading, document.createElement("br"),
+          document.createTextNode([author && `By ${author}`, date].filter(Boolean).join(" \u00b7 ")));
+        return;
+      }
+      if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+        throw new Error("Active-topic results were not recognized.");
+      }
+      panel.textContent = "No active threads in the last 24 hours";
+    })
+    .catch((error) => {
+      panel.textContent = "Recent thread activity unavailable";
+      console.warn("Could not load recent thread activity:", error);
+    });
+}
+
 function fillBoardFooter(boardStats, footer) {
+  const newest = boardStats.querySelector("#tc-newest-member");
+  const welcome = footer.querySelector(".board-footer__caption--welcome");
+  if (newest && welcome && newest.textContent.trim()) {
+    welcome.replaceChildren(document.createTextNode("welcome to the village, "),
+      ...[...newest.childNodes].map((node) => node.cloneNode(true)));
+  }
   const onlineCounts = boardStats.querySelectorAll("#activeusers-stats b");
   const caption = footer.querySelector(".board-footer__caption");
   if (caption && onlineCounts.length >= 3) {
@@ -5770,6 +5885,25 @@ function fillBoardFooter(boardStats, footer) {
   const membersTarget = footer.querySelector("[data-tc-total-members]");
   if (posts && postsTarget) postsTarget.textContent = `${posts[1]} posts`;
   if (members && membersTarget) membersTarget.textContent = `${members[1]} members`;
+}
+
+function showSignedInHeader(root, userLinks) {
+  const heading = root.querySelector("#login-heading");
+  const actions = root.querySelector(".login-panel__actions");
+  const member = [...userLinks.querySelectorAll("a[href]")].find((link) => {
+    const url = new URL(link.href, location.href);
+    return url.origin === location.origin && [...url.searchParams.keys()]
+      .some((key) => key.toLowerCase() === "showuser") && link.textContent.trim();
+  });
+  if (heading) {
+    heading.textContent = member ? `Welcome, ${member.textContent.trim()}` : "Welcome back";
+    heading.title = heading.textContent;
+    heading.classList.add("login-panel__welcome");
+  }
+  if (actions) actions.hidden = true;
+  const note = root.querySelector("#login-note");
+  if (note) note.textContent = "You are signed in.";
+  if (!member) console.warn("Could not find the signed-in member's profile link.");
 }
 
 /* JCINK SECTION: Board Wrapper - connect the index to the rendered board. */
@@ -5857,6 +5991,9 @@ function fillBoardFooter(boardStats, footer) {
   fillRecent(preview.querySelector(".recent-threads .recent-thread"), 3);
 
   fillBoardFooter(boardStats, preview);
+  fillVisibleThreadTotal(board, preview);
+  moveBoardCopyright(preview);
+  loadRecentFooterTopic(preview);
 
   const userLinks = document.getElementById("userlinks");
   function findNativeLink(container, act, code) {
@@ -5903,13 +6040,12 @@ function fillBoardFooter(boardStats, footer) {
       navLogout.href = logout.href;
       navLogout.hidden = false;
     }
-    preview.querySelectorAll("a[data-tc-login]").forEach((link) => {
+    preview.querySelectorAll(".site-menu a[data-tc-login]").forEach((link) => {
       link.href = logout.href;
       link.textContent = "Log out";
     });
     preview.querySelectorAll("a[data-tc-register]").forEach((link) => { link.hidden = true; });
-    preview.querySelector("#login-heading").textContent = "Welcome back";
-    preview.querySelector("#login-note").textContent = "You are signed in.";
+    showSignedInHeader(preview, userLinks);
   }
 
   document.documentElement.classList.add("tc-index-active");

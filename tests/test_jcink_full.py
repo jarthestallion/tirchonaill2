@@ -29,6 +29,20 @@ class FullSkinTests(unittest.TestCase):
         self.assertRegex(self.skin, r"\.board-footer__affiliates\s*\{[^}]*flex-wrap:\s*wrap;[^}]*justify-content:\s*center;")
         self.assertIn('.purple-membergroups .membergroup-icon { background: #343536 url("data:image/png;base64,', self.skin)
         self.assertEqual(self.skin.count('<div class="membergroup-icon" aria-hidden="true"></div>'), 5)
+        self.assertIn('<div id="tc-copyright"><% COPYRIGHT %></div>', self.skin)
+        self.assertIn("moveBoardCopyright(footer)", self.skin)
+        self.assertIn("moveBoardCopyright(preview)", self.skin)
+        self.assertIn("loadRecentFooterTopic(footer)", self.skin)
+        self.assertIn("loadRecentFooterTopic(preview)", self.skin)
+        self.assertIn("fillVisibleThreadTotal(board, preview)", self.skin)
+        self.assertIn("data-tc-total-threads", self.skin)
+        self.assertIn('<span id="tc-newest-member"><!-- |newest_member| --></span>', self.templates["board_stats"])
+        self.assertNotIn("Forum credits and hosting information", self.skin)
+
+    def test_signed_in_header_uses_native_profile_name(self):
+        self.assertIn("showSignedInHeader(preview, userLinks)", self.skin)
+        self.assertIn('showSignedInHeader(shell, document.getElementById("userlinks"))', self.skin)
+        self.assertIn('heading.textContent = member ? `Welcome, ${member.textContent.trim()}`', self.skin)
 
     def test_native_sections_and_required_outputs_are_present(self):
         for name in ("cat_head", "forum_row", "subf_head", "redirect_row",
@@ -41,6 +55,7 @@ class FullSkinTests(unittest.TestCase):
             ("topic_list_head", "<% TOPIC_ROWS %>"),
             ("topic_list_head", "<% ANNOUNCEMENTS %>"),
             ("topic_list_head", "<!-- |mod_form_end| -->"),
+            ("topic_list_head", '<div class="tc-forum-sort"><!-- |sort_options| --></div>'),
             ("memberlist_head", "<% MEMBERLIST_ROWS %>"),
         ):
             self.assertIn(token, self.templates[name])
@@ -82,6 +97,8 @@ class FullSkinTests(unittest.TestCase):
     def test_forum_preview_has_a_new_topic_link(self):
         preview = (ROOT / "forum-preview.html").read_text()
         self.assertIn('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>', preview)
+        self.assertEqual(preview.count('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>'), 2)
+        self.assertIn('class="tc-forum-sort"', preview)
         self.assertNotIn("Find your next story", preview)
 
     def test_skin_includes_native_route_adapters_and_guidebook_not_mock_posts(self):

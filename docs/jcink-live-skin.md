@@ -15,6 +15,7 @@ the post permalink anchor and the Quick Edit content boundary.
 | Area | Integration |
 | --- | --- |
 | Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. |
+| Statistics footer | Shows the newest member, native hosting credits and visible forum thread counts, including listed subforums. The latest-activity panel uses the first result from JCink's active-threads search, which covers the last 24 hours; it does not claim to show older activity. Counts depend on the visitor's forum permissions and visible subforum listings. |
 | Forum/topic lists | Native category, subforum, forum and topic templates with the shared themed shell and table styling. The static preview's sample topics are not copied. |
 | Thread | Custom post cards and mini profiles, actual post content and native action buttons. |
 | Main Profile | Custom profile layout, real character fields, writer details, talents, titles, photo, awards, contact links and native comment form. |

@@ -99,6 +99,8 @@
     // JCink only prints board statistics on the index, so other pages read them from there.
     const footer = index.querySelector(".board-footer");
     if (footer) {
+      moveBoardCopyright(footer);
+      loadRecentFooterTopic(footer);
       const wrap = document.createElement("div");
       wrap.className = "page-continuation tc-page-footer";
       wrap.append(footer);
@@ -106,10 +108,11 @@
       fetch(new URL("index.php?act=idx", location.href).href, { credentials: "same-origin" })
         .then(async (response) => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const stats = new DOMParser().parseFromString(await response.text(), "text/html")
-            .querySelector("#boardstats");
+          const indexPage = new DOMParser().parseFromString(await response.text(), "text/html");
+          const stats = indexPage.querySelector("#boardstats");
           if (!stats) throw new Error("No board statistics on the index.");
           fillBoardFooter(stats, footer);
+          fillVisibleThreadTotal(indexPage.querySelector("#tc-index-board") || indexPage, footer);
         })
         .catch((error) => console.warn("Could not load board statistics:", error));
     }
@@ -214,17 +217,14 @@
     const logout = [...document.querySelectorAll("#userlinks a[href]")]
       .find((link) => /log\s*out/i.test(link.textContent));
     if (logout) {
-      shell.querySelectorAll("[data-tc-login]").forEach((link) => {
+      shell.querySelectorAll(".site-menu [data-tc-login]").forEach((link) => {
         link.href = logout.href;
         link.textContent = "Log out";
       });
       shell.querySelectorAll("[data-tc-register]").forEach((link) => { link.hidden = true; });
       const navLogout = shell.querySelector("[data-tc-nav-logout]");
       if (navLogout) { navLogout.href = logout.href; navLogout.hidden = false; }
-      const heading = shell.querySelector("#login-heading");
-      if (heading) heading.textContent = "Welcome back";
-      const note = shell.querySelector("#login-note");
-      if (note) note.textContent = "You are signed in.";
+      showSignedInHeader(shell, document.getElementById("userlinks"));
     }
 
     // The native bars are hidden below, so keep their alert and message links reachable.

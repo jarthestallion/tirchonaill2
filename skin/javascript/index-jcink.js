@@ -83,6 +83,9 @@
   fillRecent(preview.querySelector(".recent-threads .recent-thread"), 3);
 
   fillBoardFooter(boardStats, preview);
+  fillVisibleThreadTotal(board, preview);
+  moveBoardCopyright(preview);
+  loadRecentFooterTopic(preview);
 
   const userLinks = document.getElementById("userlinks");
   function findNativeLink(container, act, code) {
@@ -129,13 +132,12 @@
       navLogout.href = logout.href;
       navLogout.hidden = false;
     }
-    preview.querySelectorAll("a[data-tc-login]").forEach((link) => {
+    preview.querySelectorAll(".site-menu a[data-tc-login]").forEach((link) => {
       link.href = logout.href;
       link.textContent = "Log out";
     });
     preview.querySelectorAll("a[data-tc-register]").forEach((link) => { link.hidden = true; });
-    preview.querySelector("#login-heading").textContent = "Welcome back";
-    preview.querySelector("#login-note").textContent = "You are signed in.";
+    showSignedInHeader(preview, userLinks);
   }
 
   document.documentElement.classList.add("tc-index-active");

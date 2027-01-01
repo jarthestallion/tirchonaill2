@@ -818,6 +818,14 @@
       font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
+    .login-panel__guest > div:first-child { min-width: 0; }
+    .login-panel__guest h2.login-panel__welcome {
+      overflow: hidden;
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .login-panel__actions {
       display: flex;
       gap: 6px;
@@ -3924,7 +3932,7 @@
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="skin/css/forum-row.css?v=1e40c0b57d61">
-<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=7fc44bd350fb">
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=c102a924eb1b">
 </head>
 
 <body>
@@ -4198,160 +4206,6 @@
       <div><p class="forum-display__eyebrow">The Village Center</p><h1 id="forum-page-title"><span class="forum-display__ornament" aria-hidden="true">O</span> Canol <span class="forum-display__ornament" aria-hidden="true">P</span></h1></div>
       <p>From early market mornings to a last drink at the inn, the heart of Tir Chonaill is always full of stories.</p>
     </header>
-    <section class="forum-display__section" aria-label="Subforums">
-      <div class="forum-display__grid">
-        <div class="forum-row forum-row--card forum-new-post" id="f_101" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_101">Village Hall</a></h3>
-    <div class="forum-row__description">Notices, neighbors, and the everyday business of village life.</div>
-    <span class="forum-row__viewing">(2 viewing)</span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"><a href="#f_101">A little room for another story</a> </span>
-        <span class="forum-row__poster"><a href="#f_101">A village storyteller</a></span>
-        <span class="forum-row__date">Today, 10:24 am</span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span class="forum-display__unread">New posts</span><span>104 topics</span><span>707 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-<div class="forum-row forum-row--card " id="f_102" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_102">Grocery Store</a></h3>
-    <div class="forum-row__description">Fresh provisions, familiar faces, and conversations between the shelves.</div>
-    <span class="forum-row__viewing"></span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"><a href="#f_102">A little room for another story</a> </span>
-        <span class="forum-row__poster"><a href="#f_102">A village storyteller</a></span>
-        <span class="forum-row__date">Today, 10:24 am</span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span>105 topics</span><span>714 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-<div class="forum-row forum-row--card " id="f_103" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_103">The Inn</a></h3>
-    <div class="forum-row__description">A warm bed and a place at the table for travelers and villagers alike.</div>
-    <span class="forum-row__viewing"></span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"><a href="#f_103">A little room for another story</a> </span>
-        <span class="forum-row__poster"><a href="#f_103">A village storyteller</a></span>
-        <span class="forum-row__date">Today, 10:24 am</span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span>106 topics</span><span>721 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-<div class="forum-row forum-row--card " id="f_104" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_104">General Store</a></h3>
-    <div class="forum-row__description">A little of everything, and perhaps just the thing you were looking for.</div>
-    <span class="forum-row__viewing"></span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"><a href="#f_104">A little room for another story</a> </span>
-        <span class="forum-row__poster">Guest</span>
-        <span class="forum-row__date">Today, 10:24 am</span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span>107 topics</span><span>728 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-<div class="forum-row forum-row--card forum-new-post" id="f_105" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_105">The Tavern</a></h3>
-    <div class="forum-row__description">Trade a story, share a drink, and stay a while.</div>
-    <span class="forum-row__viewing">(2 viewing)</span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"><a href="#f_105">A little room for another story</a> </span>
-        <span class="forum-row__poster"><a href="#f_105">A village storyteller</a></span>
-        <span class="forum-row__date">Today, 10:24 am</span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span class="forum-display__unread">New posts</span><span>108 topics</span><span>735 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-<div class="forum-row forum-row--card " id="f_106" data-cat="1">
-  <div class="forum-row__marker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></div>
-  <div class="forum-row__identity">
-    <h3 class="forum-row__name"><a href="#f_106">Chief&#x27;s House</a></h3>
-    <div class="forum-row__description">An open door for village matters, both great and small.</div>
-    <span class="forum-row__viewing"></span>
-  </div>
-  <div class="forum-row__latest">
-    <span class="forum-row__avatar"></span>
-    <div>
-      <div class="forum-row__last-content">
-        <span class="forum-row__topic"> </span>
-        <span class="forum-row__poster"></span>
-        <span class="forum-row__date"></span>
-      </div>
-      <span class="forum-row__empty">No posts yet</span>
-    </div>
-  </div>
-  <div class="forum-row__footer">
-    <div class="forum-row__counts"><span>0 topics</span><span>0 replies</span></div>
-    <div class="forum-row__subforums"></div>
-    <div class="forum-row__moderators"></div>
-  </div>
-</div>
-
-      </div>
-    </section>
     <section class="forum-display__section forum-display__board" aria-labelledby="threads-title">
       <div class="forum-display__section-title"><h2 id="threads-title">The Village Center Threads</h2><a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a></div>
       <div class="forum-display__rows">
@@ -4416,7 +4270,19 @@
   </div>
 </article>
       </div>
+      <div class="tc-forum-sort">Showing 1 of 1 topics sorted by
+        <select aria-label="Sort by"><option>last post date</option></select> in
+        <select aria-label="Sort order"><option>descending order</option></select> from
+        <select aria-label="Time period"><option>the beginning</option></select>
+        <button type="button">Go</button>
+      </div>
     </section>
+    <div class="tc-forum-toolbar">
+      <a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>
+      <form><input type="text" aria-label="Search this forum" placeholder="Search this forum"><input type="submit" value="Go"></form>
+      <div class="tc-forum-toolbar__group"><select aria-label="Topic moderation"><option>» Topic Moderation Options «</option></select><button type="button">Go</button></div>
+      <div class="tc-forum-toolbar__group"><select aria-label="Forum jump"><option> - the village center</option></select><button type="button">Go</button></div>
+    </div>
     <nav class="forum-display__breadcrumbs forum-display__return" aria-label="Return navigation"><a href="index.html">Return to Tir Chonaill</a><a href="#forum-page-title">Back to The Village Center</a></nav>
   </div>
 </div>
@@ -4469,7 +4335,7 @@
         <span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
       </div>
-      <p class="board-footer__credits">Forum credits and hosting information</p>
+      <div class="board-footer__credits">Powered by Invision Power Board (Jcink.com Forum Hosting) &copy; 2026 IPS, Inc.<br>Page creation time: 0.2752 &middot; Mobile Version &middot; Privacy Policy</div>
     </footer>
     </div>
   </main>

@@ -817,6 +817,14 @@
       font: 400 20px/1 "Old Standard Italic", Georgia, serif;
     }
 
+    .login-panel__guest > div:first-child { min-width: 0; }
+    .login-panel__guest h2.login-panel__welcome {
+      overflow: hidden;
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .login-panel__actions {
       display: flex;
       gap: 6px;
@@ -4786,7 +4794,7 @@
         <span></span><span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
       </div>
-      <p class="board-footer__credits">Forum credits and hosting information</p>
+      <div class="board-footer__credits">Powered by Invision Power Board (Jcink.com Forum Hosting) &copy; 2026 IPS, Inc.<br>Page creation time: 0.2752 &middot; Mobile Version &middot; Privacy Policy</div>
     </footer>
     </div>
   </main>

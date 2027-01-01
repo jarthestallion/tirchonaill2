@@ -56,11 +56,18 @@ def main():
         "<script>document.write(<!-- |total_posts| -->-forum_posts[4]);</script>",
         "<!-- |total_posts| -->",
     )
+    items["board_stats"] = items["board_stats"].replace(
+        "<!-- |newest_member| -->",
+        '<span id="tc-newest-member"><!-- |newest_member| --></span>',
+    )
     items["board_stats"] += '\n<script type="application/json" id="tc-member-groups"><!-- |member_groups| --></script>'
     items["mini_profile"] = items["mini_profile"].replace(
         "http://files.b1.jcink.com/themes/", "https://files.jcink.net/themes/"
     )
     items["topic_row"] = read("skin/templates/topic-row-jcink.html")
+    items["topic_list_head"] = items["topic_list_head"].replace(
+        "<!-- |sort_options| -->", '<div class="tc-forum-sort"><!-- |sort_options| --></div>'
+    )
     items["post_row"] = read("skin/templates/post-row-jcink.html")
     items["mini_profile"] = read("skin/templates/mini-profile-jcink.html")
     items["profile"] = read("skin/templates/profile-jcink.html")
@@ -114,7 +121,7 @@ def main():
     # A guidebook bundled in the skin opens in a dialog; no Webpage Maker write is needed.
     guidebook = '<template id="tc-guidebook-source">\n' + guidebook + "\n</template>\n"
     scripts = "\n".join(read("skin/javascript/" + filename) for filename in (
-        "board-footer.js", "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
+        "board-footer.js", "account-header.js", "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
     ))
     script = "<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n" + scripts + "\n});\n</script>"
     skin = skin.replace("</body>", guidebook + script + "\n</body>", 1)
