@@ -94,6 +94,16 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("<!-- |description| -->", self.templates["forum_row"])
         self.assertIn('background: #414243;', self.skin)
 
+    def test_live_subforum_cards_use_the_red_header_design(self):
+        row = self.templates["forum_row"]
+        self.assertIn('<h3 class="forum-row__name"><a class="tooltip"', row)
+        self.assertEqual(len(re.findall(r"<td\b", row)), 5)
+        for token in ("forum_id", "topics", "replies", "last_topic", "last_poster", "moderators"):
+            self.assertIn("<!-- |" + token + "| -->", row)
+        self.assertIn("arrangeNativeForumCards();", self.skin)
+        self.assertIn('table.classList.add("tc-forum-card-table")', self.skin)
+        self.assertIn("background: #ac4f5f;", self.skin)
+
     def test_stylesheet_has_no_backslash_escapes(self):
         # JCink strips backslashes on import, turning "\2727" into the text 2727.
         stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", self.skin, re.S)[1]

@@ -9,6 +9,32 @@ const start = source.indexOf("  function arrangeForumControls() {");
 const end = source.indexOf("\n  const groupColors", start);
 const arrange = source.slice(start, end);
 
+test("native forum cards preserve the five cells used for live counts and links", () => {
+  const tableClasses = new Set();
+  const table = { classList: { add: (name) => tableClasses.add(name) } };
+  const classes = new Set();
+  const cells = [{}, {}, { textContent: "12" }, { textContent: "25" }, {}];
+  const row = {
+    cells,
+    closest: () => table,
+    classList: { add: (name) => classes.add(name) },
+  };
+  const unsupported = {
+    cells: [{}],
+    closest: () => table,
+    classList: { add() { assert.fail("Non-forum rows must not become cards"); } },
+  };
+  const board = { querySelectorAll: () => [row, unsupported] };
+  const cardStart = source.indexOf("  function arrangeNativeForumCards() {");
+  const cardEnd = source.indexOf("\n  // Rebuild the native controls", cardStart);
+  vm.runInNewContext(source.slice(cardStart, cardEnd) + "\narrangeNativeForumCards();", { board });
+  assert.ok(classes.has("forum-row--card"));
+  assert.ok(tableClasses.has("tc-forum-card-table"));
+  assert.equal(row.cells, cells);
+  assert.equal(row.cells[2].textContent, "12");
+  assert.equal(row.cells[3].textContent, "25");
+});
+
 test("moderation controls move together and remain associated with their original form", () => {
   const form = { id: "modform", getAttribute: () => null };
   const topicList = { previousElementSibling: null };

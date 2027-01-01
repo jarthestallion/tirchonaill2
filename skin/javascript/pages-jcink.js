@@ -91,6 +91,7 @@
       } else inner.append(navi);
     }
     board.classList.add("tc-native-content");
+    arrangeNativeForumCards();
     index.before(shell);
     inner.append(board);
     panel.append(inner);
@@ -274,6 +275,15 @@
     labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
 
     if (params.has("showforum")) arrangeForumControls();
+  }
+
+  function arrangeNativeForumCards() {
+    for (const row of board.querySelectorAll("tr.forum-row")) {
+      const table = row.closest("table");
+      if (!table || row.cells.length !== 5) continue;
+      row.classList.add("forum-row--card");
+      table.classList.add("tc-forum-card-table");
+    }
   }
 
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.
