@@ -10,11 +10,22 @@ RAW = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 
 
 class UladhMapTests(unittest.TestCase):
+    def test_tir_chonaill_uses_canol_art_and_category(self):
+        for path in ("skin/webpages/guidebook.html", "guidebook-preview.html",
+                     "skin/webpages/guidebook-jcink.html", "skin/webpages/guidebook-jcink-split.html"):
+            with self.subTest(page=path):
+                text = (ROOT / path).read_text()
+                self.assertIn('"https://i.ibb.co/SVMCmvW/centralimage.png": ["Tir Chonaill"]', text)
+                self.assertRegex(text, r'\["Tir Chonaill", 78, 19, [^\n]+'
+                                       r'"https://tirchon\.jcink\.net/index\.php\?act=SC&c=5"\]')
+                self.assertIn("Visit Inside Tir Chonaill</a>", text)
+
     def test_locations_with_dedicated_images(self):
         images = {
             "Sen Mag Marketplace": "senmagmarekt.jpg",
             "Dugald Marketplace": "dugald_marketplace.jpg",
             "Dugald Castle": "dugald_castle.jpg",
+            "Abb Neagh": "ABBNEAGH.jpg",
         }
         for image in images.values():
             self.assertTrue((ROOT / "assets/images/backgrounds" / image).is_file())
@@ -52,8 +63,13 @@ class UladhMapTests(unittest.TestCase):
                 self.assertIn(">Tara</text>", detail)
                 self.assertIn(">Dunbarton</text>", detail)
                 self.assertIn("double-click to zoom in, right-click to zoom out", viewport)
+                labels = re.findall(r"<text\b[^>]*>([^<]+)</text>", detail)
+                locations = text.split("const mapLocations = [", 1)[1].split("];", 1)[0]
+                names = re.findall(r'\["([^"]+)",', locations)
+                self.assertEqual(len(labels), len(set(labels)))
+                self.assertTrue(set(labels).issubset(names))
                 self.assertNotIn("guidebook-map__point", detail)
-                self.assertNotIn('addMapPoints(document.getElementById("uladh-detail-map")', text)
+                self.assertIn("addMapPoints(uladhDetailMap, detailLocations, uladhForums, {}, uladhArtwork)", text)
 
 
 if __name__ == "__main__":

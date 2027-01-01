@@ -5,21 +5,22 @@ location buttons. Each button opens a native dialog, closed with Close or Escape
 
 Edit `mapLocations` in `skin/webpages/guidebook.html` to update descriptions,
 coordinates, and associated forum links. The optional fifth value is a forum
-URL; omit it when no verified forum exists. Tir Chonaill currently links to the
-design-only forum preview.
+URL; omit it when no verified forum exists. Tir Chonaill links to the Inside
+Tir Chonaill category and uses the Canol image from the homepage.
 
-The eye button switches to a marker-free detailed map, hides the sidebar, and
+The eye button switches to the detailed map, hides the sidebar, and
 provides zoom, scrolling, keyboard panning, and drag controls. Double-click to
 zoom in or right-click to zoom out; the toolbar buttons also control zoom,
 up to 500%.
-Labels mark locations identifiable on the detailed map. Select the eye again
-to return to the location map and navigation.
+Labels and location dots mark places identifiable on the detailed map; the
+dots open the same panels as the location map. Select the eye again to return
+to the location map and navigation.
 
 `uladhForums` groups the location dots under the five planned Uladh forums.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
-maps locations to their chosen images. Castle and marketplace dots generally
-use their parent area's image; Dugald Castle and the Sen Mag and Dugald
-marketplaces have their own images.
+maps locations to their chosen images. Some locations share area artwork;
+Abb Neagh, Dugald Castle, and the Sen Mag and Dugald marketplaces have
+dedicated images.
 
 The sixth planned forum is Eastern Lands, covering the Continent of Iria and
 the Island of Belfast. Its dots appear on the existing Map of Erinn with their

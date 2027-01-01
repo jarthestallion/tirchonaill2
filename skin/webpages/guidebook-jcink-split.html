@@ -1504,7 +1504,7 @@
         <div class="guidebook-map" id="uladh-map">
           <img src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/uladh-map.png" width="893" height="811" alt="Map of Uladh, showing its settlements, roads, rivers, and surrounding regions">
         </div>
-        <div class="guidebook-map__viewport" id="uladh-detail-viewport" role="region" aria-label="Detailed map of Uladh; double-click to zoom in, right-click to zoom out; scroll, drag, or use the arrow keys to pan" tabindex="0" hidden>
+        <div class="guidebook-map__viewport" id="uladh-detail-viewport" role="region" aria-label="Detailed map of Uladh; select a dot for location details; double-click to zoom in, right-click to zoom out; scroll, drag, or use the arrow keys to pan" tabindex="0" hidden>
           <div class="guidebook-map" id="uladh-detail-map">
             <img src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mapofuladh.png" width="4274" height="5000" alt="Detailed map of Uladh" draggable="false">
             <svg class="guidebook-map__detail-labels" viewBox="0 0 1000 1170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -1637,7 +1637,7 @@
     locationDialog.setAttribute("closedby", "any");
     locationDialog.className = "guidebook-map__dialog";
     locationDialog.setAttribute("aria-labelledby", "guidebook-map-location-title");
-    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><a class="guidebook-map__outside-forum" role="link" hidden><i aria-hidden="true"></i> <span></span></a><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit forum preview</a>';
+    locationDialog.innerHTML = '<div class="guidebook-map__dialog-header"><h2 id="guidebook-map-location-title"></h2><button class="guidebook-map__close" type="button" aria-label="Close location window">×</button></div><div class="guidebook-map__area" hidden><span class="guidebook-map__area-icon" aria-hidden="true"></span><span class="guidebook-map__area-name"></span></div><a class="guidebook-map__outside-forum" role="link" hidden><i aria-hidden="true"></i> <span></span></a><div class="guidebook-map__art" hidden><img alt=""></div><div class="guidebook-map__description"></div><a class="guidebook-map__forum" hidden>Visit Inside Tir Chonaill</a>';
     document.body.append(locationDialog);
     locationDialog.querySelector(".guidebook-map__close").addEventListener("click", () => locationDialog.close());
     const majorSettlements = new Set([
@@ -1650,7 +1650,7 @@
       "Port Cobh"
     ]);
     const mapLocations = [
-      ["Tir Chonaill", 78, 19, "The village at the heart of our story, in northeastern Uladh. Its families, trades, and shared traditions sustain the community.", "https://tirchon.jcink.net/index.php?showforum=6"],
+      ["Tir Chonaill", 78, 19, "The village at the heart of our story, in northeastern Uladh. Its families, trades, and shared traditions sustain the community.", "https://tirchon.jcink.net/index.php?act=SC&c=5"],
       ["Taillteann", 43, 27, "A settlement in northwestern Uladh where alchemists developed Transmutation. Palala crystals are also made here."],
       ["Dunbarton", 74, 51, "A central settlement connected by roads to Tir Chonaill and the southern regions. Enchantment study is restricted to selected mages here."],
       ["Tara", 18, 56, "A western settlement beside the river, north of Blago Prairie."],
@@ -1685,7 +1685,9 @@
       "Ports": ["Port Cobh", "Port Ceann"]
     };
     const uladhArtwork = {
-      "abb neagh.jpg": ["Abb Neagh", "Abb Neagh Castle", "Abb Neagh Marketplace"],
+      "https://i.ibb.co/SVMCmvW/centralimage.png": ["Tir Chonaill"],
+      "ABBNEAGH.jpg": ["Abb Neagh"],
+      "abb neagh.jpg": ["Abb Neagh Castle", "Abb Neagh Marketplace"],
       "cuilin.jpg": ["Cuilin", "Sliab Cuilin", "Cuilin Castle", "Cuilin Marketplace"],
       "rural.jpg": ["Dugald", "Dugald Aisle"],
       "dugald_castle.jpg": ["Dugald Castle"],
@@ -1910,7 +1912,7 @@
           const imageFile = Object.keys(artwork).find((file) => artwork[file].includes(name));
           art.hidden = !imageFile;
           art.classList.toggle("guidebook-map__art--flipped", name === "Port Ceann" && !!imageFile);
-          if (imageFile) image.src = `https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/${encodeURIComponent(imageFile)}`;
+          if (imageFile) image.src = imageFile.startsWith("https://") ? imageFile : `https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/${encodeURIComponent(imageFile)}`;
           else image.removeAttribute("src");
           const descriptionPanel = locationDialog.querySelector(".guidebook-map__description");
           const paragraphs = descriptions[name] || [description];
@@ -1932,6 +1934,15 @@
       });
     }
     addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
+    const uladhDetailMap = document.getElementById("uladh-detail-map");
+    const detailCoordinates = Object.fromEntries([...uladhDetailMap.querySelectorAll("text")].map((label) => [
+      label.textContent,
+      [Number(label.getAttribute("x")) / 10, Number(label.getAttribute("y")) / 11.7]
+    ]));
+    const detailLocations = mapLocations
+      .filter(([name]) => Object.hasOwn(detailCoordinates, name))
+      .map(([name, , , description, forum]) => [name, ...detailCoordinates[name], description, forum]);
+    addMapPoints(uladhDetailMap, detailLocations, uladhForums, {}, uladhArtwork);
     addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
     function setupMapPan(article, mapViewport, maxZoom = 3) {
@@ -2004,7 +2015,7 @@
       uladhDetail.hidden = !show;
       uladhMap.hidden = show;
       uladhZoom.hidden = !show;
-      uladhHelp.textContent = show ? "Double-click to zoom in; right-click to zoom out. Scroll or drag to explore." : "Select a dot to explore a location.";
+      uladhHelp.textContent = show ? "Select a dot for details. Double-click to zoom in; right-click to zoom out. Scroll or drag to explore." : "Select a dot to explore a location.";
       guidebook.classList.toggle("guidebook-page--sidebar-collapsed", show);
       uladhToggle.setAttribute("aria-expanded", String(show));
       const label = show ? "Show location map and navigation" : "Show detailed map and hide navigation";

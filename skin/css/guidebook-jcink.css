@@ -1077,8 +1077,9 @@
     stroke-width: 4px;
     stroke-linejoin: round;
     paint-order: stroke;
-    font: 700 17px Arial, sans-serif;
+    font: 700 10px Arial, sans-serif;
     text-anchor: middle;
+    transform: translateY(-10px);
   }
   #guide-map-erinn .guidebook-map {
     border: 0;

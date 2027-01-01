@@ -26,11 +26,6 @@ for asset in assets:
         raise FileNotFoundError(path)
 guide = re.sub(r"""(?<=['"])assets/""", public_root + "assets/", guide)
 
-old_link = '"forum-preview.html"'
-if guide.count(old_link) != 1:
-    raise ValueError("Expected one Tir Chonaill forum preview link")
-guide = guide.replace(old_link, '"https://tirchon.jcink.net/index.php?showforum=6"')
-
 style = """<style>
   @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
 """
