@@ -182,7 +182,8 @@
 .search-display__panel-heading h2 {
   margin: 2px 0 0;
   color: #303030;
-  font: italic 400 21px/1.2 "Old Standard Italic", Georgia, serif;
+  font: normal 700 21px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
 }
 
 .search-display__panel-heading .search-display__eyebrow {
