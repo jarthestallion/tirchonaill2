@@ -10,4 +10,6 @@ the arc artwork and page content. Preview styling is not a JCink integration.
 - `memberlist-preview.md` — member directory preview and JCink integration notes.
 - `jcink-url-reference.md` — supplied JCink URL and route reference.
 - `jcink-html-templates.md` — supplied HTML template variables, allocation steps, and required permalink/Quick Edit markup.
+- `jcink-member-legend.md` — group legend setup, supported template scope, JSON properties, and display examples.
+- `jcink-mini-profile.md` — supplied mini profile tutorial, custom-field setup, box styling, and safe conditional-display guidance.
 - `jcink-deployment.md` — skin XML install, Webpage Maker pages, and preview integration boundaries.

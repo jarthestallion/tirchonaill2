@@ -382,3 +382,9 @@ character information or another project-specific value.
 JSON variables are not ordinary text or Boolean output. Treat `member_groups`,
 `visitors`, `comments` and `friends` according to their documented JSON shapes;
 do not assume they are HTML or invent a schema.
+
+For the supplied `member_groups` shape, enablement, count resynchronization
+and legend examples, see `jcink-member-legend.md`.
+
+For the supplied Mini Profile tutorial, custom-field enablement, example
+layouts and conditional-display cautions, see `jcink-mini-profile.md`.
