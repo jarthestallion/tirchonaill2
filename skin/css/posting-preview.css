@@ -409,8 +409,12 @@
   border: 1px solid rgba(238, 235, 225, .15);
   border-radius: 999px;
   color: #e3d6af;
-  font-size: 17px;
+  font-size: 10px;
   cursor: pointer;
+}
+
+.posting-display__post-icons label i {
+  color: var(--yellow);
 }
 
 .posting-display__icon-none {
