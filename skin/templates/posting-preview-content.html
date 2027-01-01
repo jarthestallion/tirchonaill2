@@ -25,12 +25,14 @@
           <span class="posting-display__draft-state"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> New post</span>
         </div>
 
+        <!-- NEW TOPIC DETAILS START -->
         <div class="posting-display__topic-details">
           <label for="posting-title">Topic title</label>
           <input id="posting-title" name="topic_title" type="text" placeholder="Enter a topic title">
           <label for="posting-description">Topic description</label>
           <input id="posting-description" name="topic_description" type="text" placeholder="Add a short description">
         </div>
+        <!-- NEW TOPIC DETAILS END -->
 
         <section class="posting-display__editor" aria-labelledby="editor-label">
           <div class="posting-display__editor-heading">
@@ -81,16 +83,18 @@
           </div>
         </div>
 
-        <fieldset class="posting-display__post-icons">
-          <legend>Choose a post icon <span>Optional</span></legend>
-          <label><input type="radio" name="post_icon" value="nsfw"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> NSFW</label>
-          <label><input type="radio" name="post_icon" value="open"><i class="fa-solid fa-key" aria-hidden="true"></i> OPEN</label>
-          <label><input type="radio" name="post_icon" value="closed"><i class="fa-solid fa-lock" aria-hidden="true"></i> CLOSED</label>
-          <label><input type="radio" name="post_icon" value="chapter-1"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 1</label>
-          <label><input type="radio" name="post_icon" value="chapter-2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 2</label>
-          <label><input type="radio" name="post_icon" value="chapter-3"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 3</label>
-          <label class="posting-display__icon-none"><input type="radio" name="post_icon" value="none" checked> No icon</label>
+        <!-- NEW TOPIC ICONS START -->
+        <fieldset class="posting-display__post-icons" aria-describedby="post-icons-help">
+          <legend>Choose post icons <span>Required</span></legend>
+          <p id="post-icons-help" class="posting-display__icons-help">Select at least one. You may choose more than one.</p>
+          <label><input type="checkbox" name="post_icon" value="nsfw"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> NSFW</label>
+          <label><input type="checkbox" name="post_icon" value="open"><i class="fa-solid fa-key" aria-hidden="true"></i> OPEN</label>
+          <label><input type="checkbox" name="post_icon" value="closed"><i class="fa-solid fa-lock" aria-hidden="true"></i> CLOSED</label>
+          <label><input type="checkbox" name="post_icon" value="chapter-1"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 1</label>
+          <label><input type="checkbox" name="post_icon" value="chapter-2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 2</label>
+          <label><input type="checkbox" name="post_icon" value="chapter-3"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Chapter 3</label>
         </fieldset>
+        <!-- NEW TOPIC ICONS END -->
 
         <div class="posting-display__submit-row">
           <p><i class="fa-solid fa-heart" aria-hidden="true"></i> Leave room for everyone to shape the story.</p>
@@ -102,6 +106,7 @@
       </section>
     </form>
 
+    <!-- REPLY HISTORY START -->
     <section class="posting-display__recent" aria-labelledby="recent-posts-title">
       <div class="posting-display__recent-heading">
         <div>
@@ -117,6 +122,7 @@
       </article>
       <a class="posting-display__topic-link" href="#topic">Read the complete conversation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </section>
+    <!-- REPLY HISTORY END -->
     <p class="posting-display__note"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> This is a visual preview; the sample editor is not connected to the forum.</p>
   </div>
 </div>

@@ -1,0 +1,46 @@
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class PostingPreviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run([sys.executable, "scripts/build-posting-preview.py"], cwd=ROOT, check=True)
+        cls.reply = (ROOT / "posting-preview.html").read_text(encoding="utf-8")
+        cls.topic = (ROOT / "new-topic-preview.html").read_text(encoding="utf-8")
+
+    def test_reply_shows_conversation_without_topic_fields(self):
+        self.assertIn("<h1>Write Your Reply</h1>", self.reply)
+        self.assertIn("> Add Reply</button>", self.reply)
+        self.assertIn('id="recent-posts-title"', self.reply)
+        self.assertNotIn('name="topic_title"', self.reply)
+        self.assertNotIn('name="topic_description"', self.reply)
+        self.assertNotIn('name="post_icon"', self.reply)
+
+    def test_new_topic_has_topic_fields_without_reply_history(self):
+        self.assertIn("<h1>Start a New Topic</h1>", self.topic)
+        self.assertIn("> Post Topic</button>", self.topic)
+        self.assertIn('name="topic_title"', self.topic)
+        self.assertIn('name="topic_description"', self.topic)
+        self.assertNotIn('id="recent-posts-title"', self.topic)
+        self.assertIn("Select at least one. You may choose more than one.", self.topic)
+        self.assertIn("<span>Required</span>", self.topic)
+        for icon in ("nsfw", "open", "closed", "chapter-1", "chapter-2", "chapter-3"):
+            self.assertIn(f'type="checkbox" name="post_icon" value="{icon}"', self.topic)
+        self.assertNotIn('value="none"', self.topic)
+
+    def test_both_keep_shared_posting_design(self):
+        for page in (self.reply, self.topic):
+            with self.subTest(page=page[page.index("<title>"):page.index("</title>")]):
+                self.assertIn('<p class="posting-display__pill">Posting</p>', page)
+                self.assertIn('class="posting-display__breadcrumbs"', page)
+                self.assertIn('id="posting-body"', page)
+
+
+if __name__ == "__main__":
+    unittest.main()

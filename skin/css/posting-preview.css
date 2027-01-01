@@ -392,7 +392,14 @@
   text-transform: uppercase;
 }
 
-.posting-display__post-icons label:not(.posting-display__icon-none) {
+.posting-display__icons-help {
+  flex-basis: 100%;
+  margin: 0;
+  color: #c9c4ba;
+  font-size: 10px;
+}
+
+.posting-display__post-icons label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -406,16 +413,6 @@
 
 .posting-display__post-icons label i {
   color: var(--yellow);
-}
-
-.posting-display__icon-none {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 5px;
-  color: #c9c4ba;
-  font-size: 9px;
-  cursor: pointer;
 }
 
 .posting-display__submit-row {
