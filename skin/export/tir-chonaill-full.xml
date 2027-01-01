@@ -15245,14 +15245,30 @@ function showSignedInHeader(root, userLinks) {
     // A form wrapping the topic list stays put; its controls are linked back by id.
     const moveControls = (control) => {
       const form = control?.form;
-      if (!form) return;
+      if (!control || (!form && control !== modSelect)) return;
       const group = document.createElement("div");
       group.className = "tc-forum-toolbar__group";
       if (control === modSelect) {
         group.classList.add("tc-forum-toolbar__group--moderation");
-        if (!control.title) control.title = control.options[0]?.textContent.trim() || "Topic Moderation Options";
+        if (!control.title) control.title = "Topic Moderation Options";
       }
-      if (!form.contains(topicList)) {
+      if (!form) {
+        let region = control.parentElement;
+        let related = [];
+        while (region && region !== board && !region.contains(topicList)) {
+          const candidates = [...region.querySelectorAll("input,button,a")].filter((item) => !item.form);
+          const label = (item) => `${item.name || ""} ${item.id || ""} ${item.value || ""} ${item.textContent || ""}`;
+          const submit = candidates.find((item) => /submit_modaction|mod_topics_submit|with\s+selected/i.test(label(item)));
+          const selectAll = candidates.find((item) => /select_all_submit|select\s+all/i.test(label(item)));
+          const found = [submit, selectAll].filter(Boolean);
+          if (found.length > related.length) related = found;
+          if (related.length >= 2) break;
+          region = region.parentElement;
+        }
+        move(control, group);
+        related.forEach((item) => move(item, group));
+        if (related.length < 2) console.warn("Some native topic moderation controls were not found.");
+      } else if (!form.contains(topicList)) {
         // The HTML parser can leave controls outside a form that starts inside a table.
         const detached = [...form.elements].filter((item) => !form.contains(item));
         detached.forEach((item) => vacated.add(item.parentElement));

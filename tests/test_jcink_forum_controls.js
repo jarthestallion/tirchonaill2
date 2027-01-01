@@ -60,3 +60,53 @@ test("moderation controls move together and remain associated with their origina
   assert.ok(classes.has("tc-forum-moderation-controls"));
   for (const item of [select, selected, submit]) assert.equal(item.attributes.form, "modform");
 });
+
+test("standalone JCink moderation controls move without changing their actions", () => {
+  const topicList = { previousElementSibling: null };
+  const submitAction = () => "submit selected";
+  const selectAction = () => "select all";
+  const select = {
+    form: null, name: "mod_options", title: "",
+    options: [{ textContent: "Topic Moderation Options" }],
+  };
+  const submit = {
+    form: null, name: "submit_modaction", value: "With Selected (0)", onclick: submitAction,
+  };
+  const selectAll = {
+    form: null, name: "select_all_submit", value: "Select All", onclick: selectAction,
+  };
+  const region = {
+    contains: () => false,
+    querySelectorAll: () => [submit, selectAll],
+  };
+  select.parentElement = region;
+  submit.parentElement = region;
+  selectAll.parentElement = region;
+  let toolbar;
+  const board = {
+    querySelector: () => topicList,
+    querySelectorAll(selector) {
+      if (selector === "select") return [select];
+      return [];
+    },
+    contains: () => false,
+    append(node) { toolbar = node; },
+  };
+  region.parentElement = board;
+  topicList.parentElement = board;
+  const document = {
+    createElement() {
+      return {
+        children: [],
+        classList: { add() {} },
+        append(node) { this.children.push(node); node.parentElement = this; },
+      };
+    },
+  };
+  vm.runInNewContext(arrange + "\narrangeForumControls();", { board, document, console });
+  const group = toolbar.children[0];
+  assert.deepEqual(group.children, [select, submit, selectAll]);
+  assert.equal(submit.onclick, submitAction);
+  assert.equal(selectAll.onclick, selectAction);
+  assert.equal(select.form, null);
+});
