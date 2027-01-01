@@ -877,6 +877,17 @@
     margin: 0 0 14px;
   }
 
+  .guidebook-page__article .guidebook-timeline__title--compact {
+    font-size: 18px;
+    letter-spacing: .02em;
+  }
+
+  @media (min-width: 701px) {
+    .guidebook-page__article .guidebook-timeline__title--compact {
+      white-space: nowrap;
+    }
+  }
+
   .guidebook-timeline__copy h3 {
     margin: 24px 0 10px;
     color: #d3c18c;
