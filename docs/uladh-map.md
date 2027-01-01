@@ -8,6 +8,10 @@ coordinates, and associated forum links. The optional fifth value is a forum
 URL; omit it when no verified forum exists. Tir Chonaill currently links to the
 design-only forum preview.
 
+The eye button switches to a marker-free detailed map, hides the sidebar, and
+provides zoom, scrolling, keyboard panning, and drag controls. Select it again
+to return to the location map and navigation.
+
 `uladhForums` groups the location dots under the five planned Uladh forums.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Castle and marketplace dots use their
@@ -23,4 +27,5 @@ Inside section's layout. Each panel's `--location-art` selects its image.
 The hamburger menu lists these six forums by heading, with places shown as
 plain text, and its `data-outside-forum` headings link to the corresponding forums.
 
-Run `python3 scripts/build-guidebook-preview.py` after editing the guidebook.
+Run `python3 scripts/build-jcink-guidebook.py` and
+`python3 scripts/build-guidebook-preview.py` after editing the guidebook.

@@ -960,6 +960,11 @@
     border-radius: 999px;
     background: rgba(25, 25, 25, .48);
   }
+  .guidebook-map__zoom[hidden],
+  .guidebook-map__viewport[hidden],
+  .guidebook-map[hidden] {
+    display: none;
+  }
   .guidebook-map__zoom button {
     display: grid;
     width: 32px;
@@ -1113,7 +1118,6 @@
     content: "";
     transform: scale(.5);
   }
-  #uladh-map .guidebook-map__point::before,
   #erinn-map .guidebook-map__point::before {
     transform: none;
   }
@@ -2765,10 +2769,23 @@
       <article class="guidebook-page__article" id="guide-map-uladh">
         <h1>Map of Uladh</h1>
         <div class="guidebook-map__toolbar">
-          <span>Select a dot to explore a location.</span>
+          <button class="guidebook-page__sidebar-toggle" type="button" data-uladh-view aria-label="Show detailed map and hide navigation" title="Show detailed map and hide navigation" aria-controls="uladh-detail-viewport" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+          <div class="guidebook-map__zoom" role="group" aria-label="Detailed Uladh map zoom" hidden>
+            <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg></button>
+            <span class="guidebook-map__zoom-level" aria-live="polite">100%</span>
+            <button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6m-3-3v6"/></svg></button>
+          </div>
+          <span class="guidebook-map__uladh-help">Select a dot to explore a location.</span>
         </div>
         <div class="guidebook-map" id="uladh-map">
           <img src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/uladh-map.png" width="893" height="811" alt="Map of Uladh, showing its settlements, roads, rivers, and surrounding regions">
+        </div>
+        <div class="guidebook-map__viewport" id="uladh-detail-viewport" role="region" aria-label="Detailed map of Uladh; scroll, drag, or use the arrow keys to pan" tabindex="0" hidden>
+          <div class="guidebook-map" id="uladh-detail-map">
+            <img src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mapofuladh.png" width="4274" height="5000" alt="Detailed map of Uladh" draggable="false">
+          </div>
         </div>
       </article>
       <article class="guidebook-page__article" id="guide-map-erinn">
@@ -2857,7 +2874,7 @@
     }
     const verticalTimeline = guidebook.querySelector(".guidebook-page__timeline--vertical");
     const sidebar = guidebook.querySelector(".guidebook-page__sidebar");
-    const sidebarToggles = [...guidebook.querySelectorAll(".guidebook-page__sidebar-toggle")];
+    const sidebarToggles = [...guidebook.querySelectorAll(".guidebook-page__sidebar-toggle:not([data-uladh-view])")];
     sidebarToggles.forEach((toggle) => {
       toggle.addEventListener("click", () => {
         const collapsed = guidebook.classList.toggle("guidebook-page--sidebar-collapsed");
@@ -3168,52 +3185,81 @@
     addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
     addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
-    const villageMap = document.getElementById("tir-chonaill-map");
-    const mapViewport = document.getElementById("tir-chonaill-map-viewport");
-    const zoomOut = guidebook.querySelector('[data-map-zoom="out"]');
-    const zoomIn = guidebook.querySelector('[data-map-zoom="in"]');
-    const zoomLevel = guidebook.querySelector(".guidebook-map__zoom-level");
-    let mapZoom = 1;
-    let mapDrag = null;
+    function setupMapPan(article, mapViewport) {
+      const map = mapViewport.querySelector(".guidebook-map");
+      const zoomOut = article.querySelector('[data-map-zoom="out"]');
+      const zoomIn = article.querySelector('[data-map-zoom="in"]');
+      const zoomLevel = article.querySelector(".guidebook-map__zoom-level");
+      let mapZoom = 1;
+      let mapDrag = null;
 
-    function setMapZoom(nextZoom) {
-      const centerX = (mapViewport.scrollLeft + mapViewport.clientWidth / 2) / mapViewport.scrollWidth;
-      const centerY = (mapViewport.scrollTop + mapViewport.clientHeight / 2) / mapViewport.scrollHeight;
-      mapZoom = Math.max(1, Math.min(3, nextZoom));
-      villageMap.style.width = (mapZoom * 100) + "%";
-      mapViewport.classList.toggle("guidebook-map__viewport--zoomed", mapZoom > 1);
-      zoomOut.disabled = mapZoom === 1;
-      zoomIn.disabled = mapZoom === 3;
-      zoomLevel.textContent = Math.round(mapZoom * 100) + "%";
-      mapViewport.scrollLeft = centerX * mapViewport.scrollWidth - mapViewport.clientWidth / 2;
-      mapViewport.scrollTop = centerY * mapViewport.scrollHeight - mapViewport.clientHeight / 2;
+      function setMapZoom(nextZoom) {
+        const centerX = (mapViewport.scrollLeft + mapViewport.clientWidth / 2) / mapViewport.scrollWidth;
+        const centerY = (mapViewport.scrollTop + mapViewport.clientHeight / 2) / mapViewport.scrollHeight;
+        mapZoom = Math.max(1, Math.min(3, nextZoom));
+        map.style.width = (mapZoom * 100) + "%";
+        mapViewport.classList.toggle("guidebook-map__viewport--zoomed", mapZoom > 1 || mapViewport.scrollHeight > mapViewport.clientHeight);
+        zoomOut.disabled = mapZoom === 1;
+        zoomIn.disabled = mapZoom === 3;
+        zoomLevel.textContent = Math.round(mapZoom * 100) + "%";
+        mapViewport.scrollLeft = centerX * mapViewport.scrollWidth - mapViewport.clientWidth / 2;
+        mapViewport.scrollTop = centerY * mapViewport.scrollHeight - mapViewport.clientHeight / 2;
+      }
+
+      zoomIn.addEventListener("click", () => setMapZoom(mapZoom + .5));
+      zoomOut.addEventListener("click", () => setMapZoom(mapZoom - .5));
+      mapViewport.addEventListener("pointerdown", (event) => {
+        if ((mapViewport.scrollWidth <= mapViewport.clientWidth && mapViewport.scrollHeight <= mapViewport.clientHeight)
+          || mapDrag || event.button !== 0 || event.target.closest("button")) return;
+        event.preventDefault();
+        mapDrag = {
+          pointerId: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          left: mapViewport.scrollLeft,
+          top: mapViewport.scrollTop
+        };
+        mapViewport.setPointerCapture(event.pointerId);
+        mapViewport.classList.add("guidebook-map__viewport--dragging");
+      });
+      mapViewport.addEventListener("pointermove", (event) => {
+        if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
+        mapViewport.scrollLeft = mapDrag.left - (event.clientX - mapDrag.x);
+        mapViewport.scrollTop = mapDrag.top - (event.clientY - mapDrag.y);
+      });
+      mapViewport.addEventListener("lostpointercapture", (event) => {
+        if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
+        mapDrag = null;
+        mapViewport.classList.remove("guidebook-map__viewport--dragging");
+      });
     }
-
-    zoomIn.addEventListener("click", () => setMapZoom(mapZoom + .5));
-    zoomOut.addEventListener("click", () => setMapZoom(mapZoom - .5));
-    mapViewport.addEventListener("pointerdown", (event) => {
-      if (mapZoom === 1 || mapDrag || event.button !== 0 || event.target.closest("button")) return;
-      event.preventDefault();
-      mapDrag = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        left: mapViewport.scrollLeft,
-        top: mapViewport.scrollTop
-      };
-      mapViewport.setPointerCapture(event.pointerId);
-      mapViewport.classList.add("guidebook-map__viewport--dragging");
-    });
-    mapViewport.addEventListener("pointermove", (event) => {
-      if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
-      mapViewport.scrollLeft = mapDrag.left - (event.clientX - mapDrag.x);
-      mapViewport.scrollTop = mapDrag.top - (event.clientY - mapDrag.y);
-    });
-    mapViewport.addEventListener("lostpointercapture", (event) => {
-      if (!mapDrag || event.pointerId !== mapDrag.pointerId) return;
-      mapDrag = null;
-      mapViewport.classList.remove("guidebook-map__viewport--dragging");
-    });
+    setupMapPan(document.getElementById("guide-map-village"), document.getElementById("tir-chonaill-map-viewport"));
+    const uladhArticle = document.getElementById("guide-map-uladh");
+    const uladhDetail = document.getElementById("uladh-detail-viewport");
+    const uladhToggle = uladhArticle.querySelector("[data-uladh-view]");
+    const uladhZoom = uladhArticle.querySelector(".guidebook-map__zoom");
+    const uladhHelp = uladhArticle.querySelector(".guidebook-map__uladh-help");
+    const uladhMap = document.getElementById("uladh-map");
+    setupMapPan(uladhArticle, uladhDetail);
+    function setUladhDetail(show) {
+      uladhDetail.hidden = !show;
+      uladhMap.hidden = show;
+      uladhZoom.hidden = !show;
+      uladhHelp.textContent = show ? "Zoom, scroll, and drag to explore." : "Select a dot to explore a location.";
+      guidebook.classList.toggle("guidebook-page--sidebar-collapsed", show);
+      uladhToggle.setAttribute("aria-expanded", String(show));
+      const label = show ? "Show location map and navigation" : "Show detailed map and hide navigation";
+      uladhToggle.setAttribute("aria-label", label);
+      uladhToggle.title = label;
+      sidebarToggles.forEach((button) => {
+        button.setAttribute("aria-expanded", String(!show));
+        button.setAttribute("aria-label", show ? "Show navigation" : "Hide navigation");
+        button.title = show ? "Show navigation" : "Hide navigation";
+      });
+      uladhDetail.classList.toggle("guidebook-map__viewport--zoomed", show);
+      scheduleTimelineUpdate();
+    }
+    uladhToggle.addEventListener("click", () => setUladhDetail(uladhDetail.hidden));
     const lastGroup = sidebar.querySelector(".guidebook-page__group:last-of-type");
     const defaultArticle = "guide-premise";
     let timelineArticle = "";
@@ -3285,7 +3331,8 @@
     function showArticle(id) {
       const selected = articles.find((article) => article.id === id);
       if (!selected) return false;
-      if (id !== "guide-map-village") {
+      if (id !== "guide-map-uladh" && !uladhDetail.hidden) setUladhDetail(false);
+      if (id !== "guide-map-village" && (id !== "guide-map-uladh" || uladhDetail.hidden)) {
         guidebook.classList.remove("guidebook-page--sidebar-collapsed");
         sidebarToggles.forEach((button) => {
           button.setAttribute("aria-expanded", "true");

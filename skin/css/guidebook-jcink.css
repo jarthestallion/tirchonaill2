@@ -955,6 +955,11 @@
     border-radius: 999px;
     background: rgba(25, 25, 25, .48);
   }
+  .guidebook-map__zoom[hidden],
+  .guidebook-map__viewport[hidden],
+  .guidebook-map[hidden] {
+    display: none;
+  }
   .guidebook-map__zoom button {
     display: grid;
     width: 32px;
@@ -1108,7 +1113,6 @@
     content: "";
     transform: scale(.5);
   }
-  #uladh-map .guidebook-map__point::before,
   #erinn-map .guidebook-map__point::before {
     transform: none;
   }
