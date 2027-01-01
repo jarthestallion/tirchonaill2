@@ -12,8 +12,7 @@ The eye button switches to the detailed map, hides the sidebar, and
 provides zoom, scrolling, keyboard panning, and drag controls. Double-click to
 zoom in or right-click to zoom out; the toolbar buttons also control zoom,
 up to 500%.
-Labels and location dots mark places identifiable on the detailed map; the
-dots open the same panels as the location map. Select the eye again to return
+Labels mark places identifiable on the detailed map. Select the eye again to return
 to the location map and navigation.
 
 `uladhForums` groups the location dots under the five planned Uladh forums.

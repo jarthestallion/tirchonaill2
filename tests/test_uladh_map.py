@@ -71,7 +71,7 @@ class UladhMapTests(unittest.TestCase):
                 self.assertEqual(len(labels), len(set(labels)))
                 self.assertTrue(set(labels).issubset(names))
                 self.assertNotIn("guidebook-map__point", detail)
-                self.assertIn("addMapPoints(uladhDetailMap, detailLocations, uladhForums, {}, uladhArtwork)", text)
+                self.assertNotIn("addMapPoints(uladhDetailMap,", text)
 
 
 if __name__ == "__main__":

@@ -1940,15 +1940,6 @@
       });
     }
     addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
-    const uladhDetailMap = document.getElementById("uladh-detail-map");
-    const detailCoordinates = Object.fromEntries([...uladhDetailMap.querySelectorAll("text")].map((label) => [
-      label.textContent,
-      [Number(label.getAttribute("x")) / 10, Number(label.getAttribute("y")) / 11.7]
-    ]));
-    const detailLocations = mapLocations
-      .filter(([name]) => Object.hasOwn(detailCoordinates, name))
-      .map(([name, , , description, forum]) => [name, ...detailCoordinates[name], description, forum]);
-    addMapPoints(uladhDetailMap, detailLocations, uladhForums, {}, uladhArtwork);
     addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
     function setupMapPan(article, mapViewport, maxZoom = 3) {
