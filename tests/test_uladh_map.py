@@ -25,6 +25,7 @@ class UladhMapTests(unittest.TestCase):
             "Sen Mag Marketplace": "senmagmarekt.jpg",
             "Dugald Marketplace": "dugald_marketplace.jpg",
             "Dugald Castle": "dugald_castle.jpg",
+            "Sen Mag Castle": "senmag.jpg",
             "Abb Neagh": "ABBNEAGH.jpg",
         }
         for image in images.values():
