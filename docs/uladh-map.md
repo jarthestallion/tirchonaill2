@@ -17,6 +17,7 @@ dots open the same panels as the location map. Select the eye again to return
 to the location map and navigation.
 
 `uladhForums` groups the location dots under the five planned Uladh forums.
+Northern and Southern Marches locations use blue dots on both Uladh maps.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Some locations share area artwork;
 Abb Neagh, Dugald Castle, and the Sen Mag and Dugald marketplaces have

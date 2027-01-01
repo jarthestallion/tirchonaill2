@@ -1874,6 +1874,9 @@
         point.type = "button";
         point.className = "guidebook-map__point";
         point.classList.add(majorSettlements.has(name) ? "guidebook-map__point--major" : "guidebook-map__point--minor");
+        if (area === "North Marches" || area === "South Marches") {
+          point.classList.add("guidebook-map__point--marches");
+        }
         point.style.left = x + "%";
         point.style.top = y + "%";
         if (color) point.style.setProperty("--village-group-color", color);
