@@ -15,7 +15,7 @@ to return to the location map and navigation.
 `uladhForums` groups the location dots under the five planned Uladh forums.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Castle and marketplace dots generally
-use their parent area's image; Sen Mag Marketplace has its own image.
+use their parent area's image; Sen Mag and Dugald marketplaces have their own images.
 
 The sixth planned forum is Eastern Lands, covering the Continent of Iria and
 the Island of Belfast. Its dots appear on the existing Map of Erinn with their
