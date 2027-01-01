@@ -259,7 +259,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/default-character-photo.jpg") center 35% / cover no-repeat, #5b5c5d;
+  background: url("../../assets/images/backgrounds/default-character-portrait.jpg") center 35% / cover no-repeat, #5b5c5d;
 }
 .profile-display__appearance dl,
 .profile-display__status dl {
@@ -585,7 +585,7 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url("../../assets/images/backgrounds/default-character-photo.jpg") center 35% / cover no-repeat, #5b5c5d;
+  background: url("../../assets/images/backgrounds/default-character-portrait.jpg") center 35% / cover no-repeat, #5b5c5d;
   box-shadow: inset 0 0 0 1px rgba(238, 235, 225, .5), 0 12px 24px rgba(30, 34, 33, .25);
 }
 .profile-display__appearance-fields {

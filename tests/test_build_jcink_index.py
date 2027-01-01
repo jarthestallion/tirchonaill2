@@ -24,7 +24,7 @@ a:hover { color: gray; }
 class IndexSkinTests(unittest.TestCase):
     def test_profile_character_portrait_uses_face_centered_photo(self):
         stylesheet = (ROOT / "skin/css/profile-preview.css").read_text()
-        self.assertEqual(stylesheet.count("default-character-photo.jpg"), 2)
+        self.assertEqual(stylesheet.count("default-character-portrait.jpg"), 2)
         self.assertEqual(stylesheet.count("center 35% / cover no-repeat"), 2)
 
     def assert_roleplay_accordions(self, menu):
@@ -75,7 +75,7 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn("gap: 8px;", style)
                 self.assertIn("justify-content: flex-start;", style)
                 self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', text)
-                self.assertIn("assets/images/backgrounds/default-character-photo.jpg", text)
+                self.assertIn("assets/images/backgrounds/default-character-portrait.jpg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
                 mechanics = menu.split(">Mechanics</a></h3>", 1)[1].split("</section>", 1)[0]
@@ -126,8 +126,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn(BELL_ICON, result)
         self.assertIn('indicator.classList.toggle("has-alerts", unread > 0)', result)
         self.assertIn('<div class="login-panel__portrait" aria-hidden="true"><!-- |avatar| --></div>', result)
-        self.assertIn("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-photo.jpg", result)
-        self.assertIn('class="site-menu__profile-photo" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-photo.jpg"', result)
+        self.assertIn("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait.jpg", result)
+        self.assertIn('class="site-menu__profile-photo" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait.jpg"', result)
         self.assertIn('data-tc-online-avatars', result)
         self.assertIn('avatar.title = name;', result)
         self.assertIn('memberPhoto?.getAttribute("src") ? memberPhoto.src : placeholder', result)
