@@ -21,7 +21,10 @@ class PostingPreviewTests(unittest.TestCase):
         self.assertIn('id="recent-posts-title"', self.reply)
         self.assertNotIn('name="topic_title"', self.reply)
         self.assertNotIn('name="topic_description"', self.reply)
-        self.assertNotIn('name="post_icon"', self.reply)
+        for icon in ("nsfw", "trigger-warning"):
+            self.assertIn(f'type="checkbox" name="post_icon" value="{icon}"', self.reply)
+        for icon in ("open", "closed", "chapter-1", "chapter-2", "chapter-3"):
+            self.assertNotIn(f'value="{icon}"', self.reply)
 
     def test_new_topic_has_topic_fields_without_reply_history(self):
         self.assertIn("<h1>Start a New Topic</h1>", self.topic)
@@ -30,9 +33,9 @@ class PostingPreviewTests(unittest.TestCase):
         self.assertIn('name="topic_title"', self.topic)
         self.assertIn('name="topic_description"', self.topic)
         self.assertNotIn('id="recent-posts-title"', self.topic)
-        self.assertIn("Select at least one. You may choose more than one.", self.topic)
+        self.assertIn("Select any that apply.", self.topic)
         self.assertIn("<span>Required</span>", self.topic)
-        for icon in ("nsfw", "open", "closed", "chapter-1", "chapter-2", "chapter-3"):
+        for icon in ("nsfw", "trigger-warning", "open", "closed", "chapter-1", "chapter-2", "chapter-3"):
             self.assertIn(f'type="checkbox" name="post_icon" value="{icon}"', self.topic)
         self.assertNotIn('value="none"', self.topic)
 

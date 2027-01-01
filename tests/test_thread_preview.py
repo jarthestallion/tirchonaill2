@@ -126,6 +126,19 @@ class ThreadPreviewTests(unittest.TestCase):
         self.assertIn("<dt>Role</dt>", source)
         self.assertNotIn("<dt>Occupation</dt>", source)
 
+    def test_post_content_warnings_appear_below_delete_control(self):
+        subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
+        page = (ROOT / "thread-preview.html").read_text(encoding="utf-8")
+        post = page.split('id="post-1"', 1)[1].split("</article>", 1)[0]
+        delete_control = post.index('aria-label="Delete post"')
+        warnings = re.search(
+            r'<div class="thread-post__content-warnings"[^>]*>(.*?)</div>', post, re.S
+        )
+        self.assertIsNotNone(warnings)
+        self.assertGreater(warnings.start(), delete_control)
+        self.assertIn('aria-label="NSFW"', warnings.group(1))
+        self.assertIn('aria-label="Trigger warning"', warnings.group(1))
+
     def test_family_claims_match_guidebook_icons_and_member_groups(self):
         subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
         page = (ROOT / "thread-preview.html").read_text(encoding="utf-8")

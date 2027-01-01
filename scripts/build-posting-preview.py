@@ -30,6 +30,7 @@ def section(content, name, include):
 for new_topic in (False, True):
     content = section(template, "NEW TOPIC DETAILS", new_topic)
     content = section(content, "NEW TOPIC ICONS", new_topic)
+    content = section(content, "NEW TOPIC REQUIRED", new_topic)
     content = section(content, "REPLY HISTORY", not new_topic)
     title = "Write Your Reply"
     filename = "posting-preview.html"
