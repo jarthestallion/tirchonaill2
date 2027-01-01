@@ -276,7 +276,12 @@
 .thread-display .thread-post__family-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .thread-display .thread-post__family-icon i { font-size: 22px; }
 .thread-display .thread-post__claims-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs { justify-content: center; }
+.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs {
+  justify-content: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: #393b3a;
+}
 .thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button { --claims-color: #cbc9c2; --claims-text: #202b2b; }
 .thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button:hover:not([aria-selected="true"]) { --claims-color: var(--blue, #5c7185); --claims-text: #fff; }
 .thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button[aria-selected="true"] { --claims-color: var(--thread-gold); --claims-text: #202b2b; border-color: transparent; box-shadow: none; }
