@@ -63,7 +63,7 @@
 .relationship-chart dt { color: #e3d6af; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .relationship-chart dd { margin: 0; overflow-wrap: anywhere; }
 .relationship-chart__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
-.relationship-chart__panel[data-panel="overview"] .relationship-chart__grid { grid-template-columns: minmax(100px, .7fr) minmax(200px, 1.3fr); }
+.relationship-chart__panel[data-panel="overview"] .relationship-chart__grid { grid-template-columns: minmax(100px, .8fr) minmax(200px, 1.2fr); }
 .relationship-chart__box {
   min-width: 0;
   margin: 0 0 10px;
@@ -78,6 +78,7 @@
 .relationship-chart .relationship-chart__panel[data-panel="wanted"] > h4 { margin-top: 28px; }
 .relationship-chart__box h5 i { color: var(--connections-yellow); margin-right: 4px; }
 .relationship-chart__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.relationship-chart__tags--plotting span { flex: 1 1 auto; text-align: center; }
 .relationship-chart__tags span, .relationship-chart__tags a, .relationship-chart__link {
   display: inline-block;
   padding: 4px 10px;
