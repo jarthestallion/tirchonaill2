@@ -22,6 +22,13 @@ set contains `cat_head`, `forum_row`, `subf_head`, `redirect_row`, `topic_row`,
 `topic_list_head`, `board_stats`, `mini_profile` and `post_row`. It does **not**
 contain Main Profile or Member List Header/Row template bodies.
 
+The subsequently supplied Member List Header/Row bodies are preserved
+separately in `original/Jcink Member List-default-templates.xml`, including
+their native form fields and pagination. The original nine-section template
+export remains unchanged. An individual blank template editor falls back to
+JCink's built-in template for that section; selecting **System Default**
+under **Manage Skin Sets > Edit** selects the built-in template set.
+
 Variables are section-specific. Use the documented token exactly as shown.
 Where the supplied default template uses a different token from this
 documentation, preserve it until the alias is verified; do not silently rename
@@ -190,6 +197,29 @@ Topic-list macros:
 ## Main Profiles
 
 The Main Profile template replaces the entire profile area.
+
+JCink does not publish a default Main Profile template body. Leave that editor
+blank to use the built-in profile; entering custom markup replaces the whole
+profile area. The absence of a default body is not a blocker to creating a
+custom layout from the documented variables below.
+
+The supplied starter skeleton uses only documented profile variables:
+
+```html
+<div class="main-profile-wrapper">
+  <div class="profile-header">
+    <h1><!-- |name| --></h1>
+    <div class="profile-avatar"><!-- |avatar| --></div>
+  </div>
+  <div class="profile-details">
+    <p><strong>Group:</strong> <!-- |group| --></p>
+    <p><strong>Posts:</strong> <!-- |posts| --></p>
+    <p><strong>Joined:</strong> <!-- |joined| --></p>
+  </div>
+</div>
+```
+
+This skeleton is a reference, not the finished Tir Chonaill profile design.
 
 | Variable | Output |
 | --- | --- |
