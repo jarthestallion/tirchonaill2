@@ -1,0 +1,38 @@
+<div class="search-display activity-display">
+  <div class="search-display__inner">
+    <p class="search-display__pill">Village activity</p>
+    <nav class="search-display__breadcrumbs forum-display__breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Tir Chonaill</a></li>
+        <li><span aria-current="page">{{title}}</span></li>
+      </ol>
+    </nav>
+
+    <header class="search-display__intro">
+      <p class="search-display__eyebrow">Around the village</p>
+      <h1>{{title}}</h1>
+      <p>{{description}}</p>
+    </header>
+
+    <nav class="activity-display__nav" aria-label="Activity previews">
+      {{navigation}}
+    </nav>
+
+    <section class="search-display__panel activity-display__panel" aria-labelledby="activity-title">
+      <div class="search-display__panel-heading">
+        <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid {{icon}}"></i></span>
+        <div>
+          <p class="search-display__eyebrow">Village activity</p>
+          <h2 id="activity-title">{{title}}</h2>
+        </div>
+      </div>
+      <table class="activity-display__table">
+        <thead><tr>{{headings}}</tr></thead>
+        <tbody>
+          {{rows}}
+        </tbody>
+      </table>
+    </section>
+    <p class="search-display__note"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Design preview only; activity and counts are examples, not live forum data.</p>
+  </div>
+</div>

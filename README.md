@@ -18,6 +18,8 @@ The profile and thread previews show example talent ranks. Edit the `Rank A` tex
 
 The store, search, reply (`posting-preview.html`), and new-topic (`new-topic-preview.html`) previews reuse the Tir Chonaill header and navigation shown in the thread preview. The shop also reuses the guidebook layout and styles. Rebuild them with `python3 scripts/build-store-preview.py`, `python3 scripts/build-search-preview.py`, and `python3 scripts/build-posting-preview.py` (which generates both posting previews); their sample categories, search form, and post editors are visual examples and are not connected to JCink. The shop menu includes the IBStore sections shown in the reference, including sample staff controls; it does not implement permissions or transactions.
 
+The recent clicks, active threads, recent topics, and top posters previews share the search page design and use sample data. Rebuild all four with `python3 scripts/build-activity-previews.py`; they are not connected to JCink.
+
 ## JCink index test skin
 
 Create an index-only test skin from a full JCink skin export with
