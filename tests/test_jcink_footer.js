@@ -69,6 +69,11 @@ test("signed-in header reveals navigation UCP and links both photos to the membe
   const heading = {
     classList: { add() {} },
     parentElement: { classList: { add: (name) => accountClasses.add(name) } },
+    replaceChildren(...children) { this.children = children; },
+  };
+  context.document = {
+    createElement: (tag) => ({ tag }),
+    createTextNode: (textContent) => ({ textContent }),
   };
   const actions = {};
   const note = {};
@@ -88,7 +93,12 @@ test("signed-in header reveals navigation UCP and links both photos to the membe
     { href: "https://forum.example/index.php?showuser=5", textContent: " Maeve " },
   ] };
   context.showSignedInHeader(root, userLinks);
-  assert.equal(heading.textContent, "Welcome, Maeve");
+  assert.equal(heading.children[0].textContent, "Welcome,");
+  assert.equal(heading.children[1].tag, "br");
+  assert.equal(heading.children[2].textContent, "Maeve");
+  assert.equal(heading.children[2].tag, "a");
+  assert.equal(heading.children[2].href, "https://forum.example/index.php?showuser=5");
+  assert.equal(heading.title, "Welcome, Maeve");
   assert.equal(actions.hidden, true);
   assert.ok(accountClasses.has("login-panel__account"));
   assert.equal(controlPanel.hidden, false);

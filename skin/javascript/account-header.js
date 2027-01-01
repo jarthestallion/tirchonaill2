@@ -7,8 +7,17 @@ function showSignedInHeader(root, userLinks) {
       .some((key) => key.toLowerCase() === "showuser") && link.textContent.trim();
   });
   if (heading) {
-    heading.textContent = member ? `Welcome, ${member.textContent.trim()}` : "Welcome back";
-    heading.title = heading.textContent;
+    if (member) {
+      const name = document.createElement("a");
+      name.className = "login-panel__member-name";
+      name.href = member.href;
+      name.textContent = member.textContent.trim();
+      heading.replaceChildren(document.createTextNode("Welcome,"), document.createElement("br"), name);
+      heading.title = `Welcome, ${member.textContent.trim()}`;
+    } else {
+      heading.textContent = "Welcome back";
+      heading.title = heading.textContent;
+    }
     heading.classList.add("login-panel__welcome");
     heading.parentElement.classList.add("login-panel__account");
   }

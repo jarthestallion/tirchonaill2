@@ -42,7 +42,9 @@ class FullSkinTests(unittest.TestCase):
     def test_signed_in_header_uses_native_profile_name(self):
         self.assertIn("showSignedInHeader(preview, userLinks)", self.skin)
         self.assertIn('showSignedInHeader(shell, document.getElementById("userlinks"))', self.skin)
-        self.assertIn('heading.textContent = member ? `Welcome, ${member.textContent.trim()}`', self.skin)
+        self.assertIn('name.textContent = member.textContent.trim()', self.skin)
+        self.assertIn('name.href = member.href', self.skin)
+        self.assertIn('heading.replaceChildren(document.createTextNode("Welcome,"), document.createElement("br"), name)', self.skin)
 
     def test_native_sections_and_required_outputs_are_present(self):
         for name in ("cat_head", "forum_row", "subf_head", "redirect_row",
