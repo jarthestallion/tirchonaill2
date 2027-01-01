@@ -73,7 +73,11 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("<!-- |forum_name| -->", self.templates["topic_list_head"])
         self.assertIn("<!-- |description| -->", self.templates["forum_row"])
         self.assertIn('background: #414243;', self.skin)
-        self.assertIn('li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }', self.skin)
+
+    def test_stylesheet_has_no_backslash_escapes(self):
+        # JCink strips backslashes on import, turning "\2727" into the text 2727.
+        stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", self.skin, re.S)[1]
+        self.assertNotIn("\\", stylesheet)
 
     def test_forum_preview_has_a_new_topic_link(self):
         preview = (ROOT / "forum-preview.html").read_text()

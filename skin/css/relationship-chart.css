@@ -149,7 +149,7 @@
 }
 .relationship-chart__group summary::-webkit-details-marker { display: none; }
 .relationship-chart__group summary::after { content: "+"; color: #e3d6af; font-size: 15px; }
-.relationship-chart__group[open] summary::after { content: "−"; }
+.relationship-chart__group[open] summary::after { content: "-"; }
 .relationship-chart__group summary span { margin-left: auto; color: #cbc9c2; font-size: 9px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 .relationship-chart__group summary:focus-visible { outline: 2px solid #cab771; outline-offset: 3px; }
 .relationship-chart__group + .relationship-chart__group { margin-top: 8px; }

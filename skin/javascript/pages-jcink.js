@@ -255,9 +255,94 @@
     }
     labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
 
-    const actions = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/g;
-    const action = [...board.querySelectorAll("a")].find((link) => link.textContent.match(actions));
-    if (action) climb(action.parentElement === board ? action : action.parentElement, actions).classList.add("tc-forum-actions");
+    if (params.has("showforum")) arrangeForumControls();
+  }
+
+  // Rebuild the native controls under the topic list as one toolbar and one actions pill.
+  function arrangeForumControls() {
+    const topicList = board.querySelector("#topic-list");
+    if (!topicList) return;
+    const vacated = new Set();
+    const toolbar = document.createElement("div");
+    toolbar.className = "tc-forum-toolbar";
+    const actions = document.createElement("div");
+    actions.className = "tc-forum-actions";
+    const move = (node, target) => {
+      vacated.add(node.parentElement);
+      target.append(node);
+    };
+
+    const topicLinks = [...board.querySelectorAll("a[href]")].filter((link) => !link.closest("#topic-list")
+      && /new\s+topic/i.test(link.textContent + " " + (link.querySelector("img")?.alt || "") + " " + link.title));
+    if (topicLinks.length) {
+      const link = topicLinks[topicLinks.length - 1];
+      topicLinks.slice(0, -1).forEach((extra) => { vacated.add(extra.parentElement); extra.remove(); });
+      link.classList.add("forum-display__new-topic");
+      link.replaceChildren(document.createTextNode("New Topic"));
+      move(link, toolbar);
+    }
+
+    const forms = [...board.querySelectorAll("form")];
+    const search = forms.find((form) => !form.contains(topicList)
+      && [...form.elements].some((item) => /search this forum/i.test(item.value + " " + item.placeholder)
+        || item.name === "keywords"));
+    const jumpSelect = [...board.querySelectorAll("select")].find((select) =>
+      select.name === "f" || select.form?.getAttribute("name") === "jumpmenu");
+    const modSelect = [...board.querySelectorAll("select")].find((select) =>
+      [...select.options].some((option) => /Topic Moderation Options/i.test(option.textContent)));
+
+    // A form wrapping the topic list stays put; its controls are linked back by id.
+    const moveControls = (control) => {
+      const form = control?.form;
+      if (!form) return;
+      const group = document.createElement("div");
+      group.className = "tc-forum-toolbar__group";
+      if (!form.contains(topicList)) {
+        // The HTML parser can leave controls outside a form that starts inside a table.
+        const detached = [...form.elements].filter((item) => !form.contains(item));
+        detached.forEach((item) => vacated.add(item.parentElement));
+        form.append(...detached);
+        move(form, group);
+      } else {
+        if (!form.id) form.id = "tc-moderation-form";
+        const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
+          && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
+        for (const item of [control, submit]) {
+          if (!item) continue;
+          item.setAttribute("form", form.id);
+          move(item, group);
+        }
+      }
+      toolbar.append(group);
+    };
+    const searchControl = search && [...search.elements].find((item) => item.type !== "hidden");
+    [searchControl, modSelect, jumpSelect].forEach(moveControls);
+
+    const wanted = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/i;
+    const links = [...board.querySelectorAll("a[href]")].filter((link) => wanted.test(link.textContent));
+    links.forEach((link, position) => {
+      if (position) actions.append(document.createTextNode(" | "));
+      move(link, actions);
+    });
+
+    // Hide the native boxes left behind, which only held separators and spacing.
+    const isEmpty = (node) => !node.textContent.replace(/[\s|\u00b7\u00bb\u00ab\[\]-]/g, "")
+      && !node.querySelector("a[href],img,select,textarea,button,iframe,ins,input:not([type=hidden])");
+    for (let node of vacated) {
+      let hide = null;
+      while (node && node !== board && board.contains(node) && isEmpty(node)) {
+        hide = node;
+        node = node.parentElement;
+      }
+      hide?.classList.add("tc-native-suppressed");
+    }
+    for (let node = topicList; node !== board; node = node.parentElement) {
+      for (let before = node.previousElementSibling; before; before = before.previousElementSibling) {
+        if (isEmpty(before)) before.classList.add("tc-native-suppressed");
+      }
+    }
+    if (toolbar.children.length) board.append(toolbar);
+    if (links.length) board.append(actions);
   }
 
   const groupColors = {

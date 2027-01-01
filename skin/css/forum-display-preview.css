@@ -7,12 +7,13 @@
 .forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid #737570; border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 10px 0; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }
+/* The star is an image because JCink strips backslash escapes from skin stylesheets. */
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E"); }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .forum-display .forum-display__breadcrumbs li > :is(a, span) { border-color: #737570; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #CAB771; text-decoration: underline; }
 .forum-display a:focus-visible { outline: 2px solid #CAB771; outline-offset: 4px; }
-.forum-display .forum-display__intro { display: grid; justify-items: center; gap: 16px; padding: 36px 0 40px; text-align: center; }
+.forum-display .forum-display__intro { display: grid; justify-items: center; gap: 16px; padding: 36px 0 10px; text-align: center; }
 .forum-display .forum-display__intro h1 { margin: 0; font: 400 clamp(36px, 4vw, 56px)/1.1 "Nightwatch", Georgia, serif; text-transform: uppercase; color: #f2f0ec; }
 .forum-display .forum-display__ornament { color: #d3c18c; font-family: "Bodoo", Georgia, serif; font-size: .68em; }
 .forum-display .forum-display__intro > p { max-width: 560px; margin: 0; color: #e4e0d6; }

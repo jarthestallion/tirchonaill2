@@ -4847,12 +4847,13 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .forum-display__pill { position: relative; width: fit-content; margin: 0 auto 46px; padding: 7px 18px; border: 1px solid #737570; border-radius: 999px; background: #393939; color: #e3d6af; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
 .forum-display .forum-display__breadcrumbs { padding: 10px 0; border-bottom: 1px solid #737570; color: #e3d6af; }
 .forum-display .forum-display__breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; color: #e3d6af; content: "/"; }
+/* The star is an image because JCink strips backslash escapes from skin stylesheets. */
+.forum-display .forum-display__breadcrumbs li + li::before { margin-right: 8px; content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E"); }
 .forum-display .forum-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .forum-display .forum-display__breadcrumbs li > :is(a, span) { border-color: #737570; }
 .forum-display .forum-display__breadcrumbs a:hover { color: #CAB771; text-decoration: underline; }
 .forum-display a:focus-visible { outline: 2px solid #CAB771; outline-offset: 4px; }
-.forum-display .forum-display__intro { display: grid; justify-items: center; gap: 16px; padding: 36px 0 40px; text-align: center; }
+.forum-display .forum-display__intro { display: grid; justify-items: center; gap: 16px; padding: 36px 0 10px; text-align: center; }
 .forum-display .forum-display__intro h1 { margin: 0; font: 400 clamp(36px, 4vw, 56px)/1.1 "Nightwatch", Georgia, serif; text-transform: uppercase; color: #f2f0ec; }
 .forum-display .forum-display__ornament { color: #d3c18c; font-family: "Bodoo", Georgia, serif; font-size: .68em; }
 .forum-display .forum-display__intro > p { max-width: 560px; margin: 0; color: #e4e0d6; }
@@ -5772,7 +5773,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 }
 .profile-display__breadcrumbs li + li::before {
   margin-right: 8px;
-  content: "\2727";
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E");
 }
 .profile-display__breadcrumbs a { color: #fff; text-decoration: none; }
 .profile-display__panel {
@@ -7091,7 +7092,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .posting-display__breadcrumbs li + li::before {
   margin-right: 8px;
   color: #e3d6af;
-  content: "\2727";
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E");
 }
 
 .posting-display__breadcrumbs li > :is(a, span) {
@@ -7756,7 +7757,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .search-display__breadcrumbs li + li::before {
   margin-right: 8px;
   color: #e3d6af;
-  content: "\2727";
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E");
 }
 
 .search-display__breadcrumbs li > :is(a, span) {
@@ -8387,7 +8388,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .store-display__breadcrumbs li + li::before {
   margin-right: 8px;
   color: #e3d6af;
-  content: "\2727";
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23e3d6af' d='M6 .8 7.4 4.6 11.2 6 7.4 7.4 6 11.2 4.6 7.4 .8 6 4.6 4.6Z'/%3E%3C/svg%3E");
 }
 
 .store-display__breadcrumbs a:hover {
@@ -8739,7 +8740,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
 }
 .relationship-chart__group summary::-webkit-details-marker { display: none; }
 .relationship-chart__group summary::after { content: "+"; color: #e3d6af; font-size: 15px; }
-.relationship-chart__group[open] summary::after { content: "\002212"; }
+.relationship-chart__group[open] summary::after { content: "-"; }
 .relationship-chart__group summary span { margin-left: auto; color: #cbc9c2; font-size: 9px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 .relationship-chart__group summary:focus-visible { outline: 2px solid #cab771; outline-offset: 3px; }
 .relationship-chart__group + .relationship-chart__group { margin-top: 8px; }
@@ -8937,11 +8938,22 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-forum-description:empty { display: none; }
 .tc-forum-page #topic-list > .maintitle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: #969793; }
 .tc-forum-page #topic-list > .maintitle .forum-display__new-topic { color: #fff; }
-.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 18px auto; padding: 5px 14px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
-.tc-live-content .tc-forum-actions :is(table,tbody,tr,td) { border: 0; border-spacing: 0; padding: 0; background: transparent !important; }
-.tc-forum-page .tc-native-content :is(input,select) { padding: 4px 10px; min-height: 28px; }
-.tc-forum-page .tc-native-content :is(input[type=submit],input[type=button],button,.button-large) { padding: 4px 12px; }
-.tc-forum-page .tc-native-content form { max-width: 100%; }
+.tc-forum-page .tc-forum-intro { padding-bottom: 0; }
+.tc-forum-page .tc-native-content #topic-list { margin-top: 17px; }
+.tc-forum-page .tc-native-content > br, .tc-forum-page .tc-native-content form > br { display: none; }
+.tc-forum-page .tc-forum-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; }
+.tc-forum-page .tc-forum-toolbar__group, .tc-forum-page .tc-forum-toolbar form { display: flex; align-items: center; gap: 4px; max-width: 100%; margin: 0; }
+.tc-forum-page .tc-forum-toolbar br { display: none; }
+.tc-forum-page .tc-forum-toolbar :is(input:not([type=hidden]),select,button,.forum-display__new-topic) {
+  box-sizing: border-box; height: 22px; min-height: 0; margin: 0; padding: 0 10px; border: 1px solid #808080;
+  border-radius: 999px; background-color: #414243; color: #fff; font: 600 10px/20px "Open Sans",Arial,sans-serif;
+}
+.tc-forum-page .tc-forum-toolbar input[type=text] { width: 140px; }
+.tc-forum-page .tc-forum-toolbar select { width: auto; max-width: 190px; }
+.tc-forum-page .tc-forum-toolbar .forum-display__new-topic { display: inline-flex; align-items: center; text-transform: uppercase; }
+.tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
+.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
+.tc-live-content .tc-native-content .tc-forum-actions a { padding: 0; border: 0; background: transparent !important; font: inherit; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
 @media(max-width:700px) {
@@ -14722,9 +14734,94 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
 
-    const actions = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/g;
-    const action = [...board.querySelectorAll("a")].find((link) => link.textContent.match(actions));
-    if (action) climb(action.parentElement === board ? action : action.parentElement, actions).classList.add("tc-forum-actions");
+    if (params.has("showforum")) arrangeForumControls();
+  }
+
+  // Rebuild the native controls under the topic list as one toolbar and one actions pill.
+  function arrangeForumControls() {
+    const topicList = board.querySelector("#topic-list");
+    if (!topicList) return;
+    const vacated = new Set();
+    const toolbar = document.createElement("div");
+    toolbar.className = "tc-forum-toolbar";
+    const actions = document.createElement("div");
+    actions.className = "tc-forum-actions";
+    const move = (node, target) => {
+      vacated.add(node.parentElement);
+      target.append(node);
+    };
+
+    const topicLinks = [...board.querySelectorAll("a[href]")].filter((link) => !link.closest("#topic-list")
+      && /new\s+topic/i.test(link.textContent + " " + (link.querySelector("img")?.alt || "") + " " + link.title));
+    if (topicLinks.length) {
+      const link = topicLinks[topicLinks.length - 1];
+      topicLinks.slice(0, -1).forEach((extra) => { vacated.add(extra.parentElement); extra.remove(); });
+      link.classList.add("forum-display__new-topic");
+      link.replaceChildren(document.createTextNode("New Topic"));
+      move(link, toolbar);
+    }
+
+    const forms = [...board.querySelectorAll("form")];
+    const search = forms.find((form) => !form.contains(topicList)
+      && [...form.elements].some((item) => /search this forum/i.test(item.value + " " + item.placeholder)
+        || item.name === "keywords"));
+    const jumpSelect = [...board.querySelectorAll("select")].find((select) =>
+      select.name === "f" || select.form?.getAttribute("name") === "jumpmenu");
+    const modSelect = [...board.querySelectorAll("select")].find((select) =>
+      [...select.options].some((option) => /Topic Moderation Options/i.test(option.textContent)));
+
+    // A form wrapping the topic list stays put; its controls are linked back by id.
+    const moveControls = (control) => {
+      const form = control?.form;
+      if (!form) return;
+      const group = document.createElement("div");
+      group.className = "tc-forum-toolbar__group";
+      if (!form.contains(topicList)) {
+        // The HTML parser can leave controls outside a form that starts inside a table.
+        const detached = [...form.elements].filter((item) => !form.contains(item));
+        detached.forEach((item) => vacated.add(item.parentElement));
+        form.append(...detached);
+        move(form, group);
+      } else {
+        if (!form.id) form.id = "tc-moderation-form";
+        const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
+          && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
+        for (const item of [control, submit]) {
+          if (!item) continue;
+          item.setAttribute("form", form.id);
+          move(item, group);
+        }
+      }
+      toolbar.append(group);
+    };
+    const searchControl = search && [...search.elements].find((item) => item.type !== "hidden");
+    [searchControl, modSelect, jumpSelect].forEach(moveControls);
+
+    const wanted = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/i;
+    const links = [...board.querySelectorAll("a[href]")].filter((link) => wanted.test(link.textContent));
+    links.forEach((link, position) => {
+      if (position) actions.append(document.createTextNode(" | "));
+      move(link, actions);
+    });
+
+    // Hide the native boxes left behind, which only held separators and spacing.
+    const isEmpty = (node) => !node.textContent.replace(/[\s|\u00b7\u00bb\u00ab\[\]-]/g, "")
+      && !node.querySelector("a[href],img,select,textarea,button,iframe,ins,input:not([type=hidden])");
+    for (let node of vacated) {
+      let hide = null;
+      while (node && node !== board && board.contains(node) && isEmpty(node)) {
+        hide = node;
+        node = node.parentElement;
+      }
+      hide?.classList.add("tc-native-suppressed");
+    }
+    for (let node = topicList; node !== board; node = node.parentElement) {
+      for (let before = node.previousElementSibling; before; before = before.previousElementSibling) {
+        if (isEmpty(before)) before.classList.add("tc-native-suppressed");
+      }
+    }
+    if (toolbar.children.length) board.append(toolbar);
+    if (links.length) board.append(actions);
   }
 
   const groupColors = {
