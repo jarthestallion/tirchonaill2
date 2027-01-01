@@ -1,9 +1,12 @@
 # Thread design preview
 
-Open `thread-preview.html` to view the three sample posts, or follow the
+Open `thread-preview.html` to view the sample posts, or follow the
 “A little room for another story” link in the forum preview. The page shares
 the site header, footer, Mabinogi emblem, and breadcrumb styling. Post actions
 are examples and are not connected to JCink.
+The first post demonstrates a staff claims layout for Aton Cimeni, without a
+mini profile. Its claim entries and staff label are preview content, not live
+claims or permission checks.
 The thread tag options are also examples: open and closed are alternative
 states, not simultaneous statuses for the sample thread.
 Hover over a portrait or activate its Character details button to view sample

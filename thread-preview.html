@@ -3926,7 +3926,7 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
-<link rel="stylesheet" href="skin/css/thread-preview.css?v=a47460a89bb9">
+<link rel="stylesheet" href="skin/css/thread-preview.css?v=6f3004a3615d">
 <link rel="stylesheet" href="skin/css/relationship-chart.css?v=1eab2a4b0294">
 <script src="skin/javascript/relationship-chart.js?v=c7f88d759ef0" defer></script>
 </head>
@@ -4221,6 +4221,39 @@
     <p class="thread-display__notice">Thread preview &middot; posting and moderation controls are not active</p>
 
     <div class="thread-display__posts">
+      <article class="thread-post thread-post--staff" id="post-staff" aria-labelledby="post-staff-author">
+        <div class="thread-post__heading">
+          <h2 id="post-staff-author"><span class="thread-post__author-link"><span class="thread-post__knot" aria-hidden="true"></span><span class="thread-post__name">Aton Cimeni</span></span></h2>
+          <p class="thread-post__staff-label">Staff</p>
+        </div>
+        <div class="thread-post__layout">
+          <div class="thread-post__main">
+            <a class="thread-post__date" href="#post-staff"><span aria-hidden="true">↗</span> <time datetime="2026-10-24T09:09">October 24, 2026 &middot; 9:09 am</time></a>
+            <div class="thread-post__card">
+              <div class="thread-post__body">
+                <div class="thread-post__actions" aria-label="Post actions">
+                  <button type="button" disabled aria-label="Edit post"><span aria-hidden="true">✎</span></button>
+                  <button type="button" disabled aria-label="Quote post"><span aria-hidden="true">❞</span></button>
+                  <button type="button" disabled aria-label="Delete post"><span aria-hidden="true">×</span></button>
+                </div>
+                <div class="thread-post__text thread-post__claims">
+                  <h3>Gorllewindol</h3>
+                  <p class="thread-post__claims-subtitle">the village center</p>
+                  <p>Explore the village's available roles and the characters who call it home. The entries below are examples for the claims layout.</p>
+                  <h4>The Village Hall</h4>
+                  <ul>
+                    <li><strong>Example character</strong> &mdash; Chief &mdash; Elf &mdash; 30</li>
+                    <li><strong>Example character</strong> &mdash; Chief &mdash; Elf &mdash; 30</li>
+                    <li><strong>Example character</strong> &mdash; Chief &mdash; Elf &mdash; 30</li>
+                    <li><strong>Example character</strong> &mdash; Chief &mdash; Elf &mdash; 30</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <article class="thread-post thread-post--canol" id="post-1" aria-labelledby="post-1-author">
         <div class="thread-post__heading">
           <h2 id="post-1-author"><a class="thread-post__author-link" href="profile-preview.html"><span class="thread-post__knot" aria-hidden="true"></span><span class="thread-post__name">Rowan Alby</span></a></h2>
@@ -4589,6 +4622,7 @@
             const profile = post.querySelector(".thread-post__profile");
             const links = post.querySelector(".thread-post__profile-links");
             const date = post.querySelector(".thread-post__date");
+            if (!profile || !links) return;
             const updateHeight = () => {
               const cardOffset = card.getBoundingClientRect().top - main.getBoundingClientRect().top;
               profile.style.setProperty("--thread-profile-top-offset", `${cardOffset}px`);
@@ -4639,7 +4673,7 @@
           });
         </script>
     </div>
-    <nav class="thread-display__return" aria-label="Return navigation"><a href="forum-preview.html">Return to The Village Center</a><a href="#post-1">Back to the first post</a></nav>
+    <nav class="thread-display__return" aria-label="Return navigation"><a href="forum-preview.html">Return to The Village Center</a><a href="#post-staff">Back to the first post</a></nav>
   </div>
 </div>
 

@@ -38,7 +38,8 @@
 .store-display__welcome {
   margin: 0 0 32px;
   color: var(--guidebook-ink);
-  font: italic 14px/1.4 "Old Standard TT", Georgia, serif;
+  font: 700 12px/1.4 "Open Sans", Arial, sans-serif;
+  text-transform: uppercase;
 }
 
 .store-display__menu .guidebook-page__group h3 {
