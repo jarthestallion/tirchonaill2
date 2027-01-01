@@ -9,6 +9,15 @@ mini profile. Select a colored member-group tab to view its locations and
 example characters. Edit the group panels in `skin/templates/thread-preview-content.html`;
 the tabs use `skin/javascript/claims-tabs.js` and show all groups without JavaScript.
 The entries and staff label are preview content, not live claims or permission checks.
+The next staff post previews canon-family claims, with a tab for each guidebook
+family, an Outlander tab, and example household, Laureled, and Telluric entries. Edit its markup in
+`skin/templates/canon-families-post.html`; set each entry's
+`thread-post__claims--...` class to the character's member group. Family
+assignments and claims are examples, not live data.
+The neighborhood and affiliation posts use the same tabs and editable,
+member-colored example claims. Their templates are
+`skin/templates/neighborhood-claims-post.html` and
+`skin/templates/affiliation-claims-post.html`.
 The thread tag options are also examples: open and closed are alternative
 states, not simultaneous statuses for the sample thread.
 Hover over a portrait or activate its Character details button to view sample

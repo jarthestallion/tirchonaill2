@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 import unittest
@@ -109,13 +110,79 @@ class ThreadPreviewTests(unittest.TestCase):
         self.assertIn('id="post-3"', page)
 
     def test_relationship_journal_examples(self):
+        source = (ROOT / "skin/templates/relationship-chart.html").read_text(encoding="utf-8")
         parser = ArcParser()
-        parser.feed((ROOT / "skin/templates/relationship-chart.html").read_text(encoding="utf-8"))
+        parser.feed(source)
         self.assertEqual(parser.aspiration_count, 3)
         self.assertEqual(parser.aspiration_checkboxes, 3)
         self.assertEqual(parser.aspiration_categories, 0)
         self.assertEqual(parser.fate_cards, 2)
         self.assertEqual(parser.duplicate_requirements, 0)
+        self.assertNotIn("Little things that make their day", source)
+        self.assertNotIn("Ideas: missing sibling", source)
+        self.assertNotIn("Ideas for stories and interactions", source)
+        self.assertNotIn("<dt>Birthday</dt>", source)
+        self.assertNotIn("<dt>Favorite activities</dt>", source)
+        self.assertIn("<dt>Role</dt>", source)
+        self.assertNotIn("<dt>Occupation</dt>", source)
+
+    def test_family_claims_match_guidebook_icons_and_member_groups(self):
+        subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
+        page = (ROOT / "thread-preview.html").read_text(encoding="utf-8")
+        post = page.split('id="post-families"', 1)[1].split("</article>", 1)[0]
+        guide = (ROOT / "skin/webpages/guidebook.html").read_text(encoding="utf-8")
+        guide = guide.split('id="guide-families">', 1)[1].split("</article>", 1)[0]
+        icons = dict((name, icon) for icon, name in re.findall(
+            r'(<svg.*?</svg>).*?<h2>(.*?)</h2>', guide, re.S
+        ))
+        panels = re.findall(
+            r'<section class="thread-post__claims-group" id="(family-[^"]+)"[^>]*>(.*?)</section>',
+            post, re.S
+        )
+        self.assertEqual(len(panels), len(icons) + 1)
+        groups = {"canol", "dwyrainol", "gorllewinol", "merventel", "deheuol"}
+        for panel_id, panel in panels:
+            with self.subTest(panel=panel_id):
+                name = re.search(r"<h3>(.*?)</h3>", panel).group(1)
+                self.assertIn(f'aria-controls="{panel_id}"', post)
+                self.assertEqual(re.findall(r"<h4>(.*?)</h4>", panel),
+                                 ["Head of Household", "Laureled", "Telluric"])
+                entries = re.findall(
+                    r'<li class="thread-post__claims--([a-z]+)">.*?&mdash; ([A-Za-z]+)</li>', panel
+                )
+                self.assertEqual(len(entries), 3)
+                for group, label in entries:
+                    self.assertIn(group, groups)
+                    self.assertEqual(group, label.lower())
+                if name == "Outlander":
+                    self.assertIn("fa-compass", panel)
+                else:
+                    self.assertEqual(re.search(r"<svg.*?</svg>", panel).group(), icons[name])
+
+    def test_neighborhood_and_affiliation_posts(self):
+        subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
+        page = (ROOT / "thread-preview.html").read_text(encoding="utf-8")
+        neighborhoods = page.split('id="post-neighborhoods"', 1)[1].split("</article>", 1)[0]
+        panels = re.findall(r'<section class="thread-post__claims-group" id="([^"]+)"[^>]*>(.*?)</section>', neighborhoods, re.S)
+        self.assertEqual([re.search(r"<h3>(.*?)</h3>", p).group(1) for _, p in panels],
+                         ["Harvest King Side", "Harvest Goddess Hill"])
+        for panel_id, panel in panels:
+            self.assertIn(f'aria-controls="{panel_id}"', neighborhoods)
+            self.assertEqual(panel.count('class="thread-post__claims--merventel"'), 2)
+
+        guide = (ROOT / "skin/webpages/guidebook.html").read_text(encoding="utf-8")
+        guide = guide.split('id="guide-affiliations">', 1)[1].split("</article>", 1)[0]
+        guide_icons = dict(re.findall(r'<i class="fa-solid (fa-[a-z-]+)"></i></span><h2>(.*?)</h2>', guide))
+        post = page.split('id="post-affiliations"', 1)[1].split("</article>", 1)[0]
+        panels = re.findall(r'<section class="thread-post__claims-group" id="([^"]+)"[^>]*>(.*?)</section>', post, re.S)
+        post_icons = {}
+        for panel_id, panel in panels:
+            self.assertIn(f'aria-controls="{panel_id}"', post)
+            self.assertIn("Example character", panel)
+            icon = re.search(r'<i class="fa-solid (fa-[a-z-]+)"></i>', panel).group(1)
+            post_icons[icon] = re.search(r"<h3>(.*?)</h3>", panel).group(1)
+        self.assertEqual(len(panels), 14)
+        self.assertEqual(post_icons, guide_icons)
 
 
 if __name__ == "__main__":

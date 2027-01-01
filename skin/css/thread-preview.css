@@ -259,6 +259,22 @@
 .thread-display .thread-post__claims--gorllewinol { --claims-color: #817184; --claims-text: #fff; }
 .thread-display .thread-post__claims--merventel { --claims-color: #91BBD2; --claims-text: #202b2b; }
 .thread-display .thread-post__claims--deheuol { --claims-color: #648782; --claims-text: #fff; }
+.thread-display .thread-post__claims--family { --claims-color: #454746; --claims-text: #fff; }
+.thread-display .thread-post__family-title { display: flex; align-items: center; gap: 14px; }
+.thread-display .thread-post__claims .thread-post__family-title h3 { color: #e3d6af; }
+.thread-display .thread-post__family-icon {
+  display: grid;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(211, 193, 140, .55);
+  border-radius: 50%;
+  background: #343536;
+  color: #e3d6af;
+}
+.thread-display .thread-post__family-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.thread-display .thread-post__family-icon i { font-size: 22px; }
 .thread-display .thread-post__claims-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .thread-display .thread-post__claims-tabs button {
   padding: .5px 14px;
@@ -283,7 +299,7 @@
 }
 .thread-display .thread-post__claims .thread-post__claims-subtitle {
   margin: 4px 0 8px;
-  font: italic 700 22px/1.2 "Old Standard TT", Georgia, serif;
+  font: 400 14px/1.4 "Open Sans", Arial, sans-serif;
 }
 .thread-display .thread-post__claims h4 {
   margin: 32px 0 10px;
