@@ -9013,11 +9013,17 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .tc-forum-card-table > tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .tc-live-content .tc-forum-card-table > tbody > tr:not(.forum-row) { grid-column: 1 / -1; }
 .tc-live-content .tc-forum-card-table .forum-subheader { display: none; }
+.tc-live-content .tc-native-content .tc-forum-card-section { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.tc-live-content .tc-forum-category-intro { position: relative; }
+.tc-live-content .tc-forum-category-intro h1 a { color: inherit; text-decoration: none; }
+.tc-live-content .tc-forum-category-toggle { position: absolute; top: 12px; right: 0; }
 .tc-live-content tr.forum-row--card { grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; }
+.tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 24px) / 2); }
 .tc-live-content tr.forum-row--card > td { display: block; min-width: 0; padding: 0; border: 0; }
 .tc-live-content tr.forum-row--card > td:first-child { display: none; }
 .tc-live-content tr.forum-row--card > td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
 .tc-live-content tr.forum-row--card .forum-row__name a { color: inherit; }
+.tc-live-content tr.forum-row--card .forum-row__name { font: italic 22px/1 "Old Standard Italic",Georgia,serif; }
 .tc-live-content tr.forum-row--card .desc { color: #eeece5; }
 .tc-live-content tr.forum-row--card > td:nth-child(3),
 .tc-live-content tr.forum-row--card > td:nth-child(4) { grid-row: 3; padding-top: 12px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-align: left; text-transform: uppercase; }
@@ -9056,10 +9062,12 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
 .tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
 .tc-live-content .tc-native-content .tc-forum-actions a { padding: 0; border: 0; background: transparent !important; font: inherit; }
+.tc-live-content .tc-native-content #delcookiesrow.tc-forum-actions { float: none !important; width: fit-content !important; margin: 20px auto; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
 @media(max-width:700px) {
   .tc-live-content .tc-forum-card-table > tbody { grid-template-columns: minmax(0,1fr); }
+  .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) { grid-column: auto; justify-self: stretch; width: auto; }
   .tc-thread { grid-template-columns: 42px minmax(0,1fr); }
   .tc-thread__marker { width: 42px; height: 42px; }
   .tc-thread__latest { grid-column: 1 / -1; text-align: left; }
@@ -15104,6 +15112,8 @@ function showSignedInHeader(root, userLinks) {
     }
     board.classList.add("tc-native-content");
     arrangeNativeForumCards();
+    arrangeNativeCategoryHeadings();
+    suppressNativeForumExtras();
     index.before(shell);
     inner.append(board);
     panel.append(inner);
@@ -15138,22 +15148,13 @@ function showSignedInHeader(root, userLinks) {
       if (nativeTitle) {
         const intro = document.createElement("header");
         intro.className = "forum-display__intro tc-forum-intro";
-        const heading = document.createElement("h1");
         const forumId = params.get("showforum");
         const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
           const link = item.querySelector(".locations__subtitle[href]");
           return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
         });
         const name = locationPanel?.querySelector("h3")?.textContent.trim() || nativeTitle.textContent.trim();
-        for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
-          const span = document.createElement("span");
-          span.textContent = text;
-          if (ornamental) {
-            span.className = "forum-display__ornament";
-            span.setAttribute("aria-hidden", "true");
-          }
-          heading.append(span, document.createTextNode(" "));
-        }
+        const heading = createForumHeading(name);
         const description = document.createElement("div");
         description.className = "tc-forum-description";
         intro.append(heading, description);
@@ -15289,13 +15290,61 @@ function showSignedInHeader(root, userLinks) {
     if (params.has("showforum")) arrangeForumControls();
   }
 
+  function createForumHeading(name) {
+    const heading = document.createElement("h1");
+    for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      if (ornamental) {
+        span.className = "forum-display__ornament";
+        span.setAttribute("aria-hidden", "true");
+      }
+      heading.append(span, document.createTextNode(" "));
+    }
+    return heading;
+  }
+
   function arrangeNativeForumCards() {
     for (const row of board.querySelectorAll("tr.forum-row")) {
       const table = row.closest("table");
       if (!table || row.cells.length !== 5) continue;
       row.classList.add("forum-row--card");
       table.classList.add("tc-forum-card-table");
+      table.closest(".tableborder")?.classList.add("tc-forum-card-section");
     }
+  }
+
+  function arrangeNativeCategoryHeadings() {
+    for (const category of board.querySelectorAll(".category")) {
+      const nativeTitle = category.querySelector(".maintitle");
+      const link = nativeTitle?.querySelector("a[href*='c=']");
+      if (!link || !category.querySelector(".tc-forum-card-table")) continue;
+      const intro = document.createElement("header");
+      intro.className = "forum-display__intro tc-forum-category-intro";
+      const heading = createForumHeading(link.textContent.trim());
+      heading.children[1].replaceChildren(link);
+      intro.append(heading);
+      const toggle = nativeTitle.querySelector("span");
+      if (toggle) {
+        toggle.classList.add("tc-forum-category-toggle");
+        intro.append(toggle);
+      }
+      nativeTitle.before(intro);
+      nativeTitle.classList.add("tc-native-suppressed");
+    }
+  }
+
+  function suppressNativeForumExtras() {
+    for (const node of board.querySelectorAll("#boardstats,.newstext")) {
+      if (node.id !== "boardstats" && !/^welcome back\b.*last visit/i.test(node.textContent.replace(/\s+/g, " "))) continue;
+      if (node.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick']")
+        || [...node.querySelectorAll("script")].some((script) => /google_ad_/.test(script.textContent))) {
+        console.warn("Kept a native forum section visible because it contains advertising.", node);
+        continue;
+      }
+      node.classList.add("tc-native-suppressed");
+    }
+    board.querySelector("#delcookiesrow")?.classList.add("tc-forum-actions");
   }
 
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.

@@ -11,7 +11,7 @@ const arrange = source.slice(start, end);
 
 test("native forum cards preserve the five cells used for live counts and links", () => {
   const tableClasses = new Set();
-  const table = { classList: { add: (name) => tableClasses.add(name) } };
+  const table = { classList: { add: (name) => tableClasses.add(name) }, closest: () => null };
   const classes = new Set();
   const cells = [{}, {}, { textContent: "12" }, { textContent: "25" }, {}];
   const row = {
@@ -33,6 +33,37 @@ test("native forum cards preserve the five cells used for live counts and links"
   assert.equal(row.cells, cells);
   assert.equal(row.cells[2].textContent, "12");
   assert.equal(row.cells[3].textContent, "25");
+});
+
+test("duplicate forum extras are suppressed without hiding announcements or advertising", () => {
+  function section(id, textContent, advertising = false) {
+    const classes = new Set();
+    return {
+      id, textContent, classes,
+      classList: { add: (name) => classes.add(name) },
+      querySelector: () => advertising ? {} : null,
+      querySelectorAll: () => [],
+    };
+  }
+  const stats = section("boardstats", "Board Statistics");
+  const visit = section("", "Welcome back; your last visit was on Today at 07:18 pm");
+  const news = section("", "Welcome to our new village event");
+  const ad = section("boardstats", "Board Statistics", true);
+  const cookies = section("delcookiesrow", "Delete cookies");
+  const board = {
+    querySelectorAll: () => [stats, visit, news, ad],
+    querySelector: () => cookies,
+  };
+  const extraStart = source.indexOf("  function suppressNativeForumExtras() {");
+  const extraEnd = source.indexOf("\n  // Rebuild the native controls", extraStart);
+  vm.runInNewContext(source.slice(extraStart, extraEnd) + "\nsuppressNativeForumExtras();", {
+    board, console: { warn() {} },
+  });
+  assert.ok(stats.classes.has("tc-native-suppressed"));
+  assert.ok(visit.classes.has("tc-native-suppressed"));
+  assert.equal(news.classes.size, 0);
+  assert.equal(ad.classes.size, 0);
+  assert.ok(cookies.classes.has("tc-forum-actions"));
 });
 
 test("moderation controls move together and remain associated with their original form", () => {

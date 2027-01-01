@@ -92,6 +92,8 @@
     }
     board.classList.add("tc-native-content");
     arrangeNativeForumCards();
+    arrangeNativeCategoryHeadings();
+    suppressNativeForumExtras();
     index.before(shell);
     inner.append(board);
     panel.append(inner);
@@ -126,22 +128,13 @@
       if (nativeTitle) {
         const intro = document.createElement("header");
         intro.className = "forum-display__intro tc-forum-intro";
-        const heading = document.createElement("h1");
         const forumId = params.get("showforum");
         const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
           const link = item.querySelector(".locations__subtitle[href]");
           return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
         });
         const name = locationPanel?.querySelector("h3")?.textContent.trim() || nativeTitle.textContent.trim();
-        for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
-          const span = document.createElement("span");
-          span.textContent = text;
-          if (ornamental) {
-            span.className = "forum-display__ornament";
-            span.setAttribute("aria-hidden", "true");
-          }
-          heading.append(span, document.createTextNode(" "));
-        }
+        const heading = createForumHeading(name);
         const description = document.createElement("div");
         description.className = "tc-forum-description";
         intro.append(heading, description);
@@ -277,13 +270,61 @@
     if (params.has("showforum")) arrangeForumControls();
   }
 
+  function createForumHeading(name) {
+    const heading = document.createElement("h1");
+    for (const [text, ornamental] of [["O", true], [name, false], ["P", true]]) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      if (ornamental) {
+        span.className = "forum-display__ornament";
+        span.setAttribute("aria-hidden", "true");
+      }
+      heading.append(span, document.createTextNode(" "));
+    }
+    return heading;
+  }
+
   function arrangeNativeForumCards() {
     for (const row of board.querySelectorAll("tr.forum-row")) {
       const table = row.closest("table");
       if (!table || row.cells.length !== 5) continue;
       row.classList.add("forum-row--card");
       table.classList.add("tc-forum-card-table");
+      table.closest(".tableborder")?.classList.add("tc-forum-card-section");
     }
+  }
+
+  function arrangeNativeCategoryHeadings() {
+    for (const category of board.querySelectorAll(".category")) {
+      const nativeTitle = category.querySelector(".maintitle");
+      const link = nativeTitle?.querySelector("a[href*='c=']");
+      if (!link || !category.querySelector(".tc-forum-card-table")) continue;
+      const intro = document.createElement("header");
+      intro.className = "forum-display__intro tc-forum-category-intro";
+      const heading = createForumHeading(link.textContent.trim());
+      heading.children[1].replaceChildren(link);
+      intro.append(heading);
+      const toggle = nativeTitle.querySelector("span");
+      if (toggle) {
+        toggle.classList.add("tc-forum-category-toggle");
+        intro.append(toggle);
+      }
+      nativeTitle.before(intro);
+      nativeTitle.classList.add("tc-native-suppressed");
+    }
+  }
+
+  function suppressNativeForumExtras() {
+    for (const node of board.querySelectorAll("#boardstats,.newstext")) {
+      if (node.id !== "boardstats" && !/^welcome back\b.*last visit/i.test(node.textContent.replace(/\s+/g, " "))) continue;
+      if (node.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick']")
+        || [...node.querySelectorAll("script")].some((script) => /google_ad_/.test(script.textContent))) {
+        console.warn("Kept a native forum section visible because it contains advertising.", node);
+        continue;
+      }
+      node.classList.add("tc-native-suppressed");
+    }
+    board.querySelector("#delcookiesrow")?.classList.add("tc-forum-actions");
   }
 
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.
