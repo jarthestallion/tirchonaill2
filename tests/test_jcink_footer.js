@@ -54,6 +54,14 @@ test("missing listed subforum counts do not produce a partial total", async () =
   assert.equal(target.textContent, "Thread total unavailable");
 });
 
+test("redirect rows are not counted as forums or treated as missing counts", async () => {
+  const redirect = forum("2", "-");
+  redirect.cells[4] = { textContent: "Redirected Hits: 3" };
+  const { context, footer, target } = setup({ 1: [redirect] });
+  await context.fillVisibleThreadTotal({ querySelectorAll: () => [forum("1", "12", ["2"]), redirect] }, footer);
+  assert.equal(target.textContent, "12 visible threads");
+});
+
 test("signed-in header uses the member name and hides its login buttons", () => {
   const { context } = setup();
   const heading = { classList: { add() {} } };
@@ -96,19 +104,26 @@ test("recent threads show four results and the arrows navigate without wrapping"
     cells[9] = { querySelectorAll: () => [{ textContent: "Maeve" }], childNodes: [{ nodeType: 3, textContent: "Today" }] };
     return { cells };
   });
+  let request;
   const context = {
-    URL,
+    URL, URLSearchParams,
     location: new URL("https://forum.example/index.php"),
     Node: { TEXT_NODE: 3 },
     document: { createElement: element, createTextNode: (text) => ({ textContent: text }) },
     DOMParser: class { parseFromString() { return { querySelectorAll: () => rows }; } },
-    fetch: async () => ({ ok: true, text: async () => "" }),
+    fetch: async (url, options) => {
+      request = { url, options };
+      return { ok: true, text: async () => "" };
+    },
     console: { warn() {} },
   };
   vm.createContext(context);
   vm.runInContext(source, context);
   context.loadRecentFooterTopic(footer);
   await new Promise(setImmediate);
+  assert.equal(request.options.method, "POST");
+  assert.equal(request.options.body.get("st_day"), "s7");
+  assert.equal(request.options.body.get("end_day"), "e0");
   const titles = () => Array.from(list.children, (card) => card.children[0].children[0].children[0].textContent);
   assert.deepEqual(titles(), ["Topic 1", "Topic 2", "Topic 3", "Topic 4"]);
   assert.equal(previous.disabled, true);

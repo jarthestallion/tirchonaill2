@@ -1588,7 +1588,8 @@ img.attach { border:2px outset #555;padding:2px }
     .login-panel__guest > div:first-child { min-width: 0; }
     .login-panel__guest h2.login-panel__welcome {
       overflow: hidden;
-      font-size: 13px;
+      margin: 4px 0 10px 4px;
+      font-size: 14.3px;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -4920,17 +4921,25 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .tc-forum-toolbar input[type=text] { width: 120px; }
 .forum-display .tc-forum-toolbar select { width: 145px; max-width: 100%; text-align: center; }
 .forum-display .tc-forum-toolbar :is(input[type=submit],input[type=button],button) { width: auto; padding: 0 6px; }
+.forum-display .tc-forum-active { font-size: 11.05px; text-align: center; text-transform: uppercase; }
+.forum-display .tc-forum-active * { font-size: inherit !important; text-align: center !important; text-transform: inherit; }
+.forum-display .tc-forum-active table { margin-inline: auto; }
 .forum-display .tc-forum-sort { margin: 12px auto 0; text-align: center; }
 .forum-display .tc-forum-sort table { width: auto; max-width: 100%; margin: 0 auto; }
 .forum-display .tc-forum-sort td { text-align: center; }
 .forum-display .tc-forum-sort select {
-  width: auto; max-width: 135px; min-height: 0; padding: 2px 6px; border: 1px solid #808080;
-  border-radius: 999px; background: #414243; color: #fff; font: 10px/1.4 "Open Sans",Arial,sans-serif; text-align: center;
+  box-sizing: border-box; width: 55px; max-width: 100%; height: 11px; min-height: 0; padding: 0 2px; border: 1px solid #808080;
+  border-radius: 999px; background: #414243; color: #fff; font: 8px/9px "Open Sans",Arial,sans-serif; text-align: center; text-align-last: center;
 }
 .forum-display .tc-forum-sort :is(input[type=submit],button) {
-  min-height: 0; padding: 2px 6px; border: 1px solid #808080; border-radius: 999px;
-  background: #414243; color: #fff; font: 10px/1.4 "Open Sans",Arial,sans-serif;
+  box-sizing: border-box; height: 11px; min-height: 0; padding: 0 3px; border: 1px solid #808080; border-radius: 999px;
+  background: #414243; color: #fff; font: 8px/9px "Open Sans",Arial,sans-serif;
 }
+.forum-display .tc-forum-toolbar__group--moderation { justify-content: center; }
+.forum-display .tc-forum-toolbar__group--moderation :is(select,input[type=submit],button) {
+  height: 11px; padding: 0 2px; font-size: 8px; line-height: 9px;
+}
+.forum-display .tc-forum-toolbar__group--moderation select { width: 72.5px; text-align-last: center; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
 .forum-display .forum-row__marker::before { background-image: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png"); }
@@ -10100,6 +10109,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
   const target = footer.querySelector("[data-tc-total-threads]");
   if (!target) return;
   const counts = new Map();
+  const redirects = new Set();
   const expected = new Set();
   const queued = new Set();
   const pending = [];
@@ -10112,9 +10122,15 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       const id = url.searchParams.get("showforum");
       if (url.origin !== location.origin || !id) continue;
       const rawCount = row.cells[2].textContent.trim();
+      if (rawCount === "-" && /redirected hits/i.test(row.cells[4].textContent)) {
+        redirects.add(id);
+        continue;
+      }
       if (!/^[\d,]+$/.test(rawCount)) throw new Error(`Invalid topic count for forum ${id}`);
       counts.set(id, Number(rawCount.replace(/,/g, "")));
-      const children = [...row.cells[1].querySelectorAll("a[href]")].map((child) => {
+      const childSelector = row.cells[1].querySelector(".tc-subforum-links")
+        ? ".tc-subforum-links a[href]" : "a[href]";
+      const children = [...row.cells[1].querySelectorAll(childSelector)].map((child) => {
         const childUrl = new URL(child.getAttribute("href"), location.href);
         const childId = childUrl.searchParams.get("showforum");
         return childUrl.origin === location.origin && childId !== id ? childId : null;
@@ -10138,7 +10154,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       }));
       pages.forEach(collect);
     }
-    if ([...expected].some((id) => !counts.has(id))) throw new Error("Some listed subforum counts could not be found.");
+    if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
     target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
@@ -10153,7 +10169,11 @@ function loadRecentFooterTopic(footer) {
   const next = footer.querySelector("[data-tc-recent-next]");
   if (!panel || !list || !previous || !next) return;
   const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
-  fetch(indexUrl.href, { credentials: "same-origin" })
+  fetch(indexUrl.href, {
+    method: "POST",
+    credentials: "same-origin",
+    body: new URLSearchParams({ st_day: "s7", end_day: "e0" }),
+  })
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -10181,8 +10201,8 @@ function loadRecentFooterTopic(footer) {
         if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
-        panel.textContent = "No active threads in the last 24 hours";
-        list.textContent = "No active threads in the last 24 hours";
+        panel.textContent = "No active threads in the last week";
+        list.textContent = "No active threads in the last week";
         return;
       }
 
@@ -14704,6 +14724,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
   const target = footer.querySelector("[data-tc-total-threads]");
   if (!target) return;
   const counts = new Map();
+  const redirects = new Set();
   const expected = new Set();
   const queued = new Set();
   const pending = [];
@@ -14716,9 +14737,15 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       const id = url.searchParams.get("showforum");
       if (url.origin !== location.origin || !id) continue;
       const rawCount = row.cells[2].textContent.trim();
+      if (rawCount === "-" && /redirected hits/i.test(row.cells[4].textContent)) {
+        redirects.add(id);
+        continue;
+      }
       if (!/^[\d,]+$/.test(rawCount)) throw new Error(`Invalid topic count for forum ${id}`);
       counts.set(id, Number(rawCount.replace(/,/g, "")));
-      const children = [...row.cells[1].querySelectorAll("a[href]")].map((child) => {
+      const childSelector = row.cells[1].querySelector(".tc-subforum-links")
+        ? ".tc-subforum-links a[href]" : "a[href]";
+      const children = [...row.cells[1].querySelectorAll(childSelector)].map((child) => {
         const childUrl = new URL(child.getAttribute("href"), location.href);
         const childId = childUrl.searchParams.get("showforum");
         return childUrl.origin === location.origin && childId !== id ? childId : null;
@@ -14742,7 +14769,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       }));
       pages.forEach(collect);
     }
-    if ([...expected].some((id) => !counts.has(id))) throw new Error("Some listed subforum counts could not be found.");
+    if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
     target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
@@ -14757,7 +14784,11 @@ function loadRecentFooterTopic(footer) {
   const next = footer.querySelector("[data-tc-recent-next]");
   if (!panel || !list || !previous || !next) return;
   const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
-  fetch(indexUrl.href, { credentials: "same-origin" })
+  fetch(indexUrl.href, {
+    method: "POST",
+    credentials: "same-origin",
+    body: new URLSearchParams({ st_day: "s7", end_day: "e0" }),
+  })
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -14785,8 +14816,8 @@ function loadRecentFooterTopic(footer) {
         if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
-        panel.textContent = "No active threads in the last 24 hours";
-        list.textContent = "No active threads in the last 24 hours";
+        panel.textContent = "No active threads in the last week";
+        list.textContent = "No active threads in the last week";
         return;
       }
 
@@ -15213,6 +15244,10 @@ function showSignedInHeader(root, userLinks) {
       if (!form) return;
       const group = document.createElement("div");
       group.className = "tc-forum-toolbar__group";
+      if (control === modSelect) {
+        group.classList.add("tc-forum-toolbar__group--moderation");
+        if (!control.title) control.title = control.options[0]?.textContent.trim() || "Topic Moderation Options";
+      }
       if (!form.contains(topicList)) {
         // The HTML parser can leave controls outside a form that starts inside a table.
         const detached = [...form.elements].filter((item) => !form.contains(item));
@@ -15797,7 +15832,7 @@ function showSignedInHeader(root, userLinks) {
 		<b><a class="tooltip" tooltip="<!-- |description_clean| -->" href="?showforum=<!-- |forum_id| -->" alt="<!-- |name| -->"><!-- |name_text| --></a></b>
 		<br />
 		<span class='desc'><span class='forum-desc'><!-- |description| --></span>
-		<!-- |subforums| -->
+		<span class="tc-subforum-links"><!-- |subforums| --></span>
 		<br />
 		<span class='forum-led-by'><!-- |moderators| --></span>
 		</span>
@@ -15895,7 +15930,7 @@ function showSignedInHeader(root, userLinks) {
 		
 	</table>
 	<!-- |mod_form_end| -->
-	<!-- |forum_active| -->
+	<div class="tc-forum-active"><!-- |forum_active| --></div>
 	<div class="tc-forum-sort"><!-- |sort_options| --></div>
 </div></item>
 <item name='board_stats'><div id='quick-login'>

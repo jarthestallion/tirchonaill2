@@ -315,6 +315,10 @@
       if (!form) return;
       const group = document.createElement("div");
       group.className = "tc-forum-toolbar__group";
+      if (control === modSelect) {
+        group.classList.add("tc-forum-toolbar__group--moderation");
+        if (!control.title) control.title = control.options[0]?.textContent.trim() || "Topic Moderation Options";
+      }
       if (!form.contains(topicList)) {
         // The HTML parser can leave controls outside a form that starts inside a table.
         const detached = [...form.elements].filter((item) => !form.contains(item));

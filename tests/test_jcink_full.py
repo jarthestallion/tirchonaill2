@@ -52,9 +52,11 @@ class FullSkinTests(unittest.TestCase):
         for name, token in (
             ("cat_head", "<% FORUM_ROWS %>"),
             ("subf_head", "<% FORUM_ROWS %>"),
+            ("forum_row", '<span class="tc-subforum-links"><!-- |subforums| --></span>'),
             ("topic_list_head", "<% TOPIC_ROWS %>"),
             ("topic_list_head", "<% ANNOUNCEMENTS %>"),
             ("topic_list_head", "<!-- |mod_form_end| -->"),
+            ("topic_list_head", '<div class="tc-forum-active"><!-- |forum_active| --></div>'),
             ("topic_list_head", '<div class="tc-forum-sort"><!-- |sort_options| --></div>'),
             ("memberlist_head", "<% MEMBERLIST_ROWS %>"),
         ):
@@ -83,6 +85,7 @@ class FullSkinTests(unittest.TestCase):
         wrapper = re.search(r"<wrappers>(.*?)</wrappers>", self.skin, re.S)[1]
         self.assertIn('item.querySelector(".locations__subtitle[href]")', wrapper)
         self.assertIn('row?.querySelector(".forum-desc")', wrapper)
+        self.assertIn('group.classList.add("tc-forum-toolbar__group--moderation")', wrapper)
         self.assertIn('credentials: "same-origin"', wrapper)
         self.assertIn('nativeTitle.append(newTopic)', wrapper)
         self.assertIn("<!-- |forum_name| -->", self.templates["topic_list_head"])
@@ -99,6 +102,7 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>', preview)
         self.assertEqual(preview.count('class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>'), 2)
         self.assertIn('class="tc-forum-sort"', preview)
+        self.assertIn('class="tc-forum-active">1 User(s) are browsing this forum', preview)
         self.assertNotIn("Find your next story", preview)
 
     def test_skin_includes_native_route_adapters_and_guidebook_not_mock_posts(self):

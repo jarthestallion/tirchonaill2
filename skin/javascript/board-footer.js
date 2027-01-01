@@ -9,6 +9,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
   const target = footer.querySelector("[data-tc-total-threads]");
   if (!target) return;
   const counts = new Map();
+  const redirects = new Set();
   const expected = new Set();
   const queued = new Set();
   const pending = [];
@@ -21,9 +22,15 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       const id = url.searchParams.get("showforum");
       if (url.origin !== location.origin || !id) continue;
       const rawCount = row.cells[2].textContent.trim();
+      if (rawCount === "-" && /redirected hits/i.test(row.cells[4].textContent)) {
+        redirects.add(id);
+        continue;
+      }
       if (!/^[\d,]+$/.test(rawCount)) throw new Error(`Invalid topic count for forum ${id}`);
       counts.set(id, Number(rawCount.replace(/,/g, "")));
-      const children = [...row.cells[1].querySelectorAll("a[href]")].map((child) => {
+      const childSelector = row.cells[1].querySelector(".tc-subforum-links")
+        ? ".tc-subforum-links a[href]" : "a[href]";
+      const children = [...row.cells[1].querySelectorAll(childSelector)].map((child) => {
         const childUrl = new URL(child.getAttribute("href"), location.href);
         const childId = childUrl.searchParams.get("showforum");
         return childUrl.origin === location.origin && childId !== id ? childId : null;
@@ -47,7 +54,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       }));
       pages.forEach(collect);
     }
-    if ([...expected].some((id) => !counts.has(id))) throw new Error("Some listed subforum counts could not be found.");
+    if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
     target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
@@ -62,7 +69,11 @@ function loadRecentFooterTopic(footer) {
   const next = footer.querySelector("[data-tc-recent-next]");
   if (!panel || !list || !previous || !next) return;
   const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
-  fetch(indexUrl.href, { credentials: "same-origin" })
+  fetch(indexUrl.href, {
+    method: "POST",
+    credentials: "same-origin",
+    body: new URLSearchParams({ st_day: "s7", end_day: "e0" }),
+  })
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
@@ -90,8 +101,8 @@ function loadRecentFooterTopic(footer) {
         if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
           throw new Error("Active-topic results were not recognized.");
         }
-        panel.textContent = "No active threads in the last 24 hours";
-        list.textContent = "No active threads in the last 24 hours";
+        panel.textContent = "No active threads in the last week";
+        list.textContent = "No active threads in the last week";
         return;
       }
 

@@ -65,6 +65,16 @@ def main():
         "http://files.b1.jcink.com/themes/", "https://files.jcink.net/themes/"
     )
     items["topic_row"] = read("skin/templates/topic-row-jcink.html")
+    if items["forum_row"].count("<!-- |subforums| -->") != 1:
+        raise ValueError("Expected one subforum-list token.")
+    items["forum_row"] = items["forum_row"].replace(
+        "<!-- |subforums| -->", '<span class="tc-subforum-links"><!-- |subforums| --></span>'
+    )
+    if items["topic_list_head"].count("<!-- |forum_active| -->") != 1:
+        raise ValueError("Expected one forum activity token.")
+    items["topic_list_head"] = items["topic_list_head"].replace(
+        "<!-- |forum_active| -->", '<div class="tc-forum-active"><!-- |forum_active| --></div>'
+    )
     items["topic_list_head"] = items["topic_list_head"].replace(
         "<!-- |sort_options| -->", '<div class="tc-forum-sort"><!-- |sort_options| --></div>'
     )

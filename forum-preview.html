@@ -821,7 +821,8 @@
     .login-panel__guest > div:first-child { min-width: 0; }
     .login-panel__guest h2.login-panel__welcome {
       overflow: hidden;
-      font-size: 13px;
+      margin: 4px 0 10px 4px;
+      font-size: 14.3px;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -3959,7 +3960,7 @@
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,700;1,400;1,700&amp;display=swap">
 <link rel="stylesheet" href="skin/css/forum-row.css?v=1e40c0b57d61">
-<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=c102a924eb1b">
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=84db15fd6be4">
 </head>
 
 <body>
@@ -4297,6 +4298,7 @@
   </div>
 </article>
       </div>
+      <div class="tc-forum-active">1 User(s) are browsing this forum (0 Guests and 0 Anonymous Users)<br>1 Members: jar</div>
       <div class="tc-forum-sort">Showing 1 of 1 topics sorted by
         <select aria-label="Sort by"><option>last post date</option></select> in
         <select aria-label="Sort order"><option>descending order</option></select> from
@@ -4307,7 +4309,7 @@
     <div class="tc-forum-toolbar">
       <a class="forum-display__new-topic" href="new-topic-preview.html">New Topic</a>
       <form><input type="text" aria-label="Search this forum" placeholder="Search this forum"><input type="submit" value="Go"></form>
-      <div class="tc-forum-toolbar__group"><select aria-label="Topic moderation"><option>» Topic Moderation Options «</option></select><button type="button">Go</button></div>
+      <div class="tc-forum-toolbar__group tc-forum-toolbar__group--moderation"><select aria-label="Topic moderation" title="Topic Moderation Options"><option>» Topic Moderation Options «</option></select><button type="button">Go</button></div>
       <div class="tc-forum-toolbar__group"><select aria-label="Forum jump"><option> - the village center</option></select><button type="button">Go</button></div>
     </div>
     <nav class="forum-display__breadcrumbs forum-display__return" aria-label="Return navigation"><a href="index.html">Return to Tir Chonaill</a><a href="#forum-page-title">Back to The Village Center</a></nav>
