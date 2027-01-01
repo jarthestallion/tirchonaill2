@@ -87,7 +87,7 @@ If the user adds a file whose name differs from the above, follow the user's nam
 
 ### 5.1 The golden source of truth
 
-The **default JCink skin exported into this repo** is the authority. Before writing any template, read the existing file and reuse the tags that appear in it. When creating a new piece of markup inside a template, copy the surrounding tags rather than composing your own.
+The **default JCink skin and template sets exported into this repo**, together with the user-supplied documentation in `docs/jcink-html-templates.md`, are the authority. Read that reference and the applicable exported template before writing template code. Variables are section-specific; preserve existing tokens when the documentation and an export differ until the alias is verified. Do not assume an empty `<templates>` section contains the built-in default templates.
 
 ### 5.2 Tag families you will encounter
 
@@ -355,6 +355,7 @@ Add the viewport meta, then `@media` rules. Wrap wide tables in a scroll contain
 
 ## 16. Project-Specific Notes (fill in / keep updated)
 
+- JCink HTML Templates: read `docs/jcink-html-templates.md` before integrating previews. It records the supplied variables, required row outputs, permalink anchor and exact Quick Edit structure. The supplied default template set is preserved at `original/Jcink Forum Hosting Default 1.0.1-templates.xml`; it does not include Main Profile or Member List Header/Row bodies. Create template sets under Admin CP > Skins and Templates > HTML Templates, then allocate them under Manage Skin Sets. Custom fields must be mapped to actual Admin CP field numbers, never guessed.
 - Posting: when Trigger warning is selected on a topic or reply, let the writer enter the specific warning and display it with that post's warning icon. A new topic accepts a chapter number in digits rather than a fixed chapter list; map it to the thread's top pill using words (for example, `1` displays `Chapter One`). The current posting and thread pages are visual previews only: confirm a supported JCink storage and rendering mechanism before implementing persistence, without inventing template tags.
 - Forum name: Tir Chonaill
 - Reference design: see `/design/` (homepage/index screenshot)
