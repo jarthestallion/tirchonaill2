@@ -1298,7 +1298,7 @@ img.attach { border:2px outset #555;padding:2px }
       flex: none;
       color: var(--yellow);
       font-size: 14px;
-      content: "▸";
+      content: "\0025b8";
     }
 
     .site-menu__links a:hover,
@@ -2274,7 +2274,7 @@ img.attach { border:2px outset #555;padding:2px }
     }
 
     /* Stack before the row exceeds the 75%-wide panel above it. */
-    @container recent-panels (width < 1146.667px) {
+    @container recent-panels not (width >= 1146.667px) {
       .recent-threads.recent-threads--spacious {
         width: 75%;
         grid-template-columns: minmax(0, 1fr);
@@ -3190,7 +3190,7 @@ img.attach { border:2px outset #555;padding:2px }
     }
 
     .locations__places li::before {
-      content: "▸";
+      content: "\0025b8";
       flex-shrink: 0;
       font-style: normal;
     }
@@ -4778,7 +4778,7 @@ html.tc-index-active #innerwrapper { padding: 0; }
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
             </a>
           </div>
-          <span class="site-menu__icon-divider" aria-hidden="true">✦</span>
+          <span class="site-menu__icon-divider" aria-hidden="true">&#10022;</span>
           <div class="site-menu__quick-links">
             <a class="site-menu__icon-link" href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 4V6L7 10H3zM7 14l2 6h3l-1.5-4.5M20 9v6"></path><path d="M20 6.5a8 8 0 0 1 0 11"></path></svg>
@@ -4997,13 +4997,13 @@ html.tc-index-active #innerwrapper { padding: 0; }
 
         <p class="subtitle">
           Village-life animanga roleplay
-          <span>·</span>
+          <span>&#183;</span>
           Tales
-          <span>×</span>
+          <span>&#215;</span>
           Mabinogi
-          <span>×</span>
+          <span>&#215;</span>
           Harvest Moon
-          <span>×</span>
+          <span>&#215;</span>
           Dungeon Meshi
         </p>
 
@@ -5011,9 +5011,9 @@ html.tc-index-active #innerwrapper { padding: 0; }
           <div class="grid">
             <section class="card summary" aria-label="Tir Chonaill introduction">
               <div class="summary__copy">
-                <p>If you’re new to the site, start with the guidebook. It covers everything you need to get started. Returning members should keep an eye on the site calendar and updates, which are also announced on Discord.</p>
-                <p>Our role-play takes loose inspiration from a variety of anime, manga, and games, but we’ve reworked significant parts of their lore to create something of our own. The main storyline draws inspiration from <em>Tales of Symphonia</em>, while <em>Frieren</em> has influenced how we approach the history of magic, <em>Fullmetal Alchemist</em> our alchemy, <em>Dungeon Meshi</em> our dungeons, and <em>Harvest Moon</em> our farming and gift-giving systems. It’s all mixed together! You don’t need to know or have experience with any of these series to participate. Everyone is learning the world together, and everything you need to know is explained in the guidebook.</p>
-                <p>Have questions? We’re always happy to help! You don’t need any prior experience with Jcink to join, either. If you’re new to the platform and would like a hand getting started, just ask.</p>
+                <p>If you&#8217;re new to the site, start with the guidebook. It covers everything you need to get started. Returning members should keep an eye on the site calendar and updates, which are also announced on Discord.</p>
+                <p>Our role-play takes loose inspiration from a variety of anime, manga, and games, but we&#8217;ve reworked significant parts of their lore to create something of our own. The main storyline draws inspiration from <em>Tales of Symphonia</em>, while <em>Frieren</em> has influenced how we approach the history of magic, <em>Fullmetal Alchemist</em> our alchemy, <em>Dungeon Meshi</em> our dungeons, and <em>Harvest Moon</em> our farming and gift-giving systems. It&#8217;s all mixed together! You don&#8217;t need to know or have experience with any of these series to participate. Everyone is learning the world together, and everything you need to know is explained in the guidebook.</p>
+                <p>Have questions? We&#8217;re always happy to help! You don&#8217;t need any prior experience with Jcink to join, either. If you&#8217;re new to the platform and would like a hand getting started, just ask.</p>
               </div>
             </section>
 
@@ -5127,31 +5127,31 @@ html.tc-index-active #innerwrapper { padding: 0; }
                 <div class="membergroup-art" aria-hidden="true"></div>
                 <img class="membergroup-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png" alt="">
                 <strong class="membergroup-name">Canol</strong>
-                <span>—</span>
+                <span>&#8212;</span>
               </a>
               <a class="purple-membergroups" href="index.php?act=Members" data-group="Dwyrainol" aria-label="Dwyrainol group; open member directory">
                 <div class="membergroup-art" aria-hidden="true"></div>
                 <img class="membergroup-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png" alt="">
                 <strong class="membergroup-name">Dwyrainol</strong>
-                <span>—</span>
+                <span>&#8212;</span>
               </a>
               <a class="purple-membergroups" href="index.php?act=Members" data-group="Gorllewinol" aria-label="Gorllewinol group; open member directory">
                 <div class="membergroup-art" aria-hidden="true"></div>
                 <img class="membergroup-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png" alt="">
                 <strong class="membergroup-name">Gorllewinol</strong>
-                <span>—</span>
+                <span>&#8212;</span>
               </a>
               <a class="purple-membergroups" href="index.php?act=Members" data-group="Merventel" aria-label="Merventel group; open member directory">
                 <div class="membergroup-art" aria-hidden="true"></div>
                 <img class="membergroup-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png" alt="">
                 <strong class="membergroup-name">Merventel</strong>
-                <span>—</span>
+                <span>&#8212;</span>
               </a>
               <a class="purple-membergroups" href="index.php?act=Members" data-group="Deheuol" aria-label="Deheuol group; open member directory">
                 <div class="membergroup-art" aria-hidden="true"></div>
                 <img class="membergroup-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png" alt="">
                 <strong class="membergroup-name">Deheuol</strong>
-                <span>—</span>
+                <span>&#8212;</span>
               </a>
             </nav>
 
@@ -5805,7 +5805,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const guests = onlineCounts[0].textContent.trim();
     const members = onlineCounts[1].textContent.trim();
     const anonymous = onlineCounts[2].textContent.trim();
-    caption.textContent = `${members} members · ${guests} guests · ${anonymous} anonymous`;
+    caption.textContent = `${members} members \u00b7 ${guests} guests \u00b7 ${anonymous} anonymous`;
   }
   const online = boardStats.querySelector(".thin");
   const onlineAvatars = preview.querySelector("[data-tc-online-avatars]");

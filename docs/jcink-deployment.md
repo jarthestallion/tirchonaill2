@@ -46,10 +46,38 @@ are static sample pages: nothing on them posts, searches or reads forum data.
 
 ## Installing the skin XML
 
-`skin/export/tir-chonaill-skin.xml` is a complete skin file (stylesheet, wrappers
-and templates) built from the reference export with the redesigned home page.
-In Admin CP, choose the skin XML upload to install it as a new skin, then
-preview it before applying it to the board. Regenerate it with
-`python3 scripts/build-jcink-index.py "original/Jcink Forum Hosting Purple-Full.xml" skin/export/tir-chonaill-skin.xml --name "Tir Chonaill"`.
-A skin file cannot carry Webpage Maker pages, so the other previews still need
-the pasted pages above.
+`skin/export/tir-chonaill-skin.xml` is a full JCink skin file with all four
+sections JCink exports (stylesheet, wrappers, macros, templates), in the layout
+of the reference export. Compared with that export it adds only the redesigned
+home page: its CSS, the board wrapper markup and script. Macros and templates
+are unchanged, so the forum, thread, profile and other views keep JCink's
+default templates, and the other previews still need the pasted pages above.
+
+1. Download the raw file from GitHub. Do not open the GitHub Pages URL; a
+   browser tries to parse `.xml` files and reports an error, because the file
+   is a raw dump like JCink's own exports, not well-formed XML.
+2. In Admin CP, open Skins and Templates, then Manage Skin Sets, and upload the
+   file under "Create new skin set". It installs as a new skin set named
+   "Tir Chonaill"; the current skin is not changed.
+3. Check the new set as a guest and as a member before making it the default.
+
+Regenerate it after changing `index.html` or `skin/javascript/index-jcink.js`
+(a test fails while the download is out of date):
+
+```
+python3 scripts/build-jcink-index.py "original/Jcink Forum Hosting Purple-Full.xml" skin/export/tir-chonaill-skin.xml --name "Tir Chonaill"
+python3 scripts/jcink_skin.py skin/export/tir-chonaill-skin.xml
+```
+
+The builder refuses to write a file that fails `scripts/jcink_skin.py`. Its
+checks follow JCink's own export and the upload notes: one section of each
+kind in JCink's order, a `.post1` rule for the upload validation, every wrapper
+tag present once, balanced CSS, and ASCII-only text (the home page's symbols
+are written as HTML references, or as CSS and JavaScript escapes). The
+stylesheet is also kept free of characters that break XML parsing.
+
+The file has not been uploaded to a JCink board, so the importer itself is
+unverified. If JCink rejects it, note the exact message shown. JCink's wiki
+also describes upload boxes under Board Wrappers and Stylesheets that extract
+just that section from a skin file, which is a way to install the same file in
+pieces.

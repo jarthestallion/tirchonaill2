@@ -5,9 +5,13 @@ import argparse
 from html import escape
 from pathlib import Path
 import re
+import sys
 from urllib.parse import unquote
 
 root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import jcink_skin
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path, help="Full JCink skin export")
 parser.add_argument("output", type=Path, help="New test-skin file")
@@ -18,6 +22,7 @@ if args.input.resolve() == args.output.resolve():
 
 home = (root / "index.html").read_text(encoding="utf-8")
 skin = args.input.read_text(encoding="utf-8")
+base_skin = skin
 integration = (root / "skin/javascript/index-jcink.js").read_text(encoding="utf-8")
 public_root = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 guide_url = "https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1"
@@ -61,6 +66,8 @@ variables = re.sub(
     variables,
 )
 style = style.replace(".login-panel__actions button", ".login-panel__actions :is(button, a)")
+# Range syntax needs a raw "<", which a skin file's stylesheet must not contain.
+style = re.sub(r"\(\s*width\s*<\s*([\d.]+px)\s*\)", r"not (width >= \1)", style)
 
 start = home.index("  <svg ", home.index("<body>"))
 end = home.index("\n  </main>", start) + len("\n  </main>")
@@ -198,9 +205,14 @@ skin = replace_once(
 )
 skin, count = re.subn(
     r"(<skinname>).*?(</skinname>)",
-    lambda match: match[1] + escape(args.name, quote=False) + match[2],
+    lambda match: match[1] + jcink_skin.html_references(escape(args.name, quote=False)) + match[2],
     skin, count=1, flags=re.DOTALL,
 )
 if count != 1:
     raise ValueError("Expected one skin name")
+skin = jcink_skin.replace_section(skin, "stylesheet", jcink_skin.ascii_css)
+skin = jcink_skin.replace_section(skin, "wrappers", jcink_skin.ascii_wrapper)
+found = jcink_skin.problems(skin, base=base_skin)
+if found:
+    raise ValueError("The skin file would not import cleanly:\n- " + "\n- ".join(found))
 args.output.write_text(skin, encoding="utf-8")

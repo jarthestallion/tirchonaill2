@@ -10,15 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts/build-jcink-index.py"
 MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>'
 BELL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>'
-BASE = """<skin><skinname>Base</skinname>
+BASE = """<?xml version="1.0"?>
+<skin><skinname>Base</skinname>
 <stylesheet>
+.post1 { background: #fff; }
 a:link, a:visited, a:active { color: #550464; text-decoration: underline; }
 a:hover { color: gray; }
 </stylesheet>
-<wrappers><html><head><% CSS %><% JAVASCRIPT %></head><body>
+<wrappers><html><head><title><% TITLE %></title><% CSS %><% JAVASCRIPT %></head><body>
 <{LOGO}><% BOARD HEADER %><% NAVIGATION %><% DSHOUTBOX %>
 <% BOARD %><% SKIN_SELECTOR %><% COPYRIGHT %>
-</body></html></wrappers></skin>"""
+</body></html></wrappers>
+<macros><item name='B_NEW'><img src="new.png"></item></macros>
+<templates></templates></skin>"""
 
 
 class IndexSkinTests(unittest.TestCase):
@@ -234,7 +238,7 @@ class IndexSkinTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "base.xml"
             output = Path(directory) / "skin.xml"
-            source.write_text(BASE.replace("</wrappers>", "</wrappers><templates></templates>"))
+            source.write_text(BASE)
             result = subprocess.run(
                 ["python3", str(BUILDER), str(source), str(output), "--name", "Tir & Chonaill"],
                 capture_output=True, text=True,
@@ -242,9 +246,43 @@ class IndexSkinTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             skin = output.read_text()
             self.assertIn("<skinname>Tir &amp; Chonaill</skinname>", skin)
-            for tag in ("stylesheet", "wrappers", "templates"):
+            for tag in ("stylesheet", "wrappers", "macros", "templates"):
                 self.assertEqual(skin.count(f"<{tag}>"), 1)
                 self.assertEqual(skin.count(f"</{tag}>"), 1)
+
+    def test_output_is_ascii_and_keeps_the_stylesheet_xml_safe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "base.xml"
+            output = Path(directory) / "skin.xml"
+            source.write_text(BASE)
+            subprocess.run(
+                ["python3", str(BUILDER), str(source), str(output)],
+                check=True, capture_output=True, text=True,
+            )
+            skin = output.read_text()
+        self.assertTrue(skin.isascii())
+        stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", skin, re.S)[1]
+        self.assertNotIn("<", stylesheet)
+        self.assertIn("@container recent-panels not (width >= 1146.667px)", stylesheet)
+        self.assertIn('content: "\\0025b8";', stylesheet)
+        self.assertIn("members \\u00b7 ${guests} guests", skin)
+
+    def test_rejects_base_exports_that_jcink_would_not_accept(self):
+        for label, broken in (
+            ("templates", BASE.replace("<templates></templates>", "")),
+            ("post1", BASE.replace(".post1 { background: #fff; }", "")),
+        ):
+            with self.subTest(missing=label), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "base.xml"
+                output = Path(directory) / "skin.xml"
+                source.write_text(broken)
+                result = subprocess.run(
+                    ["python3", str(BUILDER), str(source), str(output)],
+                    capture_output=True, text=True,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("would not import cleanly", result.stderr)
+                self.assertFalse(output.exists())
 
     def test_rejects_unknown_base_link_styles(self):
         with tempfile.TemporaryDirectory() as directory:
