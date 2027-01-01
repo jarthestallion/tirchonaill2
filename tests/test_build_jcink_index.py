@@ -123,6 +123,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn("a:visited:not(:where(.tc-preview *))", result)
         self.assertIn("a:hover:not(:where(.tc-preview *))", result)
         self.assertIn("tc-native-suppressed", result)
+        # The loading screen must take effect before any native styles or markup.
+        self.assertLess(result.index("classList.add('tc-loading')"), result.index("<% CSS %>"))
         self.assertIn("This forum is not available to your account.", result)
         self.assertIn('data-tc-notifications aria-label="Notifications unavailable" aria-disabled="true"', result)
         self.assertIn('data-tc-messages aria-label="Messages unavailable" aria-disabled="true"', result)

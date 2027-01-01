@@ -4706,7 +4706,17 @@ html.tc-index-active #innerwrapper { padding: 0; }
 
 <!DOCTYPE html>
 <html>
-    <head> 
+    <head>
+<style>html.tc-loading { background: #343536 !important; } html.tc-loading body { visibility: hidden !important; }</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reveal = () => root.classList.remove('tc-loading');
+  root.classList.add('tc-loading');
+  document.addEventListener('DOMContentLoaded', () => setTimeout(reveal, 0));
+  setTimeout(reveal, 8000);
+})();
+</script> 
 	<title><% TITLE %></title> 
 	<% CSS %> 
 	<% JAVASCRIPT %> 

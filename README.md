@@ -22,6 +22,9 @@ The recent clicks, active threads, recent topics, and top posters previews share
 
 ## JCink index test skin
 
+Generated skins show a plain dark screen while loading, so the default JCink
+layout does not flash before the custom one is applied.
+
 Create an index-only test skin from a full JCink skin export with
 `python3 scripts/build-jcink-index.py base.xml index-test.xml`. Import the result
 as a **new** skin set under Admin CP → Skins & Templates → Manage Skin Sets; do

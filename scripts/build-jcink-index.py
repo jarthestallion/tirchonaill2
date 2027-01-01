@@ -211,6 +211,20 @@ skin = replace_once(
 )
 skin = replace_once(skin, "<% BOARD %>", '<div id="tc-index-board"><% BOARD %></div>')
 skin = replace_once(skin, "</body>", script + "</body>")
+# Hide the default JCink layout until the DOMContentLoaded adapters have run.
+# The class is added by script, so visitors without JavaScript are not blocked.
+loader = (
+    "<style>html.tc-loading { background: #343536 !important; }"
+    " html.tc-loading body { visibility: hidden !important; }</style>\n"
+    "<script>\n(() => {\n"
+    "  const root = document.documentElement;\n"
+    "  const reveal = () => root.classList.remove('tc-loading');\n"
+    "  root.classList.add('tc-loading');\n"
+    "  document.addEventListener('DOMContentLoaded', () => setTimeout(reveal, 0));\n"
+    "  setTimeout(reveal, 8000);\n"
+    "})();\n</script>"
+)
+skin = replace_once(skin, "<head>", "<head>\n" + loader)
 skin = replace_once(
     skin,
     "</head>",
