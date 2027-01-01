@@ -10,10 +10,11 @@ RAW = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 
 
 class UladhMapTests(unittest.TestCase):
-    def test_marketplaces_have_their_own_images(self):
+    def test_locations_with_dedicated_images(self):
         images = {
             "Sen Mag Marketplace": "senmagmarekt.jpg",
             "Dugald Marketplace": "dugald_marketplace.jpg",
+            "Dugald Castle": "dugald_castle.jpg",
         }
         for image in images.values():
             self.assertTrue((ROOT / "assets/images/backgrounds" / image).is_file())
@@ -48,6 +49,9 @@ class UladhMapTests(unittest.TestCase):
                 self.assertRegex(viewport, r'\bhidden\b')
                 self.assertIn('tabindex="0"', viewport)
                 self.assertIn(f'src="{image}"', detail)
+                self.assertIn(">Tara</text>", detail)
+                self.assertIn(">Dunbarton</text>", detail)
+                self.assertIn("double-click to zoom in, right-click to zoom out", viewport)
                 self.assertNotIn("guidebook-map__point", detail)
                 self.assertNotIn('addMapPoints(document.getElementById("uladh-detail-map")', text)
 

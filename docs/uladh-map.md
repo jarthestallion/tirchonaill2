@@ -9,13 +9,16 @@ URL; omit it when no verified forum exists. Tir Chonaill currently links to the
 design-only forum preview.
 
 The eye button switches to a marker-free detailed map, hides the sidebar, and
-provides zoom, scrolling, keyboard panning, and drag controls. Select it again
+provides zoom, scrolling, keyboard panning, and drag controls. Double-click to
+zoom in or right-click to zoom out; the toolbar buttons also control zoom.
+Labels mark locations identifiable on the detailed map. Select the eye again
 to return to the location map and navigation.
 
 `uladhForums` groups the location dots under the five planned Uladh forums.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Castle and marketplace dots generally
-use their parent area's image; Sen Mag and Dugald marketplaces have their own images.
+use their parent area's image; Dugald Castle and the Sen Mag and Dugald
+marketplaces have their own images.
 
 The sixth planned forum is Eastern Lands, covering the Continent of Iria and
 the Island of Belfast. Its dots appear on the existing Map of Erinn with their

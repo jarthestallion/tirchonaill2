@@ -1066,6 +1066,23 @@
     height: auto;
     border-radius: 16px;
   }
+  .guidebook-map__detail-labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .guidebook-map__detail-labels text {
+    fill: #43291c;
+    stroke: #f6e2bb;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font: 700 17px Arial, sans-serif;
+    text-anchor: middle;
+  }
   #guide-map-erinn .guidebook-map {
     border: 0;
     border-radius: 0;
@@ -2780,9 +2797,33 @@
         <div class="guidebook-map" id="uladh-map">
           <img src="assets/images/backgrounds/uladh-map.png" width="893" height="811" alt="Map of Uladh, showing its settlements, roads, rivers, and surrounding regions">
         </div>
-        <div class="guidebook-map__viewport" id="uladh-detail-viewport" role="region" aria-label="Detailed map of Uladh; scroll, drag, or use the arrow keys to pan" tabindex="0" hidden>
+        <div class="guidebook-map__viewport" id="uladh-detail-viewport" role="region" aria-label="Detailed map of Uladh; double-click to zoom in, right-click to zoom out; scroll, drag, or use the arrow keys to pan" tabindex="0" hidden>
           <div class="guidebook-map" id="uladh-detail-map">
             <img src="assets/images/backgrounds/mapofuladh.png" width="4274" height="5000" alt="Detailed map of Uladh" draggable="false">
+            <svg class="guidebook-map__detail-labels" viewBox="0 0 1000 1170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <text x="750" y="60">Sidhe Sneachta</text>
+              <text x="790" y="180">Tir Chonaill</text>
+              <text x="565" y="165">Cuilin Castle</text>
+              <text x="390" y="260">Taillteann</text>
+              <text x="145" y="310">Corrib Valley</text>
+              <text x="585" y="325">Sliab Cuilin</text>
+              <text x="860" y="300">Dugald Castle</text>
+              <text x="750" y="340">Dugald Aisle</text>
+              <text x="425" y="466">Abb Neagh Castle</text>
+              <text x="460" y="525">Abb Neagh</text>
+              <text x="100" y="540">Tara</text>
+              <text x="300" y="615">Blago Prairie</text>
+              <text x="675" y="595">Osna Sail</text>
+              <text x="735" y="565">Dunbarton</text>
+              <text x="890" y="585">Port Cobh</text>
+              <text x="465" y="675">Emain Macha</text>
+              <text x="600" y="755">Sen Mag Plains</text>
+              <text x="800" y="708">Gairech Hills</text>
+              <text x="800" y="885">Bangor</text>
+              <text x="570" y="945">Sen Mag Castle</text>
+              <text x="805" y="930">Morva Aisle</text>
+              <text x="800" y="1035">Port Ceann</text>
+            </svg>
           </div>
         </div>
       </article>
@@ -2939,7 +2980,8 @@
     const uladhArtwork = {
       "abb neagh.jpg": ["Abb Neagh", "Abb Neagh Castle", "Abb Neagh Marketplace"],
       "cuilin.jpg": ["Cuilin", "Sliab Cuilin", "Cuilin Castle", "Cuilin Marketplace"],
-      "rural.jpg": ["Dugald", "Dugald Castle", "Dugald Aisle"],
+      "rural.jpg": ["Dugald", "Dugald Aisle"],
+      "dugald_castle.jpg": ["Dugald Castle"],
       "dugald_marketplace.jpg": ["Dugald Marketplace"],
       "plains deg mag.jpg": ["Sen Mag", "Sen Mag Plains", "Sen Mag Castle"],
       "senmagmarekt.jpg": ["Sen Mag Marketplace"],
@@ -3241,11 +3283,21 @@
     const uladhHelp = uladhArticle.querySelector(".guidebook-map__uladh-help");
     const uladhMap = document.getElementById("uladh-map");
     setupMapPan(uladhArticle, uladhDetail);
+    uladhDetail.addEventListener("dblclick", (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      uladhZoom.querySelector('[data-map-zoom="in"]').click();
+    });
+    uladhDetail.addEventListener("contextmenu", (event) => {
+      if (event.button !== 2) return;
+      event.preventDefault();
+      uladhZoom.querySelector('[data-map-zoom="out"]').click();
+    });
     function setUladhDetail(show) {
       uladhDetail.hidden = !show;
       uladhMap.hidden = show;
       uladhZoom.hidden = !show;
-      uladhHelp.textContent = show ? "Zoom, scroll, and drag to explore." : "Select a dot to explore a location.";
+      uladhHelp.textContent = show ? "Double-click to zoom in; right-click to zoom out. Scroll or drag to explore." : "Select a dot to explore a location.";
       guidebook.classList.toggle("guidebook-page--sidebar-collapsed", show);
       uladhToggle.setAttribute("aria-expanded", String(show));
       const label = show ? "Show location map and navigation" : "Show detailed map and hide navigation";
