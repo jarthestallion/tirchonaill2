@@ -3925,8 +3925,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="skin/css/forum-display-preview.css?v=8e6a136eeff5">
 <link rel="stylesheet" href="skin/css/thread-preview.css?v=a47460a89bb9">
-<link rel="stylesheet" href="skin/css/store-preview.css?v=0c5b3cc55dd9">
+<link rel="stylesheet" href="skin/css/store-preview.css?v=d0687f39863b">
 </head>
 
 <body>
@@ -4184,9 +4185,10 @@
       <img src="assets/images/backgrounds/---to-tarot21-the-world.png" alt="">
     </span>
 
-<div class="store-display">
-  <div class="store-display__inner">
-    <p class="store-display__pill">Site Shop</p>
+<!-- DESIGN PREVIEW ONLY: Site Shop, not a live JCink store. -->
+<div class="forum-display thread-display store-display">
+  <div class="forum-display__inner store-display__inner">
+    <p class="forum-display__pill store-display__pill">Site Shop</p>
     <nav class="store-display__breadcrumbs forum-display__breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Tir Chonaill</a></li>
@@ -4194,97 +4196,59 @@
       </ol>
     </nav>
 
-    <header class="store-display__intro">
-      <p class="store-display__eyebrow">A little something for every journey</p>
-      <h1>The Site Shop</h1>
-      <p>Browse provisions, resources, and opportunities gathered for life and adventure in Erinn.</p>
-    </header>
+    <div class="character-catalog store-display__layout">
+      <section class="store-display__content" aria-labelledby="store-title">
+        <header class="store-display__intro">
+          <h1 class="character-yellow-header" id="store-title">The Site Shop</h1>
+          <p class="chara-yellow-para">Browse provisions, resources, and opportunities gathered for life and adventure in Erinn.</p>
+        </header>
 
-    <div class="store-display__layout">
-      <aside class="store-display__sidebar" aria-label="Store menu">
-        <section class="store-display__menu-card">
-          <h2><i class="fa-solid fa-user" aria-hidden="true"></i> Your Account</h2>
-          <p class="store-display__welcome">Welcome, Guest</p>
-          <nav class="store-display__links" aria-label="Personal links">
-            <a href="#inventory"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Inventory</a>
-            <a href="#bank"><i class="fa-solid fa-vault" aria-hidden="true"></i> Bank</a>
-            <a href="#send-money"><i class="fa-solid fa-coins" aria-hidden="true"></i> Send Money</a>
-            <a href="#send-item"><i class="fa-solid fa-gift" aria-hidden="true"></i> Send an Item</a>
-          </nav>
-        </section>
+        <nav class="thread-display__toolbar store-display__tabs" aria-label="Shop links">
+          <a class="thread-display__pagination" href="#categories" aria-current="page">Browse Categories</a>
+          <a class="thread-display__pagination" href="#recent">Recent Purchases</a>
+        </nav>
 
-        <section class="store-display__menu-card">
-          <h2><i class="fa-solid fa-store" aria-hidden="true"></i> Shop</h2>
-          <nav class="store-display__links" aria-label="Shop links">
-            <a class="is-current" href="#categories" aria-current="page"><i class="fa-solid fa-compass" aria-hidden="true"></i> Browse Categories</a>
-            <a href="#recent"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent Purchases</a>
-          </nav>
-        </section>
-
-        <p class="store-display__sidebar-note"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Every purchase helps your story grow.</p>
-      </aside>
-
-      <section class="store-display__content" id="categories" aria-labelledby="store-title">
-        <div class="store-display__welcome-panel">
-          <span class="store-display__welcome-icon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i></span>
-          <div>
-            <p class="store-display__eyebrow">Welcome to the site shop</p>
-            <h2 id="store-title">What will you find today?</h2>
-            <p>Choose a category to see what is waiting on the shelves.</p>
-          </div>
-        </div>
-
-        <div class="store-display__section-heading">
-          <div>
-            <p class="store-display__eyebrow">Browse the shelves</p>
-            <h2>Shop Categories</h2>
-          </div>
-          <span>Made for your next chapter</span>
-        </div>
-
-        <div class="store-display__categories">
-          <a class="store-display__category" href="#bourg">
-            <span class="store-display__category-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
-            <span class="store-display__category-copy">
-              <span class="store-display__category-label">01 / Village life</span>
-              <strong>Bourg</strong>
-              <ul>
-                <li>Sources</li>
-                <li>Ateliers</li>
-                <li>Events</li>
-              </ul>
-            </span>
-            <i class="store-display__arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <nav class="universe__cards store-display__categories" id="categories" aria-label="Shop categories">
+          <a class="universe__column store-display__category" href="#bourg">
+            <h2>Bourg</h2>
+            <ul class="universe__links">
+              <li>Sources</li>
+              <li>Ateliers</li>
+              <li>Events</li>
+            </ul>
           </a>
-          <a class="store-display__category" href="#adventure">
-            <span class="store-display__category-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
-            <span class="store-display__category-copy">
-              <span class="store-display__category-label">02 / Beyond the village</span>
-              <strong>Adventure</strong>
-              <ul>
-                <li>Dungeon Scrolls</li>
-                <li>Eweca Crystal</li>
-                <li>Narrative Items</li>
-              </ul>
-            </span>
-            <i class="store-display__arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <a class="universe__column store-display__category" href="#adventure">
+            <h2>Adventure</h2>
+            <ul class="universe__links">
+              <li>Dungeon Scrolls</li>
+              <li>Eweca Crystal</li>
+              <li>Narrative Items</li>
+            </ul>
           </a>
-          <a class="store-display__category" href="#progression">
-            <span class="store-display__category-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
-            <span class="store-display__category-copy">
-              <span class="store-display__category-label">03 / Character development</span>
-              <strong>Progression</strong>
-              <ul>
-                <li>Talent Upgrades</li>
-              </ul>
-            </span>
-            <i class="store-display__arrow fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <a class="universe__column store-display__category" href="#progression">
+            <h2>Progression</h2>
+            <ul class="universe__links">
+              <li>Talent Upgrades</li>
+            </ul>
           </a>
-        </div>
-
-        <p class="store-display__fineprint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Store categories and descriptions shown here are sample preview content.</p>
+        </nav>
       </section>
+
+      <aside class="store-display__sidebar" aria-labelledby="store-account">
+        <div class="card store-display__portrait">
+          <img src="assets/images/backgrounds/senmagmarketplace.jpg" alt="" loading="lazy">
+          <h2 class="missmama-claim-header" id="store-account">Your Account</h2>
+        </div>
+        <p class="store-display__welcome">Welcome, Guest</p>
+        <nav class="store-display__links" aria-label="Personal links">
+          <a class="character-green-face green-face-text" href="#inventory">Inventory <i class="fa-solid fa-box-open" aria-hidden="true"></i></a>
+          <a class="character-green-buttons" href="#bank">Bank <i class="fa-solid fa-vault" aria-hidden="true"></i></a>
+          <a class="character-green-buttons" href="#send-money">Send Money <i class="fa-solid fa-coins" aria-hidden="true"></i></a>
+          <a class="character-green-buttons" href="#send-item">Send an Item <i class="fa-solid fa-gift" aria-hidden="true"></i></a>
+        </nav>
+      </aside>
     </div>
+    <p class="thread-display__notice">Store categories and descriptions shown here are sample preview content.</p>
   </div>
 </div>
 
