@@ -5,7 +5,7 @@
   width: min(1350px, 100%);
   min-height: 700px;
   margin: 590px auto 0;
-  padding: 66px 0 80px;
+  padding: 70px 0 80px;
   overflow: hidden;
   border-radius: 50% 50% 0 0 / 98px 98px 0 0;
   background-color: #343536;
@@ -45,6 +45,35 @@
   z-index: 1;
   width: min(1120px, calc(100% - 64px));
   margin: 0 auto;
+}
+
+.store-display__inner::before {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+  opacity: .3;
+  transform: translateX(-50%);
+  content: "";
+  pointer-events: none;
+}
+
+.store-display__pill {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 46px;
+  padding: 7px 18px;
+  border: 1px solid #737570;
+  border-radius: 999px;
+  background: #393939;
+  color: #e3d6af;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .store-display__breadcrumbs {
@@ -359,7 +388,12 @@
   font: italic 400 20px/1.15 "Old Standard Italic", Georgia, serif;
 }
 
-.store-display__category-copy > span:last-child {
+.store-display__category-copy ul {
+  display: grid;
+  gap: 5px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
   color: #c6c1b8;
   font-size: 10px;
   line-height: 1.55;
