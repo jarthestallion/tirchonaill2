@@ -10,6 +10,14 @@ function showSignedInHeader(root, userLinks) {
     heading.textContent = member ? `Welcome, ${member.textContent.trim()}` : "Welcome back";
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
+    heading.parentElement.classList.add("login-panel__account");
+    if (!root.querySelector(".login-panel__control-panel")) {
+      const controlPanel = document.createElement("a");
+      controlPanel.className = "login-panel__control-panel";
+      controlPanel.href = "index.php?act=UserCP&CODE=00";
+      controlPanel.textContent = "User Control Panel";
+      heading.insertAdjacentElement("afterend", controlPanel);
+    }
   }
   if (actions) actions.hidden = true;
   const note = root.querySelector("#login-note");

@@ -62,13 +62,25 @@ test("redirect rows are not counted as forums or treated as missing counts", asy
   assert.equal(target.textContent, "12 visible threads");
 });
 
-test("signed-in header uses the member name and hides its login buttons", () => {
+test("signed-in header uses the member name and adds one control panel pill below it", () => {
   const { context } = setup();
-  const heading = { classList: { add() {} } };
+  let controlPanel;
+  const accountClasses = new Set();
+  const heading = {
+    classList: { add() {} },
+    parentElement: { classList: { add: (name) => accountClasses.add(name) } },
+    insertAdjacentElement(position, element) {
+      assert.equal(position, "afterend");
+      assert.equal(controlPanel, undefined);
+      controlPanel = element;
+    },
+  };
+  context.document = { createElement(tag) { assert.equal(tag, "a"); return {}; } };
   const actions = {};
   const note = {};
   const root = { querySelector: (selector) => ({
     "#login-heading": heading, ".login-panel__actions": actions, "#login-note": note,
+    ".login-panel__control-panel": controlPanel,
   })[selector] };
   const userLinks = { querySelectorAll: () => [
     { href: "https://forum.example/index.php?showuser=5", textContent: " Maeve " },
@@ -76,6 +88,11 @@ test("signed-in header uses the member name and hides its login buttons", () => 
   context.showSignedInHeader(root, userLinks);
   assert.equal(heading.textContent, "Welcome, Maeve");
   assert.equal(actions.hidden, true);
+  assert.ok(accountClasses.has("login-panel__account"));
+  assert.equal(controlPanel.textContent, "User Control Panel");
+  assert.equal(controlPanel.href, "index.php?act=UserCP&CODE=00");
+  assert.equal(controlPanel.className, "login-panel__control-panel");
+  context.showSignedInHeader(root, userLinks);
 });
 
 test("recent threads show four results and the arrows navigate without wrapping", async () => {

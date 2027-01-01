@@ -1586,13 +1586,29 @@ img.attach { border:2px outset #555;padding:2px }
     }
 
     .login-panel__guest > div:first-child { min-width: 0; }
+    .login-panel__account { align-self: center; }
     .login-panel__guest h2.login-panel__welcome {
       overflow: hidden;
-      margin: 4px 0 10px 4px;
+      margin: 0 0 6px 4px;
       font-size: 14.3px;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    .login-panel__control-panel {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      padding: 2px 6px;
+      border: 1px solid rgba(238, 235, 225, .16);
+      border-radius: 999px;
+      background: #414243;
+      color: #fff;
+      font: 600 8px/12px "Open Sans", sans-serif;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .login-panel__control-panel:hover { background: var(--rose); text-decoration: none; }
 
     .login-panel__actions {
       display: flex;
@@ -10309,6 +10325,14 @@ function showSignedInHeader(root, userLinks) {
     heading.textContent = member ? `Welcome, ${member.textContent.trim()}` : "Welcome back";
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
+    heading.parentElement.classList.add("login-panel__account");
+    if (!root.querySelector(".login-panel__control-panel")) {
+      const controlPanel = document.createElement("a");
+      controlPanel.className = "login-panel__control-panel";
+      controlPanel.href = "index.php?act=UserCP&CODE=00";
+      controlPanel.textContent = "User Control Panel";
+      heading.insertAdjacentElement("afterend", controlPanel);
+    }
   }
   if (actions) actions.hidden = true;
   const note = root.querySelector("#login-note");
@@ -14924,6 +14948,14 @@ function showSignedInHeader(root, userLinks) {
     heading.textContent = member ? `Welcome, ${member.textContent.trim()}` : "Welcome back";
     heading.title = heading.textContent;
     heading.classList.add("login-panel__welcome");
+    heading.parentElement.classList.add("login-panel__account");
+    if (!root.querySelector(".login-panel__control-panel")) {
+      const controlPanel = document.createElement("a");
+      controlPanel.className = "login-panel__control-panel";
+      controlPanel.href = "index.php?act=UserCP&CODE=00";
+      controlPanel.textContent = "User Control Panel";
+      heading.insertAdjacentElement("afterend", controlPanel);
+    }
   }
   if (actions) actions.hidden = true;
   const note = root.querySelector("#login-note");
