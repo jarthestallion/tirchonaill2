@@ -6,6 +6,8 @@
   --thread-ink: #383a39;
   --thread-panel: #454746;
   --thread-muted: #cbc9c2;
+  --thread-canol: #84966D;
+  --thread-canol-text: #202b2b;
 }
 .scene--thread { display: flow-root; overflow: clip; }
 .forum-display.thread-display {
@@ -88,8 +90,8 @@
 .thread-display .thread-display__posts { display: grid; gap: 68px; }
 .thread-display .thread-post { min-width: 0; }
 .thread-display .thread-post--canol {
-  --thread-group: #84966D;
-  --thread-group-text: #202b2b;
+  --thread-group: var(--thread-canol);
+  --thread-group-text: var(--thread-canol-text);
 }
 .thread-display .thread-post--merventel {
   --thread-group: #91BBD2;
@@ -280,9 +282,13 @@
 .thread-display .thread-post__claims li {
   padding: 8px 18px;
   border-radius: 14px;
-  background: #595b5a;
+  background: var(--thread-canol);
+  color: var(--thread-canol-text);
   font: 14px/1.4 "Open Sans", Arial, sans-serif;
   text-transform: uppercase;
+}
+.thread-display .thread-post__claims li:hover {
+  background: var(--thread-gold);
 }
 .thread-display .thread-post__player {
   display: flex;
