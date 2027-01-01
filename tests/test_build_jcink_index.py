@@ -143,6 +143,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assertIn('if (link.hasAttribute("data-tc-direct-link")) return;', result)
         self.assertNotIn(">Member directory</a>", community)
         self.assertIn('<a href="https://discord.gg/KTfE4EPDY">Discord</a>', community)
+        self.assertIn(".universe__links a:is(:hover, :focus-visible),", result)
+        self.assertNotIn(".universe__links a:hover:not(:where(.universe__column--community *))", result)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=getactive">Recent Topics</a>', result)
         self.assertIn('<a href="https://tirchon.jcink.net/index.php?act=Online&amp;CODE=listall&amp;sort_key=click">Recent Clicks</a>', result)
         menu = result.split('<div class="site-menu" id="site-menu" hidden>', 1)[1].split(

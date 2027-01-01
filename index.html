@@ -3268,11 +3268,7 @@
       color: var(--yellow);
     }
 
-    .universe__links a:hover:not(:where(.universe__column--community *)) {
-      background: #a56460;
-      color: #fff;
-    }
-
+    .universe__links a:is(:hover, :focus-visible),
     .universe__archives a:is(:hover, :focus-visible),
     .universe__advertise a:is(:hover, :focus-visible) {
       background: #a56460;
