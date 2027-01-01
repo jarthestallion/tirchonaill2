@@ -327,12 +327,32 @@
         move(form, group);
       } else {
         if (!form.id) form.id = "tc-moderation-form";
-        const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
-          && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
-        for (const item of [control, submit]) {
-          if (!item) continue;
-          item.setAttribute("form", form.id);
-          move(item, group);
+        let region = control.parentElement;
+        let related = null;
+        while (control === modSelect && region && region !== form && region !== board
+          && !region.contains(topicList)
+          && !region.querySelector("form,iframe,ins,script,[id*='google_ads'],input[name=keywords],select[name=f],select[name=sort_key],select[name=sort_by],select[name=prune_day]")) {
+          const labels = [...region.querySelectorAll("a,button,input,label,select")]
+            .map((item) => `${item.textContent} ${item.value || ""} ${item.title || ""}`).join(" ");
+          if (/with selected|select all/i.test(labels)) {
+            if (!related || (/with selected/i.test(labels) && /select all/i.test(labels))) related = region;
+          }
+          region = region.parentElement;
+        }
+        if (related) {
+          related.classList.add("tc-forum-moderation-controls");
+          for (const item of related.querySelectorAll("input,select,textarea,button")) {
+            if (item.form === form) item.setAttribute("form", form.id);
+          }
+          move(related, group);
+        } else {
+          const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
+            && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
+          for (const item of [control, submit]) {
+            if (!item) continue;
+            item.setAttribute("form", form.id);
+            move(item, group);
+          }
         }
       }
       toolbar.append(group);

@@ -4928,18 +4928,22 @@ html.tc-index-active #innerwrapper { padding: 0; }
 .forum-display .tc-forum-sort table { width: auto; max-width: 100%; margin: 0 auto; }
 .forum-display .tc-forum-sort td { text-align: center; }
 .forum-display .tc-forum-sort select {
-  box-sizing: border-box; width: 55px; max-width: 100%; height: 11px; min-height: 0; padding: 0 2px; border: 1px solid #808080;
-  border-radius: 999px; background: #414243; color: #fff; font: 8px/9px "Open Sans",Arial,sans-serif; text-align: center; text-align-last: center;
+  width: auto; max-width: 135px; min-height: 0; padding: 2px 6px; border: 1px solid #808080;
+  border-radius: 999px; background: #414243; color: #fff; font: 10px/1.4 "Open Sans",Arial,sans-serif; text-align: center;
 }
 .forum-display .tc-forum-sort :is(input[type=submit],button) {
-  box-sizing: border-box; height: 11px; min-height: 0; padding: 0 3px; border: 1px solid #808080; border-radius: 999px;
-  background: #414243; color: #fff; font: 8px/9px "Open Sans",Arial,sans-serif;
+  min-height: 0; padding: 2px 6px; border: 1px solid #808080; border-radius: 999px;
+  background: #414243; color: #fff; font: 10px/1.4 "Open Sans",Arial,sans-serif;
 }
-.forum-display .tc-forum-toolbar__group--moderation { justify-content: center; }
-.forum-display .tc-forum-toolbar__group--moderation :is(select,input[type=submit],button) {
-  height: 11px; padding: 0 2px; font-size: 8px; line-height: 9px;
+.forum-display .tc-forum-toolbar__group--moderation,
+.forum-display .tc-forum-toolbar__group--moderation :is(form,div,td) { text-align: center; }
+.forum-display .tc-forum-toolbar__group--moderation { flex-basis: 100%; order: 1; justify-content: center; font-size: 9.75px; }
+.forum-display .tc-forum-moderation-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+.forum-display .tc-forum-toolbar__group--moderation :is(select,input[type=submit],input[type=button],button) {
+  height: 16.5px; padding: 0 4px; font-size: 9px; line-height: 14.5px;
 }
-.forum-display .tc-forum-toolbar__group--moderation select { width: 72.5px; text-align-last: center; }
+.forum-display .tc-forum-toolbar__group--moderation select { width: 108.75px; text-align-last: center; }
+.forum-display .tc-forum-toolbar__group--moderation :is(a,label,span,div,td) { font-size: inherit; }
 .forum-display .forum-display__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .forum-display .forum-display__rows { display: grid; gap: 12px; }
 .forum-display .forum-row__marker::before { background-image: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png"); }
@@ -15256,12 +15260,32 @@ function showSignedInHeader(root, userLinks) {
         move(form, group);
       } else {
         if (!form.id) form.id = "tc-moderation-form";
-        const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
-          && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
-        for (const item of [control, submit]) {
-          if (!item) continue;
-          item.setAttribute("form", form.id);
-          move(item, group);
+        let region = control.parentElement;
+        let related = null;
+        while (control === modSelect && region && region !== form && region !== board
+          && !region.contains(topicList)
+          && !region.querySelector("form,iframe,ins,script,[id*='google_ads'],input[name=keywords],select[name=f],select[name=sort_key],select[name=sort_by],select[name=prune_day]")) {
+          const labels = [...region.querySelectorAll("a,button,input,label,select")]
+            .map((item) => `${item.textContent} ${item.value || ""} ${item.title || ""}`).join(" ");
+          if (/with selected|select all/i.test(labels)) {
+            if (!related || (/with selected/i.test(labels) && /select all/i.test(labels))) related = region;
+          }
+          region = region.parentElement;
+        }
+        if (related) {
+          related.classList.add("tc-forum-moderation-controls");
+          for (const item of related.querySelectorAll("input,select,textarea,button")) {
+            if (item.form === form) item.setAttribute("form", form.id);
+          }
+          move(related, group);
+        } else {
+          const submit = [...form.elements].filter((item) => /^(submit|button|image)$/.test(item.type)
+            && control.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)[0];
+          for (const item of [control, submit]) {
+            if (!item) continue;
+            item.setAttribute("form", form.id);
+            move(item, group);
+          }
         }
       }
       toolbar.append(group);

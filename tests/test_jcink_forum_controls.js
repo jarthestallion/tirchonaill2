@@ -1,0 +1,62 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const test = require("node:test");
+
+const source = fs.readFileSync(path.join(__dirname, "../skin/javascript/pages-jcink.js"), "utf8");
+const start = source.indexOf("  function arrangeForumControls() {");
+const end = source.indexOf("\n  const groupColors", start);
+const arrange = source.slice(start, end);
+
+test("moderation controls move together and remain associated with their original form", () => {
+  const form = { id: "modform", getAttribute: () => null };
+  const topicList = { previousElementSibling: null };
+  form.contains = (node) => node === topicList;
+  const field = (text) => ({
+    textContent: text, value: "", title: "", form, attributes: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+  });
+  const select = field("Topic Moderation Options");
+  select.options = [{ textContent: "Topic Moderation Options" }];
+  const selected = field("With selected (1)");
+  const selectAll = field("Select all");
+  const submit = field("Go");
+  const classes = new Set();
+  const region = {
+    parentElement: form,
+    contains: () => false,
+    querySelector: () => null,
+    querySelectorAll: (selector) => selector === "input,select,textarea,button"
+      ? [select, selected, submit] : [select, selected, selectAll, submit],
+    classList: { add: (value) => classes.add(value) },
+  };
+  select.parentElement = region;
+  let toolbar;
+  const board = {
+    querySelector: () => topicList,
+    querySelectorAll(selector) {
+      if (selector === "form") return [form];
+      if (selector === "select") return [select];
+      return [];
+    },
+    contains: () => false,
+    append(node) { toolbar = node; },
+  };
+  topicList.parentElement = board;
+  const document = {
+    createElement() {
+      return {
+        children: [],
+        classList: { add() {} },
+        append(node) { this.children.push(node); node.parentElement = this; },
+      };
+    },
+  };
+  vm.runInNewContext(arrange + "\narrangeForumControls();", { board, document });
+  const group = toolbar.children[0];
+  assert.equal(group.className, "tc-forum-toolbar__group");
+  assert.equal(group.children[0], region);
+  assert.ok(classes.has("tc-forum-moderation-controls"));
+  for (const item of [select, selected, submit]) assert.equal(item.attributes.form, "modform");
+});
