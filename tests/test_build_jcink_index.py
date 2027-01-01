@@ -49,6 +49,7 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn(BELL_ICON, menu)
                 notification_end = menu.index("</a>", menu.index("data-tc-notifications"))
                 divider = menu.index('class="site-menu__icon-divider"')
+                self.assertIn('<span class="site-menu__icon-divider" aria-hidden="true">✦</span>', menu)
                 quick_links_start = menu.index('<div class="site-menu__quick-links">')
                 quick_links = menu[quick_links_start:].split("</div>", 1)[0]
                 self.assertLess(notification_end, divider)
@@ -72,6 +73,8 @@ class IndexSkinTests(unittest.TestCase):
                 self.assertIn("assets/images/backgrounds/member-photo-placeholder.svg", text)
                 self.assertIn('action="https://tirchon.jcink.net/index.php?act=Search&amp;CODE=01" method="post"', menu)
                 self.assertIn('name="keywords"', menu)
+                notice = menu.split("> Notice Board</h2>", 1)[1].split("</section>", 1)[0]
+                self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=52">Updates</a>', notice)
                 miscellaneous = menu.split("> Miscellaneous</h2>", 1)[1].split("</section>", 1)[0]
                 self.assertIn("<h3>Muse</h3>", miscellaneous)
                 self.assertNotIn("site-menu__muse-panel", menu)
@@ -133,6 +136,8 @@ class IndexSkinTests(unittest.TestCase):
         self.assert_roleplay_accordions(menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=store" aria-label="Site Shop" title="Site Shop"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates"', menu)
+        notice = menu.split("> Notice Board</h2>", 1)[1].split("</section>", 1)[0]
+        self.assertIn('<a href="https://tirchon.jcink.net/index.php?showforum=52">Updates</a>', notice)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=calendar" aria-label="Site Calendar" title="Site Calendar"', menu)
         self.assertIn('href="https://tirchon.jcink.net/index.php?act=Pages&amp;pid=1#guide-join">Application Guide</a>', menu)
         muse = menu.split("<h3>Muse</h3>", 1)[1].split("</div>", 1)[0]

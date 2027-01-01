@@ -218,6 +218,7 @@
     }
 
     .site-menu {
+      --menu-icon-size: 30px;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
@@ -311,8 +312,10 @@
     }
 
     .site-menu__account .site-menu__indicator {
-      width: 30px;
-      min-width: 30px;
+      width: var(--menu-icon-size);
+      min-width: var(--menu-icon-size);
+      height: var(--menu-icon-size);
+      flex: 0 0 var(--menu-icon-size);
       padding: 0;
       border-radius: 50%;
       font-size: 15px;
@@ -374,9 +377,9 @@
 
     .site-menu__icon-link {
       display: grid;
-      width: 30px;
-      height: 30px;
-      flex: 0 0 30px;
+      width: var(--menu-icon-size);
+      height: var(--menu-icon-size);
+      flex: 0 0 var(--menu-icon-size);
       place-items: center;
       border: 1px solid rgba(238, 235, 225, .3);
       border-radius: 50%;
@@ -395,10 +398,10 @@
     }
 
     .site-menu__icon-divider {
-      width: 1px;
-      height: 22px;
-      flex: 0 0 1px;
-      background: #d8d8d8;
+      flex: none;
+      color: var(--yellow);
+      font-size: 14px;
+      line-height: 1;
     }
 
     .site-menu__icon-link:hover {
@@ -3787,10 +3790,8 @@
         gap: 6px;
       }
 
-      .site-menu__icon-link {
-        width: 26px;
-        height: 26px;
-        flex-basis: 26px;
+      .site-menu {
+        --menu-icon-size: 26px;
       }
 
       .site-menu__close {
@@ -3977,7 +3978,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
             </a>
           </div>
-          <span class="site-menu__icon-divider" aria-hidden="true"></span>
+          <span class="site-menu__icon-divider" aria-hidden="true">✦</span>
           <div class="site-menu__quick-links">
             <a class="site-menu__icon-link" href="https://tirchon.jcink.net/index.php?showforum=52" aria-label="Updates" title="Updates">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 4V6L7 10H3zM7 14l2 6h3l-1.5-4.5M20 9v6"></path><path d="M20 6.5a8 8 0 0 1 0 11"></path></svg>
@@ -4043,7 +4044,7 @@
         <div class="site-menu__column">
           <section class="site-menu__group site-menu__category">
             <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> Notice Board</h2>
-            <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=17">Village Attributes</a><a href="https://tirchon.jcink.net/index.php?showforum=24">Events</a><a href="https://tirchon.jcink.net/index.php?act=calendar">Site Calendar</a></div>
+            <div class="site-menu__links"><a href="https://tirchon.jcink.net/index.php?showforum=17">Village Attributes</a><a href="https://tirchon.jcink.net/index.php?showforum=24">Events</a><a href="https://tirchon.jcink.net/index.php?act=calendar">Site Calendar</a><a href="https://tirchon.jcink.net/index.php?showforum=52">Updates</a></div>
             <div class="site-menu__subgroups">
               <h3><a href="https://tirchon.jcink.net/index.php?showforum=18">Quests</a></h3>
               <div class="site-menu__links">
