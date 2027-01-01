@@ -74,6 +74,7 @@
 .relationship-chart__grid .relationship-chart__box { margin: 0; }
 .relationship-chart .relationship-chart__panel[data-panel="arc"] .relationship-chart__grid h5,
 .relationship-chart .relationship-chart__panel[data-panel="wanted"] > h4 { color: var(--connections-yellow); }
+.relationship-chart .relationship-chart__panel[data-panel="wanted"] > h4 { margin-top: 28px; }
 .relationship-chart__box h5 i { color: var(--connections-yellow); margin-right: 4px; }
 .relationship-chart__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
 .relationship-chart__tags span, .relationship-chart__tags a, .relationship-chart__link {
