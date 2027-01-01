@@ -199,7 +199,7 @@
 
 .posting-display__draft-state i,
 .posting-display__editor-mode i {
-  color: var(--yellow);
+  color: #454746;
 }
 
 .posting-display__topic-details {
