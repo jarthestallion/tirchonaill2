@@ -8912,6 +8912,27 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .topic-row td { background: #555756; border-block: 1px solid #808080; }
 .tc-live-content .topic-row td:first-child { border-radius: 20px 0 0 20px; }
 .tc-live-content .topic-row td:last-child { border-radius: 0 20px 20px 0; }
+.tc-live-content #topic-list .topic-subheader { display: none; }
+.tc-live-content #topic-list > table { width: 100%; }
+.tc-live-content .topic-row td:only-child { padding: 14px 18px; border: 1px solid #808080; border-radius: 28px; }
+.tc-thread { display: grid; grid-template-columns: 56px minmax(0,1fr) minmax(180px,.6fr); gap: 8px 14px; align-items: center; text-align: left; }
+.tc-thread__marker { display: grid; width: 56px; height: 56px; place-items: center; background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; }
+.tc-thread__marker img { max-width: 28px; max-height: 28px; }
+.tc-thread__main { min-width: 0; overflow-wrap: anywhere; }
+.tc-thread__main h3 { margin: 0; font: italic 400 22px/1.25 "Old Standard TT",Georgia,serif; }
+.tc-thread__main p { margin: 4px 0 0; color: #eeece5; }
+.tc-thread__latest { display: grid; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
+.tc-thread__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 8px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-transform: uppercase; }
+.tc-live-content .forum-display__breadcrumbs ol { align-items: center; }
+.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 24px auto; padding: 12px 22px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
+.tc-live-content .tc-forum-actions * { border: 0; background: transparent !important; }
+html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
+html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
+@media(max-width:700px) {
+  .tc-thread { grid-template-columns: 42px minmax(0,1fr); }
+  .tc-thread__marker { width: 42px; height: 42px; }
+  .tc-thread__latest { grid-column: 1 / -1; text-align: left; }
+}
 .tc-live-content .profile-display { margin: 0; padding: 20px 0; border-radius: 0; overflow: visible; }
 .tc-live-content .profile-display::before,.tc-live-content .profile-display::after { display: none; }
 .tc-live-content .profile-display__inner { width: 100%; }
@@ -14494,7 +14515,32 @@ document.addEventListener('DOMContentLoaded', () => {
       inner.append(nav);
     }
     const navi = document.getElementById("navi");
-    if (navi) inner.append(navi);
+    if (navi) {
+      const list = document.createElement("ol");
+      const walker = document.createTreeWalker(navi.querySelector("#navstrip") || navi, NodeFilter.SHOW_TEXT);
+      const seen = new Set();
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest("script,style")) continue;
+        const link = node.parentElement.closest("a[href]");
+        const text = (link || node).textContent.replace(/^[\s\u00bb\u203a>\u2192|:-]+|[\s\u00bb\u203a>\u2192|:-]+$/g, "");
+        if (!text || (link && seen.has(link))) continue;
+        const item = document.createElement("li");
+        const label = document.createElement(link ? "a" : "span");
+        if (link) { seen.add(link); label.href = link.href; }
+        label.textContent = text;
+        item.append(label);
+        list.append(item);
+      }
+      if (list.children.length) {
+        const crumbs = document.createElement("nav");
+        crumbs.className = "forum-display__breadcrumbs";
+        crumbs.setAttribute("aria-label", "Breadcrumb");
+        crumbs.append(list);
+        inner.append(crumbs);
+        navi.classList.add("tc-native-suppressed");
+      } else inner.append(navi);
+    }
     board.classList.add("tc-native-content");
     index.before(shell);
     inner.append(board);
@@ -14544,6 +14590,56 @@ document.addEventListener('DOMContentLoaded', () => {
       const note = shell.querySelector("#login-note");
       if (note) note.textContent = "You are signed in.";
     }
+
+    // The native bars are hidden below, so keep their alert and message links reachable.
+    for (const [selector, bar, wanted] of [
+      ["[data-tc-notifications]", "#submenu", "usercp"],
+      ["[data-tc-messages]", "#userlinks", "msg"],
+    ]) {
+      const native = [...document.querySelectorAll(bar + " a[href]")].find((link) => {
+        const query = new URL(link.href).searchParams;
+        return (query.get("act") || "").toLowerCase() === wanted
+          && (wanted !== "usercp" || (query.get("CODE") || query.get("code") || "").toLowerCase() === "alerts");
+      });
+      const indicator = shell.querySelector(selector);
+      if (!native || !indicator) continue;
+      indicator.href = native.href;
+      indicator.removeAttribute("aria-disabled");
+      indicator.setAttribute("aria-label", native.textContent.trim());
+      indicator.title = native.textContent.trim();
+      indicator.classList.toggle("has-alerts", /[1-9]/.test(native.textContent));
+    }
+
+    for (const id of ["logostrip", "submenu", "userlinks", "tc-shoutbox-output"]) {
+      const node = document.getElementById(id);
+      // Hosting advertising must stay visible.
+      if (node && !node.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick']")) {
+        node.classList.add("tc-native-suppressed");
+      }
+    }
+
+    // JCink prints the topic icon legend itself, so find it by its labels.
+    const legend = /No New Votes \/ Posts|New Votes \/ Posts|No New Posts|New Posts|(?:Open|Hot) Topic \((?:no )?new replies\)|Poll \((?:no )?new votes\)|Locked Topic|Moved Topic|Closed/g;
+    const onlyLabels = (node, pattern) => !node.textContent.replace(pattern, "").replace(/[\s|\u00b7]/g, "")
+      && !node.querySelector("form,input,select,textarea");
+    const climb = (node, pattern) => {
+      while (node.parentElement && node.parentElement !== board && onlyLabels(node.parentElement, pattern)) {
+        node = node.parentElement;
+      }
+      return node;
+    };
+    const textWalker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
+    const labels = [];
+    while (textWalker.nextNode()) {
+      const parent = textWalker.currentNode.parentElement;
+      if (/(?:Open|Hot) Topic \(|Poll \(|^\s*(?:Locked|Moved) Topic\s*$/.test(textWalker.currentNode.textContent)
+        && !parent.closest("#topic-list,script,style,option")) labels.push(parent);
+    }
+    labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
+
+    const actions = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/g;
+    const action = [...board.querySelectorAll("a")].find((link) => link.textContent.match(actions));
+    if (action) climb(action.parentElement === board ? action : action.parentElement, actions).classList.add("tc-forum-actions");
   }
 
   const groupColors = {
@@ -15139,23 +15235,27 @@ document.addEventListener('DOMContentLoaded', () => {
 		Redirected Hits: <!-- |redirect_hits| -->
 	</td>
 </tr></item>
-<item name='topic_row'>  <!-- Begin Topic Entry <!-- |tid| --> -->
-   <tr class='topic-row'>
-  <td align='center' class='row4'><!-- |macro_img| --></td>
-     <td align='center' class='row2'><!-- |posticon| --></td>
-     <td class='row4' title=''>
-      <!-- |go_new_post| --><!-- |prefix| --> <!-- |topic| -->  <!-- |pages| -->
-       <br /><span class='desc'><!-- |topic_desc| --></span></td>
-     <td align='center' class='row2'><!-- |starter| --></td>
-     <td align='center' class='row4'><!-- |replies| --></td>
-     <td align='center' class='row2'><!-- |views| --></td>
-     <td class='row2'><span class='desc'> <!-- |last_post| --><br />
-     <a href='<!-- |last_post_url| -->'>Last Post By:</a> <b><!-- |last_poster| --></b>
-      </span>
-     </td>
- <td align='center' class='row4'><!-- |mod_checkbox| --></td>
-   </tr>
-   <!-- End Topic Entry <!-- |tid| --> --></item>
+<item name='topic_row'>  <tr class="topic-row">
+    <td class="row4" colspan="8" title="">
+      <div class="tc-thread">
+        <div class="tc-thread__marker"><!-- |macro_img| --></div>
+        <div class="tc-thread__main">
+          <h3><!-- |posticon| --> <!-- |go_new_post| --><!-- |prefix| --> <!-- |topic| --> <!-- |pages| --></h3>
+          <p class="desc"><!-- |topic_desc| --></p>
+        </div>
+        <div class="tc-thread__latest">
+          <span><!-- |last_post| --></span>
+          <span><a href='<!-- |last_post_url| -->'>Last post by</a> <b><!-- |last_poster| --></b></span>
+        </div>
+        <div class="tc-thread__footer">
+          <span>Started by <!-- |starter| --></span>
+          <span><!-- |replies| --> replies &middot; <!-- |views| --> views</span>
+          <span><!-- |mod_checkbox| --></span>
+        </div>
+      </div>
+    </td>
+  </tr>
+</item>
 <item name='topic_list_head'><div class="tableborder" id="topic-list">
 	<div class='maintitle'><{CAT_IMG}>&nbsp;<!-- |forum_name| --></div>
 		

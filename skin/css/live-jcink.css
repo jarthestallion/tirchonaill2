@@ -59,6 +59,27 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .topic-row td { background: #555756; border-block: 1px solid #808080; }
 .tc-live-content .topic-row td:first-child { border-radius: 20px 0 0 20px; }
 .tc-live-content .topic-row td:last-child { border-radius: 0 20px 20px 0; }
+.tc-live-content #topic-list .topic-subheader { display: none; }
+.tc-live-content #topic-list > table { width: 100%; }
+.tc-live-content .topic-row td:only-child { padding: 14px 18px; border: 1px solid #808080; border-radius: 28px; }
+.tc-thread { display: grid; grid-template-columns: 56px minmax(0,1fr) minmax(180px,.6fr); gap: 8px 14px; align-items: center; text-align: left; }
+.tc-thread__marker { display: grid; width: 56px; height: 56px; place-items: center; background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; }
+.tc-thread__marker img { max-width: 28px; max-height: 28px; }
+.tc-thread__main { min-width: 0; overflow-wrap: anywhere; }
+.tc-thread__main h3 { margin: 0; font: italic 400 22px/1.25 "Old Standard TT",Georgia,serif; }
+.tc-thread__main p { margin: 4px 0 0; color: #eeece5; }
+.tc-thread__latest { display: grid; min-width: 0; overflow-wrap: anywhere; text-align: right; text-transform: uppercase; font-size: 10px; }
+.tc-thread__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 8px; border-top: 1px solid #747775; color: #e3d6af; font-size: 10px; text-transform: uppercase; }
+.tc-live-content .forum-display__breadcrumbs ol { align-items: center; }
+.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 24px auto; padding: 12px 22px; border: 1px solid #737570; border-radius: 999px; background: #454746 !important; color: #e3d6af; text-align: center; }
+.tc-live-content .tc-forum-actions * { border: 0; background: transparent !important; }
+html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
+html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
+@media(max-width:700px) {
+  .tc-thread { grid-template-columns: 42px minmax(0,1fr); }
+  .tc-thread__marker { width: 42px; height: 42px; }
+  .tc-thread__latest { grid-column: 1 / -1; text-align: left; }
+}
 .tc-live-content .profile-display { margin: 0; padding: 20px 0; border-radius: 0; overflow: visible; }
 .tc-live-content .profile-display::before,.tc-live-content .profile-display::after { display: none; }
 .tc-live-content .profile-display__inner { width: 100%; }

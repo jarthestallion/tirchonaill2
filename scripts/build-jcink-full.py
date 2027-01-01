@@ -52,7 +52,6 @@ def main():
     items = template_items(read("original/Jcink Forum Hosting Default 1.0.1-templates.xml"))
     items.update(template_items(read("original/Jcink Member List-default-templates.xml")))
     # The later supplied default documentation confirms these current tokens.
-    items["topic_row"] = items["topic_row"].replace("<!-- |description| -->", "<!-- |topic_desc| -->")
     items["board_stats"] = items["board_stats"].replace(
         "<script>document.write(<!-- |total_posts| -->-forum_posts[4]);</script>",
         "<!-- |total_posts| -->",
@@ -61,6 +60,7 @@ def main():
     items["mini_profile"] = items["mini_profile"].replace(
         "http://files.b1.jcink.com/themes/", "https://files.jcink.net/themes/"
     )
+    items["topic_row"] = read("skin/templates/topic-row-jcink.html")
     items["post_row"] = read("skin/templates/post-row-jcink.html")
     items["mini_profile"] = read("skin/templates/mini-profile-jcink.html")
     items["profile"] = read("skin/templates/profile-jcink.html")

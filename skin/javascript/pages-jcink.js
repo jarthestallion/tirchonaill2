@@ -64,7 +64,32 @@
       inner.append(nav);
     }
     const navi = document.getElementById("navi");
-    if (navi) inner.append(navi);
+    if (navi) {
+      const list = document.createElement("ol");
+      const walker = document.createTreeWalker(navi.querySelector("#navstrip") || navi, NodeFilter.SHOW_TEXT);
+      const seen = new Set();
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest("script,style")) continue;
+        const link = node.parentElement.closest("a[href]");
+        const text = (link || node).textContent.replace(/^[\s»›>→|:-]+|[\s»›>→|:-]+$/g, "");
+        if (!text || (link && seen.has(link))) continue;
+        const item = document.createElement("li");
+        const label = document.createElement(link ? "a" : "span");
+        if (link) { seen.add(link); label.href = link.href; }
+        label.textContent = text;
+        item.append(label);
+        list.append(item);
+      }
+      if (list.children.length) {
+        const crumbs = document.createElement("nav");
+        crumbs.className = "forum-display__breadcrumbs";
+        crumbs.setAttribute("aria-label", "Breadcrumb");
+        crumbs.append(list);
+        inner.append(crumbs);
+        navi.classList.add("tc-native-suppressed");
+      } else inner.append(navi);
+    }
     board.classList.add("tc-native-content");
     index.before(shell);
     inner.append(board);
@@ -114,6 +139,56 @@
       const note = shell.querySelector("#login-note");
       if (note) note.textContent = "You are signed in.";
     }
+
+    // The native bars are hidden below, so keep their alert and message links reachable.
+    for (const [selector, bar, wanted] of [
+      ["[data-tc-notifications]", "#submenu", "usercp"],
+      ["[data-tc-messages]", "#userlinks", "msg"],
+    ]) {
+      const native = [...document.querySelectorAll(bar + " a[href]")].find((link) => {
+        const query = new URL(link.href).searchParams;
+        return (query.get("act") || "").toLowerCase() === wanted
+          && (wanted !== "usercp" || (query.get("CODE") || query.get("code") || "").toLowerCase() === "alerts");
+      });
+      const indicator = shell.querySelector(selector);
+      if (!native || !indicator) continue;
+      indicator.href = native.href;
+      indicator.removeAttribute("aria-disabled");
+      indicator.setAttribute("aria-label", native.textContent.trim());
+      indicator.title = native.textContent.trim();
+      indicator.classList.toggle("has-alerts", /[1-9]/.test(native.textContent));
+    }
+
+    for (const id of ["logostrip", "submenu", "userlinks", "tc-shoutbox-output"]) {
+      const node = document.getElementById(id);
+      // Hosting advertising must stay visible.
+      if (node && !node.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick']")) {
+        node.classList.add("tc-native-suppressed");
+      }
+    }
+
+    // JCink prints the topic icon legend itself, so find it by its labels.
+    const legend = /No New Votes \/ Posts|New Votes \/ Posts|No New Posts|New Posts|(?:Open|Hot) Topic \((?:no )?new replies\)|Poll \((?:no )?new votes\)|Locked Topic|Moved Topic|Closed/g;
+    const onlyLabels = (node, pattern) => !node.textContent.replace(pattern, "").replace(/[\s|\u00b7]/g, "")
+      && !node.querySelector("form,input,select,textarea");
+    const climb = (node, pattern) => {
+      while (node.parentElement && node.parentElement !== board && onlyLabels(node.parentElement, pattern)) {
+        node = node.parentElement;
+      }
+      return node;
+    };
+    const textWalker = document.createTreeWalker(board, NodeFilter.SHOW_TEXT);
+    const labels = [];
+    while (textWalker.nextNode()) {
+      const parent = textWalker.currentNode.parentElement;
+      if (/(?:Open|Hot) Topic \(|Poll \(|^\s*(?:Locked|Moved) Topic\s*$/.test(textWalker.currentNode.textContent)
+        && !parent.closest("#topic-list,script,style,option")) labels.push(parent);
+    }
+    labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
+
+    const actions = /Mark this forum as read|Subscribe to this forum|Unsubscribe from this forum/g;
+    const action = [...board.querySelectorAll("a")].find((link) => link.textContent.match(actions));
+    if (action) climb(action.parentElement === board ? action : action.parentElement, actions).classList.add("tc-forum-actions");
   }
 
   const groupColors = {
