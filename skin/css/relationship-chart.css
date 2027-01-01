@@ -57,6 +57,7 @@
   background-size: var(--portrait-size, cover);
 }
 .relationship-chart__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; }
+.relationship-chart__facts--favorites { margin-left: 12px; }
 .relationship-chart__intro .relationship-chart__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
 .relationship-chart__facts div { min-width: 0; }
 .relationship-chart dt { color: #e3d6af; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
@@ -111,8 +112,8 @@
   font: 700 11px/1.3 "Open Sans", Arial, sans-serif;
 }
 .relationship-chart__personal-requirements ul { margin: 0; padding-left: 16px; font-size: 11px; line-height: 1.7; }
-.relationship-chart .relationship-chart__note {
-  margin: 10px 0 0;
+.relationship-chart .relationship-chart__panel .relationship-chart__note {
+  margin: 20px 0 0;
   padding: 8px;
   border: 1px solid #676a67;
   border-radius: 8px;
