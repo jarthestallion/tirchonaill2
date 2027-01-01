@@ -98,7 +98,7 @@ class ThreadPreviewTests(unittest.TestCase):
             "claims-canol": ["The Village Hall", "Village Square", "Chief's House", "Grocery Store", "General Shop", "Inn & Tavern"],
             "claims-dwyrainol": ["Dirgel Forest", "Graveyard", "Pasture", "Wooden Watchtower", "Perygl Forest", "Moon Gate (Ciar Dungeon)"],
             "claims-gorllewinol": ["Church", "Academy", "Training Grounds", "Farmland", "Windmill", "Artisan House"],
-            "claims-merventel": ["Sidhe Sneachta", "Alby Dungeon", "Moon Gate (Sidhe Sneachta)", "Harvest King Side", "Healer's House", "Harvest Goddess Hill"],
+            "claims-merventel": ["Sidhe Sneachta", "Alby Dungeon", "Moon Gate (North)", "Harvest King Side", "Healer's House", "Harvest Goddess Hill"],
             "claims-deheuol": ["Ciar Dungeon", "Garrison", "Log Cabin", "Moon Gate (South)", "South Fields & Forest", "Trading Post"],
         }
         self.assertEqual(staff.tabs, list(expected))
