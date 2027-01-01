@@ -10,57 +10,91 @@
     </nav>
 
     <div class="character-catalog store-display__layout">
-      <section class="store-display__content" aria-labelledby="store-title">
+      <aside class="store-display__sidebar" aria-labelledby="store-menu">
+        <div class="card store-display__portrait">
+          <img src="assets/images/backgrounds/senmagmarketplace.jpg" alt="" loading="lazy">
+          <h2 class="missmama-claim-header" id="store-menu">Shop Menu</h2>
+        </div>
+        <p class="store-display__welcome">Welcome, Guest</p>
+        <nav class="store-display__menu" aria-label="Shop menu">
+          <section aria-labelledby="store-personal">
+            <h3 id="store-personal">Personal Links</h3>
+            <ul>
+              <li><a href="#inventory">Inventory</a></li>
+              <li><a href="#bank">Bank</a></li>
+              <li><a href="#send-money">Send Money</a></li>
+              <li><a href="#send-item">Send an Item</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="store-shop-links">
+            <h3 id="store-shop-links">Shop Categories</h3>
+            <ul>
+              <li><a href="#categories" aria-current="page">Shop</a></li>
+              <li><a href="#recent">Recent Purchases</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="store-stats">
+            <h3 id="store-stats">Stats</h3>
+            <ul>
+              <li><a href="#richest-members">Richest Members</a></li>
+              <li><a href="#richest-bank-members">Richest Bank Members</a></li>
+              <li><a href="#richest-overall-members">Richest Overall Members</a></li>
+              <li><a href="#other-stats">Other Stats</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="store-misc">
+            <h3 id="store-misc">Misc Links</h3>
+            <ul>
+              <li><a href="#quiz">Quiz</a></li>
+              <li><a href="#posting-points">Posting Points</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="store-staff">
+            <h3 id="store-staff">Staff</h3>
+            <p class="store-display__staff-note">Staff controls shown for preview only.</p>
+            <ul>
+              <li><a href="#fine-members">Fine Members</a></li>
+              <li><a href="#edit-points">Edit Points</a></li>
+              <li><a href="#edit-inventory">Edit Inventory</a></li>
+            </ul>
+          </section>
+        </nav>
+      </aside>
+
+      <section class="store-display__content" id="categories" aria-labelledby="store-title">
         <header class="store-display__intro">
           <h1 class="character-yellow-header" id="store-title">The Site Shop</h1>
           <p class="chara-yellow-para">Browse provisions, resources, and opportunities gathered for life and adventure in Erinn.</p>
         </header>
 
-        <nav class="thread-display__toolbar store-display__tabs" aria-label="Shop links">
-          <a class="thread-display__pagination" href="#categories" aria-current="page">Browse Categories</a>
-          <a class="thread-display__pagination" href="#recent">Recent Purchases</a>
-        </nav>
-
-        <nav class="universe__cards store-display__categories" id="categories" aria-label="Shop categories">
-          <a class="universe__column store-display__category" href="#bourg">
-            <h2>Bourg</h2>
-            <ul class="universe__links">
-              <li>Sources</li>
-              <li>Ateliers</li>
-              <li>Events</li>
-            </ul>
-          </a>
-          <a class="universe__column store-display__category" href="#adventure">
-            <h2>Adventure</h2>
-            <ul class="universe__links">
-              <li>Dungeon Scrolls</li>
-              <li>Eweca Crystal</li>
-              <li>Narrative Items</li>
-            </ul>
-          </a>
-          <a class="universe__column store-display__category" href="#progression">
-            <h2>Progression</h2>
-            <ul class="universe__links">
-              <li>Talent Upgrades</li>
-            </ul>
-          </a>
-        </nav>
-      </section>
-
-      <aside class="store-display__sidebar" aria-labelledby="store-account">
-        <div class="card store-display__portrait">
-          <img src="assets/images/backgrounds/senmagmarketplace.jpg" alt="" loading="lazy">
-          <h2 class="missmama-claim-header" id="store-account">Your Account</h2>
+        <div class="store-display__catalog" aria-label="Shop categories">
+          <div class="store-display__catalog-heading" aria-hidden="true">
+            <span>Category Name</span><span>Category Description</span>
+          </div>
+          <section class="store-display__category" id="bourg" aria-labelledby="store-bourg">
+            <div class="store-display__category-name"><h2 id="store-bourg"><a href="#bourg">Bourg</a></h2></div>
+            <div class="store-display__category-details">
+              <p>Resources and opportunities for life in the village.</p>
+              <ul><li>Sources</li><li>Ateliers</li><li>Events</li></ul>
+            </div>
+          </section>
+          <section class="store-display__category" id="adventure" aria-labelledby="store-adventure">
+            <div class="store-display__category-name"><h2 id="store-adventure"><a href="#adventure">Adventure</a></h2></div>
+            <div class="store-display__category-details">
+              <p>Supplies and story items for journeys beyond the village.</p>
+              <ul><li>Dungeon Scrolls</li><li>Eweca Crystal</li><li>Narrative Items</li></ul>
+            </div>
+          </section>
+          <section class="store-display__category" id="progression" aria-labelledby="store-progression">
+            <div class="store-display__category-name"><h2 id="store-progression"><a href="#progression">Progression</a></h2></div>
+            <div class="store-display__category-details">
+              <p>Opportunities to develop your character's talents.</p>
+              <ul><li>Talent Upgrades</li></ul>
+            </div>
+          </section>
         </div>
-        <p class="store-display__welcome">Welcome, Guest</p>
-        <nav class="store-display__links" aria-label="Personal links">
-          <a class="character-green-face green-face-text" href="#inventory">Inventory <i class="fa-solid fa-box-open" aria-hidden="true"></i></a>
-          <a class="character-green-buttons" href="#bank">Bank <i class="fa-solid fa-vault" aria-hidden="true"></i></a>
-          <a class="character-green-buttons" href="#send-money">Send Money <i class="fa-solid fa-coins" aria-hidden="true"></i></a>
-          <a class="character-green-buttons" href="#send-item">Send an Item <i class="fa-solid fa-gift" aria-hidden="true"></i></a>
-        </nav>
-      </aside>
+      </section>
     </div>
-    <p class="thread-display__notice">Store categories and descriptions shown here are sample preview content.</p>
+    <p class="thread-display__notice">Design preview only. Shop links, categories, and staff controls are not connected to JCink.</p>
   </div>
 </div>
