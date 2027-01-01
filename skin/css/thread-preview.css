@@ -222,10 +222,10 @@
 }
 .thread-display .thread-post__content-warnings {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin-top: 2px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px 0;
 }
 .thread-display .thread-post__warning-icon {
   display: grid;
@@ -777,8 +777,7 @@
   .thread-display .thread-post__card { min-height: 0; }
   .thread-display .thread-post__body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
   .thread-display .thread-post__text { line-height: 1.85; }
-  .thread-display .thread-post__actions { display: grid; grid-template-columns: repeat(3, 40px); }
-  .thread-display .thread-post__content-warnings { grid-column: 1 / -1; flex-direction: row; }
+  .thread-display .thread-post__actions { flex-direction: row; }
   .thread-display .thread-display__posts { gap: 48px; }
   .thread-display .thread-post--staff .thread-post__heading { grid-template-columns: minmax(0, 1fr) auto; }
   .thread-display .thread-post--staff .thread-post__author-link { padding-inline: 14px; }

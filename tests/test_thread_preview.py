@@ -130,12 +130,14 @@ class ThreadPreviewTests(unittest.TestCase):
         subprocess.run([sys.executable, "scripts/build-thread-preview.py"], cwd=ROOT, check=True)
         page = (ROOT / "thread-preview.html").read_text(encoding="utf-8")
         post = page.split('id="post-1"', 1)[1].split("</article>", 1)[0]
-        delete_control = post.index('aria-label="Delete post"')
         warnings = re.search(
             r'<div class="thread-post__content-warnings"[^>]*>(.*?)</div>', post, re.S
         )
         self.assertIsNotNone(warnings)
-        self.assertGreater(warnings.start(), delete_control)
+        body = post.index('class="thread-post__body"')
+        self.assertLess(warnings.start(), body)
+        actions = post.split('class="thread-post__actions"', 1)[1].split("</div>", 1)[0]
+        self.assertNotIn("thread-post__content-warnings", actions)
         self.assertIn('aria-label="NSFW"', warnings.group(1))
         self.assertIn('aria-label="Trigger warning"', warnings.group(1))
 
