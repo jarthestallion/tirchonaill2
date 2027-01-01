@@ -57,13 +57,18 @@ async function fillVisibleThreadTotal(indexPage, footer) {
 
 function loadRecentFooterTopic(footer) {
   const panel = footer.querySelector(".board-footer__latest p");
-  if (!panel) return;
+  const list = footer.querySelector("[data-tc-recent-list]");
+  const previous = footer.querySelector("[data-tc-recent-prev]");
+  const next = footer.querySelector("[data-tc-recent-next]");
+  if (!panel || !list || !previous || !next) return;
   const indexUrl = new URL("index.php?act=Search&CODE=getactive", location.href);
   fetch(indexUrl.href, { credentials: "same-origin" })
     .then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       const rows = page.querySelectorAll("#tc-index-board tr");
+      const topics = [];
+      const seen = new Set();
       for (const row of rows) {
         if (row.cells.length < 10) continue;
         const title = [...row.cells[2].querySelectorAll("a[href]")].find((link) => {
@@ -72,25 +77,55 @@ function loadRecentFooterTopic(footer) {
             && url.searchParams.get("view") !== "getnewpost" && link.textContent.trim();
         });
         if (!title) continue;
+        const url = new URL(title.getAttribute("href"), indexUrl);
+        const id = url.searchParams.get("showtopic");
+        if (seen.has(id)) continue;
+        seen.add(id);
         const last = row.cells[9];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
-        const heading = document.createElement("strong");
-        const link = document.createElement("a");
-        link.href = new URL(title.getAttribute("href"), indexUrl).href;
-        link.textContent = title.textContent.trim();
-        heading.append(link);
-        panel.replaceChildren(heading, document.createElement("br"),
-          document.createTextNode([author && `By ${author}`, date].filter(Boolean).join(" · ")));
+        topics.push({ href: url.href, title: title.textContent.trim(), author, date });
+      }
+      if (!topics.length) {
+        if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
+          throw new Error("Active-topic results were not recognized.");
+        }
+        panel.textContent = "No active threads in the last 24 hours";
+        list.textContent = "No active threads in the last 24 hours";
         return;
       }
-      if (!/there were no active topics during those date ranges/i.test(page.body.textContent)) {
-        throw new Error("Active-topic results were not recognized.");
+
+      function content(topic) {
+        const heading = document.createElement("strong");
+        const link = document.createElement("a");
+        link.href = topic.href;
+        link.textContent = topic.title;
+        heading.append(link);
+        return [heading, document.createElement("br"),
+          document.createTextNode([topic.author && `By ${topic.author}`, topic.date].filter(Boolean).join(" · "))];
       }
-      panel.textContent = "No active threads in the last 24 hours";
+      panel.replaceChildren(...content(topics[0]));
+      let offset = 0;
+      function render() {
+        const cards = topics.slice(offset, offset + 4).map((topic) => {
+          const article = document.createElement("article");
+          article.className = "board-footer__thread";
+          const text = document.createElement("p");
+          text.append(...content(topic));
+          article.append(text);
+          return article;
+        });
+        list.replaceChildren(...cards);
+        previous.disabled = offset === 0;
+        next.disabled = offset + 4 >= topics.length;
+      }
+      previous.addEventListener("click", () => { if (offset > 0) { offset--; render(); } });
+      next.addEventListener("click", () => { if (offset + 4 < topics.length) { offset++; render(); } });
+      render();
     })
     .catch((error) => {
       panel.textContent = "Recent thread activity unavailable";
+      list.textContent = "Recent thread activity unavailable";
       console.warn("Could not load recent thread activity:", error);
     });
 }

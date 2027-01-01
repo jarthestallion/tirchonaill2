@@ -143,6 +143,7 @@ content = content.replace("No recent thread yet", "Activity not connected")
 content = content.replace("Awaiting updates", "Not connected")
 content = content.replace("Name of the long thread", "Activity not connected")
 content = content.replace("By Bettlejuice", "Not connected")
+content = replace_once(content, "Recent threads will appear on the forum.", "Loading recent threads...")
 content = content.replace(
     '<img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">',
     '<span class="recent-thread__avatar" aria-hidden="true"></span>',

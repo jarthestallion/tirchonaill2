@@ -69,3 +69,54 @@ test("signed-in header uses the member name and hides its login buttons", () => 
   assert.equal(heading.textContent, "Welcome, Maeve");
   assert.equal(actions.hidden, true);
 });
+
+test("recent threads show four results and the arrows navigate without wrapping", async () => {
+  function element() {
+    return {
+      children: [], disabled: true, listeners: {},
+      append(...nodes) { this.children.push(...nodes); },
+      replaceChildren(...nodes) { this.children = nodes; },
+      addEventListener(type, handler) { this.listeners[type] = handler; },
+    };
+  }
+  const panel = element();
+  const list = element();
+  const previous = element();
+  const next = element();
+  const footer = { querySelector: (selector) => ({
+    ".board-footer__latest p": panel,
+    "[data-tc-recent-list]": list,
+    "[data-tc-recent-prev]": previous,
+    "[data-tc-recent-next]": next,
+  })[selector] };
+  const rows = Array.from({ length: 6 }, (_, index) => {
+    const link = { getAttribute: () => `?showtopic=${index + 1}`, textContent: `Topic ${index + 1}` };
+    const cells = Array.from({ length: 10 }, () => ({}));
+    cells[2] = { querySelectorAll: () => [link] };
+    cells[9] = { querySelectorAll: () => [{ textContent: "Maeve" }], childNodes: [{ nodeType: 3, textContent: "Today" }] };
+    return { cells };
+  });
+  const context = {
+    URL,
+    location: new URL("https://forum.example/index.php"),
+    Node: { TEXT_NODE: 3 },
+    document: { createElement: element, createTextNode: (text) => ({ textContent: text }) },
+    DOMParser: class { parseFromString() { return { querySelectorAll: () => rows }; } },
+    fetch: async () => ({ ok: true, text: async () => "" }),
+    console: { warn() {} },
+  };
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  context.loadRecentFooterTopic(footer);
+  await new Promise(setImmediate);
+  const titles = () => Array.from(list.children, (card) => card.children[0].children[0].children[0].textContent);
+  assert.deepEqual(titles(), ["Topic 1", "Topic 2", "Topic 3", "Topic 4"]);
+  assert.equal(previous.disabled, true);
+  assert.equal(next.disabled, false);
+  next.listeners.click();
+  next.listeners.click();
+  assert.deepEqual(titles(), ["Topic 3", "Topic 4", "Topic 5", "Topic 6"]);
+  assert.equal(next.disabled, true);
+  previous.listeners.click();
+  assert.deepEqual(titles(), ["Topic 2", "Topic 3", "Topic 4", "Topic 5"]);
+});

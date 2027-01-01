@@ -2721,8 +2721,9 @@
 
     .board-footer__recent {
       display: grid;
-      grid-template-columns: 110px repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 110px auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
       padding: 28px 20px 4px;
     }
 
@@ -2732,10 +2733,35 @@
       text-transform: uppercase;
     }
 
+    .board-footer__recent-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .board-footer__recent-arrow {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #808080;
+      border-radius: 50%;
+      background: #393939;
+      color: #e3d6af;
+      font: 16px/1 Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .board-footer__recent-arrow:disabled { opacity: .4; cursor: default; }
+    .board-footer__recent-arrow:not(:disabled):hover { background: #a45b67; color: #fff; }
+    .board-footer__recent-arrow:focus-visible { outline: 2px solid #cab771; outline-offset: 3px; }
+
     .board-footer__thread {
       min-width: 0;
       color: #dedbd4;
+      overflow-wrap: anywhere;
     }
+    .board-footer__thread a { color: inherit; }
 
     .board-footer__affiliates {
       display: flex;
@@ -2776,12 +2802,13 @@
       }
 
       .board-footer__recent {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: auto minmax(0, 1fr) auto;
       }
 
       .board-footer__recent h3 {
         grid-column: 1 / -1;
       }
+      .board-footer__recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 500px) {
@@ -4326,10 +4353,9 @@
       </div>
       <section class="board-footer__recent" aria-labelledby="board-footer-recent-title">
         <h3 id="board-footer-recent-title">Recent threads</h3>
-        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
-        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
-        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
-        <article class="board-footer__thread"><p><strong>No recent thread yet</strong><br>Awaiting updates</p></article>
+        <button class="board-footer__recent-arrow" type="button" data-tc-recent-prev aria-label="Previous recent threads" disabled>&#8592;</button>
+        <div class="board-footer__recent-list" data-tc-recent-list aria-live="polite"><p>Recent threads will appear on the forum.</p></div>
+        <button class="board-footer__recent-arrow" type="button" data-tc-recent-next aria-label="Next recent threads" disabled>&#8594;</button>
       </section>
       <div class="board-footer__affiliates" role="img" aria-label="Affiliate placeholders">
         <span></span><span></span><span></span><span></span><span></span><span></span>
