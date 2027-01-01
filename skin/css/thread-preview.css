@@ -261,12 +261,13 @@
 .thread-display .thread-post__claims--deheuol { --claims-color: #648782; --claims-text: #fff; }
 .thread-display .thread-post__claims-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .thread-display .thread-post__claims-tabs button {
-  padding: 8px 14px;
+  padding: .5px 14px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--claims-color);
   color: var(--claims-text);
-  font: 700 11px/1.3 "Open Sans", Arial, sans-serif;
+  font: 700 11px/1.2 "Open Sans", Arial, sans-serif;
+  text-transform: uppercase;
   cursor: pointer;
 }
 .thread-display .thread-post__claims-tabs button[aria-selected="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--claims-color); }
