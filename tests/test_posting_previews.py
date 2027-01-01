@@ -38,7 +38,7 @@ class PostingPreviewTests(unittest.TestCase):
         for page in (self.reply, self.topic):
             with self.subTest(page=page[page.index("<title>"):page.index("</title>")]):
                 self.assertIn('<p class="posting-display__pill">Posting</p>', page)
-                self.assertIn('class="posting-display__breadcrumbs"', page)
+                self.assertIn('class="posting-display__breadcrumbs forum-display__breadcrumbs"', page)
                 self.assertIn('id="posting-body"', page)
 
 

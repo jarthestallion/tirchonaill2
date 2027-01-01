@@ -100,6 +100,10 @@
   content: "\2727";
 }
 
+.posting-display__breadcrumbs li > :is(a, span) {
+  border-color: #737570;
+}
+
 .posting-display .posting-display__breadcrumbs a {
   color: #fff;
 }
