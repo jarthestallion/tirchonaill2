@@ -690,6 +690,17 @@
     margin: 0 0 18px;
   }
 
+  .guidebook-custom h2.guidebook-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .guidebook-custom .guidebook-family__header h2 {
     margin: 0;
   }
