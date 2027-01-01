@@ -172,14 +172,15 @@
   padding: 14px 22px;
   border-bottom: 1px solid rgba(211, 193, 140, .3);
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(110deg, rgba(164, 91, 103, .34), rgba(92, 113, 133, .18));
+  background: #a39f99;
 }
 
 .posting-display__composer-heading h2,
 .posting-display__recent-heading h2 {
   margin: 2px 0 0;
-  color: #f2f0ec;
-  font: italic 400 21px/1.2 "Old Standard Italic", Georgia, serif;
+  color: #303030;
+  font: 700 21px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
 }
 
 .posting-display__draft-state,
@@ -192,6 +193,9 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+
+.posting-display__composer-heading .posting-display__eyebrow,
+.posting-display__draft-state { color: #303030; }
 
 .posting-display__draft-state i,
 .posting-display__editor-mode i {
@@ -247,7 +251,8 @@
 .posting-display__editor-heading h3 {
   margin: 2px 0 0;
   color: #f2f0ec;
-  font: italic 400 17px/1.2 "Old Standard Italic", Georgia, serif;
+  font: 700 17px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
 }
 
 .posting-display__toolbar {
@@ -365,7 +370,8 @@
   width: 100%;
   margin-bottom: 9px;
   color: #e3d6af;
-  font: italic 400 14px/1.2 "Old Standard Italic", Georgia, serif;
+  font: 700 14px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
 }
 
 .posting-display__post-icons legend span {
@@ -486,7 +492,8 @@
 
 .posting-display__reply-author strong {
   color: #f2f0ec;
-  font: italic 400 16px/1.2 "Old Standard Italic", Georgia, serif;
+  font: 700 16px/1.2 "Old Standard TT", Georgia, serif;
+  text-transform: uppercase;
 }
 
 .posting-display__reply-author span,

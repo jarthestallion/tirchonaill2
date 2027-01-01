@@ -41,6 +41,7 @@ class PostingPreviewTests(unittest.TestCase):
             with self.subTest(page=page[page.index("<title>"):page.index("</title>")]):
                 self.assertIn('class="posting-display__breadcrumbs forum-display__breadcrumbs"', page)
                 self.assertIn('id="posting-body"', page)
+                self.assertNotIn("Story mode", page)
 
 
 if __name__ == "__main__":
