@@ -78,7 +78,8 @@
 .relationship-chart .relationship-chart__panel[data-panel="wanted"] > h4 { margin-top: 28px; }
 .relationship-chart__box h5 i { color: var(--connections-yellow); margin-right: 4px; }
 .relationship-chart__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
-.relationship-chart .relationship-chart__tags--plotting span { flex: 1 1 auto; background: #454746; color: #fff; text-align: center; }
+.relationship-chart .relationship-chart__tags span { background: #454746; color: #fff; }
+.relationship-chart .relationship-chart__tags--plotting span { flex: 1 1 auto; text-align: center; }
 .relationship-chart__tags span, .relationship-chart__tags a, .relationship-chart__link {
   display: inline-block;
   padding: 4px 10px;
