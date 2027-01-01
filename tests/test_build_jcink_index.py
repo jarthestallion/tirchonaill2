@@ -264,7 +264,8 @@ class IndexSkinTests(unittest.TestCase):
         stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", skin, re.S)[1]
         self.assertNotIn("<", stylesheet)
         self.assertIn("@container recent-panels not (width >= 1146.667px)", stylesheet)
-        self.assertIn('content: "\\0025b8";', stylesheet)
+        self.assertNotIn("\\0025b8", stylesheet)
+        self.assertEqual(stylesheet.count("border-left: 5px solid currentColor;"), 2)
         self.assertIn("members \\u00b7 ${guests} guests", skin)
 
     def test_rejects_base_exports_that_jcink_would_not_accept(self):

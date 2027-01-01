@@ -1298,7 +1298,7 @@ img.attach { border:2px outset #555;padding:2px }
       flex: none;
       color: var(--yellow);
       font-size: 14px;
-      content: "\0025b8";
+      content: ""; display: inline-block; width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor;
     }
 
     .site-menu__links a:hover,
@@ -3190,7 +3190,7 @@ img.attach { border:2px outset #555;padding:2px }
     }
 
     .locations__places li::before {
-      content: "\0025b8";
+      content: ""; display: inline-block; width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor;
       flex-shrink: 0;
       font-style: normal;
     }

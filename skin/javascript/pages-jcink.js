@@ -176,27 +176,44 @@
     }
   });
   const groupSource = board.querySelector("#tc-member-groups");
-  if (groupSource && isIndex) {
-    let groups;
-    try {
-      groups = JSON.parse(groupSource.textContent);
-    } catch {
-      console.error("JCink returned invalid member legend JSON.");
+  if (isIndex) {
+    let groups = {};
+    if (groupSource) {
+      try {
+        const parsed = JSON.parse(groupSource.textContent);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) groups = parsed;
+        else console.error("JCink returned an invalid member legend.");
+      } catch {
+        console.error("JCink returned invalid member legend JSON.");
+      }
+    } else {
+      console.error("JCink member legend data was not found.");
     }
-    if (groups && typeof groups === "object") {
-      document.querySelectorAll(".purple-membergroups[data-group]").forEach((tile) => {
-        const group = Object.values(groups).find((item) => item.title === tile.dataset.group);
-        const count = tile.querySelector("span");
-        if (group && typeof group.total === "number" && typeof group.url === "string") {
-          tile.href = group.url;
-          if (count) count.textContent = String(group.total);
-          tile.setAttribute("aria-label", group.title + ": " + group.total + " members");
-        } else {
-          if (count) count.textContent = "Not enabled";
-          console.warn("Member legend data is not available for " + tile.dataset.group + ".");
+    document.querySelectorAll(".purple-membergroups[data-group]").forEach((tile) => {
+      const group = Object.values(groups).find((item) =>
+        item && typeof item.title === "string"
+        && item.title.trim().toLowerCase() === tile.dataset.group.toLowerCase());
+      const count = tile.querySelector("span");
+      const total = group && String(group.total);
+      if (group && /^\d+$/.test(total) && typeof group.url === "string") {
+        let destination;
+        try {
+          destination = new URL(group.url, location.href);
+        } catch {
+          console.error("Member legend returned an invalid group URL.");
         }
-      });
-    }
+        if (destination && destination.origin === location.origin) {
+          tile.href = destination.href;
+          if (count) count.textContent = total;
+          tile.setAttribute("aria-label", group.title + ": " + total + " members");
+          return;
+        }
+        if (destination) console.error("Member legend returned a group URL outside this forum.");
+      }
+      if (count) count.textContent = "—";
+      tile.setAttribute("aria-label", tile.dataset.group + ": member count unavailable");
+      console.warn("Member legend data is not available for " + tile.dataset.group + ".");
+    });
   }
 
   // Standard BBCode carries this metadata with the post, including without JS.

@@ -66,6 +66,14 @@ variables = re.sub(
     variables,
 )
 style = style.replace(".login-panel__actions button", ".login-panel__actions :is(button, a)")
+# JCink's importer can strip CSS escape backslashes. Draw these markers using
+# borders instead of serializing the non-ASCII glyph as a CSS escape.
+style = style.replace(
+    'content: "▸";',
+    'content: ""; display: inline-block; width: 0; height: 0; '
+    'border-top: 4px solid transparent; border-bottom: 4px solid transparent; '
+    'border-left: 5px solid currentColor;',
+)
 # Range syntax needs a raw "<", which a skin file's stylesheet must not contain.
 style = re.sub(r"\(\s*width\s*<\s*([\d.]+px)\s*\)", r"not (width >= \1)", style)
 

@@ -41,6 +41,8 @@ custom field it references exists in that definition export.
   renumber fields, and does not contain member-entered field values.
 - For group counts, enable the Group Name Indicator and resynchronize totals
   once, as described in `jcink-member-legend.md`.
+  - An em dash on a group tile means its count is unavailable, not zero. Check
+    the legend settings, group visibility and group names if it persists.
 - Calendar and shop still depend on the board's own feature settings and
   permissions.
 
@@ -89,6 +91,9 @@ Assets are hosted from the public repository; publish them before installation.
 The export is checked against native-page browser fixtures, not an actual
 JCink Admin CP import. Posting, Quick Edit, permissions, media, guidebook links,
 and each page must still be tested on the new skin before activating it.
+The builder uses a historical reference export, not the board's current
+configuration. Back up the current skin and test imports as a separate skin;
+do not overwrite the live skin or assume subsequent Admin CP edits are included.
 
 Dedicated automated review, CodeQL and secret-scanning tools were unavailable
 in this session. A local credential-pattern check is not a substitute for
