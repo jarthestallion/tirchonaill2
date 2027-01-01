@@ -229,14 +229,14 @@
 }
 .thread-display .thread-post__warning-icon {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 17px;
+  height: 17px;
   place-items: center;
-  border: 1px solid rgba(238, 235, 225, .2);
-  border-radius: 12px;
-  background: #595b5a;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #e3d6af;
-  font-size: 14px;
+  font-size: 7px;
 }
 .thread-display .thread-post__text {
   color: #f2f0ec;
