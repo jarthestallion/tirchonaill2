@@ -2,6 +2,7 @@
 """Build an index test skin from a full JCink skin export."""
 
 import argparse
+import base64
 from html import escape
 from pathlib import Path
 import re
@@ -97,6 +98,13 @@ footer_links = content[footer_start:footer_end].replace(
 content = content[:footer_start] + footer_links + content[footer_end:]
 
 content = content.replace("guidebook-preview.html", guide_url)
+group_icon = (root / "assets/images/backgrounds/mabinogi symbol.png").read_bytes()
+group_icon_uri = "data:image/png;base64," + base64.b64encode(group_icon).decode("ascii")
+icon_markup = '<img class="membergroup-icon" src="' + public_root + 'assets/images/backgrounds/mabinogi%20symbol.png" alt="">'
+if content.count(icon_markup) != 5:
+    raise ValueError("Expected five character group icons")
+content = content.replace(icon_markup, '<div class="membergroup-icon" aria-hidden="true"></div>')
+style += '\n.purple-membergroups .membergroup-icon { background: #343536 url("' + group_icon_uri + '") center / 20px 20px no-repeat; }\n'
 content = re.sub(r"memberlist-preview\.html\?Group=[A-Za-z]+", "index.php?act=Members", content)
 content = content.replace("memberlist-preview.html", "index.php?act=Members")
 content = replace_once(content, '<a href="#">Home</a>', '<a href="index.php?act=idx">Home</a>')

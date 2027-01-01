@@ -41,12 +41,20 @@ test("legend counts accept numbers and digit strings with a local group link", (
   }
 });
 
-test("missing or malformed data and unsafe links stay visibly unavailable", () => {
+test("valid counts remain visible even if the group URL is missing or unsafe", () => {
+  for (const url of [undefined, "https://other.example/", "http://["]) {
+    const data = JSON.stringify({ 4: { title: "Canol", total: 5, url } });
+    const { tile, count } = renderGroups(data);
+    assert.equal(count.textContent, "5");
+    assert.equal(tile.href, "https://forum.example/index.php?act=Members");
+    assert.equal(tile["aria-label"], "Canol: 5 members");
+  }
+});
+
+test("missing or malformed data stays visibly unavailable", () => {
   for (const data of [
     null, "{}", "{", "null", "[]",
     JSON.stringify({ 4: { title: "Canol", total: "unknown", url: "index.php" } }),
-    JSON.stringify({ 4: { title: "Canol", total: 5, url: "https://other.example/" } }),
-    JSON.stringify({ 4: { title: "Canol", total: 5, url: "http://[" } }),
   ]) {
     const { tile, count } = renderGroups(data);
     assert.equal(count.textContent, "—");

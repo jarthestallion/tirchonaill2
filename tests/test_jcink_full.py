@@ -25,6 +25,11 @@ class FullSkinTests(unittest.TestCase):
     def test_committed_download_matches_builder(self):
         self.assertEqual(EXPORT.read_text(), self.skin)
 
+    def test_footer_affiliates_and_group_icons_are_packaged(self):
+        self.assertRegex(self.skin, r"\.board-footer__affiliates\s*\{[^}]*flex-wrap:\s*wrap;[^}]*justify-content:\s*center;")
+        self.assertIn('.purple-membergroups .membergroup-icon { background: #343536 url("data:image/png;base64,', self.skin)
+        self.assertEqual(self.skin.count('<div class="membergroup-icon" aria-hidden="true"></div>'), 5)
+
     def test_native_sections_and_required_outputs_are_present(self):
         for name in ("cat_head", "forum_row", "subf_head", "redirect_row",
                      "topic_row", "topic_list_head", "board_stats", "mini_profile",

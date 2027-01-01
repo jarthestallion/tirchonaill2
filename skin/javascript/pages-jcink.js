@@ -195,7 +195,13 @@
         && item.title.trim().toLowerCase() === tile.dataset.group.toLowerCase());
       const count = tile.querySelector("span");
       const total = group && String(group.total);
-      if (group && /^\d+$/.test(total) && typeof group.url === "string") {
+      if (group && /^\d+$/.test(total)) {
+        if (count) count.textContent = total;
+        tile.setAttribute("aria-label", group.title + ": " + total + " members");
+        if (typeof group.url !== "string") {
+          console.warn("Member legend did not provide a group URL for " + group.title + ".");
+          return;
+        }
         let destination;
         try {
           destination = new URL(group.url, location.href);
@@ -204,11 +210,10 @@
         }
         if (destination && destination.origin === location.origin) {
           tile.href = destination.href;
-          if (count) count.textContent = total;
-          tile.setAttribute("aria-label", group.title + ": " + total + " members");
           return;
         }
         if (destination) console.error("Member legend returned a group URL outside this forum.");
+        return;
       }
       if (count) count.textContent = "—";
       tile.setAttribute("aria-label", tile.dataset.group + ": member count unavailable");
