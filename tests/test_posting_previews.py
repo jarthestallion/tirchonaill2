@@ -25,7 +25,7 @@ class PostingPreviewTests(unittest.TestCase):
 
     def test_new_topic_has_topic_fields_without_reply_history(self):
         self.assertIn("<h1>Start a New Topic</h1>", self.topic)
-        self.assertIn('<p class="posting-display__pill">New Topic</p>', self.topic)
+        self.assertIn('<p class="posting-display__pill">Post a new topic in Claims</p>', self.topic)
         self.assertIn("> Post Topic</button>", self.topic)
         self.assertIn('name="topic_title"', self.topic)
         self.assertIn('name="topic_description"', self.topic)
