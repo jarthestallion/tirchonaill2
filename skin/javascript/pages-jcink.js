@@ -12,6 +12,7 @@
   const isIndex = /\/(?:index\.php)?$/i.test(location.pathname)
     && ![...params.keys()].some((key) => /^show/i.test(key))
     && (!act || act === "idx");
+  suppressNativeVisitBanner();
 
   if (!isIndex) {
     const shell = document.createElement("div");
@@ -315,8 +316,10 @@
   }
 
   function suppressNativeForumExtras() {
-    for (const node of board.querySelectorAll("#boardstats,.newstext")) {
-      if (node.id !== "boardstats" && !/^welcome back\b.*last visit/i.test(node.textContent.replace(/\s+/g, " "))) continue;
+    for (const node of board.querySelectorAll("#boardstats,.newstext,.toplinks")) {
+      const text = node.textContent.replace(/\s+/g, " ");
+      if (node.id !== "boardstats" && !/^welcome back\b.*last visit/i.test(text)
+        && !/the moderating team|today's active topics|today's top 10 posters|overall top 10 posters/i.test(text)) continue;
       if (node.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick']")
         || [...node.querySelectorAll("script")].some((script) => /google_ad_/.test(script.textContent))) {
         console.warn("Kept a native forum section visible because it contains advertising.", node);
@@ -325,6 +328,25 @@
       node.classList.add("tc-native-suppressed");
     }
     board.querySelector("#delcookiesrow")?.classList.add("tc-forum-actions");
+    board.querySelector("#mark-as-read-subto")?.classList.add("tc-forum-actions");
+  }
+
+  function suppressNativeVisitBanner() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const matches = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest("script,style,textarea,template")) continue;
+      if (/^welcome back;\s*your last visit was on\b/i.test(node.textContent.replace(/\s+/g, " ").trim())) matches.push(node);
+    }
+    for (const node of matches) {
+      const parent = node.parentElement;
+      const isBanner = /^welcome back;\s*your last visit was on\b/i.test(parent.textContent.replace(/\s+/g, " ").trim());
+      node.textContent = "";
+      if ((isBanner || !parent.textContent.trim()) && !parent.querySelector("a,form,input,img,iframe,ins,script")) {
+        parent.classList.add("tc-native-suppressed");
+      }
+    }
   }
 
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.

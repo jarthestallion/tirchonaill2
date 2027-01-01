@@ -48,11 +48,13 @@ test("duplicate forum extras are suppressed without hiding announcements or adve
   const stats = section("boardstats", "Board Statistics");
   const visit = section("", "Welcome back; your last visit was on Today at 07:18 pm");
   const news = section("", "Welcome to our new village event");
+  const links = section("", "The moderating team | Today's active topics | Today's top 10 posters | Overall top 10 posters");
   const ad = section("boardstats", "Board Statistics", true);
   const cookies = section("delcookiesrow", "Delete cookies");
+  const readSubscribe = section("mark-as-read-subto", "Mark this forum as read | Subscribe to this forum");
   const board = {
-    querySelectorAll: () => [stats, visit, news, ad],
-    querySelector: () => cookies,
+    querySelectorAll: () => [stats, visit, news, links, ad],
+    querySelector: (selector) => selector === "#delcookiesrow" ? cookies : readSubscribe,
   };
   const extraStart = source.indexOf("  function suppressNativeForumExtras() {");
   const extraEnd = source.indexOf("\n  // Rebuild the native controls", extraStart);
@@ -62,8 +64,40 @@ test("duplicate forum extras are suppressed without hiding announcements or adve
   assert.ok(stats.classes.has("tc-native-suppressed"));
   assert.ok(visit.classes.has("tc-native-suppressed"));
   assert.equal(news.classes.size, 0);
+  assert.ok(links.classes.has("tc-native-suppressed"));
   assert.equal(ad.classes.size, 0);
   assert.ok(cookies.classes.has("tc-forum-actions"));
+  assert.ok(readSubscribe.classes.has("tc-forum-actions"));
+});
+
+test("last-visit text outside the board is removed without changing script text", () => {
+  function textNode(textContent, inScript = false) {
+    const node = { textContent };
+    const classes = new Set();
+    node.parentElement = {
+      get textContent() { return node.textContent; },
+      closest: () => inScript ? {} : null,
+      querySelector: () => null,
+      classList: { add: (name) => classes.add(name) },
+    };
+    node.classes = classes;
+    return node;
+  }
+  const visit = textNode("\nWelcome back; your last visit was on Today at 07:18 pm\n");
+  const script = textNode("Welcome back; your last visit was on Today at 07:18 pm", true);
+  const unrelated = textNode("Welcome, jar");
+  const nodes = [visit, script, unrelated];
+  const walker = { nextNode() { this.currentNode = nodes.shift(); return !!this.currentNode; } };
+  const document = { body: {}, createTreeWalker: () => walker };
+  const bannerStart = source.indexOf("  function suppressNativeVisitBanner() {");
+  const bannerEnd = source.indexOf("\n  // Rebuild the native controls", bannerStart);
+  vm.runInNewContext(source.slice(bannerStart, bannerEnd) + "\nsuppressNativeVisitBanner();", {
+    document, NodeFilter: { SHOW_TEXT: 4 },
+  });
+  assert.equal(visit.textContent, "");
+  assert.ok(visit.classes.has("tc-native-suppressed"));
+  assert.equal(script.textContent, "Welcome back; your last visit was on Today at 07:18 pm");
+  assert.equal(unrelated.textContent, "Welcome, jar");
 });
 
 test("moderation controls move together and remain associated with their original form", () => {

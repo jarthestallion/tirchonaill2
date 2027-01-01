@@ -4,6 +4,8 @@ html.tc-pages-active #wrapper { width: 100%; margin: 0; padding: 0; background: 
 html.tc-pages-active #innerwrapper { padding: 0; }
 html.tc-pages-active #logo { display: none; }
 #tc-live-shell { display: flow-root; }
+.login-panel__guest h2.login-panel__welcome { letter-spacing: 2px; }
+.login-panel__guest h2.login-panel__welcome .login-panel__member-name { letter-spacing: normal; }
 .tc-live-content { overflow: visible; }
 .tc-live-content .tc-native-content { position: relative; z-index: 2; }
 .tc-live-content .tc-native-content > .tableborder,
@@ -107,9 +109,10 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:is(:link,:visited) { color: #fff; text-decoration: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:hover { background: #a45b67; color: #fff; text-decoration: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
-.tc-live-content .tc-native-content .tc-forum-actions { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
+.tc-live-content .tc-native-content :is(.tc-forum-actions,#mark-as-read-subto.tc-forum-actions) { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
 .tc-live-content .tc-native-content .tc-forum-actions a { padding: 0; border: 0; background: transparent !important; font: inherit; }
 .tc-live-content .tc-native-content #delcookiesrow.tc-forum-actions { float: none !important; width: fit-content !important; margin: 20px auto; }
+.tc-live-content .tc-native-content #mark-as-read-subto.tc-forum-actions { float: none !important; width: fit-content !important; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }
 @media(max-width:700px) {

@@ -20,13 +20,15 @@ function renderGroups(source) {
     querySelectorAll: () => [],
   };
   const document = {
+    body: {},
+    createTreeWalker: () => ({ nextNode: () => false }),
     getElementById: (id) => id === "tc-index-board" ? board : id === "tc-index-preview" ? {} : null,
     querySelectorAll: () => [tile],
     addEventListener() {},
   };
   const location = new URL("https://forum.example/index.php");
   vm.runInNewContext(script, {
-    document, location, URL, URLSearchParams, console: { error() {}, warn() {} },
+    document, location, URL, URLSearchParams, NodeFilter: { SHOW_TEXT: 4 }, console: { error() {}, warn() {} },
   });
   return { tile, count };
 }
