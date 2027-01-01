@@ -277,7 +277,9 @@
 .thread-display .thread-post__family-icon i { font-size: 22px; }
 .thread-display .thread-post__claims-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs { justify-content: center; }
-.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button { --claims-color: var(--blue, #5c7185); --claims-text: #fff; }
+.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button { --claims-color: #cbc9c2; --claims-text: #202b2b; }
+.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button:hover:not([aria-selected="true"]) { --claims-color: var(--blue, #5c7185); --claims-text: #fff; }
+.thread-display :is(#post-families, #post-affiliations, #post-neighborhoods) .thread-post__claims-tabs button[aria-selected="true"] { --claims-color: var(--thread-gold); --claims-text: #202b2b; }
 .thread-display .thread-post__claims-tabs button {
   padding: .5px 14px;
   border: 1px solid transparent;
