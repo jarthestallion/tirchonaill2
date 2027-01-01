@@ -16,6 +16,8 @@ Make changes in `skin/`, keep the export in `original/` unchanged, and test chan
 
 The profile and thread previews show example talent ranks. Edit the `Rank A` text beside each talent in `skin/templates/profile-preview-content.html` and `skin/templates/thread-preview-content.html` (D, C, B, A, or S), then rebuild both previews with their `scripts/build-*-preview.py` scripts. These are static preview values, not saved profile fields.
 
+The store, search, and posting previews reuse the Tir Chonaill header and navigation shown in the thread preview. Rebuild them with `python3 scripts/build-store-preview.py`, `python3 scripts/build-search-preview.py`, and `python3 scripts/build-posting-preview.py`; their sample categories, search form, and post editor are visual examples and are not connected to JCink.
+
 ## JCink index test skin
 
 Create an index-only test skin from a full JCink skin export with

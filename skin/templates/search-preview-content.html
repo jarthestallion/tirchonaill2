@@ -1,0 +1,122 @@
+<div class="search-display">
+  <div class="search-display__inner">
+    <nav class="search-display__breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Tir Chonaill</a>
+      <span aria-hidden="true">✦</span>
+      <span aria-current="page">Search</span>
+    </nav>
+
+    <header class="search-display__intro">
+      <p class="search-display__eyebrow">The village archives</p>
+      <h1>Find a Story</h1>
+      <p>Search conversations, characters, and moments from across Erinn.</p>
+    </header>
+
+    <form class="search-display__form" action="#" method="get">
+      <section class="search-display__panel" aria-labelledby="search-keywords-title">
+        <div class="search-display__panel-heading">
+          <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <div>
+            <p class="search-display__eyebrow">Start with a few details</p>
+            <h2 id="search-keywords-title">Search Keywords</h2>
+          </div>
+        </div>
+        <div class="search-display__keyword-grid">
+          <div class="search-display__field">
+            <label for="search-keywords">Words or phrase</label>
+            <input id="search-keywords" name="keywords" type="search" placeholder="What are you looking for?">
+            <small>Enter a keyword or phrase to search.</small>
+          </div>
+          <div class="search-display__field">
+            <label for="search-member">Member name <span>(optional)</span></label>
+            <input id="search-member" name="member" type="text" placeholder="Search posts by a member">
+            <label class="search-display__check"><input type="checkbox" name="member_only"> Only search topics started by this member</label>
+          </div>
+        </div>
+        <a class="search-display__help" href="#search-help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Advanced search tips</a>
+      </section>
+
+      <section class="search-display__panel" aria-labelledby="search-options-title">
+        <div class="search-display__panel-heading">
+          <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+          <div>
+            <p class="search-display__eyebrow">Make it more specific</p>
+            <h2 id="search-options-title">Search Options</h2>
+          </div>
+        </div>
+
+        <div class="search-display__options-grid">
+          <div class="search-display__field search-display__field--forums">
+            <label for="search-forums">Search in forums</label>
+            <select id="search-forums" name="forums" multiple size="7">
+              <option selected>All Forums</option>
+              <option>Character Creation</option>
+              <option>Claims &amp; Archives</option>
+              <option>Village Life</option>
+              <option>&nbsp;&nbsp;Journals</option>
+              <option>&nbsp;&nbsp;Wanted Ads</option>
+              <option>Roleplay</option>
+              <option>&nbsp;&nbsp;Party</option>
+              <option>&nbsp;&nbsp;Familial</option>
+              <option>&nbsp;&nbsp;Romantic</option>
+            </select>
+            <label class="search-display__check"><input type="checkbox" name="child_forums" checked> Include subforums</label>
+          </div>
+
+          <div class="search-display__refinements">
+            <fieldset class="search-display__fieldset">
+              <legend>Search posts from</legend>
+              <label class="search-display__select-label" for="search-date">Date range</label>
+              <select id="search-date" name="date">
+                <option>Any time</option>
+                <option>Past month</option>
+                <option>Past year</option>
+              </select>
+              <div class="search-display__choice-row">
+                <label><input type="radio" name="date_order" value="newer"> Newer first</label>
+                <label><input type="radio" name="date_order" value="older" checked> Older first</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="search-display__fieldset">
+              <legend>Sort results by</legend>
+              <label class="search-display__select-label" for="search-sort">Sort order</label>
+              <select id="search-sort" name="sort">
+                <option>Last posting date</option>
+                <option>Topic title</option>
+                <option>Topic starter</option>
+              </select>
+              <div class="search-display__choice-row">
+                <label><input type="radio" name="direction" value="descending" checked> Descending</label>
+                <label><input type="radio" name="direction" value="ascending"> Ascending</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="search-display__fieldset search-display__fieldset--wide">
+              <legend>Look for</legend>
+              <div class="search-display__choice-row search-display__choice-row--inline">
+                <label><input type="radio" name="match" value="posts" checked> Words anywhere in a post</label>
+                <label><input type="radio" name="match" value="titles"> Topic titles only</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="search-display__fieldset search-display__fieldset--wide">
+              <legend>Show results as</legend>
+              <div class="search-display__choice-row search-display__choice-row--inline">
+                <label><input type="radio" name="result_type" value="topics" checked> Topics</label>
+                <label><input type="radio" name="result_type" value="posts"> Individual posts</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="search-display__submit-row">
+          <p>Search the village archives at your own pace.</p>
+          <button type="button"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search the Archives</button>
+        </div>
+      </section>
+    </form>
+
+    <p class="search-display__note" id="search-help"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> This is a visual preview; the sample search form is not connected to forum search.</p>
+  </div>
+</div>
