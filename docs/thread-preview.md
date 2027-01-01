@@ -5,8 +5,10 @@ Open `thread-preview.html` to view the sample posts, or follow the
 the site header, footer, Mabinogi emblem, and breadcrumb styling. Post actions
 are examples and are not connected to JCink.
 The first post demonstrates a staff claims layout for Aton Cimeni, without a
-mini profile. Its claim entries and staff label are preview content, not live
-claims or permission checks.
+mini profile. Select a colored member-group tab to view its locations and
+example characters. Edit the group panels in `skin/templates/thread-preview-content.html`;
+the tabs use `skin/javascript/claims-tabs.js` and show all groups without JavaScript.
+The entries and staff label are preview content, not live claims or permission checks.
 The thread tag options are also examples: open and closed are alternative
 states, not simultaneous statuses for the sample thread.
 Hover over a portrait or activate its Character details button to view sample
@@ -55,9 +57,9 @@ requirements in the Gift Guide are editable text, not live profile data.
 Copy list items for gifts, optionally adding an image. The Plot Hooks tab has
 separate panels for open plot ideas and linked wanted ads; copy either as needed.
 Replace a wanted card's silhouette icon with an image inside its silhouette
-container. In Character Arc, copy the Fate Card entry for additional cards and
-replace its thread link and description. Replace wanted-ad placeholder links
-with real URLs.
+container. In Character Arc, edit or copy aspiration list items and Fate Card
+entries, replacing each card's thread link and description. Replace wanted-ad
+placeholder links with real URLs.
 
 Checkboxes are interactive only in the current page view: they do not save.
 To record an aspiration, edit the post HTML and add `checked` to its input.

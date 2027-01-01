@@ -24,9 +24,9 @@ links = "\n".join(
     for path in stylesheets
 )
 home = home.replace("</head>", links + "\n</head>", 1)
-script = "skin/javascript/relationship-chart.js"
-digest = sha256((root / script).read_bytes()).hexdigest()[:12]
-home = home.replace("</head>", f'<script src="{script}?v={digest}" defer></script>\n</head>', 1)
+for script in ("skin/javascript/relationship-chart.js", "skin/javascript/claims-tabs.js"):
+    digest = sha256((root / script).read_bytes()).hexdigest()[:12]
+    home = home.replace("</head>", f'<script src="{script}?v={digest}" defer></script>\n</head>', 1)
 
 menu_start = home.index('    <div class="site-menu" id="site-menu" hidden>')
 menu_end = home.index("\n  </nav>\n  <main", menu_start)

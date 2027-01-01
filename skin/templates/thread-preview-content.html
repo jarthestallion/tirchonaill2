@@ -48,6 +48,14 @@
                   <button type="button" disabled aria-label="Delete post"><span aria-hidden="true">×</span></button>
                 </div>
                 <div class="thread-post__text thread-post__claims">
+                  <div class="thread-post__claims-tabs" role="tablist" aria-label="Claims by member group" hidden>
+                    <button class="thread-post__claims--canol" type="button" role="tab" id="claims-tab-canol" aria-controls="claims-canol">Canol</button>
+                    <button class="thread-post__claims--dwyrainol" type="button" role="tab" id="claims-tab-dwyrainol" aria-controls="claims-dwyrainol">Dwyrainol</button>
+                    <button class="thread-post__claims--gorllewinol" type="button" role="tab" id="claims-tab-gorllewinol" aria-controls="claims-gorllewinol">Gorllewinol</button>
+                    <button class="thread-post__claims--merventel" type="button" role="tab" id="claims-tab-merventel" aria-controls="claims-merventel">Merventel</button>
+                    <button class="thread-post__claims--deheuol" type="button" role="tab" id="claims-tab-deheuol" aria-controls="claims-deheuol">Deheuol</button>
+                  </div>
+                  <section class="thread-post__claims-group thread-post__claims--canol" id="claims-canol" role="tabpanel" aria-labelledby="claims-tab-canol">
                   <h3>Canol</h3>
                   <p class="thread-post__claims-subtitle">the village center</p>
                   <p>Explore the village's available roles and the characters who call it home. The entries below are examples for the claims layout.</p>
@@ -75,6 +83,47 @@
                   <ul>
                     <li><strong>Example character</strong> &mdash; Innkeeper &mdash; Human &mdash; 30</li>
                   </ul>
+                  </section>
+                  <section class="thread-post__claims-group thread-post__claims--dwyrainol" id="claims-dwyrainol" role="tabpanel" aria-labelledby="claims-tab-dwyrainol">
+                    <h3>Dwyrainol</h3>
+                    <p class="thread-post__claims-subtitle">the eastern side</p>
+                    <h4>Dirgel Forest</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Graveyard</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Pasture</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Wooden Watchtower</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Perygl Forest</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Moon Gate (Ciar Dungeon)</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                  </section>
+                  <section class="thread-post__claims-group thread-post__claims--gorllewinol" id="claims-gorllewinol" role="tabpanel" aria-labelledby="claims-tab-gorllewinol">
+                    <h3>Gorllewinol</h3>
+                    <p class="thread-post__claims-subtitle">the western side</p>
+                    <h4>Church</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Academy</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Training Grounds</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Farmland</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Windmill</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Artisan House</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                  </section>
+                  <section class="thread-post__claims-group thread-post__claims--merventel" id="claims-merventel" role="tabpanel" aria-labelledby="claims-tab-merventel">
+                    <h3>Merventel</h3>
+                    <p class="thread-post__claims-subtitle">the northern side</p>
+                    <h4>Sidhe Sneachta</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Alby Dungeon</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Moon Gate (Sidhe Sneachta)</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Harvest King Side</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Healer's House</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Harvest Goddess Hill</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                  </section>
+                  <section class="thread-post__claims-group thread-post__claims--deheuol" id="claims-deheuol" role="tabpanel" aria-labelledby="claims-tab-deheuol">
+                    <h3>Deheuol</h3>
+                    <p class="thread-post__claims-subtitle">the southern side</p>
+                    <h4>Ciar Dungeon</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Garrison</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Log Cabin</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Moon Gate (South)</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>South Fields &amp; Forest</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                    <h4>Trading Post</h4><ul><li><strong>Example character</strong> &mdash; Resident &mdash; Human &mdash; 30</li></ul>
+                  </section>
                 </div>
               </div>
             </div>
