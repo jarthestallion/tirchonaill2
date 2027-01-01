@@ -10,6 +10,29 @@ RAW = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 
 
 class UladhMapTests(unittest.TestCase):
+    def test_erinn_map_navigates_to_uploaded_region_maps(self):
+        assets = {
+            "assets/images/backgrounds/iria-world-map.png",
+            "assets/images/backgrounds/belvast-world-map.png",
+        }
+        for asset in assets:
+            self.assertTrue((ROOT / asset).is_file())
+        for path in ("skin/webpages/guidebook.html", "guidebook-preview.html",
+                     "skin/webpages/guidebook-jcink.html", "skin/webpages/guidebook-jcink-split.html"):
+            with self.subTest(page=path):
+                text = (ROOT / path).read_text()
+                article = text.split('id="guide-map-erinn">', 1)[1].split("</article>", 1)[0]
+                self.assertIn('data-erinn-map="iria"', article)
+                self.assertIn('data-erinn-map="belvast"', article)
+                self.assertIn("guidebook-map__region-eye--iria", article)
+                self.assertIn("guidebook-map__region-eye--belvast", article)
+                self.assertIn('href="#guide-map-uladh"', article)
+                self.assertIn("assets/images/backgrounds/iria-world-map.png", text)
+                self.assertIn("assets/images/backgrounds/belvast-world-map.png", text)
+                self.assertIn('id="erinn-detail-viewport"', article)
+                self.assertIn("Back to Erinn map", article)
+                self.assertNotIn('addMapPoints(document.getElementById("erinn-map")', text)
+
     def test_tir_chonaill_neighborhood_descriptions_are_in_all_guidebooks(self):
         descriptions = (
             "A peaceful and well-established neighborhood, Harvest King Side is known for its quiet atmosphere",

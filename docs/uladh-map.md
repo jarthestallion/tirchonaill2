@@ -23,9 +23,10 @@ maps locations to their chosen images. Some locations share area artwork;
 Abb Neagh, Dugald Castle, Sen Mag Castle, and the Cuilin, Dugald, and Sen Mag marketplaces have
 dedicated images.
 
-The sixth planned forum is Eastern Lands, covering the Continent of Iria and
-the Island of Belfast. Its dots appear on the existing Map of Erinn with their
-chosen images.
+The Map of Erinn has navigation controls over Uladh, Iria, and Belvast. The
+Uladh marker opens its map tab; the distinct Iria and Belvast eye buttons show
+their detailed maps, which can be zoomed and panned. The supplied region maps
+are `iria-world-map.png` and `belvast-world-map.png`.
 
 The Outside of Tir Chonaill homepage section uses six tabs and reuses the
 Inside section's layout. Each panel's `--location-art` selects its image.

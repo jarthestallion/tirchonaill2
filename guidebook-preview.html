@@ -4952,6 +4952,74 @@
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
+  .guidebook-map__region-eye {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    padding: 8px;
+    transform: translate(-50%, -50%);
+    border: 1px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .65);
+  }
+  .guidebook-map__region-eye--iria {
+    background: rgba(154, 119, 48, .95);
+  }
+  .guidebook-map__region-eye--belvast {
+    background: rgba(42, 112, 143, .95);
+  }
+  .guidebook-map__region-eye svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .guidebook-map__region-eye:focus-visible,
+  .guidebook-map__uladh-link:focus-visible,
+  .guidebook-map__return:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .guidebook-map__uladh-link {
+    position: absolute;
+    z-index: 2;
+    left: 13%;
+    top: 70%;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: transparent;
+  }
+  .guidebook-map__uladh-link::before {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #ffe0e4;
+    border-radius: 50%;
+    background: #c62836;
+    box-shadow: 0 0 0 3px rgba(48, 36, 18, .8);
+    content: "";
+  }
+  .guidebook-map__return {
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: #373737;
+    color: #f0dfab;
+    font: 700 12px/1.2 "Open Sans", Arial, sans-serif;
+    cursor: pointer;
+  }
   .guidebook-map__zoom button:disabled {
     opacity: .5;
     cursor: default;
@@ -7033,10 +7101,24 @@
       <article class="guidebook-page__article" id="guide-map-erinn">
         <h1>Map of Erinn</h1>
         <div class="guidebook-map__toolbar">
-          <span>Select a dot to explore a location.</span>
+          <button class="guidebook-map__return" type="button" data-erinn-return hidden>Back to Erinn map</button>
+          <div class="guidebook-map__zoom" role="group" aria-label="Map zoom" hidden>
+            <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6"/></svg></button>
+            <span class="guidebook-map__zoom-level" aria-live="polite">100%</span>
+            <button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M7.8 10.8h6m-3-3v6"/></svg></button>
+          </div>
+          <span data-erinn-help>Select a map eye to explore Iria or Belvast, or select the Uladh dot.</span>
         </div>
         <div class="guidebook-map" id="erinn-map">
           <img src="assets/images/backgrounds/erinn-map.png?v=cb076914102e" width="754" height="652" alt="Map of Erinn, showing Uladh, Iria, and Belvast">
+          <button class="guidebook-map__region-eye guidebook-map__region-eye--iria" type="button" data-erinn-map="iria" style="left:68%;top:64%" aria-label="Show the map of Iria" title="Show the map of Iria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+          <button class="guidebook-map__region-eye guidebook-map__region-eye--belvast" type="button" data-erinn-map="belvast" style="left:38%;top:77%" aria-label="Show the map of Belvast" title="Show the map of Belvast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+          <a class="guidebook-map__uladh-link" href="#guide-map-uladh" aria-label="Open the map of Uladh" title="Open the map of Uladh"></a>
+        </div>
+        <div class="guidebook-map__viewport" id="erinn-detail-viewport" role="region" aria-label="Detailed map" tabindex="0" hidden>
+          <div class="guidebook-map" id="erinn-detail-map">
+            <img id="erinn-detail-image" width="742" height="629" alt="" draggable="false">
+          </div>
         </div>
       </article>
       <article class="guidebook-page__article" id="guide-quick-start"><h1>Quick Start</h1><p>Placeholder text for the quick start.</p></article>
@@ -7357,17 +7439,6 @@
       "portcobh.jpg": ["Port Cobh"],
       "southern port.jpg": ["Port Ceann"]
     };
-    const erinnMapLocations = [
-      ["Continent of Iria", 73, 78, "The continent of Iria lies across the sea from Uladh."],
-      ["Island of Belfast", 36, 82, "The island of Belfast lies between Uladh and Iria."]
-    ];
-    const easternLands = {
-      "Eastern Lands": ["Continent of Iria", "Island of Belfast"]
-    };
-    const easternArtwork = {
-      "iria.png": ["Continent of Iria"],
-      "Marketplace_29.webp": ["Island of Belfast"]
-    };
     const outsideForumSettings = {
       "North Marches": { key: "northern-marches", icon: "fa-school-flag", label: "The Northern Marches of Uladh", url: "https://tirchon.jcink.net/index.php?showforum=11" },
       "South Marches": { key: "southern-marches", icon: "fa-school-flag", label: "The Southern Marches of Uladh", url: "https://tirchon.jcink.net/index.php?showforum=12" },
@@ -7594,7 +7665,6 @@
       });
     }
     addMapPoints(document.getElementById("uladh-map"), mapLocations, uladhForums, {}, uladhArtwork);
-    addMapPoints(document.getElementById("erinn-map"), erinnMapLocations, easternLands, {}, easternArtwork);
     addMapPoints(document.getElementById("tir-chonaill-map"), villageMapLocations, villageAreas, villageDescriptions);
     function setupMapPan(article, mapViewport, maxZoom = 3) {
       const map = mapViewport.querySelector(".guidebook-map");
@@ -7645,6 +7715,43 @@
       });
     }
     setupMapPan(document.getElementById("guide-map-village"), document.getElementById("tir-chonaill-map-viewport"));
+    const erinnArticle = document.getElementById("guide-map-erinn");
+    const erinnMap = document.getElementById("erinn-map");
+    const erinnDetail = document.getElementById("erinn-detail-viewport");
+    const erinnImage = document.getElementById("erinn-detail-image");
+    const erinnZoom = erinnArticle.querySelector(".guidebook-map__zoom");
+    const erinnReturn = erinnArticle.querySelector("[data-erinn-return]");
+    const erinnHelp = erinnArticle.querySelector("[data-erinn-help]");
+    const resetErinnZoom = setupMapPan(erinnArticle, erinnDetail, 5);
+    function setErinnMapView(region = "") {
+      if (region) {
+        const maps = {
+          iria: ["assets/images/backgrounds/iria-world-map.png", "Map of Iria"],
+          belvast: ["assets/images/backgrounds/belvast-world-map.png", "Map of Belvast"]
+        };
+        const [image, alt] = maps[region];
+        erinnImage.src = image;
+        erinnImage.alt = alt;
+        erinnArticle.querySelector("#erinn-detail-map").setAttribute("aria-label", alt);
+        erinnDetail.setAttribute("aria-label", `${alt}; scroll or drag to pan`);
+        erinnMap.hidden = true;
+        erinnDetail.hidden = false;
+        erinnZoom.hidden = false;
+        erinnReturn.hidden = false;
+        erinnHelp.textContent = `${alt}. Zoom, scroll, and drag to explore.`;
+        resetErinnZoom();
+        return;
+      }
+      erinnDetail.hidden = true;
+      erinnMap.hidden = false;
+      erinnZoom.hidden = true;
+      erinnReturn.hidden = true;
+      erinnHelp.textContent = "Select a map eye to explore Iria or Belvast, or select the Uladh dot.";
+    }
+    erinnArticle.querySelectorAll("[data-erinn-map]").forEach((button) => {
+      button.addEventListener("click", () => setErinnMapView(button.dataset.erinnMap));
+    });
+    erinnReturn.addEventListener("click", () => setErinnMapView());
     const uladhArticle = document.getElementById("guide-map-uladh");
     const uladhDetail = document.getElementById("uladh-detail-viewport");
     const uladhToggle = uladhArticle.querySelector("[data-uladh-view]");
@@ -7753,6 +7860,7 @@
       const selected = articles.find((article) => article.id === id);
       if (!selected) return false;
       if (id !== "guide-map-uladh" && !uladhDetail.hidden) setUladhDetail(false);
+      if (id !== "guide-map-erinn" && !erinnDetail.hidden) setErinnMapView();
       if (id !== "guide-map-village" && (id !== "guide-map-uladh" || uladhDetail.hidden)) {
         guidebook.classList.remove("guidebook-page--sidebar-collapsed");
         sidebarToggles.forEach((button) => {
