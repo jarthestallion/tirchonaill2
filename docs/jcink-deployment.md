@@ -15,7 +15,21 @@ members, posts, counts, or controls as real data.
 - `docs/forum-preview.md` and `docs/memberlist-preview.md` describe the existing
   forum-row and member-list integration boundaries.
 
-## Before deploying
+## Installing the preview pages
+
+`python3 scripts/build-jcink-previews.py` (run after the preview builders) writes
+one self-contained page per preview to `skin/webpages/jcink-previews/`. These
+are static sample pages: nothing on them posts, searches or reads forum data.
+
+1. In Admin CP, open Webpage Maker and create one page per file.
+2. Paste the whole file. Turn the board wrapper off if offered, because each
+   page already has its own header and footer.
+3. Save and open the page. Publish it only where sample content is acceptable.
+4. Page links point to the GitHub Pages previews until you add each JCink page
+   URL to `skin/webpages/jcink-preview-links.json`, run the builder again and
+   paste the updated files.
+
+## Before deploying to the live skin
 
 1. Work on a duplicate test skin. Confirm each target Admin CP template and
    its real JCink markup, tags, form fields, routes, permissions, and pagination
