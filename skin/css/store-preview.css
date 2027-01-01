@@ -43,9 +43,11 @@
 
 .store-display__menu .guidebook-page__group h3 {
   margin: 0 0 12px;
-  padding: 0 6px;
-  color: var(--guidebook-ink);
-  font: 700 14px/1.3 "Old Standard TT", Georgia, serif;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--guidebook-dark);
+  color: #fff;
+  font: 700 13px/1.3 "Old Standard TT", Georgia, serif;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -55,6 +57,18 @@
   color: var(--guidebook-ink);
   font-size: 11px;
   line-height: 1.4;
+}
+
+.store-display__category {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(238, 235, 225, .3);
+  border-radius: 18px;
+  background: rgba(48, 48, 48, .35);
+}
+
+.store-display .guidebook-page__article .store-display__category h2 {
+  margin: 0 0 12px;
 }
 
 .store-display__category h2 a {

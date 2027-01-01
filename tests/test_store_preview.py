@@ -66,7 +66,7 @@ class StorePreviewTests(unittest.TestCase):
     def test_reference_menu_sections_and_controls(self):
         self.assertEqual(self.store.groups, {
             "Personal Links": ["Inventory", "Bank", "Send Money", "Send an Item"],
-            "Shop Categories": ["Shop", "Recent Purchases"],
+            "Shop Categories": ["Shop", "Bourg", "Adventure", "Progression", "Recent Purchases"],
             "Stats": ["Richest Members", "Richest Bank Members", "Richest Overall Members", "Other Stats"],
             "Misc Links": ["Quiz", "Posting Points"],
             "Staff": ["Fine Members", "Edit Points", "Edit Inventory"],
