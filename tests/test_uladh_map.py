@@ -10,6 +10,23 @@ RAW = "https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/"
 
 
 class UladhMapTests(unittest.TestCase):
+    def test_tir_chonaill_neighborhood_descriptions_are_in_all_guidebooks(self):
+        descriptions = (
+            "A peaceful and well-established neighborhood, Harvest King Side is known for its quiet atmosphere",
+            "A lively and expressive neighborhood, Harvest Goddess Hill is where much of the village's social life unfolds",
+        )
+        pages = (
+            "skin/webpages/guidebook.html",
+            "guidebook-preview.html",
+            "skin/webpages/guidebook-jcink.html",
+            "skin/webpages/guidebook-jcink-split.html",
+        )
+        for path in pages:
+            text = (ROOT / path).read_text()
+            with self.subTest(page=path):
+                for description in descriptions:
+                    self.assertIn(description, text)
+
     def test_tir_chonaill_uses_canol_art_and_category(self):
         for path in ("skin/webpages/guidebook.html", "guidebook-preview.html",
                      "skin/webpages/guidebook-jcink.html", "skin/webpages/guidebook-jcink-split.html"):
