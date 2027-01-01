@@ -604,6 +604,15 @@
     min-height: 42px;
   }
 
+  #guide-bourg .guidebook-bourg__talent-pill {
+    max-width: 100%;
+    padding: 7px 14px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: #343536;
+    color: #f0dfab;
+  }
+
   .guidebook-bourg__talent-icon {
     flex: 0 0 42px;
     width: 42px;
@@ -1809,99 +1818,99 @@
       </article>
       <article class="guidebook-page__article" id="guide-bourg">
         <h1>Talents of Bourg</h1>
+        <p>The talents of Bourg are essential to the survival and prosperity of the village, every bit as important as the talents of mana, if not more so. Rooted in the natural world, these practices draw upon the land, its resources, and the divine blessings of the gods. Many practitioners offer reverence to the gods through their work, believing their abilities to be gifts bestowed upon them. In Tir Chonaill, the Harvest Goddess is particularly revered, with many attributing the bounty of the harvest, the fertility of the land, and the continued prosperity of their communities to the nature spirit's enduring grace.</p>
+        <p>Gathering and crafting provide the resources, equipment, and provisions essential to dungeon quests, battles, and adventures beyond the village. Beyond adventuring, these talents sustain everyday life, maintain the village's infrastructure, and prepare its people for an ever-changing Erinn.</p>
         <div class="guidebook-customs">
           <section class="guidebook-custom">
             <div class="guidebook-mana__media" style="background-image:url('https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/gathering.gif'); background-position:center bottom" aria-hidden="true"></div>
             <h2>Gathering</h2>
-            <p>The talents of Bourg are essential to the survival and prosperity of the village, every bit as important as the talents of mana, if not more so. Rooted in the natural world, these practices draw upon the land, its resources, and the divine blessings of the gods. Many practitioners offer reverence to the gods through their work, believing their abilities to be gifts bestowed upon them. In Tir Chonaill, the Harvest Goddess is particularly revered, with many attributing the bounty of the harvest, the fertility of the land, and the continued prosperity of their communities to the nature spirit's enduring grace.</p>
-            <p>Gathering and crafting provide the resources, equipment, and provisions essential to dungeon quests, battles, and adventures beyond the village. Beyond adventuring, these talents sustain everyday life, maintain the village's infrastructure, and prepare its people for an ever-changing Erinn.</p>
-
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/harvesting.png" width="42" height="42" alt="">Harvesting</h3>
+            <h3 id="talent-harvesting" data-talent-name="Harvesting"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/harvesting.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Harvesting | Herbalism, Foraging, Farming</span></h3>
             <p>The practice of farming, herbalism, and foraging. Harvesters cultivate crops, gather wild plants, and collect natural ingredients using seeds. Seeds can be planted to produce different resources: Produce Seeds yield cooking ingredients for Culinary Arts, Fiber Seeds yield fabric and thread for Tailoring, and Herb Seeds yield concoction ingredients for Potion-making.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Harvesting ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Identify and gather common plants, herbs, fruits, and edible vegetation. Plant and tend basic crops.</li>
-              <li><strong>Apprentice.</strong> Recognize plants by their properties and growing conditions. Cultivate a variety of crops and gather less common herbs.</li>
-              <li><strong>Expert.</strong> Locate rare and specialized plants, identify medicinal and poisonous specimens, and grow crops requiring specific conditions or care.</li>
-              <li><strong>Master.</strong> Cultivate difficult and rare plants, develop advanced farming techniques, and gather resources from hostile or unusual environments.</li>
-              <li><strong>Grandmaster.</strong> Possess exceptional knowledge of plant life, cultivate otherwise inaccessible or legendary specimens, and establish extraordinary farms capable of producing rare botanical resources.</li>
+              <li><strong>Novice. Basic Farming Techniques</strong> Identify common plants, herbs, fruits, and edible vegetation. Prepare soil, plant seeds, water crops, and harvest basic produce.</li>
+              <li><strong>Apprentice. Crop Cultivation</strong> Recognize plants by their properties and growing conditions. Practice crop rotation, improve soil quality, propagate plants, and cultivate a wider variety of crops, including less common herbs.</li>
+              <li><strong>Expert. Foraging</strong> Locate rare and specialized plants, identify medicinal and poisonous specimens, and gather resources in difficult terrain. Develop techniques for cultivating plants with specific environmental requirements and preserving harvested ingredients.</li>
+              <li><strong>Master. Advanced Herbalism</strong> Cultivate rare and delicate plants, develop specialized growing conditions, and extract useful properties from botanical ingredients. Successfully gather resources from hostile or unusual environments and maintain gardens capable of producing exceptional specimens.</li>
+              <li><strong>Grandmaster.</strong> Possess exceptional knowledge of plant life and cultivation. Discover and cultivate otherwise inaccessible or legendary specimens, including plants found beyond Uladh. Develop extraordinary agricultural practices capable of producing rare botanical resources and sustaining otherwise impossible growing environments.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/fishing.png" width="42" height="42" alt="">Fishing</h3>
+            <h3 id="talent-fishing" data-talent-name="Fishing"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/fishing.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Fishing | Angling, Spearfishing, Netting, Metallurgy</span></h3>
             <p>The practice of catching fish and collecting materials from ponds, rivers, and seashores. Fishers use specialized Fishing Kits, which contain a Sift Kit, Fish Bait, and Metal Bucket. Fishing yields Fish for Culinary Arts, Stone and Sand for Construction, and Gems for Ornamenting.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Fishing ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Catch common fish and collect basic materials from accessible ponds, rivers, and shores.</li>
-              <li><strong>Apprentice.</strong> Use fishing kits effectively to collect a wider variety of fish and aquatic materials.</li>
-              <li><strong>Expert.</strong> Locate uncommon aquatic resources and fish in deeper or more difficult waters.</li>
-              <li><strong>Master.</strong> Catch rare aquatic species and collect valuable materials from remote or hazardous waters.</li>
-              <li><strong>Grandmaster.</strong> Master all fishing techniques and discover legendary aquatic resources rarely encountered by others.</li>
+              <li><strong>Novice. Basic Angling</strong> Catch common fish using simple rods, bait, and basic fishing equipment. Gather accessible aquatic materials from ponds, rivers, and shores.</li>
+              <li><strong>Apprentice. Spearfishing</strong> Use fishing spears and specialized equipment to catch fish in shallow waters. Develop techniques for identifying fish habitats and collecting a wider variety of aquatic resources.</li>
+              <li><strong>Expert. Netting</strong> Use nets to catch multiple fish and gather aquatic resources efficiently. Locate uncommon species, identify productive fishing grounds, and work in deeper or more difficult waters.</li>
+              <li><strong>Master. Metallurgy &amp; Handfishing</strong> Extract valuable materials from riverbeds, shorelines, and underwater deposits. Catch rare aquatic species using advanced techniques, including handfishing, and gather resources from remote or hazardous waters.</li>
+              <li><strong>Grandmaster.</strong> Master all fishing techniques and possess exceptional knowledge of aquatic ecosystems. Discover legendary aquatic species, locate extraordinary underwater deposits, and collect resources rarely encountered by other fishers.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/mining.png" width="42" height="42" alt="">Mining</h3>
+            <h3 id="talent-mining" data-talent-name="Mining"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/mining.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Mining | Excavation, Prospecting, Advanced Excavation, Deep Mining</span></h3>
             <p>The practice of exploring caves and underground formations in search of ore, gemstones, and stone. Miners use Node Maps to locate specific mineral deposits. Stone Node Maps yield stone and sand for Construction, Ore Node Maps yield metals for Smithing, and Jewel Node Maps yield gems for Ornamenting.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Mining ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Identify and extract common stone, sand, and metal ores.</li>
-              <li><strong>Apprentice.</strong> Recognize mineral deposits and locate a wider variety of metals and gemstones using node maps.</li>
-              <li><strong>Expert.</strong> Locate hidden veins, identify rare minerals, and navigate complex underground formations.</li>
-              <li><strong>Master.</strong> Survey difficult terrain and extract valuable or unstable deposits with precision.</li>
-              <li><strong>Grandmaster.</strong> Identify extraordinary mineral formations and locate legendary deposits hidden deep beneath the earth.</li>
+              <li><strong>Novice. Basic Excavation</strong> Identify and extract common stone, sand, and shallow mineral deposits. Navigate accessible caves and recognize basic mining hazards.</li>
+              <li><strong>Apprentice. Ore Prospecting</strong> Read Node Maps to locate specific mineral deposits, distinguish between common ores, and identify suitable mining sites. Navigate established cave systems and locate resources in deeper passages.</li>
+              <li><strong>Expert. Advanced Excavation</strong> Identify rare minerals, locate hidden veins, and extract valuable ores from difficult geological formations. Navigate branching cave systems and search deeper dungeon floors where specialized mineral deposits can be found.</li>
+              <li><strong>Master. Deep Mining</strong> Survey complex underground formations, identify unstable geological structures, and extract rare or hazardous deposits with precision. Locate mineral resources in the deepest and most dangerous dungeon environments.</li>
+              <li><strong>Grandmaster. Geological Mastery</strong> Possess exceptional knowledge of underground formations and mineral deposits. Identify extraordinary geological phenomena, discover legendary resources buried beneath the earth, and locate otherwise inaccessible mineral deposits in the most treacherous caves and dungeons.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/forestry.png" width="42" height="42" alt="">Forestry</h3>
+            <h3 id="talent-forestry" data-talent-name="Forestry"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/forestry.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Forestry | Silviculture, Arboriculture, Timber Harvesting, Forest Management</span></h3>
             <p>The practice of planting saplings, cultivating forests, and harvesting trees. Foresters manage woodland resources and gather materials for various crafts. Saplings produce different resources when cultivated: Wood Saplings yield wood for Construction, Fruit Saplings yield fruit for Culinary Arts, and Sap Saplings yield sap for Potion-making.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Forestry ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Identify common trees, plant saplings, and gather basic wood and forest materials.</li>
-              <li><strong>Apprentice.</strong> Cultivate different saplings and harvest wood, fruit, and sap.</li>
-              <li><strong>Expert.</strong> Locate rare timber and cultivate trees that require specific conditions or care.</li>
-              <li><strong>Master.</strong> Manage forest resources, cultivate difficult tree varieties, and harvest rare materials.</li>
-              <li><strong>Grandmaster.</strong> Cultivate extraordinary and legendary trees capable of producing exceptional forest resources.</li>
+              <li><strong>Novice. Basic Silviculture</strong> Identify common tree species, prepare soil, plant saplings, and gather basic wood and forest materials.</li>
+              <li><strong>Apprentice. Tree Cultivation</strong> Cultivate different sapling varieties, improve growing conditions, and harvest wood, fruit, and sap. Recognize the needs of different tree species.</li>
+              <li><strong>Expert. Arboriculture</strong> Identify rare timber species, manage tree health, and cultivate trees requiring specific environmental conditions. Develop techniques for improving growth and harvesting specialized materials.</li>
+              <li><strong>Master. Timber Harvesting &amp; Forest Management</strong> Manage extensive woodland resources, cultivate difficult and rare tree varieties, and harvest valuable materials without compromising forest health. Establish productive groves and manage challenging forest environments.</li>
+              <li><strong>Grandmaster. Master Silviculture</strong> Possess exceptional knowledge of forest ecosystems and tree cultivation. Discover and cultivate extraordinary or legendary tree species capable of producing exceptional resources and sustaining otherwise inaccessible woodland environments.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/husbandry.png" width="42" height="42" alt="">Husbandry</h3>
+            <h3 id="talent-husbandry" data-talent-name="Husbandry"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/husbandry.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Husbandry | Animal Care, Breeding, Animal Training, Livestock Management</span></h3>
             <p>The practice of raising, breeding, and caring for livestock. Livestock includes chickens, ducks, geese, sheep, goats, pigs, cows, and other farm animals. Different animals yield essential crafting materials: Woolly Livestock provides wool, fabric, and thread for Tailoring; Meat and Poultry Livestock provides cooking ingredients for Culinary Arts; and Hide Livestock provides leather for Smithing.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Husbandry ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Care for common livestock through feeding, grooming, and basic handling.</li>
-              <li><strong>Apprentice.</strong> Raise a variety of livestock, collect their resources, and recognize common illnesses.</li>
-              <li><strong>Expert.</strong> Breed specialized livestock, treat common ailments, and maintain healthy herds and flocks.</li>
-              <li><strong>Master.</strong> Manage complex breeding programs and raise rare or specialized livestock.</li>
-              <li><strong>Grandmaster.</strong> Raise extraordinary breeds and maintain exceptional livestock with rare or valuable yields.</li>
+              <li><strong>Novice. Basic Animal Care</strong> Feed, groom, and tend to common livestock. Recognize basic animal needs, maintain enclosures, and collect readily available animal products.</li>
+              <li><strong>Apprentice. Animal Breeding</strong> Breed common livestock, manage feeding and grazing, and care for young animals. Identify differences between animal breeds and improve the quality of harvested materials.</li>
+              <li><strong>Expert. Animal Training</strong> Train livestock to respond to commands, manage breeding pairs, and care for animals with specialized needs. Raise less common breeds and improve their productivity.</li>
+              <li><strong>Master. Advanced Husbandry</strong> Manage large livestock populations, breed rare varieties, and care for difficult or temperamental animals. Develop specialized breeding practices and maintain healthy herds under challenging conditions.</li>
+              <li><strong>Grandmaster. Master Husbandry</strong> Possess exceptional knowledge of animal behavior, breeding, and livestock management. Breed extraordinary or otherwise uncommon varieties, preserve exceptional bloodlines, and raise animals capable of producing rare and exceptional materials.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/glyphwright.png" width="42" height="42" alt="">Glyphwright</h3>
-            <p>The scholarly discipline of discovering, collecting, and combining ancient runes left behind by ancient mages. Much like Mining supplies Smithing with materials to equip and empower warriors, Glyphwright provides the magical formations used by craftspeople to enhance rods, wands, and other implements, helping mages reach their full potential. Glyphwright is not magic and requires no innate magical ability; anyone can study and work with runes. However, practitioners must understand their properties, combinations, and applications to create effective enhancements. While mages can practice without Glyphwright, the right runes and implements allow them to be more effective when using their abilities.</p>
+            <h3 id="talent-glyphwright" data-talent-name="Glyphwright"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/glyphwright.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Glyphwright | Rune Studies, Rune Appraisal, Glyph Design, Runic Synthesis</span></h3>
+            <p>The scholarly discipline of discovering, collecting, and combining ancient runes left behind by ancient mages. Glyphwrights study the properties of individual runes and arrange them into specific formations to create glyphs: structured magical inscriptions designed to produce particular effects when applied to rods, wands, and other implements. Much like Mining supplies Smithing with the raw materials needed to equip and empower warriors, Glyphwright supplies the knowledge and formations that allow craftspeople to create magical enhancements for mages.</p>
+            <p>Glyphwright is not magic and requires no innate magical ability; anyone can study and work with runes. However, practitioners must understand how runes interact, how different formations influence their effects, and how to design glyphs suited to particular applications. While mages can practice without glyphs, properly designed formations and enchanted implements allow them to use their abilities more effectively.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Glyphwright ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Identify common runes, recognize their basic properties, and collect and preserve simple inscriptions.</li>
-              <li><strong>Apprentice.</strong> Study individual rune functions, organize rune collections, and identify suitable runes for different magical implements.</li>
-              <li><strong>Expert.</strong> Combine compatible runes, interpret more complex inscriptions, and prepare implements with specialized enhancements.</li>
-              <li><strong>Master.</strong> Discover rare runes, develop advanced combinations, and create sophisticated rune arrangements tailored to specific magical disciplines.</li>
-              <li><strong>Grandmaster.</strong> Decipher forgotten runic knowledge, uncover extraordinary combinations, and create exceptional enhancements for powerful magical implements.</li>
+              <li><strong>Novice. Rune Studies</strong> Recognize common runes, understand their basic properties, and safely collect, clean, and preserve simple inscriptions. Identify individual runes and their potential uses in basic glyph formations.</li>
+              <li><strong>Apprentice. Rune Appraisal</strong> Interpret individual rune functions, distinguish between compatible and incompatible inscriptions, and assess which runes are suitable for different applications. Understand how simple rune arrangements can be combined to form basic glyphs.</li>
+              <li><strong>Expert. Glyph Design</strong> Combine compatible runes into functional glyph formations, interpret complex inscriptions, and design glyphs for specific magical applications. Prepare formations for inscription onto rods, wands, and other implements.</li>
+              <li><strong>Master. Advanced Glyphcraft</strong> Discover rare runes, reconstruct damaged or incomplete inscriptions, and develop sophisticated glyph formations tailored to particular magical disciplines. Design complex arrangements capable of producing specialized and powerful enhancements.</li>
+              <li><strong>Grandmaster. Ancient Runic Mastery</strong> Decipher forgotten runic languages, uncover lost inscriptions, and reconstruct extraordinary glyph formations from ancient magical traditions. Design exceptional glyphs with unprecedented applications and develop formations previously considered impossible.</li>
             </ul>
               </div>
             </details>
@@ -1910,92 +1919,92 @@
           <section class="guidebook-custom">
             <div class="guidebook-mana__media" style="background-image:url('https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/crafting.gif'); background-position:center bottom" aria-hidden="true"></div>
             <h2>Crafting</h2>
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/medicine.png" width="42" height="42" alt="">Medicine | Remedies, Medicines, and Toxins</h3>
+            <h3 id="talent-medicine" data-talent-name="Medicine"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/medicine.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Medicine | Remedies, Medicines, Toxins</span></h3>
             <p>The art of preparing medicinal remedies, treatments, and toxins. Practitioners create supplies used to treat injuries, alleviate illnesses, counteract poisons, and support adventurers during dangerous journeys. Their craft includes medicinal salves, tonics, antidotes, restorative potions, and specialized concoctions.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Medicine | Remedies, Medicines, and Toxins ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Prepare basic remedies, bandages, salves, and treatments for minor injuries and common ailments.</li>
-              <li><strong>Apprentice.</strong> Create medicinal tonics, antidotes, and treatments for more varied conditions.</li>
-              <li><strong>Expert.</strong> Formulate specialized medicines and toxins, treat serious injuries, and work with uncommon ingredients.</li>
-              <li><strong>Master.</strong> Develop advanced remedies and treatments for unusual ailments using rare ingredients.</li>
-              <li><strong>Grandmaster.</strong> Create extraordinary medicines and toxins using exceptional ingredients and advanced knowledge of their properties.</li>
+              <li><strong>Novice. Basic Remedies</strong> Prepare simple medicinal salves, bandages, poultices, and treatments for minor injuries and common ailments. Recognize common medicinal ingredients and their basic properties.</li>
+              <li><strong>Apprentice. Medicinal Preparations</strong> Formulate restorative tonics, basic antidotes, and treatments for a wider range of conditions. Learn to extract useful properties from herbs and prepare medicines with consistent effects.</li>
+              <li><strong>Expert. Advanced Medicine</strong> Develop specialized medicines and toxins, treat serious injuries and illnesses, and work with uncommon ingredients. Formulate treatments requiring precise measurements and combinations of medicinal substances.</li>
+              <li><strong>Master. Remedies &amp; Toxins</strong> Develop advanced remedies for unusual ailments, create potent antidotes and toxins, and formulate treatments using rare ingredients. Understand complex interactions between medicinal substances and their effects on the body.</li>
+              <li><strong>Grandmaster. Master Medicine</strong> Possess exceptional knowledge of medicinal substances and their applications. Create extraordinary medicines, antidotes, and toxins using exceptional ingredients, advanced extraction methods, and sophisticated formulations.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/culinary-arts.png" width="42" height="42" alt="">Culinary Arts | Cooking, Baking, and Brewing</h3>
+            <h3 id="talent-culinary-arts" data-talent-name="Culinary Arts"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/culinary-arts.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Culinary Arts | Cooking, Baking, Brewing</span></h3>
             <p>The art of preparing food and beverages through cooking, baking, and brewing. Culinarians create meals, baked goods, and drinks using a variety of ingredients and techniques. Their craft provides nourishment, sustenance, and hospitality for individuals and communities.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Culinary Arts | Cooking, Baking, and Brewing ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Prepare simple meals, basic baked goods, and common beverages.</li>
-              <li><strong>Apprentice.</strong> Cook a wider variety of dishes, develop recipes, and prepare more elaborate baked goods and drinks.</li>
-              <li><strong>Expert.</strong> Create complex recipes, combine ingredients creatively, and prepare specialized dishes.</li>
-              <li><strong>Master.</strong> Develop refined culinary techniques and create exceptional dishes using rare ingredients.</li>
-              <li><strong>Grandmaster.</strong> Master extraordinary culinary techniques and produce legendary dishes, baked goods, and beverages.</li>
+              <li><strong>Novice. Basic Cooking</strong> Prepare simple meals, basic baked goods, and common beverages. Learn fundamental cooking methods, ingredient preparation, and food preservation.</li>
+              <li><strong>Apprentice. Recipe Development</strong> Cook a wider variety of dishes, develop recipes, and prepare more elaborate baked goods and drinks. Apply different cooking methods and balance ingredients to achieve desired results.</li>
+              <li><strong>Expert. Advanced Culinary Techniques</strong> Create complex recipes, combine ingredients creatively, and prepare specialized dishes. Master intricate baking methods, fermentation, and more involved food preparations.</li>
+              <li><strong>Master. Refined Cuisine</strong> Develop refined culinary techniques and create exceptional dishes using rare ingredients. Prepare elaborate meals, specialized beverages, and sophisticated baked goods requiring considerable skill.</li>
+              <li><strong>Grandmaster. Master Culinary Arts</strong> Master extraordinary culinary techniques and produce legendary dishes, baked goods, and beverages. Develop original recipes and exceptional preparations that demonstrate an unparalleled understanding of ingredients and their possibilities.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/smithing.png" width="42" height="42" alt="">Smithing | Blacksmithing and Armorsmithing</h3>
-            <p>The art of designing, forging, and repairing metalwork. Smiths create weapons, shields, armor, tools, and other equipment from metals and ores. Their craft includes swords, maces, protective armor, shields, and functional metal components.</p>
+            <h3 id="talent-smithing" data-talent-name="Smithing"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/smithing.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Smithing | Blacksmithing, Armorsmithing, Leatherworking</span></h3>
+            <p>The art of designing, forging, and repairing weapons, armor, and metalwork. Smiths work with metals, ores, and treated hides to create weapons, shields, protective armor, tools, and other equipment. Their craft includes swords, maces, metal armor, leather armor, shields, and functional metal components.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Smithing | Blacksmithing and Armorsmithing ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Forge simple metal tools, basic weapons, and common household objects.</li>
-              <li><strong>Apprentice.</strong> Produce functional weapons, shields, and armor using a wider variety of metals.</li>
-              <li><strong>Expert.</strong> Forge specialized equipment, repair complex metalwork, and work with uncommon alloys.</li>
-              <li><strong>Master.</strong> Create intricate weapons and armor using rare metals and advanced forging techniques.</li>
-              <li><strong>Grandmaster.</strong> Forge exceptional equipment from legendary materials and produce masterworks of extraordinary quality.</li>
+              <li><strong>Novice. Basic Forging</strong> Forge simple metal tools, basic weapons, and common household objects. Learn to operate a forge, shape heated metals, and recognize the properties of common ores.</li>
+              <li><strong>Apprentice. Blacksmithing</strong> Produce functional weapons, shields, and basic armor using a wider variety of metals. Develop forging techniques, improve structural durability, and perform basic metal repairs.</li>
+              <li><strong>Expert. Armorsmithing &amp; Leatherworking</strong> Forge specialized equipment, construct fitted armor, and work with treated hides to produce leather armor and protective equipment. Repair complex metalwork and work with uncommon alloys and materials.</li>
+              <li><strong>Master. Advanced Smithing</strong> Create intricate weapons and armor using rare metals, specialized leathers, and advanced forging techniques. Develop specialized alloys, improve material properties, and produce equipment requiring exceptional precision.</li>
+              <li><strong>Grandmaster. Master Smithing</strong> Forge exceptional equipment from legendary materials and produce masterworks of extraordinary quality. Possess unparalleled knowledge of metalworking and leatherworking, developing weapons and protective equipment from otherwise difficult or extraordinary materials.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/ornamenting.png" width="42" height="42" alt="">Ornamenting</h3>
+            <h3 id="talent-ornamenting" data-talent-name="Ornamenting"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/ornamenting.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Ornamenting | Jewelry, Glasswork, Implement Crafting</span></h3>
             <p>The art of designing and creating decorative objects, accessories, and intricate implements. Ornamenters work with precious metals, gemstones, glass, and other materials to produce jewelry, ornamental pieces, specialized tools, and magical implements such as scepters and staffs.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Ornamenting ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Create simple jewelry, glasswork, decorations, and ornamental accessories.</li>
-              <li><strong>Apprentice.</strong> Work with gemstones, precious metals, and more intricate designs.</li>
-              <li><strong>Expert.</strong> Produce detailed jewelry, glasswork, and specialized implements using advanced techniques.</li>
-              <li><strong>Master.</strong> Create elaborate ornamental works using rare materials and intricate craftsmanship.</li>
-              <li><strong>Grandmaster.</strong> Produce extraordinary masterpieces and specialized implements incorporating exceptional, magical, or legendary materials.</li>
+              <li><strong>Novice. Basic Ornamenting</strong> Create simple jewelry, glasswork, decorations, and ornamental accessories. Learn basic shaping, polishing, and assembly techniques.</li>
+              <li><strong>Apprentice. Gem Cutting &amp; Metalwork</strong> Work with gemstones, precious metals, and more intricate designs. Develop techniques for cutting and setting stones, shaping delicate materials, and assembling detailed decorative pieces.</li>
+              <li><strong>Expert. Jewelry &amp; Implement Crafting</strong> Produce detailed jewelry, glasswork, and specialized implements using advanced techniques. Construct more complex accessories and functional ornamental objects, including the foundations of magical implements.</li>
+              <li><strong>Master. Advanced Ornamenting</strong> Create elaborate ornamental works using rare materials and intricate craftsmanship. Produce sophisticated jewelry, finely constructed implements, and detailed pieces requiring exceptional precision.</li>
+              <li><strong>Grandmaster. Master Ornamenting</strong> Produce extraordinary masterpieces and specialized implements incorporating exceptional, magical, or legendary materials. Develop unprecedented designs and demonstrate exceptional command of decorative and functional craftsmanship.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/construction.png" width="42" height="42" alt="">Construction</h3>
+            <h3 id="talent-construction" data-talent-name="Construction"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/construction.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Construction | Handicraft, Carpentry, Architecture, Enginry</span></h3>
             <p>Construction involves designing, building, and maintaining structures and practical objects. Craftspeople work with wood, stone, and other materials to create furniture, tools, shelters, buildings, and infrastructure. The discipline also includes specialized woodworking, carpentry, and the production of components used in other crafts.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Construction ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice | Handicraft.</strong> Build simple furniture, tools, shelters, and household objects.</li>
-              <li><strong>Apprentice | Carpentry.</strong> Construct durable buildings, create functional equipment, and perform basic structural repairs.</li>
-              <li><strong>Expert | Weapon Maker.</strong> Build complex structures, craft specialized tools and weapon components, and produce furniture using a wider variety of materials.</li>
-              <li><strong>Master.</strong> Design and construct large-scale buildings, fortified structures, and sophisticated architectural works.</li>
-              <li><strong>Grandmaster.</strong> Engineer extraordinary structures and constructions using advanced techniques and exceptional materials.</li>
+              <li><strong>Novice. Handicraft</strong> Build simple furniture, tools, shelters, and household objects. Learn basic woodworking, material preparation, and the assembly of practical components.</li>
+              <li><strong>Apprentice. Carpentry</strong> Construct durable buildings, create functional equipment, and perform basic structural repairs. Develop woodworking techniques and work with a wider variety of construction materials.</li>
+              <li><strong>Expert. Structural Construction</strong> Build complex structures, craft specialized tools and weapon components, and produce furniture using a wider variety of materials. Understand structural requirements and undertake more demanding construction and repair projects.</li>
+              <li><strong>Master. Architecture</strong> Design and construct large-scale buildings, fortified structures, and sophisticated architectural works. Plan complex construction projects, develop structural systems, and coordinate the use of specialized materials.</li>
+              <li><strong>Grandmaster. Enginry</strong> Build extraordinary structures and constructions using advanced techniques and exceptional materials. Design ambitious architectural works, complex infrastructure, and otherwise unprecedented constructions.</li>
             </ul>
               </div>
             </details>
 
-            <h3><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/tailoring.png" width="42" height="42" alt="">Tailoring | Garments and Fabric Making</h3>
+            <h3 id="talent-tailoring" data-talent-name="Tailoring"><img class="guidebook-bourg__talent-icon" src="https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/icons/tailoring.png" width="42" height="42" alt=""><span class="guidebook-bourg__talent-pill">Tailoring | Sewing, Textile Production, Garment Making</span></h3>
             <p>The art of producing clothing, textiles, and wearable accessories. Tailors work with fabric, thread, leather, and other materials to create garments suited to different purposes and occasions. Their craft includes shirts, trousers, cloaks, uniforms, protective clothing, footwear, and specialized accessories.</p>
             <details class="guidebook-talent-ranks">
               <summary aria-label="Tailoring | Garments and Fabric Making ranks">Talent Ranks</summary>
               <div class="guidebook-talent-ranks__content">
             <ul class="guidebook-rules__list">
-              <li><strong>Novice.</strong> Sew simple garments, produce basic textiles, and make common clothing repairs.</li>
-              <li><strong>Apprentice.</strong> Create fitted clothing, accessories, and garments using a wider variety of fabrics and materials.</li>
-              <li><strong>Expert.</strong> Produce intricate garments, develop original patterns, and work with specialized textiles.</li>
-              <li><strong>Master.</strong> Create elaborate clothing, protective garments, and footwear using rare materials and advanced techniques.</li>
-              <li><strong>Grandmaster.</strong> Produce exceptional garments and textiles using extraordinary materials and masterful craftsmanship.</li>
+              <li><strong>Novice. Basic Sewing</strong> Sew simple garments, produce basic textiles, and make common clothing repairs. Learn fundamental stitching, fabric handling, and garment assembly.</li>
+              <li><strong>Apprentice. Textile Production</strong> Create fitted clothing, accessories, and garments using a wider variety of fabrics and materials. Develop patterns, work with different textiles, and produce more complicated garments.</li>
+              <li><strong>Expert. Garment Making</strong> Produce intricate garments, develop original patterns, and work with specialized textiles. Construct fitted clothing, detailed accessories, and garments requiring advanced sewing techniques.</li>
+              <li><strong>Master. Advanced Tailoring</strong> Create elaborate clothing, protective garments, and footwear using rare materials and advanced techniques. Develop sophisticated patterns and produce garments with specialized construction and detailing.</li>
+              <li><strong>Grandmaster. Master Tailoring</strong> Produce exceptional garments and textiles using extraordinary materials and masterful craftsmanship. Develop original designs, create remarkable wearable works, and demonstrate unparalleled command of textile production and garment making.</li>
             </ul>
               </div>
             </details>
@@ -3543,7 +3552,9 @@
         });
       }
 
-      const subheadings = [...selected.querySelectorAll("h2")];
+      const subheadings = selected.id === "guide-bourg"
+        ? [...selected.querySelectorAll("h2, h3[data-talent-name]")]
+        : [...selected.querySelectorAll("h2")];
       if (timelineArticle !== selected.id) {
         timelineArticle = selected.id;
         verticalTimeline.replaceChildren();
@@ -3635,12 +3646,12 @@
             "Glyphwright"
           ];
           const craftingChildren = [
-            "Medicine | Remedies, Medicines, and Toxins",
-            "Culinary Arts | Cooking, Baking, and Brewing",
-            "Smithing | Blacksmithing and Armorsmithing",
+            "Medicine",
+            "Culinary Arts",
+            "Smithing",
             "Ornamenting",
             "Construction",
-            "Tailoring | Garments and Fabric Making"
+            "Tailoring"
           ];
           const nestedGroups = {
             "Gathering": gatheringChildren,
@@ -3651,20 +3662,21 @@
             const item = document.createElement("li");
             const sectionLink = document.createElement("a");
             sectionLink.href = "#" + subheading.id;
-            sectionLink.textContent = subheading.textContent;
+            sectionLink.textContent = subheading.dataset.talentName || subheading.textContent;
             item.append(sectionLink);
             return item;
           };
 
           visibleSubheadings.forEach((subheading) => {
-            if (groupedChildren.has(subheading.textContent)) return;
+            const talentName = subheading.dataset.talentName;
+            if (groupedChildren.has(talentName)) return;
             const item = makeLinkItem(subheading);
             const children = nestedGroups[subheading.textContent];
             if (children) {
               const nestedList = document.createElement("ol");
               children.forEach((childTitle) => {
                 const child = subheadings.find((heading) =>
-                  heading.textContent === childTitle);
+                  heading.dataset.talentName === childTitle);
                 if (child) nestedList.append(makeLinkItem(child));
               });
               if (nestedList.hasChildNodes()) item.append(nestedList);

@@ -599,6 +599,15 @@
     min-height: 42px;
   }
 
+  #guide-bourg .guidebook-bourg__talent-pill {
+    max-width: 100%;
+    padding: 7px 14px;
+    border: 1px solid rgba(211, 193, 140, .55);
+    border-radius: 999px;
+    background: #343536;
+    color: #f0dfab;
+  }
+
   .guidebook-bourg__talent-icon {
     flex: 0 0 42px;
     width: 42px;
