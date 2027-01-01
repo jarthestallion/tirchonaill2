@@ -21,7 +21,7 @@ Northern and Southern Marches locations use blue dots on both Uladh maps.
 Ports use light grey dots.
 Their forum buttons use the JCink URLs in `outsideForumSettings`. `uladhArtwork`
 maps locations to their chosen images. Some locations share area artwork;
-Abb Neagh, Dugald Castle, Sen Mag Castle, and the Sen Mag and Dugald marketplaces have
+Abb Neagh, Dugald Castle, Sen Mag Castle, and the Cuilin and Dugald marketplaces have
 dedicated images.
 
 The sixth planned forum is Eastern Lands, covering the Continent of Iria and

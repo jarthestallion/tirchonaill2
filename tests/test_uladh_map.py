@@ -22,7 +22,8 @@ class UladhMapTests(unittest.TestCase):
 
     def test_locations_with_dedicated_images(self):
         images = {
-            "Sen Mag Marketplace": "senmagmarekt.jpg",
+            "Cuilin Marketplace": "senmagmarekt.jpg",
+            "Sen Mag Marketplace": "plains deg mag.jpg",
             "Dugald Marketplace": "dugald_marketplace.jpg",
             "Dugald Castle": "dugald_castle.jpg",
             "Sen Mag Castle": "senmag.jpg",
