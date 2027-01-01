@@ -36,6 +36,35 @@
   margin: 0 auto;
 }
 
+.posting-display__inner::before {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: url("../../assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat;
+  opacity: .3;
+  transform: translateX(-50%);
+  content: "";
+  pointer-events: none;
+}
+
+.posting-display__pill {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 46px;
+  padding: 7px 18px;
+  border: 1px solid #737570;
+  border-radius: 999px;
+  background: #393939;
+  color: #e3d6af;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .posting-display a {
   color: inherit;
   text-decoration: none;
@@ -152,7 +181,7 @@
   color: var(--yellow);
 }
 
-.posting-display__author {
+.posting-display__topic-details {
   display: grid;
   grid-template-columns: minmax(130px, .34fr) minmax(0, 1fr);
   gap: 7px 14px;
@@ -160,7 +189,7 @@
   padding: 2px 0 18px;
 }
 
-.posting-display__author label {
+.posting-display__topic-details label {
   color: #e7e2d6;
   font-size: 10px;
   font-weight: 700;
@@ -168,7 +197,7 @@
   text-transform: uppercase;
 }
 
-.posting-display__author input {
+.posting-display__topic-details input {
   min-height: 38px;
   padding: 8px 11px;
   border: 1px solid rgba(238, 235, 225, .24);
@@ -178,15 +207,8 @@
   font: 12px "Open Sans", Arial, sans-serif;
 }
 
-.posting-display__author input::placeholder {
+.posting-display__topic-details input::placeholder {
   color: #938f88;
-}
-
-.posting-display__author p {
-  grid-column: 2;
-  margin: 0;
-  color: #aaa69d;
-  font-size: 9px;
 }
 
 .posting-display__editor {
@@ -640,13 +662,9 @@
     padding: 12px 13px;
   }
 
-  .posting-display__author {
+  .posting-display__topic-details {
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
-  }
-
-  .posting-display__author p {
-    grid-column: 1;
   }
 
   .posting-display__editor-heading {

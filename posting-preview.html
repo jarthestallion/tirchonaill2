@@ -3926,7 +3926,7 @@
     }
   </style>
 <link rel="stylesheet" href="skin/css/thread-preview.css?v=a47460a89bb9">
-<link rel="stylesheet" href="skin/css/posting-preview.css?v=5cbaeaeeb498">
+<link rel="stylesheet" href="skin/css/posting-preview.css?v=3314a0f8937c">
 </head>
 
 <body>
@@ -4186,6 +4186,7 @@
 
 <div class="posting-display">
   <div class="posting-display__inner">
+    <p class="posting-display__pill">Posting</p>
     <nav class="posting-display__breadcrumbs" aria-label="Breadcrumb">
       <a href="index.html">Tir Chonaill</a>
       <span aria-hidden="true">✦</span>
@@ -4212,10 +4213,11 @@
           <span class="posting-display__draft-state"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> New post</span>
         </div>
 
-        <div class="posting-display__author">
-          <label for="posting-name">Your name</label>
-          <input id="posting-name" name="name" type="text" placeholder="Enter your character name">
-          <p>Guest writers can enter a name here. Members can continue as their character.</p>
+        <div class="posting-display__topic-details">
+          <label for="posting-title">Topic title</label>
+          <input id="posting-title" name="topic_title" type="text" placeholder="Enter a topic title">
+          <label for="posting-description">Topic description</label>
+          <input id="posting-description" name="topic_description" type="text" placeholder="Add a short description">
         </div>
 
         <section class="posting-display__editor" aria-labelledby="editor-label">
