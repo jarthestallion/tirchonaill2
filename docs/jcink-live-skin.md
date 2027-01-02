@@ -28,6 +28,13 @@ the post permalink anchor and the Quick Edit content boundary.
 | Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
+The cookie/delete-and-mark-read action pill has 5px vertical margins; the
+separate forum read/subscribe pill retains its 10px margins.
+Forum-page New Topic links, search/jump controls, moderation tools and
+read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
+Moderation controls have 8px gaps, double the search/jump controls' spacing.
+Forums without a topic-list header, such as a subforum-only Wanted page, use
+their native breadcrumb name for the same O/P ornamental heading as categories.
 The profile tracker links to native member-post search rather than loading a
 third-party automatic tracker. Native calendar/shop/search-results/activity structures
 remain in use, and existing real forum records remain authoritative.

@@ -136,15 +136,20 @@
     if (params.has("showforum")) {
       const topicList = board.querySelector("#topic-list");
       const nativeTitle = topicList?.querySelector(".maintitle");
-      if (nativeTitle) {
+      const forumId = params.get("showforum");
+      const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
+        const link = item.querySelector(".locations__subtitle[href]");
+        return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
+      });
+      const breadcrumbLink = [...(navi?.querySelectorAll("a[href]") || [])].reverse().find((link) =>
+        new URL(link.href, location.href).searchParams.get("showforum") === forumId);
+      const name = locationPanel?.querySelector("h3")?.textContent.trim()
+        || nativeTitle?.textContent.trim()
+        || breadcrumbLink?.textContent.trim()
+        || inner.querySelector(".forum-display__breadcrumbs li:last-child")?.textContent.trim();
+      if (name) {
         const intro = document.createElement("header");
-        intro.className = "forum-display__intro tc-forum-intro";
-        const forumId = params.get("showforum");
-        const locationPanel = [...index.querySelectorAll(".locations__panel")].find((item) => {
-          const link = item.querySelector(".locations__subtitle[href]");
-          return link && new URL(link.href, location.href).searchParams.get("showforum") === forumId;
-        });
-        const name = locationPanel?.querySelector("h3")?.textContent.trim() || nativeTitle.textContent.trim();
+        intro.className = "forum-display__intro " + (nativeTitle ? "tc-forum-intro" : "tc-forum-category-intro");
         const heading = createForumHeading(name);
         const description = document.createElement("div");
         description.className = "tc-forum-description";
@@ -183,6 +188,8 @@
           }
           console.warn("Forum description was not found in an accessible listing.", forumId);
         })();
+      } else {
+        console.warn("Could not find the native forum name for its heading.", forumId);
       }
 
       const newTopic = [...board.querySelectorAll("a[href]")].find((link) =>

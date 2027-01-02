@@ -9,6 +9,42 @@ const start = source.indexOf("  function arrangeForumControls() {");
 const end = source.indexOf("\n  const groupColors", start);
 const arrange = source.slice(start, end);
 
+test("subforum-only forums get an ornate heading from linked or plain native breadcrumbs", () => {
+  const headingStart = source.indexOf("  function createForumHeading(name) {");
+  const headingEnd = source.indexOf("\n  function arrangeNativeForumCards()", headingStart);
+  const introStart = source.indexOf('    if (params.has("showforum")) {');
+  const introEnd = source.indexOf("        // Forum descriptions", introStart);
+  const code = source.slice(headingStart, headingEnd) + source.slice(introStart, introEnd) + "\n}\n}";
+  for (const linked of [true, false]) {
+    let intro;
+    const board = { querySelector: () => null };
+    const element = (tagName) => ({
+      tagName, children: [], attributes: {},
+      append(...nodes) { this.children.push(...nodes); },
+      setAttribute(name, value) { this.attributes[name] = value; },
+    });
+    vm.runInNewContext(code, {
+      board,
+      params: new URLSearchParams("showforum=46"),
+      index: { querySelectorAll: () => [] },
+      navi: { querySelectorAll: () => linked
+        ? [{ href: "https://example.com/index.php?showforum=46", textContent: "Wanted Ads" }] : [] },
+      inner: {
+        querySelector: () => ({ textContent: "Wanted Ads" }),
+        insertBefore(node, target) { assert.equal(target, board); intro = node; },
+      },
+      document: { createElement: element, createTextNode: (textContent) => ({ textContent }) },
+      location: { href: "https://example.com/index.php?showforum=46" },
+      URL,
+    });
+    assert.equal(intro.className, "forum-display__intro tc-forum-category-intro");
+    const spans = intro.children[0].children.filter((node) => node.tagName === "span");
+    assert.deepEqual(Array.from(spans, (node) => node.textContent), ["O", "Wanted Ads", "P"]);
+    assert.equal(spans[0].className, "forum-display__ornament");
+    assert.equal(spans[2].attributes["aria-hidden"], "true");
+  }
+});
+
 test("native forum cards preserve the five cells used for live counts and links", () => {
   const tableClasses = new Set();
   const table = { classList: { add: (name) => tableClasses.add(name) }, closest: () => null };
