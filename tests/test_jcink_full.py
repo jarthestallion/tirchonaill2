@@ -38,6 +38,11 @@ class FullSkinTests(unittest.TestCase):
         self.assertTrue(any("default-character-portrait-small.jpg" in rule for rule in footer_avatar))
         self.assertIn("fillVisibleThreadTotal(board, preview)", self.skin)
         self.assertIn("data-tc-total-threads", self.skin)
+        for total, icon in (("members", "users"), ("threads", "comments"), ("posts", "file-lines")):
+            self.assertIn(
+                f'<i class="fa-solid fa-{icon}" aria-hidden="true"></i><span data-tc-total-{total}>',
+                self.skin,
+            )
         for action, direction in (("prev", "left"), ("next", "right")):
             button = re.search(rf'<button\b[^>]*data-tc-recent-{action}[^>]*>(.*?)</button>', self.skin, re.S)
             self.assertIsNotNone(button)

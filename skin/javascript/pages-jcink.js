@@ -1,5 +1,11 @@
 /* JCINK SECTION: Board Wrapper - native page presentation and content options. */
 (() => {
+  function isNativeUtilityPage(params, act) {
+    const pageKeys = [...params.keys()].map((key) => key.toLowerCase());
+    return !pageKeys.some((key) => ["showuser", "showtopic", "showforum", "c"].includes(key))
+      && !["post", "members", "online", "calendar", "search", "stats"].includes(act);
+  }
+
   const board = document.getElementById("tc-index-board");
   const index = document.getElementById("tc-index-preview");
   if (!board || !index) {
@@ -34,6 +40,7 @@
     }
     const panel = document.createElement("section");
     panel.className = "forum-display tc-live-content";
+    if (isNativeUtilityPage(params, act)) panel.classList.add("tc-native-utility");
     const inner = document.createElement("div");
     inner.className = "forum-display__inner";
     const pill = document.createElement("p");

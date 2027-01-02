@@ -9,6 +9,22 @@ const start = source.indexOf("  function arrangeForumControls() {");
 const end = source.indexOf("\n  const groupColors", start);
 const arrange = source.slice(start, end);
 
+test("native utility styling excludes custom forum and activity pages", () => {
+  const start = source.indexOf("  function isNativeUtilityPage(params, act) {");
+  const end = source.indexOf("\n\n", start);
+  assert.notEqual(start, -1);
+  const classify = vm.runInNewContext(source.slice(start, end) + "\nisNativeUtilityPage");
+  for (const query of ["act=store", "act=UserCP&CODE=01", "act=Msg&CODE=01"]) {
+    const params = new URLSearchParams(query);
+    assert.equal(classify(params, params.get("act").toLowerCase()), true, query);
+  }
+  for (const query of ["showforum=2", "showtopic=5", "showuser=1", "c=3", "act=Post",
+    "act=Members", "act=Online", "act=Calendar", "act=Search", "act=Stats"]) {
+    const params = new URLSearchParams(query);
+    assert.equal(classify(params, (params.get("act") || "").toLowerCase()), false, query);
+  }
+});
+
 test("subforum pills retain links and remove empty labels", () => {
   const start = source.indexOf("  function arrangeSubforumPills() {");
   const end = source.indexOf("\n  function arrangeNativeCategoryHeadings()", start);

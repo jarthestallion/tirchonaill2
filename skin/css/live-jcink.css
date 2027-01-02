@@ -10,6 +10,7 @@ html.tc-pages-active #logo { display: none; }
   content: ""; pointer-events: none;
 }
 .board-footer .board-footer__total::after { border-radius: 999px; }
+.board-footer__total i { display: inline-block; width: 14px; margin-right: 8px; color: #f0eee8; text-align: center; }
 .board-footer__latest .recent-thread__avatar {
   width: 40px; height: 40px;
   background: url("../../assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
@@ -53,6 +54,14 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content :is(.maintitle,.pformstrip) {
   font: 700 18px/1.4 "Old Standard TT", Georgia, serif; text-transform: uppercase;
 }
+.tc-live-content.tc-native-utility .tc-native-content :is(.tableborder,.tablefill,.tablepad,.plainborder,.row1,.row2,.row3,.row4,.darkrow1,.darkrow2,.darkrow3,.pformleft,.pformleftw,.pformright,.hlight,.dlight) {
+  background: #4a4a4a; color: #f2f0ec;
+}
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) {
+  background: #a39f99; color: #292929;
+}
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #292929 !important; }
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:hover { color: #000 !important; }
 .tc-live-content :is(table,tr,td,th) { color: inherit; font-family: "Open Sans",Arial,sans-serif; }
 .tc-live-content table { border-spacing: 0 8px; }
 .tc-live-content td { padding: 10px; vertical-align: top; }

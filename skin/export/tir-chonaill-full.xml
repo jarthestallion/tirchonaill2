@@ -8963,6 +8963,7 @@ html.tc-pages-active #logo { display: none; }
   content: ""; pointer-events: none;
 }
 .board-footer .board-footer__total::after { border-radius: 999px; }
+.board-footer__total i { display: inline-block; width: 14px; margin-right: 8px; color: #f0eee8; text-align: center; }
 .board-footer__latest .recent-thread__avatar {
   width: 40px; height: 40px;
   background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
@@ -9006,6 +9007,14 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content :is(.maintitle,.pformstrip) {
   font: 700 18px/1.4 "Old Standard TT", Georgia, serif; text-transform: uppercase;
 }
+.tc-live-content.tc-native-utility .tc-native-content :is(.tableborder,.tablefill,.tablepad,.plainborder,.row1,.row2,.row3,.row4,.darkrow1,.darkrow2,.darkrow3,.pformleft,.pformleftw,.pformright,.hlight,.dlight) {
+  background: #4a4a4a; color: #f2f0ec;
+}
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) {
+  background: #a39f99; color: #292929;
+}
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #292929 !important; }
+.tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:hover { color: #000 !important; }
 .tc-live-content :is(table,tr,td,th) { color: inherit; font-family: "Open Sans",Arial,sans-serif; }
 .tc-live-content table { border-spacing: 0 8px; }
 .tc-live-content td { padding: 10px; vertical-align: top; }
@@ -10113,9 +10122,9 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
             <span class="recent-thread__avatar" aria-hidden="true"></span>
             <p><strong>Activity not connected</strong><br>Not connected</p>
           </div>
-          <p class="board-footer__total" data-tc-total-members>Member total unavailable</p>
-          <p class="board-footer__total" data-tc-total-threads>Thread total unavailable</p>
-          <p class="board-footer__total" data-tc-total-posts>Post total unavailable</p>
+          <p class="board-footer__total"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-tc-total-members>Member total unavailable</span></p>
+          <p class="board-footer__total"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-tc-total-threads>Thread total unavailable</span></p>
+          <p class="board-footer__total"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-tc-total-posts>Post total unavailable</span></p>
         </section>
       </div>
       <section class="board-footer__recent" aria-labelledby="board-footer-recent-title">
@@ -15493,6 +15502,12 @@ function arrangeNativeSearchForm(form) {
 
 /* JCINK SECTION: Board Wrapper - native page presentation and content options. */
 (() => {
+  function isNativeUtilityPage(params, act) {
+    const pageKeys = [...params.keys()].map((key) => key.toLowerCase());
+    return !pageKeys.some((key) => ["showuser", "showtopic", "showforum", "c"].includes(key))
+      && !["post", "members", "online", "calendar", "search", "stats"].includes(act);
+  }
+
   const board = document.getElementById("tc-index-board");
   const index = document.getElementById("tc-index-preview");
   if (!board || !index) {
@@ -15527,6 +15542,7 @@ function arrangeNativeSearchForm(form) {
     }
     const panel = document.createElement("section");
     panel.className = "forum-display tc-live-content";
+    if (isNativeUtilityPage(params, act)) panel.classList.add("tc-native-utility");
     const inner = document.createElement("div");
     inner.className = "forum-display__inner";
     const pill = document.createElement("p");

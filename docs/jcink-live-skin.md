@@ -39,6 +39,8 @@ Character, notice-board and updates activity cards also use the latest poster's
 personal photo when available. Photos are read from accessible member profiles;
 unavailable or missing photos use the default. Wanted-ad category links are
 enabled when their native forum rows are accessible.
+Native utility pages such as the shop and account controls use dark-grey
+content backgrounds and light-grey headers.
 Category and subforum-only pages have reduced space before the footer.
 The cookie/delete-and-mark-all-read row is hidden on all pages, together with
 its trailing line break.
@@ -47,7 +49,8 @@ read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
 The archive-search submit button matches New Topic's appearance and hover.
 Recent-thread carousel controls use the site's Font Awesome arrow icons.
 The footer's latest-activity portrait uses the latest poster's personal photo,
-falling back to the default image. Its dark-grey panels have inner outlines.
+falling back to the default image. Its dark-grey panels have inner outlines,
+and the member, thread and post totals each have a distinct icon.
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
 Forums without a topic-list header, such as a subforum-only Wanted page, use
 their native breadcrumb name for the same O/P ornamental heading as categories.
