@@ -28,8 +28,9 @@ the post permalink anchor and the Quick Edit content boundary.
 | Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
-The hamburger menu uses a continuous vertical line beside each submenu;
-subheadings and submenu items share the same small font size.
+The hamburger menu uses vertical lines beside submenu items, including both
+columns on wide screens; standalone links have no line. Subheadings and
+submenu items share the same small font size.
 Index location activity overlays fit their contents up to their available width,
 retain their translucent background and have a subtle inner outline.
 Category and subforum-only pages have reduced space before the footer.

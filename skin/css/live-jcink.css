@@ -147,9 +147,16 @@ html.tc-pages-active #logo { display: none; }
 .site-menu .site-menu__region h3,
 .site-menu .site-menu__links a,
 .site-menu .site-menu__region .site-menu__links span { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.site-menu .site-menu__links { margin-left: 8px; padding-left: 4px; border-left: 1px solid #cab771; }
+.site-menu .site-menu__links { padding-left: 4px; }
+.site-menu .site-menu__subgroups .site-menu__links,
+.site-menu .site-menu__region .site-menu__links { margin-left: 8px; border-left: 1px solid #cab771; }
 .site-menu .site-menu__links a::before,
 .site-menu .site-menu__region .site-menu__links span::before { content: none; }
+@media (min-width: 1000px) {
+  .site-menu .site-menu__columns .site-menu__subgroups > .site-menu__links > a:nth-child(even) {
+    border-left: 1px solid #cab771;
+  }
+}
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 html.tc-index-active :is(.outside__thread,.locations__thread) {
   left: max(100px, calc(96% - 250px));
