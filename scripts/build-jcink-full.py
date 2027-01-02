@@ -78,6 +78,13 @@ def main():
     if items["forum_row"].count("<!-- |last_unread| -->") != 1:
         raise ValueError("Expected one forum last-unread marker.")
     items["forum_row"] = items["forum_row"].replace("<!-- |last_unread| -->", "")
+    last_post = "<!-- |last_post| --><br />\n\t\tIn:&nbsp;<!-- |last_topic| --><br />"
+    if items["forum_row"].count(last_post) != 1:
+        raise ValueError("Expected one forum last-post block.")
+    items["forum_row"] = items["forum_row"].replace(
+        last_post, '<span class="tc-forum-last-topic"><!-- |last_topic| --></span>\n\t\t'
+        "<!-- |last_post| --><br />"
+    )
     for name in ("forum_row", "redirect_row"):
         items[name], heading_count = re.subn(
             r'<b>(<a class="tooltip".*?</a>)</b>\s*<br\s*/>',

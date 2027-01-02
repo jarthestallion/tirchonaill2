@@ -111,6 +111,13 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("<!-- |topic| -->", row)
         self.assertNotIn("<!-- |go_new_post| -->", row)
 
+    def test_forum_card_latest_topic_precedes_the_date(self):
+        row = self.templates["forum_row"]
+        title = '<span class="tc-forum-last-topic"><!-- |last_topic| --></span>'
+        self.assertEqual(row.count(title), 1)
+        self.assertLess(row.index(title), row.index("<!-- |last_post| -->"))
+        self.assertIn("<!-- |last_poster| -->", row)
+
     def test_quick_login_is_removed_but_statistics_remain(self):
         self.assertNotIn("|quick_login|", self.skin)
         self.assertIn("<!-- |toplinks| -->", self.templates["board_stats"])

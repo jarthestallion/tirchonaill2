@@ -9057,6 +9057,8 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content tr.forum-row--card > td:nth-child(4)::after { content: " replies"; }
 .tc-live-content tr.forum-row--card > td:last-child { grid-column: 1 / -1; grid-row: 2; padding: 12px; border: 1px solid #808080; border-radius: 16px; background: #3c403e; color: #ddd9d0; font-size: 10px; text-align: left; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
 .tc-live-content tr.forum-row--card > td:last-child::before { display: block; float: left; width: 42px; height: 42px; margin-right: 12px; border-radius: 50%; background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center / cover no-repeat; content: ""; }
+.tc-live-content tr.forum-row--card .tc-forum-last-topic { display: block; color: #fff; font-weight: 700; text-transform: uppercase; }
+.tc-live-content tr.forum-row--card .tc-forum-last-topic a:is(:link,:visited) { color: #fff; }
 .tc-live-content .topic-row td { background: #555756; border-block: 1px solid #808080; }
 .tc-live-content .topic-row td:first-child { border-radius: 20px 0 0 20px; }
 .tc-live-content .topic-row td:last-child { border-radius: 0 20px 20px 0; }
@@ -16356,8 +16358,8 @@ function arrangeNativeSearchForm(form) {
 		<!-- |replies| -->
 	</td>
 	<td class="row2" nowrap="nowrap">
+		<span class="tc-forum-last-topic"><!-- |last_topic| --></span>
 		<!-- |last_post| --><br />
-		In:&nbsp;<!-- |last_topic| --><br />
 		By: <!-- |last_poster| -->
 	</td>
 </tr></item>

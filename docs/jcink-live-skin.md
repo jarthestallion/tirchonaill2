@@ -39,7 +39,8 @@ On forum pages only Topic Moderation Options stay visible, 8px below the topic
 panel. The bottom New Topic link, forum search, forum jump, read/subscribe links
 and cookie links are hidden there. The users-browsing summary is one line, 25%
 smaller, with a ✦ before the member list. Sort and moderation controls are flat.
-Forum-card last-post details are uppercase without the last-unread arrow.
+Forum-card last-post details are uppercase without the last-unread arrow, with
+the bold white latest-topic title above the date.
 Subforum links are light-grey pills with a yellow hover, and an unpaired final card spans both
 columns with its label aligned to the left column. Quick login is removed.
 The profile tracker links to native member-post search rather than loading a
