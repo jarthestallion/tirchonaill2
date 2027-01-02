@@ -88,7 +88,7 @@ test("last-visit text outside the board is removed without changing script text"
   const unrelated = textNode("Welcome, jar");
   const nodes = [visit, script, unrelated];
   const walker = { nextNode() { this.currentNode = nodes.shift(); return !!this.currentNode; } };
-  const document = { body: {}, createTreeWalker: () => walker };
+  const document = { body: {}, createTreeWalker: () => walker, querySelectorAll: () => [] };
   const bannerStart = source.indexOf("  function suppressNativeVisitBanner() {");
   const bannerEnd = source.indexOf("\n  // Rebuild the native controls", bannerStart);
   vm.runInNewContext(source.slice(bannerStart, bannerEnd) + "\nsuppressNativeVisitBanner();", {
@@ -98,6 +98,38 @@ test("last-visit text outside the board is removed without changing script text"
   assert.ok(visit.classes.has("tc-native-suppressed"));
   assert.equal(script.textContent, "Welcome back; your last visit was on Today at 07:18 pm");
   assert.equal(unrelated.textContent, "Welcome, jar");
+});
+
+test("empty native banner containers are hidden but news and advertising remain", () => {
+  function banner(text, protectedContent = false, hiddenVisit = false) {
+    const classes = new Set();
+    const remaining = {
+      textContent: hiddenVisit ? "Today at 07:18 pm" : text,
+      querySelector: () => protectedContent ? {} : null,
+      querySelectorAll: () => hiddenVisit ? [{ remove() { remaining.textContent = text; } }] : [],
+    };
+    return {
+      classes, cloneNode: () => remaining,
+      classList: { add: (name) => classes.add(name) },
+    };
+  }
+  const empty = banner(" \n ");
+  const removedVisit = banner("", false, true);
+  const news = banner("Village gathering this weekend");
+  const ad = banner("", true);
+  const document = {
+    body: {}, createTreeWalker: () => ({ nextNode: () => false }),
+    querySelectorAll: () => [empty, removedVisit, news, ad],
+  };
+  const start = source.indexOf("  function suppressNativeVisitBanner() {");
+  const end = source.indexOf("\n  // Rebuild the native controls", start);
+  vm.runInNewContext(source.slice(start, end) + "\nsuppressNativeVisitBanner();", {
+    document, NodeFilter: { SHOW_TEXT: 4 },
+  });
+  assert.ok(empty.classes.has("tc-native-suppressed"));
+  assert.ok(removedVisit.classes.has("tc-native-suppressed"));
+  assert.equal(news.classes.size, 0);
+  assert.equal(ad.classes.size, 0);
 });
 
 test("moderation controls move together and remain associated with their original form", () => {

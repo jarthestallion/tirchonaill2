@@ -23,7 +23,7 @@ function renderGroups(source) {
     body: {},
     createTreeWalker: () => ({ nextNode: () => false }),
     getElementById: (id) => id === "tc-index-board" ? board : id === "tc-index-preview" ? {} : null,
-    querySelectorAll: () => [tile],
+    querySelectorAll: (selector) => selector === ".newstext" ? [] : [tile],
     addEventListener() {},
   };
   const location = new URL("https://forum.example/index.php");

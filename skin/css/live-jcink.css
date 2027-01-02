@@ -66,7 +66,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .tc-forum-category-intro { position: relative; }
 .tc-live-content .tc-forum-category-intro h1 a { color: inherit; text-decoration: none; }
 .tc-live-content .tc-forum-category-toggle { position: absolute; top: 12px; right: 0; }
-.tc-live-content tr.forum-row--card { grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; }
+.tc-live-content tr.forum-row--card { grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; padding-bottom: 36px; }
 .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 24px) / 2); }
 .tc-live-content tr.forum-row--card > td { display: block; min-width: 0; padding: 0; border: 0; }
 .tc-live-content tr.forum-row--card > td:first-child { display: none; }
@@ -111,7 +111,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
 .tc-live-content .tc-native-content :is(.tc-forum-actions,#mark-as-read-subto.tc-forum-actions) { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
 .tc-live-content .tc-native-content .tc-forum-actions a { padding: 0; border: 0; background: transparent !important; font: inherit; }
-.tc-live-content .tc-native-content #delcookiesrow.tc-forum-actions { float: none !important; width: fit-content !important; margin: 20px auto; }
+.tc-live-content .tc-native-content #delcookiesrow.tc-forum-actions { float: none !important; width: fit-content !important; margin: 10px auto; }
 .tc-live-content .tc-native-content #mark-as-read-subto.tc-forum-actions { float: none !important; width: fit-content !important; }
 html.tc-pages-active .copyright { background: #343536; color: #cbc9c2; }
 html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visited { color: #e3d6af; }

@@ -347,6 +347,13 @@
         parent.classList.add("tc-native-suppressed");
       }
     }
+    for (const banner of document.querySelectorAll(".newstext")) {
+      const remaining = banner.cloneNode(true);
+      remaining.querySelectorAll(".tc-native-suppressed").forEach((node) => node.remove());
+      if (!remaining.textContent.trim() && !remaining.querySelector("a[href],form,input,select,textarea,button,img,iframe,ins,script")) {
+        banner.classList.add("tc-native-suppressed");
+      }
+    }
   }
 
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.
