@@ -55,6 +55,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content :is(.maintitle,.pformstrip) {
   font: 700 18px/1.4 "Old Standard TT", Georgia, serif; text-transform: uppercase;
 }
+.tc-live-content.tc-native-utility .tc-native-content :is(#ucpmenu,#ucpcontent),
 .tc-live-content.tc-native-utility .tc-native-content :is(.tableborder,.tablefill,.tablepad,.plainborder,.row1,.row2,.row3,.row4,.darkrow1,.darkrow2,.darkrow3,.pformleft,.pformleftw,.pformright,.hlight,.dlight) {
   background: #4a4a4a; color: #f2f0ec;
 }

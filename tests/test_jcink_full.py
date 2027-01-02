@@ -25,6 +25,12 @@ class FullSkinTests(unittest.TestCase):
     def test_committed_download_matches_builder(self):
         self.assertEqual(EXPORT.read_text(), self.skin)
 
+    def test_native_utility_menu_and_content_backgrounds_are_dark(self):
+        self.assertRegex(
+            self.skin,
+            r"\.tc-native-utility \.tc-native-content :is\(#ucpmenu,#ucpcontent\),[^}]+\{\s*background: #4a4a4a;",
+        )
+
     def test_footer_affiliates_and_group_icons_are_packaged(self):
         self.assertRegex(self.skin, r"\.board-footer__affiliates\s*\{[^}]*flex-wrap:\s*wrap;[^}]*justify-content:\s*center;")
         self.assertIn('.purple-membergroups .membergroup-icon { background: #343536 url("data:image/png;base64,', self.skin)
