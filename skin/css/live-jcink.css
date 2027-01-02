@@ -93,6 +93,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) { background: #4a4a4a; color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent a:is(:link,:visited) { color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #fff !important; }
+.tc-shop-page .tc-native-content #ucpcontent .tc-shop-generic-title { display: none; }
 .tc-shop-page .tc-native-content #ucpcontent .tc-shop-title { position: relative; isolation: isolate; padding: 0; }
 .tc-shop-page .tc-shop-title::before {
   position: absolute; z-index: -1; top: 37px; left: 50%; width: min(170px,calc(100% - 50px)); aspect-ratio: 1;

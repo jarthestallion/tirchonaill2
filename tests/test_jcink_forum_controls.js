@@ -25,22 +25,29 @@ test("native utility styling excludes custom forum and activity pages", () => {
   }
 });
 
-test("shop styling preserves native controls and replaces only the plain Store title", () => {
+test("shop styling uses the native page title and removes the generic labels", () => {
   const start = source.indexOf("  function arrangeNativeShop() {");
   const end = source.indexOf("\n  function arrangeNativeForumCards()", start);
   const classNames = [];
+  const generic = {
+    textContent: "Store",
+    querySelector: () => null,
+    classList: { add: (value) => classNames.push(value) },
+  };
   const title = {
-    textContent: " Store ",
+    textContent: "Welcome To the Bank!",
     querySelector: () => null,
     classList: { add: (value) => classNames.push(value) },
     replaceChildren(node) { this.heading = node; },
   };
-  const content = { querySelectorAll: () => [title] };
+  const content = { querySelectorAll: () => [generic, title] };
   const table = { classList: { add: (value) => classNames.push(value) } };
   const row = { contains: (node) => node === content, matches: () => true, closest: () => table };
+  const menuHeader = { textContent: "Menu", querySelector: () => null, remove() { this.removed = true; } };
   const menu = {
     parentElement: row,
     querySelector: () => null,
+    querySelectorAll: () => [menuHeader],
     prepend(node) { this.brand = node; },
   };
   const board = { querySelector: (selector) => selector === "#ucpmenu" ? menu : content };
@@ -51,9 +58,10 @@ test("shop styling preserves native controls and replaces only the plain Store t
   vm.runInNewContext(source.slice(start, end) + "\narrangeNativeShop();", {
     board, document, console,
   });
-  assert.deepEqual(classNames, ["tc-shop-layout", "tc-shop-title"]);
-  assert.equal(title.heading.children[0].textContent, "The Site");
-  assert.equal(title.heading.children[1].textContent, "Shop");
+  assert.deepEqual(classNames, ["tc-shop-layout", "tc-shop-generic-title", "tc-shop-title"]);
+  assert.equal(title.heading.children[0].textContent, "Welcome To the");
+  assert.equal(title.heading.children[1].textContent, "Bank");
+  assert.equal(menuHeader.removed, true);
   assert.equal(menu.parentElement, row);
   assert.equal(menu.brand.className, "tc-shop-brand");
   assert.equal(menu.brand.children[0].textContent, "tir chonaill");

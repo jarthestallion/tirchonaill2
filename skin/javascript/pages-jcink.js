@@ -341,6 +341,9 @@
       console.warn("The native shop menu or content was not found.");
       return;
     }
+    menu.querySelectorAll(".maintitle,.pformstrip,.titlemedium").forEach((item) => {
+      if (/^menu$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea,form,img")) item.remove();
+    });
     if (!menu.querySelector(".tc-shop-brand")) {
       const brand = document.createElement("div");
       brand.className = "tc-shop-brand";
@@ -357,17 +360,22 @@
     } else {
       console.warn("The native shop layout was not found.");
     }
-    const title = [...content.querySelectorAll(".maintitle")].find((item) =>
-      /^store$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea"));
+    const headings = [...content.querySelectorAll(".maintitle,.pformstrip,.titlemedium,h1,h2,h3")]
+      .filter((item) => item.textContent.trim() && !item.querySelector("a,button,input,select,textarea,form,img"));
+    headings.filter((item) => /^store$/i.test(item.textContent.trim()))
+      .forEach((item) => item.classList.add("tc-shop-generic-title"));
+    const title = headings.find((item) => !/^store$/i.test(item.textContent.trim()));
     if (title) {
+      const text = title.textContent.replace(/\s+/g, " ").trim();
+      const welcome = text.match(/^(welcome\s+to\s+the)\s+(.+?)[!.]*$/i);
       title.classList.add("tc-shop-title");
       const heading = document.createElement("h1");
       const eyebrow = document.createElement("span");
       eyebrow.className = "tc-shop-title__eyebrow";
-      eyebrow.textContent = "The Site";
+      eyebrow.textContent = welcome ? welcome[1] : "";
       const name = document.createElement("span");
       name.className = "tc-shop-title__name";
-      name.textContent = "Shop";
+      name.textContent = welcome ? welcome[2] : text;
       heading.append(eyebrow, name);
       title.replaceChildren(heading);
     } else {

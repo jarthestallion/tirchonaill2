@@ -9046,6 +9046,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) { background: #4a4a4a; color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent a:is(:link,:visited) { color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #fff !important; }
+.tc-shop-page .tc-native-content #ucpcontent .tc-shop-generic-title { display: none; }
 .tc-shop-page .tc-native-content #ucpcontent .tc-shop-title { position: relative; isolation: isolate; padding: 0; }
 .tc-shop-page .tc-shop-title::before {
   position: absolute; z-index: -1; top: 37px; left: 50%; width: min(170px,calc(100% - 50px)); aspect-ratio: 1;
@@ -15896,6 +15897,9 @@ function arrangeNativeSearchForm(form) {
       console.warn("The native shop menu or content was not found.");
       return;
     }
+    menu.querySelectorAll(".maintitle,.pformstrip,.titlemedium").forEach((item) => {
+      if (/^menu$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea,form,img")) item.remove();
+    });
     if (!menu.querySelector(".tc-shop-brand")) {
       const brand = document.createElement("div");
       brand.className = "tc-shop-brand";
@@ -15912,17 +15916,22 @@ function arrangeNativeSearchForm(form) {
     } else {
       console.warn("The native shop layout was not found.");
     }
-    const title = [...content.querySelectorAll(".maintitle")].find((item) =>
-      /^store$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea"));
+    const headings = [...content.querySelectorAll(".maintitle,.pformstrip,.titlemedium,h1,h2,h3")]
+      .filter((item) => item.textContent.trim() && !item.querySelector("a,button,input,select,textarea,form,img"));
+    headings.filter((item) => /^store$/i.test(item.textContent.trim()))
+      .forEach((item) => item.classList.add("tc-shop-generic-title"));
+    const title = headings.find((item) => !/^store$/i.test(item.textContent.trim()));
     if (title) {
+      const text = title.textContent.replace(/\s+/g, " ").trim();
+      const welcome = text.match(/^(welcome\s+to\s+the)\s+(.+?)[!.]*$/i);
       title.classList.add("tc-shop-title");
       const heading = document.createElement("h1");
       const eyebrow = document.createElement("span");
       eyebrow.className = "tc-shop-title__eyebrow";
-      eyebrow.textContent = "The Site";
+      eyebrow.textContent = welcome ? welcome[1] : "";
       const name = document.createElement("span");
       name.className = "tc-shop-title__name";
-      name.textContent = "Shop";
+      name.textContent = welcome ? welcome[2] : text;
       heading.append(eyebrow, name);
       title.replaceChildren(heading);
     } else {
