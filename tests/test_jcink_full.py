@@ -104,6 +104,11 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn('table.classList.add("tc-forum-card-table")', self.skin)
         self.assertIn("background: #ac4f5f;", self.skin)
 
+    def test_quick_login_is_removed_but_statistics_remain(self):
+        self.assertNotIn("|quick_login|", self.skin)
+        self.assertIn("<!-- |toplinks| -->", self.templates["board_stats"])
+        self.assertIn('id="boardstats"', self.templates["board_stats"])
+
     def test_search_layout_is_packaged_without_sample_forums(self):
         self.assertIn('<template id="tc-search-form-source">', self.skin)
         self.assertIn("Search the Site", self.skin)

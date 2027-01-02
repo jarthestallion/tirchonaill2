@@ -103,6 +103,7 @@
       inner.querySelector(".forum-display__breadcrumbs")?.classList.add("search-display__breadcrumbs");
     }
     arrangeNativeForumCards();
+    arrangeSubforumPills();
     arrangeNativeCategoryHeadings();
     suppressNativeForumExtras();
     index.before(shell);
@@ -125,6 +126,7 @@
           const indexPage = new DOMParser().parseFromString(await response.text(), "text/html");
           const stats = indexPage.querySelector("#boardstats");
           if (!stats) throw new Error("No board statistics on the index.");
+          restoreCookieLinks(indexPage);
           fillBoardFooter(stats, footer);
           fillVisibleThreadTotal(indexPage.querySelector("#tc-index-board") || indexPage, footer);
         })
@@ -312,6 +314,28 @@
     }
   }
 
+  // Keep only the links, dropping JCink's "Subforums" label and separators.
+  function arrangeSubforumPills() {
+    for (const list of board.querySelectorAll(".tc-subforum-links")) {
+      const links = [...list.querySelectorAll("a[href*='showforum=']")].filter((link) => link.textContent.trim());
+      if (links.length) list.replaceChildren(...links);
+    }
+  }
+
+  // Forum pages have no cookie links of their own, so reuse the index's native ones.
+  function restoreCookieLinks(indexPage) {
+    const panel = board.querySelector(".tc-forum-footer-panel");
+    if (!panel || panel.querySelector("#delcookiesrow")) return;
+    const source = indexPage.querySelector("#delcookiesrow");
+    if (!source) {
+      console.warn("Could not find the native delete-cookies links on the index.");
+      return;
+    }
+    const row = document.importNode(source, true);
+    row.classList.add("tc-forum-actions");
+    panel.append(row);
+  }
+
   function arrangeNativeCategoryHeadings() {
     for (const category of board.querySelectorAll(".category")) {
       const nativeTitle = category.querySelector(".maintitle");
@@ -376,7 +400,6 @@
   // Rebuild the native controls under the topic list as one toolbar and one actions pill.
   function arrangeForumControls() {
     const topicList = board.querySelector("#topic-list");
-    if (!topicList) return;
     const vacated = new Set();
     const toolbar = document.createElement("div");
     toolbar.className = "tc-forum-toolbar";
@@ -491,13 +514,18 @@
       }
       hide?.classList.add("tc-native-suppressed");
     }
-    for (let node = topicList; node !== board; node = node.parentElement) {
+    for (let node = topicList; node && node !== board; node = node.parentElement) {
       for (let before = node.previousElementSibling; before; before = before.previousElementSibling) {
         if (isEmpty(before)) before.classList.add("tc-native-suppressed");
       }
     }
-    if (toolbar.children.length) board.append(toolbar);
-    if (links.length) board.append(actions);
+    const panel = document.createElement("div");
+    panel.className = "tc-forum-footer-panel";
+    if (toolbar.children.length) panel.append(toolbar);
+    if (links.length) panel.append(actions);
+    const cookies = board.querySelector("#delcookiesrow");
+    if (cookies) panel.append(cookies);
+    board.append(panel);
   }
 
   const groupColors = {

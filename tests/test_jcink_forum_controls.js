@@ -200,7 +200,7 @@ test("moderation controls move together and remain associated with their origina
       return [];
     },
     contains: () => false,
-    append(node) { toolbar = node; },
+    append(node) { toolbar = node.children[0]; },
   };
   topicList.parentElement = board;
   const document = {
@@ -249,7 +249,7 @@ test("standalone JCink moderation controls move without changing their actions",
       return [];
     },
     contains: () => false,
-    append(node) { toolbar = node; },
+    append(node) { toolbar = node.children[0]; },
   };
   region.parentElement = board;
   topicList.parentElement = board;

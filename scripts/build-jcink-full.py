@@ -65,6 +65,11 @@ def main():
         "http://files.b1.jcink.com/themes/", "https://files.jcink.net/themes/"
     )
     items["topic_row"] = read("skin/templates/topic-row-jcink.html")
+    items["board_stats"], quick_login_count = re.subn(
+        r"<div id='quick-login'>\s*<!-- \|quick_login\| -->\s*</div>\s*<br\s*/>\s*", "", items["board_stats"]
+    )
+    if quick_login_count != 1:
+        raise ValueError("Expected one quick-login block.")
     if items["forum_row"].count("<!-- |subforums| -->") != 1:
         raise ValueError("Expected one subforum-list token.")
     items["forum_row"] = items["forum_row"].replace(
