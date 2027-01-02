@@ -75,6 +75,9 @@ def main():
     items["forum_row"] = items["forum_row"].replace(
         "<!-- |subforums| -->", '<span class="tc-subforum-links"><!-- |subforums| --></span>'
     )
+    if items["forum_row"].count("<!-- |last_unread| -->") != 1:
+        raise ValueError("Expected one forum last-unread marker.")
+    items["forum_row"] = items["forum_row"].replace("<!-- |last_unread| -->", "")
     for name in ("forum_row", "redirect_row"):
         items[name], heading_count = re.subn(
             r'<b>(<a class="tooltip".*?</a>)</b>\s*<br\s*/>',

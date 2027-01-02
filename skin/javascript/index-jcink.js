@@ -35,12 +35,15 @@
   }
 
   const rows = new Map();
-  board.querySelectorAll("tr.forum-row").forEach((row) => {
-    const link = row.querySelector("a[href*='showforum=']");
-    if (!link || row.cells.length < 5) return;
-    const id = new URL(link.href, location.href).searchParams.get("showforum");
-    if (id) rows.set(id, row);
-  });
+  function collectForumRows(page) {
+    page.querySelectorAll("tr.forum-row").forEach((row) => {
+      const link = row.querySelector("a[href*='showforum=']");
+      if (!link || row.cells.length < 5) return;
+      const id = new URL(link.getAttribute("href"), location.href).searchParams.get("showforum");
+      if (id) rows.set(id, row);
+    });
+  }
+  collectForumRows(board);
   const visibleForums = new Set(
     [...board.querySelectorAll("a[href*='showforum=']")]
       .map((link) => new URL(link.href, location.href).searchParams.get("showforum"))
@@ -80,7 +83,32 @@
     const link = panel.querySelector("a.locations__subtitle[href*='showforum=']");
     if (link) fillRecent(panel.querySelector(".recent-thread"), new URL(link.href).searchParams.get("showforum"));
   });
-  fillRecent(preview.querySelector(".recent-threads .recent-thread"), 3);
+  const characterCards = preview.querySelectorAll('[aria-label="Recent character threads"] .recent-thread');
+  const questCards = preview.querySelectorAll('[aria-label="Recent notice board threads"] .recent-thread');
+  function fillIndexCards() {
+    fillRecent(characterCards[0], 3);
+    fillRecent(characterCards[1], 46);
+    const journal = [...rows.entries()].find(([, row]) =>
+      /^journals?$/i.test(row.cells[1].querySelector(".forum-row__name, b")?.textContent.trim() || ""));
+    if (journal) fillRecent(characterCards[2], journal[0]);
+    [19, 20, 21].forEach((id, i) => fillRecent(questCards[i], id));
+  }
+  fillIndexCards();
+  for (const [parentId, missing] of [
+    ["5", () => !rows.has("46") || ![...rows.values()].some((row) =>
+      /^journals?$/i.test(row.cells[1].querySelector(".forum-row__name, b")?.textContent.trim() || ""))],
+    ["18", () => [19, 20, 21].some((id) => !rows.has(String(id)))],
+  ]) {
+    if (!visibleForums.has(parentId) || !missing()) continue;
+    const url = new URL(`index.php?showforum=${parentId}`, location.href);
+    fetch(url.href, { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        collectForumRows(new DOMParser().parseFromString(await response.text(), "text/html"));
+        fillIndexCards();
+      })
+      .catch((error) => console.warn(`Could not load index forum cards from forum ${parentId}:`, error));
+  }
 
   fillBoardFooter(boardStats, preview);
   fillVisibleThreadTotal(board, preview);

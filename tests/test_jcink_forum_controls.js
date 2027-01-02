@@ -9,6 +9,34 @@ const start = source.indexOf("  function arrangeForumControls() {");
 const end = source.indexOf("\n  const groupColors", start);
 const arrange = source.slice(start, end);
 
+test("forum browsing summary uses the requested star before the member list", () => {
+  const start = source.indexOf("  function joinForumActiveLine() {");
+  const end = source.indexOf("\n  function createForumHeading", start);
+  const node = {
+    textContent: "1 User(s) are browsing this forum (0 Guests and 0 Anonymous Users)",
+    splitText(offset) {
+      assert.equal(offset, this.textContent.length);
+      return { before(star) { inserted = star; } };
+    },
+  };
+  let inserted;
+  const board = {
+    querySelector: () => ({ textContent: node.textContent + "1 Members: jar" }),
+  };
+  const document = {
+    createTreeWalker: () => ({
+      currentNode: node,
+      nextNode() { if (this.done) return false; this.done = true; return true; },
+    }),
+    createElement: () => ({}),
+  };
+  vm.runInNewContext(source.slice(start, end) + "\njoinForumActiveLine();", {
+    board, document, NodeFilter: { SHOW_TEXT: 4 },
+  });
+  assert.equal(inserted.textContent, "✦");
+  assert.equal(inserted.className, "tc-forum-active__star");
+});
+
 test("subforum-only forums get an ornate heading from linked or plain native breadcrumbs", () => {
   const headingStart = source.indexOf("  function createForumHeading(name) {");
   const headingEnd = source.indexOf("\n  function arrangeNativeForumCards()", headingStart);

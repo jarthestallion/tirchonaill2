@@ -14,7 +14,7 @@ the post permalink anchor and the Quick Edit content boundary.
 
 | Area | Integration |
 | --- | --- |
-| Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. |
+| Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. Recent character and quest cards use visible native forum rows, fetching accessible parent forums when needed. |
 | Statistics footer | Shows the newest member, native hosting credits and visible forum thread counts, including listed subforums. The latest-activity panel and recent-thread carousel use the first page of JCink's active-threads search for the past week. Counts depend on the visitor's forum permissions and visible subforum listings. |
 | Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments, with 25px additional space beneath them. The last-visit banner and duplicate native statistics are hidden, while cookie/read actions use the shared action pill. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
 | Thread | Custom post cards and mini profiles, actual post content and native action buttons. |
@@ -38,8 +38,9 @@ their native breadcrumb name for the same O/P ornamental heading as categories.
 On forum pages only Topic Moderation Options stay visible, 8px below the topic
 panel. The bottom New Topic link, forum search, forum jump, read/subscribe links
 and cookie links are hidden there. The users-browsing summary is one line, 25%
-smaller, with a star before the member list.
-Subforum links are shown as pills, and an unpaired final card spans both
+smaller, with a ✦ before the member list. Sort and moderation controls are flat.
+Forum-card last-post details are uppercase without the last-unread arrow.
+Subforum links are light-grey pills with a yellow hover, and an unpaired final card spans both
 columns with its label aligned to the left column. Quick login is removed.
 The profile tracker links to native member-post search rather than loading a
 third-party automatic tracker. Native calendar/shop/search-results/activity structures

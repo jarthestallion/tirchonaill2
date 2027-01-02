@@ -101,9 +101,15 @@ class FullSkinTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<td\b", row)), 5)
         for token in ("forum_id", "topics", "replies", "last_topic", "last_poster", "moderators"):
             self.assertIn("<!-- |" + token + "| -->", row)
+        self.assertNotIn("<!-- |last_unread| -->", row)
         self.assertIn("arrangeNativeForumCards();", self.skin)
         self.assertIn('table.classList.add("tc-forum-card-table")', self.skin)
         self.assertIn("background: #ac4f5f;", self.skin)
+
+    def test_topic_titles_do_not_include_the_new_post_arrow(self):
+        row = self.templates["topic_row"]
+        self.assertIn("<!-- |topic| -->", row)
+        self.assertNotIn("<!-- |go_new_post| -->", row)
 
     def test_quick_login_is_removed_but_statistics_remain(self):
         self.assertNotIn("|quick_login|", self.skin)

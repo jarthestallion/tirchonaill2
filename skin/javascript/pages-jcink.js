@@ -304,7 +304,7 @@
       if (!/\d\s*Members?\s*:/i.test(line.textContent)) return;
       const star = document.createElement("span");
       star.className = "tc-forum-active__star";
-      star.textContent = "★";
+      star.textContent = "✦";
       node.splitText(guests.index + guests[0].length).before(star);
       return;
     }
@@ -342,7 +342,6 @@
     }
   }
 
-  // Forum pages have no cookie links of their own, so reuse the index's native ones.
   function arrangeNativeCategoryHeadings() {
     for (const category of board.querySelectorAll(".category")) {
       const nativeTitle = category.querySelector(".maintitle");
