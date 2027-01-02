@@ -9120,8 +9120,9 @@ html.tc-index-active :is(.outside__thread,.locations__thread) {
 }
 html.tc-index-active :is(.outside__thread,.locations__thread)::after {
   position: absolute;
-  inset: 5px;
+  inset: 5px 5px 0;
   border: 1px solid rgba(238, 235, 225, .2);
+  border-bottom: 0;
   border-radius: 14px 14px 0 0;
   content: "";
   pointer-events: none;
