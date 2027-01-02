@@ -137,11 +137,12 @@ def main():
     guidebook = read("skin/webpages/guidebook-jcink.html")
     # A guidebook bundled in the skin opens in a dialog; no Webpage Maker write is needed.
     guidebook = '<template id="tc-guidebook-source">\n' + guidebook + "\n</template>\n"
+    search_form = read("skin/templates/search-form-jcink.html")
     scripts = "\n".join(read("skin/javascript/" + filename) for filename in (
-        "board-footer.js", "account-header.js", "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
+        "board-footer.js", "account-header.js", "search-jcink.js", "pages-jcink.js", "relationship-chart.js", "claims-tabs.js",
     ))
     script = "<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n" + scripts + "\n});\n</script>"
-    skin = skin.replace("</body>", guidebook + script + "\n</body>", 1)
+    skin = skin.replace("</body>", guidebook + search_form + script + "\n</body>", 1)
     skin = jcink_skin.replace_section(skin, "wrappers", jcink_skin.ascii_wrapper)
     problems = jcink_skin.problems(skin)
     if problems:

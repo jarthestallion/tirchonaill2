@@ -16,19 +16,20 @@ the post permalink anchor and the Quick Edit content boundary.
 | --- | --- |
 | Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. |
 | Statistics footer | Shows the newest member, native hosting credits and visible forum thread counts, including listed subforums. The latest-activity panel and recent-thread carousel use the first page of JCink's active-threads search for the past week. Counts depend on the visitor's forum permissions and visible subforum listings. |
-| Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments. The last-visit banner and duplicate native statistics are hidden, while cookie/read actions use the shared action pill. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
+| Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments, with 25px additional space beneath them. The last-visit banner and duplicate native statistics are hidden, while cookie/read actions use the shared action pill. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
 | Thread | Custom post cards and mini profiles, actual post content and native action buttons. |
 | Main Profile | Custom profile layout, real character fields, writer details, talents, titles, photo, awards, contact links and native comment form. |
 | Member directory | Actual member cards; native search/group/sort/page controls remain intact. Writer alias filtering is explicitly limited to the current page. |
 | New topic/reply | Native editor and submission form, themed controls, optional warning/chapter metadata. |
-| Search, calendar, shop | Native page bodies/forms under the shared theme. These retain built-in structure rather than reproducing every element of the static previews. |
+| Search form | Uses the Search the Site design with keyword and member fields, two headed panels, forum selection and refinement fieldsets. Original JCink controls, values, selected forums, hidden fields, form action and submission handlers are retained. Unrecognized native controls remain visible under Additional search options; result pages keep their native layout. |
+| Calendar, shop | Native page bodies/forms under the shared theme. These retain built-in structure rather than reproducing every element of the static previews. |
 | Recent clicks, active threads, recent topics, top posters | Native Online/Search/Members routes, shared theme and activity navigation; no sample counts or rows. Recent Topics uses JCink's unread-post route (`getnew`), not an invented newest-topic API. |
 | Guidebook | Existing guidebook content and interactions bundled in an accessible dialog opened by normal guidebook-link clicks. No Webpage Maker installation is needed for the dialog. |
 | Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
 The profile tracker links to native member-post search rather than loading a
-third-party automatic tracker. Native calendar/shop/search/activity structures
+third-party automatic tracker. Native calendar/shop/search-results/activity structures
 remain in use, and existing real forum records remain authoritative.
 
 ## Board configuration
@@ -92,6 +93,8 @@ Assets are hosted from the public repository; publish them before installation.
 The export is checked against native-page browser fixtures, not an actual
 JCink Admin CP import. Posting, Quick Edit, permissions, media, guidebook links,
 and each page must still be tested on the new skin before activating it.
+The live board was unreachable while implementing the search layout, so its
+exact search-form markup has not been verified against this adapter.
 The builder uses a historical reference export, not the board's current
 configuration. Back up the current skin and test imports as a separate skin;
 do not overwrite the live skin or assume subsequent Admin CP edits are included.

@@ -1,0 +1,69 @@
+<template id="tc-search-form-source">
+  <header class="search-display__intro">
+    <p class="search-display__eyebrow">The Village Search</p>
+    <h1>Search the Site</h1>
+    <p>Find characters, topics, and posts from across Erinn.</p>
+  </header>
+  <section class="search-display__panel" aria-labelledby="tc-search-keywords-title">
+    <div class="search-display__panel-heading">
+      <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <div><p class="search-display__eyebrow">Start with a few details</p><h2 id="tc-search-keywords-title">Search Keywords</h2></div>
+    </div>
+    <div class="search-display__keyword-grid">
+      <div class="search-display__field">
+        <label data-tc-search-label="keywords">Words or phrase</label>
+        <span data-tc-search-slot="keywords"></span>
+        <small>Enter a keyword or phrase to search.</small>
+      </div>
+      <div class="search-display__field">
+        <label data-tc-search-label="member">Member name <span>(optional)</span></label>
+        <span data-tc-search-slot="member"></span>
+        <div data-tc-search-slot="memberOnly"></div>
+      </div>
+    </div>
+    <details class="tc-search-tips">
+      <summary class="search-display__help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Advanced search tips</summary>
+      <p>Enter keywords and optionally a member name. Select forums and adjust the date, sorting, and result options to refine your search.</p>
+    </details>
+  </section>
+  <section class="search-display__panel" aria-labelledby="tc-search-options-title">
+    <div class="search-display__panel-heading">
+      <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+      <div><p class="search-display__eyebrow">Make it more specific</p><h2 id="tc-search-options-title">Search Options</h2></div>
+    </div>
+    <div class="search-display__options-grid">
+      <div class="search-display__field search-display__field--forums">
+        <label data-tc-search-label="forums">Search in forums</label>
+        <span data-tc-search-slot="forums"></span>
+        <div data-tc-search-slot="subforums"></div>
+      </div>
+      <div class="search-display__refinements">
+        <fieldset class="search-display__fieldset">
+          <legend>Search posts from</legend>
+          <label class="search-display__select-label" data-tc-search-label="date">Date range</label>
+          <span data-tc-search-slot="date"></span>
+          <div class="search-display__choice-row" data-tc-search-slot="dateOrder"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Sort results by</legend>
+          <label class="search-display__select-label" data-tc-search-label="sort">Sort order</label>
+          <span data-tc-search-slot="sort"></span>
+          <div class="search-display__choice-row" data-tc-search-slot="sortOrder"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Look for</legend>
+          <div class="search-display__choice-row search-display__choice-row--inline" data-tc-search-slot="match"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Show results as</legend>
+          <div class="search-display__choice-row search-display__choice-row--inline" data-tc-search-slot="results"></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="tc-search-extra" data-tc-search-slot="extra" hidden></div>
+    <div class="search-display__submit-row">
+      <p>Search the village archives at your own pace.</p>
+      <span data-tc-search-slot="submit"></span>
+    </div>
+  </section>
+</template>

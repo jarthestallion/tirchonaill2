@@ -104,6 +104,17 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn('table.classList.add("tc-forum-card-table")', self.skin)
         self.assertIn("background: #ac4f5f;", self.skin)
 
+    def test_search_layout_is_packaged_without_sample_forums(self):
+        self.assertIn('<template id="tc-search-form-source">', self.skin)
+        self.assertIn("Search the Site", self.skin)
+        self.assertIn('searchForm && arrangeNativeSearchForm(searchForm)', self.skin)
+        self.assertIn('original.append(...form.childNodes)', self.skin)
+        self.assertIn('form.append(layout, original)', self.skin)
+        source = (ROOT / "skin/templates/search-form-jcink.html").read_text()
+        self.assertNotIn("<option", source)
+        self.assertNotIn("<input", source)
+        self.assertIn('data-tc-search-slot="forums"', source)
+
     def test_stylesheet_has_no_backslash_escapes(self):
         # JCink strips backslashes on import, turning "\2727" into the text 2727.
         stylesheet = re.search(r"<stylesheet>(.*?)</stylesheet>", self.skin, re.S)[1]

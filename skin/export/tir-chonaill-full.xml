@@ -8959,6 +8959,15 @@ html.tc-pages-active #logo { display: none; }
 #tc-live-shell { display: flow-root; }
 .login-panel__guest h2.login-panel__welcome { letter-spacing: 2px; }
 .login-panel__guest h2.login-panel__welcome .login-panel__member-name { letter-spacing: normal; }
+.tc-native-search [hidden] { display: none !important; }
+.tc-native-search .tc-search-native-shell { margin: 0; padding: 0; border: 0; background: transparent; }
+.tc-native-search .tc-search-native-shell > .maintitle { display: none; }
+.tc-native-search .tc-search-tips summary { cursor: pointer; }
+.tc-native-search .tc-search-tips p { color: #ddd8ce; font-size: 10px; }
+.tc-native-search .tc-search-extra { display: grid; gap: 8px; margin-top: 16px; }
+.tc-native-search .tc-search-extra label { display: flex; align-items: center; gap: 8px; }
+.tc-native-search .search-display__field .tc-search-text-input { width: 100%; min-height: 39px; padding: 9px 12px; border: 1px solid #686661; border-radius: 8px; background: #303030; color: #f2f0ec; font: 12px "Open Sans",Arial,sans-serif; }
+.tc-native-search .search-display__submit-row input[type=submit] { min-height: 38px; padding: 9px 17px; border: 1px solid rgba(211,193,140,.56); border-radius: 999px; background: #4a4a4a; color: #fff; font: 700 10px "Open Sans",Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .tc-live-content { overflow: visible; }
 .tc-live-content .tc-native-content { position: relative; z-index: 2; }
 .tc-live-content .tc-native-content > .tableborder,
@@ -9016,7 +9025,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .tc-forum-card-table > tbody > tr:not(.forum-row) { grid-column: 1 / -1; }
 .tc-live-content .tc-forum-card-table .forum-subheader { display: none; }
 .tc-live-content .tc-native-content .tc-forum-card-section { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.tc-live-content .tc-forum-category-intro { position: relative; }
+.tc-live-content .tc-forum-category-intro { position: relative; margin-bottom: 25px; }
 .tc-live-content .tc-forum-category-intro h1 a { color: inherit; text-decoration: none; }
 .tc-live-content .tc-forum-category-toggle { position: absolute; top: 12px; right: 0; }
 .tc-live-content tr.forum-row--card { grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; padding-bottom: 36px; }
@@ -14784,6 +14793,75 @@ function showSignedInHeader(root, userLinks) {
 </script>
 
 </template>
+<template id="tc-search-form-source">
+  <header class="search-display__intro">
+    <p class="search-display__eyebrow">The Village Search</p>
+    <h1>Search the Site</h1>
+    <p>Find characters, topics, and posts from across Erinn.</p>
+  </header>
+  <section class="search-display__panel" aria-labelledby="tc-search-keywords-title">
+    <div class="search-display__panel-heading">
+      <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <div><p class="search-display__eyebrow">Start with a few details</p><h2 id="tc-search-keywords-title">Search Keywords</h2></div>
+    </div>
+    <div class="search-display__keyword-grid">
+      <div class="search-display__field">
+        <label data-tc-search-label="keywords">Words or phrase</label>
+        <span data-tc-search-slot="keywords"></span>
+        <small>Enter a keyword or phrase to search.</small>
+      </div>
+      <div class="search-display__field">
+        <label data-tc-search-label="member">Member name <span>(optional)</span></label>
+        <span data-tc-search-slot="member"></span>
+        <div data-tc-search-slot="memberOnly"></div>
+      </div>
+    </div>
+    <details class="tc-search-tips">
+      <summary class="search-display__help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Advanced search tips</summary>
+      <p>Enter keywords and optionally a member name. Select forums and adjust the date, sorting, and result options to refine your search.</p>
+    </details>
+  </section>
+  <section class="search-display__panel" aria-labelledby="tc-search-options-title">
+    <div class="search-display__panel-heading">
+      <span class="search-display__heading-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+      <div><p class="search-display__eyebrow">Make it more specific</p><h2 id="tc-search-options-title">Search Options</h2></div>
+    </div>
+    <div class="search-display__options-grid">
+      <div class="search-display__field search-display__field--forums">
+        <label data-tc-search-label="forums">Search in forums</label>
+        <span data-tc-search-slot="forums"></span>
+        <div data-tc-search-slot="subforums"></div>
+      </div>
+      <div class="search-display__refinements">
+        <fieldset class="search-display__fieldset">
+          <legend>Search posts from</legend>
+          <label class="search-display__select-label" data-tc-search-label="date">Date range</label>
+          <span data-tc-search-slot="date"></span>
+          <div class="search-display__choice-row" data-tc-search-slot="dateOrder"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Sort results by</legend>
+          <label class="search-display__select-label" data-tc-search-label="sort">Sort order</label>
+          <span data-tc-search-slot="sort"></span>
+          <div class="search-display__choice-row" data-tc-search-slot="sortOrder"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Look for</legend>
+          <div class="search-display__choice-row search-display__choice-row--inline" data-tc-search-slot="match"></div>
+        </fieldset>
+        <fieldset class="search-display__fieldset">
+          <legend>Show results as</legend>
+          <div class="search-display__choice-row search-display__choice-row--inline" data-tc-search-slot="results"></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="tc-search-extra" data-tc-search-slot="extra" hidden></div>
+    <div class="search-display__submit-row">
+      <p>Search the village archives at your own pace.</p>
+      <span data-tc-search-slot="submit"></span>
+    </div>
+  </section>
+</template>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
@@ -15021,6 +15099,117 @@ function showSignedInHeader(root, userLinks) {
   if (!member) console.warn("Could not find the signed-in member's profile link.");
 }
 
+function arrangeNativeSearchForm(form) {
+  const source = document.getElementById("tc-search-form-source");
+  const controls = [...form.elements].filter((control) => /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(control.tagName));
+  const keywords = controls.find((control) => control.name === "keywords");
+  const forums = controls.find((control) => control.tagName === "SELECT" && control.multiple);
+  const submit = controls.find((control) => control.type === "submit");
+  if (!source || !keywords || !forums || !submit) {
+    console.error("Could not find the native JCink search form or its layout template.");
+    return false;
+  }
+
+  const layout = source.content.cloneNode(true);
+  const slots = Object.fromEntries([...layout.querySelectorAll("[data-tc-search-slot]")]
+    .map((slot) => [slot.dataset.tcSearchSlot, slot]));
+  const labels = Object.fromEntries([...layout.querySelectorAll("[data-tc-search-label]")]
+    .map((label) => [label.dataset.tcSearchLabel, label]));
+  const used = new Set();
+  const original = document.createElement("div");
+  original.hidden = true;
+  original.append(...form.childNodes);
+
+  function field(key, control, placeholder) {
+    if (!control) {
+      slots[key].hidden = true;
+      labels[key].hidden = true;
+      return;
+    }
+    if (!control.id) control.id = "tc-search-" + key;
+    if (key === "keywords" || key === "member") control.classList.add("tc-search-text-input");
+    if (placeholder) control.placeholder = placeholder;
+    labels[key].htmlFor = control.id;
+    slots[key].replaceWith(control);
+    used.add(control);
+  }
+
+  function choiceText(control, fallback) {
+    const label = control.labels?.[0];
+    if (label) return label.textContent.trim();
+    let next = control.nextSibling;
+    while (next && next.nodeType === Node.TEXT_NODE) {
+      if (next.textContent.trim()) return next.textContent.trim();
+      next = next.nextSibling;
+    }
+    return control.title || fallback || control.value;
+  }
+
+  function choices(key, inputs, fallback) {
+    for (const control of inputs) {
+      const label = document.createElement("label");
+      label.className = control.type === "checkbox" ? "search-display__check" : "";
+      const text = choiceText(control, fallback);
+      label.append(control, document.createTextNode(" " + text));
+      slots[key].append(label);
+      used.add(control);
+    }
+    if (!inputs.length) slots[key].hidden = true;
+  }
+
+  const named = (name) => controls.filter((control) => control.name === name);
+  field("keywords", keywords, "What are you looking for?");
+  field("member", controls.find((control) => control !== keywords && /^(text|search)$/.test(control.type)),
+    "Search posts by a member");
+  field("forums", forums);
+  forums.size = 7;
+  field("date", named("prune").find((control) => control.tagName === "SELECT"));
+  field("sort", named("sort_key").find((control) => control.tagName === "SELECT"));
+  choices("dateOrder", named("prune_type"));
+  choices("sortOrder", named("sort_order"));
+  choices("match", named("search_in"));
+  choices("results", named("result_type"));
+  const checkboxes = controls.filter((control) => control.type === "checkbox");
+  const subforums = checkboxes.filter((control) => control.name === "searchsubs"
+    || /sub.?forums/i.test(choiceText(control)));
+  choices("subforums", subforums, "Include subforums");
+  choices("memberOnly", checkboxes.filter((control) => !subforums.includes(control)
+    && (control.name === "only_search" || /topics started|started by this member/i.test(choiceText(control)))),
+  "Only search topics started by this member");
+  slots.submit.replaceWith(submit);
+  if (!submit.name) {
+    if (submit.tagName === "INPUT") submit.value = "Search the Archives";
+    else submit.textContent = "Search the Archives";
+  }
+  used.add(submit);
+
+  const extra = controls.filter((control) => !used.has(control) && control.type !== "hidden");
+  if (extra.length) {
+    slots.extra.hidden = false;
+    const heading = document.createElement("p");
+    heading.textContent = "Additional search options";
+    slots.extra.append(heading);
+    for (const control of extra) {
+      const label = document.createElement("label");
+      label.append(document.createTextNode(choiceText(control) + " "), control);
+      slots.extra.append(label);
+    }
+    console.warn("Preserved additional native search fields:", extra.map((control) => control.name));
+  }
+
+  const intro = layout.querySelector(".search-display__intro");
+  for (const fieldset of layout.querySelectorAll(".search-display__fieldset")) {
+    if (!fieldset.querySelector("input,select,button,textarea")) fieldset.hidden = true;
+  }
+  form.before(intro);
+  form.classList.add("search-display__form");
+  form.append(layout, original);
+  for (let parent = form.parentElement; parent && parent.id !== "tc-index-board"; parent = parent.parentElement) {
+    parent.classList.add("tc-search-native-shell");
+  }
+  return true;
+}
+
 /* JCINK SECTION: Board Wrapper - native page presentation and content options. */
 (() => {
   const board = document.getElementById("tc-index-board");
@@ -15038,6 +15227,9 @@ function showSignedInHeader(root, userLinks) {
   suppressNativeVisitBanner();
 
   if (!isIndex) {
+    const searchForm = act === "search" && [...board.querySelectorAll("form")].find((form) =>
+      [...form.elements].some((control) => control.name === "keywords")
+      && [...form.elements].some((control) => control.tagName === "SELECT" && control.multiple));
     const shell = document.createElement("div");
     shell.id = "tc-live-shell";
     shell.className = "tc-preview";
@@ -15070,7 +15262,7 @@ function showSignedInHeader(root, userLinks) {
     else if (act === "stats") title = "Top Posters";
     pill.textContent = title;
     inner.append(pill);
-    if (["online", "members", "stats", "search"].includes(act)) {
+    if (!searchForm && ["online", "members", "stats", "search"].includes(act)) {
       const nav = document.createElement("nav");
       nav.className = "tc-activity-nav";
       nav.setAttribute("aria-label", "Activity pages");
@@ -15115,6 +15307,13 @@ function showSignedInHeader(root, userLinks) {
       } else inner.append(navi);
     }
     board.classList.add("tc-native-content");
+    if (searchForm && arrangeNativeSearchForm(searchForm)) {
+      panel.className = "search-display tc-native-search";
+      inner.className = "search-display__inner";
+      pill.className = "search-display__pill";
+      pill.textContent = "Search form";
+      inner.querySelector(".forum-display__breadcrumbs")?.classList.add("search-display__breadcrumbs");
+    }
     arrangeNativeForumCards();
     arrangeNativeCategoryHeadings();
     suppressNativeForumExtras();

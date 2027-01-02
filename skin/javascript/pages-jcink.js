@@ -15,6 +15,9 @@
   suppressNativeVisitBanner();
 
   if (!isIndex) {
+    const searchForm = act === "search" && [...board.querySelectorAll("form")].find((form) =>
+      [...form.elements].some((control) => control.name === "keywords")
+      && [...form.elements].some((control) => control.tagName === "SELECT" && control.multiple));
     const shell = document.createElement("div");
     shell.id = "tc-live-shell";
     shell.className = "tc-preview";
@@ -47,7 +50,7 @@
     else if (act === "stats") title = "Top Posters";
     pill.textContent = title;
     inner.append(pill);
-    if (["online", "members", "stats", "search"].includes(act)) {
+    if (!searchForm && ["online", "members", "stats", "search"].includes(act)) {
       const nav = document.createElement("nav");
       nav.className = "tc-activity-nav";
       nav.setAttribute("aria-label", "Activity pages");
@@ -92,6 +95,13 @@
       } else inner.append(navi);
     }
     board.classList.add("tc-native-content");
+    if (searchForm && arrangeNativeSearchForm(searchForm)) {
+      panel.className = "search-display tc-native-search";
+      inner.className = "search-display__inner";
+      pill.className = "search-display__pill";
+      pill.textContent = "Search form";
+      inner.querySelector(".forum-display__breadcrumbs")?.classList.add("search-display__breadcrumbs");
+    }
     arrangeNativeForumCards();
     arrangeNativeCategoryHeadings();
     suppressNativeForumExtras();
