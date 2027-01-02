@@ -9116,8 +9116,12 @@ html.tc-index-active :is(.outside__thread,.locations__thread) {
   right: auto;
   width: max-content;
   max-width: min(250px, calc(96% - 100px));
+  align-content: center;
+  padding: 14px 16px;
   overflow-wrap: anywhere;
 }
+html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__tag { display: none; }
+html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__footer { padding-left: 0; }
 html.tc-index-active :is(.outside__thread,.locations__thread)::after {
   position: absolute;
   inset: 5px 5px 0;
