@@ -32,7 +32,8 @@ The hamburger menu uses vertical lines beside submenu items, including both
 columns on wide screens; standalone links have no line. Subheadings and
 submenu items share the same small font size.
 Index location activity overlays fit their contents up to their available width,
-retain their translucent background and have a subtle inner outline open at the bottom.
+have a translucent background and a subtle inner outline open at the bottom,
+and use the default personal image for their portraits.
 They show the latest thread, poster and counts without a location pill.
 Category and subforum-only pages have reduced space before the footer.
 The cookie/delete-and-mark-all-read row is hidden on all pages, together with
