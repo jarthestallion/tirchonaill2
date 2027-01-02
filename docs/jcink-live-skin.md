@@ -28,6 +28,8 @@ the post permalink anchor and the Quick Edit content boundary.
 | Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
+The hamburger menu uses vertical markers for sub-items; subheadings are 15%
+larger, with matching submenu text.
 The cookie/delete-and-mark-read action pill has 5px vertical margins; the
 separate forum read/subscribe pill retains its 10px margins.
 Forum-page New Topic links, search/jump controls, moderation tools and

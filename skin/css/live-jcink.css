@@ -141,7 +141,12 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-native-content .tc-forum-sort:empty { display: none; }
 .tc-forum-page .tc-native-content .tc-forum-sort td { padding: 4px 0; white-space: normal; }
 .tc-forum-page :is(.tc-forum-sort,.tc-forum-toolbar__group--moderation) :is(select,input,button,.button-large,.button-small) { box-shadow: none; text-shadow: none; filter: none; }
-.site-menu .site-menu__links :is(a,span) { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.site-menu .site-menu__subgroups :is(h3,h4),
+.site-menu .site-menu__links :is(a,span) { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.site-menu .site-menu__region h3,
+.site-menu .site-menu__region .site-menu__links span { font-size: 13.8px; font-weight: 700; text-transform: uppercase; }
+.site-menu .site-menu__links a::before,
+.site-menu .site-menu__region .site-menu__links span::before { width: 1px; height: 12px; border: 0; background: #cab771; content: ""; }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 html.tc-index-active .locations:not(.outside) .locations__thread { width: min(350px, calc(100% - 60px)); }
 html.tc-index-active .locations:not(.outside) .locations__thread .recent-thread__footer { flex-wrap: nowrap; gap: 10px; padding-left: 0; }
