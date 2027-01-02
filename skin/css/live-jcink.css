@@ -4,6 +4,7 @@ html.tc-pages-active #wrapper { width: 100%; margin: 0; padding: 0; background: 
 html.tc-pages-active #innerwrapper { padding: 0; }
 html.tc-pages-active #logo { display: none; }
 #tc-live-shell { display: flow-root; }
+#tc-index-board :is(a:has(.tc-new-poll),.tc-new-poll) { display: none !important; }
 .board-footer :is(.board-footer__box,.board-footer__latest,.board-footer__total) { position: relative; }
 .board-footer :is(.board-footer__box,.board-footer__latest,.board-footer__total)::after {
   position: absolute; inset: 5px; border: 1px solid rgba(238,235,225,.2); border-radius: 17px;
@@ -111,6 +112,10 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) { grid-column: 1 / -1; }
 /* Match a half-width card's label: 24px column gap and 50px card padding and borders. */
 .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) .forum-row__name { width: calc((50% - 37px) * .95); margin-left: calc((50% - 37px) * .025); margin-right: 0; }
+@media (min-width: 701px) {
+  .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(1 of .forum-row--card):nth-last-child(1 of .forum-row--card) { width: calc((100% - 24px) / 2); justify-self: center; }
+  .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(1 of .forum-row--card):nth-last-child(1 of .forum-row--card) .forum-row__name { width: 95%; margin-inline: auto; }
+}
 .tc-live-content tr.forum-row--card .tc-subforum-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
 .tc-live-content tr.forum-row--card .tc-subforum-links:empty { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:link,:visited) { padding: 3px 8px; border: 1px solid #c6c6c6; border-radius: 999px; color: #c6c6c6; font: 7.7px/1.4 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-decoration: none; text-transform: uppercase; }

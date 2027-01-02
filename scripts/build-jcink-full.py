@@ -138,6 +138,10 @@ def main():
     skin = re.sub(r"(<item name='NO_PHOTO'>).*?(</item>)",
         lambda m: m[1] + '<img src="' + PUBLIC + 'assets/images/backgrounds/default-character-portrait-small.jpg" alt="">' + m[2],
         skin, count=1, flags=re.S)
+    poll_macro = "<item name='A_POLL'><div class='button-large'>New Poll</div></item>"
+    if skin.count(poll_macro) != 1:
+        raise ValueError("Expected one native New Poll macro.")
+    skin = skin.replace(poll_macro, "<item name='A_POLL'><div class='button-large tc-new-poll'>New Poll</div></item>", 1)
     if len(items) != 12:
         raise ValueError(f"Expected twelve native template sections, found {len(items)}.")
 

@@ -123,6 +123,18 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn('table.classList.add("tc-forum-card-table")', self.skin)
         self.assertIn("background: #ac4f5f;", self.skin)
 
+    def test_single_card_and_poll_link_styles_are_packaged(self):
+        self.assertIn(
+            "tr.forum-row--card:nth-child(1 of .forum-row--card):nth-last-child(1 of .forum-row--card) "
+            "{ width: calc((100% - 24px) / 2); justify-self: center; }",
+            self.skin,
+        )
+        self.assertIn(
+            '#tc-index-board :is(a:has(.tc-new-poll),.tc-new-poll) { display: none !important; }',
+            self.skin,
+        )
+        self.assertIn("<item name='A_POLL'><div class='button-large tc-new-poll'>New Poll</div></item>", self.skin)
+
     def test_topic_titles_do_not_include_the_new_post_arrow(self):
         row = self.templates["topic_row"]
         self.assertIn("<!-- |topic| -->", row)

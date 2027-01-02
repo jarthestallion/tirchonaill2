@@ -42,6 +42,9 @@ enabled when their native forum rows are accessible.
 Native utility pages such as the shop and account controls use dark-grey
 content backgrounds and light-grey headers.
 Category and subforum-only pages have reduced space before the footer.
+Single forum cards are centered at the usual card width on wider screens.
+Native New Poll links are hidden; poll creation must also be disabled in
+JCink permissions to prevent access via a direct link.
 The cookie/delete-and-mark-all-read row is hidden on all pages, together with
 its trailing line break.
 Forum-page New Topic links, search/jump controls, moderation tools and
