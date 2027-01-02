@@ -55,6 +55,7 @@ class FullSkinTests(unittest.TestCase):
             ("cat_head", "<% FORUM_ROWS %>"),
             ("subf_head", "<% FORUM_ROWS %>"),
             ("forum_row", '<span class="tc-subforum-links"><!-- |subforums| --></span>'),
+            ("redirect_row", '<h3 class="forum-row__name">'),
             ("topic_list_head", "<% TOPIC_ROWS %>"),
             ("topic_list_head", "<% ANNOUNCEMENTS %>"),
             ("topic_list_head", "<!-- |mod_form_end| -->"),

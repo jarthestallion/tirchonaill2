@@ -75,13 +75,14 @@ def main():
     items["forum_row"] = items["forum_row"].replace(
         "<!-- |subforums| -->", '<span class="tc-subforum-links"><!-- |subforums| --></span>'
     )
-    items["forum_row"], heading_count = re.subn(
-        r'<b>(<a class="tooltip".*?</a>)</b>\s*<br\s*/>',
-        r'<h3 class="forum-row__name">\1</h3>',
-        items["forum_row"], flags=re.S,
-    )
-    if heading_count != 1:
-        raise ValueError("Expected one native forum name heading.")
+    for name in ("forum_row", "redirect_row"):
+        items[name], heading_count = re.subn(
+            r'<b>(<a class="tooltip".*?</a>)</b>\s*<br\s*/>',
+            r'<h3 class="forum-row__name">\1</h3>',
+            items[name], flags=re.S,
+        )
+        if heading_count != 1:
+            raise ValueError(f"Expected one native forum name heading in {name}.")
     if items["topic_list_head"].count("<!-- |forum_active| -->") != 1:
         raise ValueError("Expected one forum activity token.")
     items["topic_list_head"] = items["topic_list_head"].replace(

@@ -35,8 +35,10 @@ read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
 Forums without a topic-list header, such as a subforum-only Wanted page, use
 their native breadcrumb name for the same O/P ornamental heading as categories.
-On forum pages the toolbar, read/subscribe links and cookie links share an
-outlined footer panel; the cookie links are copied from the native index.
+On forum pages only Topic Moderation Options stay visible, 8px below the topic
+panel. The bottom New Topic link, forum search, forum jump, read/subscribe links
+and cookie links are hidden there. The users-browsing summary is one line, 25%
+smaller, with a star before the member list.
 Subforum links are shown as pills, and an unpaired final card spans both
 columns with its label aligned to the left column. Quick login is removed.
 The profile tracker links to native member-post search rather than loading a

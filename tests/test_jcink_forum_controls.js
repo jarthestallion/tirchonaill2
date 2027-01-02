@@ -192,15 +192,16 @@ test("moderation controls move together and remain associated with their origina
   };
   select.parentElement = region;
   let toolbar;
+  topicList.after = (node) => { toolbar = node; };
   const board = {
-    querySelector: () => topicList,
+    querySelector: (selector) => selector === "#topic-list" ? topicList : null,
     querySelectorAll(selector) {
       if (selector === "form") return [form];
       if (selector === "select") return [select];
       return [];
     },
     contains: () => false,
-    append(node) { toolbar = node.children[0]; },
+    append() {},
   };
   topicList.parentElement = board;
   const document = {
@@ -242,14 +243,18 @@ test("standalone JCink moderation controls move without changing their actions",
   submit.parentElement = region;
   selectAll.parentElement = region;
   let toolbar;
+  let hidden;
+  topicList.after = (node) => { toolbar = node; };
+  const readLink = { textContent: "Mark this forum as read", parentElement: null };
   const board = {
-    querySelector: () => topicList,
+    querySelector: (selector) => selector === "#topic-list" ? topicList : null,
     querySelectorAll(selector) {
       if (selector === "select") return [select];
+      if (selector === "a[href]") return [{ ...readLink, closest: () => null, querySelector: () => null, title: "" }];
       return [];
     },
     contains: () => false,
-    append(node) { toolbar = node.children[0]; },
+    append(node) { hidden = node; },
   };
   region.parentElement = board;
   topicList.parentElement = board;
@@ -268,4 +273,7 @@ test("standalone JCink moderation controls move without changing their actions",
   assert.equal(submit.onclick, submitAction);
   assert.equal(selectAll.onclick, selectAction);
   assert.equal(select.form, null);
+  assert.equal(toolbar.className, "tc-forum-toolbar tc-forum-moderation-bar");
+  assert.equal(hidden.className, "tc-native-suppressed");
+  assert.equal(hidden.children[0].children[0].textContent, "Mark this forum as read");
 });

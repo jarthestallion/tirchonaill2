@@ -9038,12 +9038,12 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:hover,:focus-visible) { border-color: #ac4f5f; background: #ac4f5f; color: #fff; }
 .tc-forum-page .forum-display__inner:has(.tc-forum-card-table) > .tc-forum-intro { margin-bottom: 25px; padding-bottom: 11.5px; }
 #quick-login { display: none !important; }
-.tc-forum-footer-panel:empty { display: none; }
-.tc-forum-footer-panel { position: relative; box-sizing: border-box; width: 100%; margin: 28px 0; padding: 22px 88px; border: 1px solid rgba(235,226,199,.16); border-radius: 38px; background: linear-gradient(135deg,#4c4d4b,#393d3b); }
-.tc-forum-footer-panel::before { position: absolute; inset: 7px; border: 1px solid #808080; border-radius: 30px; content: ""; pointer-events: none; }
-.tc-forum-footer-panel::after { position: absolute; right: 28px; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / contain no-repeat; opacity: .4; content: ""; pointer-events: none; }
-.tc-forum-footer-panel > * { position: relative; z-index: 1; }
-.tc-forum-page .tc-forum-footer-panel > .tc-forum-toolbar { margin: 0; }
+.tc-forum-page .tc-native-content #topic-list:has(+ .tc-forum-moderation-bar) { margin-bottom: 0; }
+.tc-forum-page .tc-native-content .tc-forum-toolbar.tc-forum-moderation-bar { margin: 8px 0 0; }
+.tc-forum-page .tc-native-content .tc-forum-active { font-size: 8.3px; }
+.tc-forum-page .tc-forum-active :is(div,table,tbody,tr,td,p,span) { display: inline; width: auto; margin: 0; padding: 0; border: 0; background: none; }
+.tc-forum-page .tc-forum-active br { display: none; }
+.tc-forum-page .tc-forum-active span.tc-forum-active__star { margin: 0 8px; }
 .tc-live-content tr.forum-row--card > td { display: block; min-width: 0; padding: 0; border: 0; }
 .tc-live-content tr.forum-row--card > td:first-child { display: none; }
 .tc-live-content tr.forum-row--card > td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
@@ -9100,8 +9100,6 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
   .tc-live-content .tc-forum-card-table > tbody { grid-template-columns: minmax(0,1fr); }
   .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) { grid-column: auto; }
   .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) .forum-row__name { width: 95%; margin-inline: auto; }
-  .tc-forum-footer-panel { padding: 22px 20px 76px; }
-  .tc-forum-footer-panel::after { right: calc(50% - 22px); top: auto; bottom: 20px; transform: none; }
   .tc-thread { grid-template-columns: 42px minmax(0,1fr); }
   .tc-thread__marker { width: 42px; height: 42px; }
   .tc-thread__latest { grid-column: 1 / -1; text-align: left; }
@@ -15360,7 +15358,6 @@ function arrangeNativeSearchForm(form) {
           const indexPage = new DOMParser().parseFromString(await response.text(), "text/html");
           const stats = indexPage.querySelector("#boardstats");
           if (!stats) throw new Error("No board statistics on the index.");
-          restoreCookieLinks(indexPage);
           fillBoardFooter(stats, footer);
           fillVisibleThreadTotal(indexPage.querySelector("#tc-index-board") || indexPage, footer);
         })
@@ -15521,7 +15518,28 @@ function arrangeNativeSearchForm(form) {
     }
     labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
 
-    if (params.has("showforum")) arrangeForumControls();
+    if (params.has("showforum")) {
+      arrangeForumControls();
+      joinForumActiveLine();
+    }
+  }
+
+  // The stylesheet hides native line breaks, so mark where the member list starts.
+  function joinForumActiveLine() {
+    const line = board.querySelector(".tc-forum-active");
+    if (!line) return;
+    const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const guests = node.textContent.match(/Anonymous[^)]*\)/i);
+      if (!guests) continue;
+      if (!/\d\s*Members?\s*:/i.test(line.textContent)) return;
+      const star = document.createElement("span");
+      star.className = "tc-forum-active__star";
+      star.textContent = "\u2605";
+      node.splitText(guests.index + guests[0].length).before(star);
+      return;
+    }
   }
 
   function createForumHeading(name) {
@@ -15557,19 +15575,6 @@ function arrangeNativeSearchForm(form) {
   }
 
   // Forum pages have no cookie links of their own, so reuse the index's native ones.
-  function restoreCookieLinks(indexPage) {
-    const panel = board.querySelector(".tc-forum-footer-panel");
-    if (!panel || panel.querySelector("#delcookiesrow")) return;
-    const source = indexPage.querySelector("#delcookiesrow");
-    if (!source) {
-      console.warn("Could not find the native delete-cookies links on the index.");
-      return;
-    }
-    const row = document.importNode(source, true);
-    row.classList.add("tc-forum-actions");
-    panel.append(row);
-  }
-
   function arrangeNativeCategoryHeadings() {
     for (const category of board.querySelectorAll(".category")) {
       const nativeTitle = category.querySelector(".maintitle");
@@ -15631,10 +15636,12 @@ function arrangeNativeSearchForm(form) {
     }
   }
 
-  // Rebuild the native controls under the topic list as one toolbar and one actions pill.
+  // Rebuild the native controls under the topic list; only moderation tools stay visible.
   function arrangeForumControls() {
     const topicList = board.querySelector("#topic-list");
     const vacated = new Set();
+    const moderation = document.createElement("div");
+    moderation.className = "tc-forum-toolbar tc-forum-moderation-bar";
     const toolbar = document.createElement("div");
     toolbar.className = "tc-forum-toolbar";
     const actions = document.createElement("div");
@@ -15725,7 +15732,7 @@ function arrangeNativeSearchForm(form) {
           }
         }
       }
-      toolbar.append(group);
+      (control === modSelect ? moderation : toolbar).append(group);
     };
     const searchControl = search && [...search.elements].find((item) => item.type !== "hidden");
     [searchControl, modSelect, jumpSelect].forEach(moveControls);
@@ -15753,13 +15760,17 @@ function arrangeNativeSearchForm(form) {
         if (isEmpty(before)) before.classList.add("tc-native-suppressed");
       }
     }
-    const panel = document.createElement("div");
-    panel.className = "tc-forum-footer-panel";
-    if (toolbar.children.length) panel.append(toolbar);
-    if (links.length) panel.append(actions);
+    if (moderation.children.length) {
+      if (topicList) topicList.after(moderation);
+      else board.append(moderation);
+    }
+    const hidden = document.createElement("div");
+    hidden.className = "tc-native-suppressed";
+    if (toolbar.children.length) hidden.append(toolbar);
+    if (links.length) hidden.append(actions);
     const cookies = board.querySelector("#delcookiesrow");
-    if (cookies) panel.append(cookies);
-    board.append(panel);
+    if (cookies) hidden.append(cookies);
+    board.append(hidden);
   }
 
   const groupColors = {
@@ -16336,8 +16347,7 @@ function arrangeNativeSearchForm(form) {
 		<{BR_REDIRECT}>
 	</td>
 	<td class="row4">
-		<b><a class="tooltip" tooltip="<!-- |description_clean| -->" href="?showforum=<!-- |forum_id| -->" alt="<!-- |name| -->"><!-- |name| --></a></b>
-		<br />
+		<h3 class="forum-row__name"><a class="tooltip" tooltip="<!-- |description_clean| -->" href="?showforum=<!-- |forum_id| -->" alt="<!-- |name| -->"><!-- |name| --></a></h3>
 		<span class='desc'><span class='forum-desc'><!-- |description| --></span>
 		<!-- |subforums| -->
 		<br />

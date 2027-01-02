@@ -126,7 +126,6 @@
           const indexPage = new DOMParser().parseFromString(await response.text(), "text/html");
           const stats = indexPage.querySelector("#boardstats");
           if (!stats) throw new Error("No board statistics on the index.");
-          restoreCookieLinks(indexPage);
           fillBoardFooter(stats, footer);
           fillVisibleThreadTotal(indexPage.querySelector("#tc-index-board") || indexPage, footer);
         })
@@ -287,7 +286,28 @@
     }
     labels.forEach((label) => climb(label, legend).classList.add("tc-native-suppressed"));
 
-    if (params.has("showforum")) arrangeForumControls();
+    if (params.has("showforum")) {
+      arrangeForumControls();
+      joinForumActiveLine();
+    }
+  }
+
+  // The stylesheet hides native line breaks, so mark where the member list starts.
+  function joinForumActiveLine() {
+    const line = board.querySelector(".tc-forum-active");
+    if (!line) return;
+    const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const guests = node.textContent.match(/Anonymous[^)]*\)/i);
+      if (!guests) continue;
+      if (!/\d\s*Members?\s*:/i.test(line.textContent)) return;
+      const star = document.createElement("span");
+      star.className = "tc-forum-active__star";
+      star.textContent = "★";
+      node.splitText(guests.index + guests[0].length).before(star);
+      return;
+    }
   }
 
   function createForumHeading(name) {
@@ -323,19 +343,6 @@
   }
 
   // Forum pages have no cookie links of their own, so reuse the index's native ones.
-  function restoreCookieLinks(indexPage) {
-    const panel = board.querySelector(".tc-forum-footer-panel");
-    if (!panel || panel.querySelector("#delcookiesrow")) return;
-    const source = indexPage.querySelector("#delcookiesrow");
-    if (!source) {
-      console.warn("Could not find the native delete-cookies links on the index.");
-      return;
-    }
-    const row = document.importNode(source, true);
-    row.classList.add("tc-forum-actions");
-    panel.append(row);
-  }
-
   function arrangeNativeCategoryHeadings() {
     for (const category of board.querySelectorAll(".category")) {
       const nativeTitle = category.querySelector(".maintitle");
@@ -397,10 +404,12 @@
     }
   }
 
-  // Rebuild the native controls under the topic list as one toolbar and one actions pill.
+  // Rebuild the native controls under the topic list; only moderation tools stay visible.
   function arrangeForumControls() {
     const topicList = board.querySelector("#topic-list");
     const vacated = new Set();
+    const moderation = document.createElement("div");
+    moderation.className = "tc-forum-toolbar tc-forum-moderation-bar";
     const toolbar = document.createElement("div");
     toolbar.className = "tc-forum-toolbar";
     const actions = document.createElement("div");
@@ -491,7 +500,7 @@
           }
         }
       }
-      toolbar.append(group);
+      (control === modSelect ? moderation : toolbar).append(group);
     };
     const searchControl = search && [...search.elements].find((item) => item.type !== "hidden");
     [searchControl, modSelect, jumpSelect].forEach(moveControls);
@@ -519,13 +528,17 @@
         if (isEmpty(before)) before.classList.add("tc-native-suppressed");
       }
     }
-    const panel = document.createElement("div");
-    panel.className = "tc-forum-footer-panel";
-    if (toolbar.children.length) panel.append(toolbar);
-    if (links.length) panel.append(actions);
+    if (moderation.children.length) {
+      if (topicList) topicList.after(moderation);
+      else board.append(moderation);
+    }
+    const hidden = document.createElement("div");
+    hidden.className = "tc-native-suppressed";
+    if (toolbar.children.length) hidden.append(toolbar);
+    if (links.length) hidden.append(actions);
     const cookies = board.querySelector("#delcookiesrow");
-    if (cookies) panel.append(cookies);
-    board.append(panel);
+    if (cookies) hidden.append(cookies);
+    board.append(hidden);
   }
 
   const groupColors = {
