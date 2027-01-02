@@ -34,6 +34,8 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("moveBoardCopyright(preview)", self.skin)
         self.assertIn("loadRecentFooterTopic(footer)", self.skin)
         self.assertIn("loadRecentFooterTopic(preview)", self.skin)
+        footer_avatar = re.findall(r"\.board-footer__latest \.recent-thread__avatar\s*\{([^}]*)\}", self.skin)
+        self.assertTrue(any("default-character-portrait-small.jpg" in rule for rule in footer_avatar))
         self.assertIn("fillVisibleThreadTotal(board, preview)", self.skin)
         self.assertIn("data-tc-total-threads", self.skin)
         for action, direction in (("prev", "left"), ("next", "right")):

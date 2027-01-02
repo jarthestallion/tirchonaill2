@@ -4,6 +4,10 @@ html.tc-pages-active #wrapper { width: 100%; margin: 0; padding: 0; background: 
 html.tc-pages-active #innerwrapper { padding: 0; }
 html.tc-pages-active #logo { display: none; }
 #tc-live-shell { display: flow-root; }
+.board-footer__latest .recent-thread__avatar {
+  width: 40px; height: 40px;
+  background: url("../../assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
+}
 .login-panel__guest h2.login-panel__welcome { letter-spacing: 2px; }
 .login-panel__guest h2.login-panel__welcome .login-panel__member-name { letter-spacing: normal; }
 .tc-native-search [hidden] { display: none !important; }
