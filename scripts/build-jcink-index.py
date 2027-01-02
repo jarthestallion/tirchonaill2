@@ -139,6 +139,22 @@ content = content.replace(
 content = content.replace("Long title goes here, something goes here", "Activity not connected")
 content = content.replace(">xxxx<", ">Not connected<")
 content = content.replace("100 posts, 100 threads", "Counts unavailable")
+content = replace_once(
+    content,
+    '''<article class="recent-thread">
+                  <span class="recent-thread__avatar" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="recent-thread__title">Activity not connected</h3>
+                    <p class="recent-thread__meta">Not connected</p>
+                  </div>
+                  <div class="recent-thread__footer">
+                    <span class="recent-thread__count">Counts unavailable</span>
+                  </div>
+                </article>''',
+    '''<article class="recent-thread">
+                  <h3 class="recent-thread__title">Activity not connected</h3>
+                </article>''',
+)
 content = content.replace("No recent thread yet", "Activity not connected")
 content = content.replace("Awaiting updates", "Not connected")
 content = content.replace("Name of the long thread", "Activity not connected")

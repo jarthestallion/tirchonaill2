@@ -9156,11 +9156,14 @@ html.tc-index-active :is(.outside__thread,.locations__thread) {
   background: rgba(40,42,42,.66);
   overflow-wrap: anywhere;
 }
-html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious,.announcements) .recent-thread__avatar {
+html.tc-index-active .announcements { display: flex; align-items: center; padding: 18px 24px 53px; }
+html.tc-index-active .announcements .recent-thread { display: block; width: 100%; text-align: center; }
+html.tc-index-active .announcements .recent-thread__title { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious) .recent-thread__avatar {
   background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
 }
 .board-footer__latest .recent-thread__avatar img,
-html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious,.announcements) .recent-thread__avatar img {
+html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious) .recent-thread__avatar img {
   display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 35%;
 }
 html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__tag { display: none; }
@@ -9572,14 +9575,7 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
             <div class="right">
               <section class="card announcements" aria-label="Recent updates">
                 <article class="recent-thread">
-                  <span class="recent-thread__avatar" aria-hidden="true"></span>
-                  <div>
-                    <h3 class="recent-thread__title">Activity not connected</h3>
-                    <p class="recent-thread__meta">Not connected</p>
-                  </div>
-                  <div class="recent-thread__footer">
-                    <span class="recent-thread__count">Counts unavailable</span>
-                  </div>
+                  <h3 class="recent-thread__title">Activity not connected</h3>
                 </article>
                 <a class="card-tab card-tab--blue" href="https://tirchon.jcink.net/index.php?showforum=52">updates</a>
               </section>
@@ -10630,7 +10626,8 @@ function showSignedInHeader(root, userLinks) {
     const links = [...last.querySelectorAll("a[href*='showtopic=']")];
     const topic = links.findLast((link) => link.textContent.trim());
     const poster = last.querySelector("a[href*='showuser=']");
-    setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
+    const avatar = card.querySelector(".recent-thread__avatar");
+    if (avatar) setActivityPersonalPhoto(avatar, poster?.getAttribute("href"));
     const title = card.querySelector(".recent-thread__title");
     const meta = card.querySelector(".recent-thread__meta");
     const count = card.querySelector(".recent-thread__count");
@@ -10692,13 +10689,9 @@ function showSignedInHeader(root, userLinks) {
         const row = page.querySelector("#topic-list .topic-row");
         if (!row) return;
         const topic = row.querySelector(".tc-thread__main h3 a[href*='showtopic=']");
-        const poster = row.querySelector(".tc-thread__latest a[href*='showuser=']");
         const card = preview.querySelector(".announcements .recent-thread");
         if (!card || !topic) throw new Error("Recent update topic was not found.");
         card.querySelector(".recent-thread__title").replaceChildren(topic.cloneNode(true));
-        card.querySelector(".recent-thread__meta").textContent = poster?.textContent.trim()
-          ? `By ${poster.textContent.trim()}` : "No recent poster";
-        setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
       })
       .catch((error) => console.warn("Could not load recent updates:", error));
   }

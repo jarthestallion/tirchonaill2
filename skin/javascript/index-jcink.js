@@ -70,7 +70,8 @@
     const links = [...last.querySelectorAll("a[href*='showtopic=']")];
     const topic = links.findLast((link) => link.textContent.trim());
     const poster = last.querySelector("a[href*='showuser=']");
-    setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
+    const avatar = card.querySelector(".recent-thread__avatar");
+    if (avatar) setActivityPersonalPhoto(avatar, poster?.getAttribute("href"));
     const title = card.querySelector(".recent-thread__title");
     const meta = card.querySelector(".recent-thread__meta");
     const count = card.querySelector(".recent-thread__count");
@@ -132,13 +133,9 @@
         const row = page.querySelector("#topic-list .topic-row");
         if (!row) return;
         const topic = row.querySelector(".tc-thread__main h3 a[href*='showtopic=']");
-        const poster = row.querySelector(".tc-thread__latest a[href*='showuser=']");
         const card = preview.querySelector(".announcements .recent-thread");
         if (!card || !topic) throw new Error("Recent update topic was not found.");
         card.querySelector(".recent-thread__title").replaceChildren(topic.cloneNode(true));
-        card.querySelector(".recent-thread__meta").textContent = poster?.textContent.trim()
-          ? `By ${poster.textContent.trim()}` : "No recent poster";
-        setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
       })
       .catch((error) => console.warn("Could not load recent updates:", error));
   }

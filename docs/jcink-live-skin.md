@@ -35,10 +35,11 @@ Index location activity overlays fit their contents up to their available width,
 have a translucent background and a subtle inner outline open at the bottom,
 and use the latest poster's personal photo, falling back to the default image.
 They show the latest thread, poster and counts without a location pill.
-Character, notice-board and updates activity cards also use the latest poster's
+Character and notice-board activity cards also use the latest poster's
 personal photo when available. Photos are read from accessible member profiles;
 unavailable or missing photos use the default. Wanted-ad category links are
-enabled when their native forum rows are accessible.
+enabled when their native forum rows are accessible. The Updates card shows
+only the latest topic title.
 Native utility pages such as the shop and account controls use dark-grey
 content backgrounds and light-grey headers.
 Category and subforum-only pages have reduced space before the footer.

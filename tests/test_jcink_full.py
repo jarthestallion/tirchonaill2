@@ -25,6 +25,14 @@ class FullSkinTests(unittest.TestCase):
     def test_committed_download_matches_builder(self):
         self.assertEqual(EXPORT.read_text(), self.skin)
 
+    def test_updates_card_contains_only_the_topic_title(self):
+        card = re.search(r'<section class="card announcements"[^>]*>(.*?)</section>', self.skin, re.S)
+        self.assertIsNotNone(card)
+        self.assertIn('class="recent-thread__title"', card[1])
+        for field in ("recent-thread__avatar", "recent-thread__meta", "recent-thread__count"):
+            self.assertNotIn(field, card[1])
+        self.assertIn('class="card-tab card-tab--blue"', card[1])
+
     def test_native_utility_menu_and_content_backgrounds_are_dark(self):
         self.assertRegex(
             self.skin,
