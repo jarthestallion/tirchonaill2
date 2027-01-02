@@ -49,6 +49,10 @@
       .map((link) => new URL(link.href, location.href).searchParams.get("showforum"))
       .filter(Boolean)
   );
+  const wantedLinks = new Map(
+    [...preview.querySelectorAll('nav[aria-label="Wanted ad categories"] a[href*="showforum="]')]
+      .map((link) => [new URL(link.href, location.href).searchParams.get("showforum"), link])
+  );
   preview.querySelectorAll("a[href*='showforum=']").forEach((link) => {
     if (link.hasAttribute("data-tc-direct-link")) return;
     const id = new URL(link.href, location.href).searchParams.get("showforum");
@@ -66,6 +70,7 @@
     const links = [...last.querySelectorAll("a[href*='showtopic=']")];
     const topic = links.findLast((link) => link.textContent.trim());
     const poster = last.querySelector("a[href*='showuser=']");
+    setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
     const title = card.querySelector(".recent-thread__title");
     const meta = card.querySelector(".recent-thread__meta");
     const count = card.querySelector(".recent-thread__count");
@@ -86,6 +91,7 @@
   const characterCards = preview.querySelectorAll('[aria-label="Recent character threads"] .recent-thread');
   const questCards = preview.querySelectorAll('[aria-label="Recent notice board threads"] .recent-thread');
   function fillIndexCards() {
+    fillRecent(preview.querySelector(".announcements .recent-thread"), 52);
     fillRecent(characterCards[0], 3);
     fillRecent(characterCards[1], 46);
     const journal = [...rows.entries()].find(([, row]) =>
@@ -93,7 +99,49 @@
     if (journal) fillRecent(characterCards[2], journal[0]);
     [19, 20, 21].forEach((id, i) => fillRecent(questCards[i], id));
   }
+  let wantedCategoriesRequested = false;
+  function loadWantedCategories() {
+    if (wantedCategoriesRequested || (!visibleForums.has("46") && !rows.has("46"))) return;
+    wantedCategoriesRequested = true;
+    const url = new URL("index.php?showforum=46", location.href);
+    fetch(url.href, { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        for (const row of page.querySelectorAll("tr.forum-row")) {
+          const nativeLink = row.cells[1]?.querySelector("a.tooltip[href]");
+          if (!nativeLink) continue;
+          const target = new URL(nativeLink.getAttribute("href"), url);
+          const link = target.origin === location.origin && wantedLinks.get(target.searchParams.get("showforum"));
+          if (!link) continue;
+          link.href = target.href;
+          link.removeAttribute("aria-disabled");
+          link.removeAttribute("title");
+        }
+      })
+      .catch((error) => console.warn("Could not load wanted ad categories:", error));
+  }
   fillIndexCards();
+  loadWantedCategories();
+  if (visibleForums.has("52") && !rows.has("52")) {
+    const url = new URL("index.php?showforum=52", location.href);
+    fetch(url.href, { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const row = page.querySelector("#topic-list .topic-row");
+        if (!row) return;
+        const topic = row.querySelector(".tc-thread__main h3 a[href*='showtopic=']");
+        const poster = row.querySelector(".tc-thread__latest a[href*='showuser=']");
+        const card = preview.querySelector(".announcements .recent-thread");
+        if (!card || !topic) throw new Error("Recent update topic was not found.");
+        card.querySelector(".recent-thread__title").replaceChildren(topic.cloneNode(true));
+        card.querySelector(".recent-thread__meta").textContent = poster?.textContent.trim()
+          ? `By ${poster.textContent.trim()}` : "No recent poster";
+        setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
+      })
+      .catch((error) => console.warn("Could not load recent updates:", error));
+  }
   for (const [parentId, missing] of [
     ["5", () => !rows.has("46") || ![...rows.values()].some((row) =>
       /^journals?$/i.test(row.cells[1].querySelector(".forum-row__name, b")?.textContent.trim() || ""))],
@@ -106,6 +154,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         collectForumRows(new DOMParser().parseFromString(await response.text(), "text/html"));
         fillIndexCards();
+        loadWantedCategories();
       })
       .catch((error) => console.warn(`Could not load index forum cards from forum ${parentId}:`, error));
   }

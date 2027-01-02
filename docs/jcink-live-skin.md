@@ -30,11 +30,16 @@ the post permalink anchor and the Quick Edit content boundary.
 This is **not** yet a pixel-for-pixel conversion of every static preview.
 The hamburger menu uses vertical lines beside submenu items, including both
 columns on wide screens; standalone links have no line. Subheadings and
-submenu items share the same small font size.
+submenu items share the same small font size. The four main menu groups use
+one, two or four columns as space permits.
 Index location activity overlays fit their contents up to their available width,
 have a translucent background and a subtle inner outline open at the bottom,
-and use the default personal image for their portraits.
+and use the latest poster's personal photo, falling back to the default image.
 They show the latest thread, poster and counts without a location pill.
+Character, notice-board and updates activity cards also use the latest poster's
+personal photo when available. Photos are read from accessible member profiles;
+unavailable or missing photos use the default. Wanted-ad category links are
+enabled when their native forum rows are accessible.
 Category and subforum-only pages have reduced space before the footer.
 The cookie/delete-and-mark-all-read row is hidden on all pages, together with
 its trailing line break.
@@ -42,7 +47,8 @@ Forum-page New Topic links, search/jump controls, moderation tools and
 read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
 The archive-search submit button matches New Topic's appearance and hover.
 Recent-thread carousel controls use the site's Font Awesome arrow icons.
-The footer's latest-activity portrait uses the default personal image.
+The footer's latest-activity portrait uses the latest poster's personal photo,
+falling back to the default image. Its dark-grey panels have inner outlines.
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
 Forums without a topic-list header, such as a subforum-only Wanted page, use
 their native breadcrumb name for the same O/P ornamental heading as categories.

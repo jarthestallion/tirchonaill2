@@ -28,7 +28,7 @@ test("category URLs are not treated as the board index", () => {
 
 test("index cards keep the native latest-topic link, author, and counts", () => {
   const topic = { textContent: "affiliations", cloneNode: () => ({ href: "?showtopic=7", textContent: "affiliations" }) };
-  const poster = { textContent: "jar" };
+  const poster = { textContent: "jar", getAttribute: () => "?showuser=5" };
   const row = { cells: [
     {}, {}, { textContent: "3" }, { textContent: "2" },
     { querySelectorAll: () => [topic], querySelector: () => poster, textContent: "By: jar" },
@@ -36,14 +36,69 @@ test("index cards keep the native latest-topic link, author, and counts", () => 
   const title = { replaceChildren(node) { this.link = node; } };
   const meta = {};
   const count = {};
+  const avatar = {};
+  let photo;
   const card = { querySelector: (selector) => ({
     ".recent-thread__title": title, ".recent-thread__meta": meta, ".recent-thread__count": count,
+    ".recent-thread__avatar": avatar,
   })[selector] };
   vm.runInNewContext(source.slice(start, end) + "\nfillRecent(card, 3);", {
-    rows: new Map([["3", row]]), card,
+    rows: new Map([["3", row]]), card, setActivityPersonalPhoto: (...args) => { photo = args; },
   });
   assert.equal(title.link.textContent, "affiliations");
   assert.equal(title.link.href, "?showtopic=7");
   assert.equal(meta.textContent, "By jar");
   assert.equal(count.textContent, "5 posts, 3 threads");
+  assert.deepEqual(photo, [avatar, "?showuser=5"]);
+});
+
+test("wanted category links are enabled only for accessible native forum rows", async () => {
+  const start = source.indexOf("  let wantedCategoriesRequested = false;");
+  const end = source.indexOf("\n  fillIndexCards();", start);
+  const link = { href: "", removed: [], removeAttribute(name) { this.removed.push(name); } };
+  let requests = 0;
+  const row = { cells: [{}, { querySelector: () => ({ getAttribute: () => "?showforum=47" }) }] };
+  const context = {
+    URL, location: new URL("https://forum.example/index.php"),
+    visibleForums: new Set(["46"]), rows: new Map(),
+    wantedLinks: new Map([["47", link], ["48", {}]]),
+    fetch: async () => { requests++; return { ok: true, text: async () => "" }; },
+    DOMParser: class { parseFromString() { return { querySelectorAll: () => [row] }; } },
+    console: { warn() {} },
+  };
+  vm.runInNewContext(source.slice(start, end) + "\nloadWantedCategories(); loadWantedCategories();", context);
+  await new Promise(setImmediate);
+  assert.equal(requests, 1);
+  assert.equal(link.href, "https://forum.example/index.php?showforum=47");
+  assert.deepEqual(link.removed, ["aria-disabled", "title"]);
+  assert.deepEqual(context.wantedLinks.get("48"), {});
+});
+
+test("recent updates use the native latest poster when absent from the index", async () => {
+  const start = source.indexOf('  if (visibleForums.has("52") && !rows.has("52")) {');
+  const end = source.indexOf("\n  for (const [parentId, missing]", start);
+  const topic = { cloneNode: () => ({ textContent: "Updates" }) };
+  const poster = { textContent: "jar", getAttribute: () => "?showuser=5" };
+  const row = { querySelector: (selector) => selector.includes(".tc-thread__main") ? topic : poster };
+  const title = { replaceChildren(node) { this.node = node; } };
+  const meta = {};
+  const avatar = {};
+  const card = { querySelector: (selector) => ({
+    ".recent-thread__title": title, ".recent-thread__meta": meta, ".recent-thread__avatar": avatar,
+  })[selector] };
+  let photo;
+  const context = {
+    URL, location: new URL("https://forum.example/index.php"),
+    visibleForums: new Set(["52"]), rows: new Map(),
+    fetch: async () => ({ ok: true, text: async () => "" }),
+    DOMParser: class { parseFromString() { return { querySelector: () => row }; } },
+    preview: { querySelector: () => card },
+    setActivityPersonalPhoto: (...args) => { photo = args; },
+    console: { warn() {} },
+  };
+  vm.runInNewContext(source.slice(start, end), context);
+  await new Promise(setImmediate);
+  assert.equal(title.node.textContent, "Updates");
+  assert.equal(meta.textContent, "By jar");
+  assert.deepEqual(photo, [avatar, "?showuser=5"]);
 });

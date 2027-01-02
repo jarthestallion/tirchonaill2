@@ -1,4 +1,57 @@
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
+const tcPersonalPhotos = new Map();
+
+function setActivityPersonalPhoto(avatar, profileHref) {
+  if (!avatar) return;
+  avatar.replaceChildren();
+  avatar.dataset.tcPhotoProfile = "";
+  if (!profileHref) return;
+  let url;
+  try {
+    url = new URL(profileHref, location.href);
+  } catch (error) {
+    console.warn("Could not read the activity poster's profile URL:", error);
+    return;
+  }
+  const memberId = url.searchParams.get("showuser");
+  if (url.origin !== location.origin || !/\/(?:index\.php)?$/i.test(url.pathname) || !/^\d+$/.test(memberId || "")) {
+    console.warn("Ignored an invalid activity poster profile URL:", url.href);
+    return;
+  }
+  const profile = new URL(`index.php?showuser=${memberId}`, location.href);
+  avatar.dataset.tcPhotoProfile = profile.href;
+  if (!tcPersonalPhotos.has(profile.href)) {
+    const request = fetch(profile.href, { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const photo = page.querySelector("#tc-index-board .tc-personal-photo");
+        if (!photo) throw new Error("Personal photo section was not found.");
+        const source = photo.querySelector("img[src]")?.getAttribute("src");
+        if (!source) return null;
+        const image = new URL(source, response.url || profile.href);
+        if (!["http:", "https:"].includes(image.protocol)) throw new Error("Invalid personal photo URL.");
+        return image.href;
+      })
+      .catch((error) => {
+        console.warn("Could not load an activity poster's personal photo:", profile.href, error);
+        return null;
+      });
+    tcPersonalPhotos.set(profile.href, request);
+  }
+  tcPersonalPhotos.get(profile.href).then((source) => {
+    if (!source || avatar.dataset.tcPhotoProfile !== profile.href) return;
+    const image = document.createElement("img");
+    image.alt = "";
+    image.addEventListener("error", () => {
+      image.remove();
+      console.warn("Could not display an activity poster's personal photo:", source);
+    }, { once: true });
+    image.src = source;
+    avatar.replaceChildren(image);
+  });
+}
+
 function moveBoardCopyright(footer) {
   const credits = footer.querySelector(".board-footer__credits");
   const copyright = document.getElementById("tc-copyright");
@@ -95,7 +148,9 @@ function loadRecentFooterTopic(footer) {
         const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
-        topics.push({ href: url.href, title: title.textContent.trim(), author, date });
+        const poster = last.querySelector?.("a[href*='showuser=']");
+        topics.push({ href: url.href, title: title.textContent.trim(), author, date,
+          profileHref: poster?.getAttribute("href") });
       }
       if (!topics.length) {
         const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
@@ -118,6 +173,7 @@ function loadRecentFooterTopic(footer) {
           document.createTextNode([topic.author && `By ${topic.author}`, topic.date].filter(Boolean).join(" · "))];
       }
       panel.replaceChildren(...content(topics[0]));
+      setActivityPersonalPhoto(footer.querySelector(".board-footer__latest .recent-thread__avatar"), topics[0].profileHref);
       let offset = 0;
       function render() {
         const cards = topics.slice(offset, offset + 4).map((topic) => {

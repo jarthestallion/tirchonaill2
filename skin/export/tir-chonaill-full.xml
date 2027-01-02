@@ -8957,6 +8957,12 @@ html.tc-pages-active #wrapper { width: 100%; margin: 0; padding: 0; background: 
 html.tc-pages-active #innerwrapper { padding: 0; }
 html.tc-pages-active #logo { display: none; }
 #tc-live-shell { display: flow-root; }
+.board-footer :is(.board-footer__box,.board-footer__latest,.board-footer__total) { position: relative; }
+.board-footer :is(.board-footer__box,.board-footer__latest,.board-footer__total)::after {
+  position: absolute; inset: 5px; border: 1px solid rgba(238,235,225,.2); border-radius: 17px;
+  content: ""; pointer-events: none;
+}
+.board-footer .board-footer__total::after { border-radius: 999px; }
 .board-footer__latest .recent-thread__avatar {
   width: 40px; height: 40px;
   background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
@@ -9118,10 +9124,22 @@ html.tc-pages-active #logo { display: none; }
 .site-menu .site-menu__region .site-menu__links { margin-left: 8px; border-left: 1px solid #cab771; }
 .site-menu .site-menu__links a::before,
 .site-menu .site-menu__region .site-menu__links span::before { content: none; }
+.site-menu .site-menu__columns .site-menu__group { padding: 12px; }
+.site-menu .site-menu__columns .site-menu__category > h2 { padding: 2px 4px 8px; }
+.site-menu .site-menu__columns .site-menu__subgroups { padding: 0 4px 4px; }
+.site-menu .site-menu__columns .site-menu__subgroups :is(h3,h4) { padding: 6px 4px 4px; }
+.site-menu .site-menu__columns .site-menu__links { padding-block: 0; }
+.site-menu .site-menu__columns .site-menu__links a { min-height: 28px; padding-block: 4px; }
 @media (min-width: 1000px) {
+  .site-menu .site-menu__columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .site-menu .site-menu__column:first-child > .site-menu__group,
+  .site-menu .site-menu__column:nth-child(2) > .site-menu__group { width: auto; margin-left: 0; }
   .site-menu .site-menu__columns .site-menu__subgroups > .site-menu__links > a:nth-child(even) {
     border-left: 1px solid #cab771;
   }
+}
+@media (min-width: 1450px) {
+  .site-menu .site-menu__columns { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 html.tc-index-active :is(.outside__thread,.locations__thread) {
@@ -9134,8 +9152,12 @@ html.tc-index-active :is(.outside__thread,.locations__thread) {
   background: rgba(40,42,42,.66);
   overflow-wrap: anywhere;
 }
-html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__avatar {
+html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious,.announcements) .recent-thread__avatar {
   background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;
+}
+.board-footer__latest .recent-thread__avatar img,
+html.tc-index-active :is(.outside__thread,.locations__thread,.recent-threads--spacious,.announcements) .recent-thread__avatar img {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 35%;
 }
 html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__tag { display: none; }
 html.tc-index-active :is(.outside__thread,.locations__thread) .recent-thread__footer { padding-left: 0; }
@@ -10242,6 +10264,59 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts.addEventListener("loadingdone", fitOutsideHeadings);
   
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
+const tcPersonalPhotos = new Map();
+
+function setActivityPersonalPhoto(avatar, profileHref) {
+  if (!avatar) return;
+  avatar.replaceChildren();
+  avatar.dataset.tcPhotoProfile = "";
+  if (!profileHref) return;
+  let url;
+  try {
+    url = new URL(profileHref, location.href);
+  } catch (error) {
+    console.warn("Could not read the activity poster's profile URL:", error);
+    return;
+  }
+  const memberId = url.searchParams.get("showuser");
+  if (url.origin !== location.origin || !/\/(?:index\.php)?$/i.test(url.pathname) || !/^\d+$/.test(memberId || "")) {
+    console.warn("Ignored an invalid activity poster profile URL:", url.href);
+    return;
+  }
+  const profile = new URL(`index.php?showuser=${memberId}`, location.href);
+  avatar.dataset.tcPhotoProfile = profile.href;
+  if (!tcPersonalPhotos.has(profile.href)) {
+    const request = fetch(profile.href, { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const photo = page.querySelector("#tc-index-board .tc-personal-photo");
+        if (!photo) throw new Error("Personal photo section was not found.");
+        const source = photo.querySelector("img[src]")?.getAttribute("src");
+        if (!source) return null;
+        const image = new URL(source, response.url || profile.href);
+        if (!["http:", "https:"].includes(image.protocol)) throw new Error("Invalid personal photo URL.");
+        return image.href;
+      })
+      .catch((error) => {
+        console.warn("Could not load an activity poster's personal photo:", profile.href, error);
+        return null;
+      });
+    tcPersonalPhotos.set(profile.href, request);
+  }
+  tcPersonalPhotos.get(profile.href).then((source) => {
+    if (!source || avatar.dataset.tcPhotoProfile !== profile.href) return;
+    const image = document.createElement("img");
+    image.alt = "";
+    image.addEventListener("error", () => {
+      image.remove();
+      console.warn("Could not display an activity poster's personal photo:", source);
+    }, { once: true });
+    image.src = source;
+    avatar.replaceChildren(image);
+  });
+}
+
 function moveBoardCopyright(footer) {
   const credits = footer.querySelector(".board-footer__credits");
   const copyright = document.getElementById("tc-copyright");
@@ -10338,7 +10413,9 @@ function loadRecentFooterTopic(footer) {
         const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
-        topics.push({ href: url.href, title: title.textContent.trim(), author, date });
+        const poster = last.querySelector?.("a[href*='showuser=']");
+        topics.push({ href: url.href, title: title.textContent.trim(), author, date,
+          profileHref: poster?.getAttribute("href") });
       }
       if (!topics.length) {
         const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
@@ -10361,6 +10438,7 @@ function loadRecentFooterTopic(footer) {
           document.createTextNode([topic.author && `By ${topic.author}`, topic.date].filter(Boolean).join(" \u00b7 "))];
       }
       panel.replaceChildren(...content(topics[0]));
+      setActivityPersonalPhoto(footer.querySelector(".board-footer__latest .recent-thread__avatar"), topics[0].profileHref);
       let offset = 0;
       function render() {
         const cards = topics.slice(offset, offset + 4).map((topic) => {
@@ -10527,6 +10605,10 @@ function showSignedInHeader(root, userLinks) {
       .map((link) => new URL(link.href, location.href).searchParams.get("showforum"))
       .filter(Boolean)
   );
+  const wantedLinks = new Map(
+    [...preview.querySelectorAll('nav[aria-label="Wanted ad categories"] a[href*="showforum="]')]
+      .map((link) => [new URL(link.href, location.href).searchParams.get("showforum"), link])
+  );
   preview.querySelectorAll("a[href*='showforum=']").forEach((link) => {
     if (link.hasAttribute("data-tc-direct-link")) return;
     const id = new URL(link.href, location.href).searchParams.get("showforum");
@@ -10544,6 +10626,7 @@ function showSignedInHeader(root, userLinks) {
     const links = [...last.querySelectorAll("a[href*='showtopic=']")];
     const topic = links.findLast((link) => link.textContent.trim());
     const poster = last.querySelector("a[href*='showuser=']");
+    setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
     const title = card.querySelector(".recent-thread__title");
     const meta = card.querySelector(".recent-thread__meta");
     const count = card.querySelector(".recent-thread__count");
@@ -10564,6 +10647,7 @@ function showSignedInHeader(root, userLinks) {
   const characterCards = preview.querySelectorAll('[aria-label="Recent character threads"] .recent-thread');
   const questCards = preview.querySelectorAll('[aria-label="Recent notice board threads"] .recent-thread');
   function fillIndexCards() {
+    fillRecent(preview.querySelector(".announcements .recent-thread"), 52);
     fillRecent(characterCards[0], 3);
     fillRecent(characterCards[1], 46);
     const journal = [...rows.entries()].find(([, row]) =>
@@ -10571,7 +10655,49 @@ function showSignedInHeader(root, userLinks) {
     if (journal) fillRecent(characterCards[2], journal[0]);
     [19, 20, 21].forEach((id, i) => fillRecent(questCards[i], id));
   }
+  let wantedCategoriesRequested = false;
+  function loadWantedCategories() {
+    if (wantedCategoriesRequested || (!visibleForums.has("46") && !rows.has("46"))) return;
+    wantedCategoriesRequested = true;
+    const url = new URL("index.php?showforum=46", location.href);
+    fetch(url.href, { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        for (const row of page.querySelectorAll("tr.forum-row")) {
+          const nativeLink = row.cells[1]?.querySelector("a.tooltip[href]");
+          if (!nativeLink) continue;
+          const target = new URL(nativeLink.getAttribute("href"), url);
+          const link = target.origin === location.origin && wantedLinks.get(target.searchParams.get("showforum"));
+          if (!link) continue;
+          link.href = target.href;
+          link.removeAttribute("aria-disabled");
+          link.removeAttribute("title");
+        }
+      })
+      .catch((error) => console.warn("Could not load wanted ad categories:", error));
+  }
   fillIndexCards();
+  loadWantedCategories();
+  if (visibleForums.has("52") && !rows.has("52")) {
+    const url = new URL("index.php?showforum=52", location.href);
+    fetch(url.href, { credentials: "same-origin" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const row = page.querySelector("#topic-list .topic-row");
+        if (!row) return;
+        const topic = row.querySelector(".tc-thread__main h3 a[href*='showtopic=']");
+        const poster = row.querySelector(".tc-thread__latest a[href*='showuser=']");
+        const card = preview.querySelector(".announcements .recent-thread");
+        if (!card || !topic) throw new Error("Recent update topic was not found.");
+        card.querySelector(".recent-thread__title").replaceChildren(topic.cloneNode(true));
+        card.querySelector(".recent-thread__meta").textContent = poster?.textContent.trim()
+          ? `By ${poster.textContent.trim()}` : "No recent poster";
+        setActivityPersonalPhoto(card.querySelector(".recent-thread__avatar"), poster?.getAttribute("href"));
+      })
+      .catch((error) => console.warn("Could not load recent updates:", error));
+  }
   for (const [parentId, missing] of [
     ["5", () => !rows.has("46") || ![...rows.values()].some((row) =>
       /^journals?$/i.test(row.cells[1].querySelector(".forum-row__name, b")?.textContent.trim() || ""))],
@@ -10584,6 +10710,7 @@ function showSignedInHeader(root, userLinks) {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         collectForumRows(new DOMParser().parseFromString(await response.text(), "text/html"));
         fillIndexCards();
+        loadWantedCategories();
       })
       .catch((error) => console.warn(`Could not load index forum cards from forum ${parentId}:`, error));
   }
@@ -14975,6 +15102,59 @@ function showSignedInHeader(root, userLinks) {
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 /* JCINK SECTION: Board Statistics - fill the custom footer from JCink's native statistics. */
+const tcPersonalPhotos = new Map();
+
+function setActivityPersonalPhoto(avatar, profileHref) {
+  if (!avatar) return;
+  avatar.replaceChildren();
+  avatar.dataset.tcPhotoProfile = "";
+  if (!profileHref) return;
+  let url;
+  try {
+    url = new URL(profileHref, location.href);
+  } catch (error) {
+    console.warn("Could not read the activity poster's profile URL:", error);
+    return;
+  }
+  const memberId = url.searchParams.get("showuser");
+  if (url.origin !== location.origin || !/\/(?:index\.php)?$/i.test(url.pathname) || !/^\d+$/.test(memberId || "")) {
+    console.warn("Ignored an invalid activity poster profile URL:", url.href);
+    return;
+  }
+  const profile = new URL(`index.php?showuser=${memberId}`, location.href);
+  avatar.dataset.tcPhotoProfile = profile.href;
+  if (!tcPersonalPhotos.has(profile.href)) {
+    const request = fetch(profile.href, { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const photo = page.querySelector("#tc-index-board .tc-personal-photo");
+        if (!photo) throw new Error("Personal photo section was not found.");
+        const source = photo.querySelector("img[src]")?.getAttribute("src");
+        if (!source) return null;
+        const image = new URL(source, response.url || profile.href);
+        if (!["http:", "https:"].includes(image.protocol)) throw new Error("Invalid personal photo URL.");
+        return image.href;
+      })
+      .catch((error) => {
+        console.warn("Could not load an activity poster's personal photo:", profile.href, error);
+        return null;
+      });
+    tcPersonalPhotos.set(profile.href, request);
+  }
+  tcPersonalPhotos.get(profile.href).then((source) => {
+    if (!source || avatar.dataset.tcPhotoProfile !== profile.href) return;
+    const image = document.createElement("img");
+    image.alt = "";
+    image.addEventListener("error", () => {
+      image.remove();
+      console.warn("Could not display an activity poster's personal photo:", source);
+    }, { once: true });
+    image.src = source;
+    avatar.replaceChildren(image);
+  });
+}
+
 function moveBoardCopyright(footer) {
   const credits = footer.querySelector(".board-footer__credits");
   const copyright = document.getElementById("tc-copyright");
@@ -15071,7 +15251,9 @@ function loadRecentFooterTopic(footer) {
         const last = row.cells[row.cells.length - 1];
         const author = [...last.querySelectorAll("b")].pop()?.textContent.trim();
         const date = [...last.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent.trim();
-        topics.push({ href: url.href, title: title.textContent.trim(), author, date });
+        const poster = last.querySelector?.("a[href*='showuser=']");
+        topics.push({ href: url.href, title: title.textContent.trim(), author, date,
+          profileHref: poster?.getAttribute("href") });
       }
       if (!topics.length) {
         const results = (page.querySelector("#tc-index-board") || page.body).cloneNode(true);
@@ -15094,6 +15276,7 @@ function loadRecentFooterTopic(footer) {
           document.createTextNode([topic.author && `By ${topic.author}`, topic.date].filter(Boolean).join(" \u00b7 "))];
       }
       panel.replaceChildren(...content(topics[0]));
+      setActivityPersonalPhoto(footer.querySelector(".board-footer__latest .recent-thread__avatar"), topics[0].profileHref);
       let offset = 0;
       function render() {
         const cards = topics.slice(offset, offset + 4).map((topic) => {

@@ -41,6 +41,65 @@ function setup(pages = {}) {
   return { context, footer, target };
 }
 
+test("activity portraits use the poster's current personal photo and reuse profile requests", async () => {
+  let requests = 0;
+  const context = {
+    URL, location: new URL("https://forum.example/index.php"),
+    fetch: async (url, options) => {
+      requests++;
+      assert.equal(url, "https://forum.example/index.php?showuser=5");
+      assert.equal(options.cache, "no-store");
+      return { ok: true, url, text: async () => "" };
+    },
+    DOMParser: class {
+      parseFromString() {
+        return { querySelector: () => ({ querySelector: () => ({ getAttribute: () => "/photos/five.jpg" }) }) };
+      }
+    },
+    document: { createElement: () => ({ addEventListener() {} }) },
+    console: { warn() {} },
+  };
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  const avatar = () => ({ dataset: {}, replaceChildren(...children) { this.children = children; } });
+  const first = avatar(), second = avatar();
+  context.setActivityPersonalPhoto(first, "?showuser=5");
+  context.setActivityPersonalPhoto(second, "?showuser=5");
+  await new Promise(setImmediate);
+  assert.equal(requests, 1);
+  assert.equal(first.children[0].src, "https://forum.example/photos/five.jpg");
+  assert.equal(second.children[0].src, "https://forum.example/photos/five.jpg");
+  context.setActivityPersonalPhoto(first, "https://other.example/index.php?showuser=9");
+  assert.equal(first.children.length, 0);
+  assert.equal(requests, 1);
+});
+
+test("activity portraits do not show a stale poster when the card changes", async () => {
+  let resolveFirst;
+  const context = {
+    URL, location: new URL("https://forum.example/index.php"),
+    fetch: (url) => new URL(url).searchParams.get("showuser") === "1"
+      ? new Promise((resolve) => { resolveFirst = resolve; })
+      : Promise.resolve({ ok: true, url, text: async () => "2" }),
+    DOMParser: class {
+      parseFromString(id) {
+        return { querySelector: () => ({ querySelector: () => ({ getAttribute: () => `/photo-${id}.jpg` }) }) };
+      }
+    },
+    document: { createElement: () => ({ addEventListener() {} }) },
+    console: { warn() {} },
+  };
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  const avatar = { dataset: {}, replaceChildren(...children) { this.children = children; } };
+  context.setActivityPersonalPhoto(avatar, "?showuser=1");
+  context.setActivityPersonalPhoto(avatar, "?showuser=2");
+  await new Promise(setImmediate);
+  resolveFirst({ ok: true, url: "https://forum.example/index.php?showuser=1", text: async () => "1" });
+  await new Promise(setImmediate);
+  assert.equal(avatar.children[0].src, "https://forum.example/photo-2.jpg");
+});
+
 test("thread total includes unique listed subforums", async () => {
   const { context, footer, target } = setup({ 1: [forum("2", "3"), forum("3", "7")] });
   const index = { querySelectorAll: () => [forum("1", "12", ["2", "3"]), forum("3", "7")] };
@@ -123,8 +182,10 @@ test("recent threads show four results and the arrows navigate without wrapping"
   const list = element();
   const previous = element();
   const next = element();
+  const avatar = element();
   const footer = { querySelector: (selector) => ({
     ".board-footer__latest p": panel,
+    ".board-footer__latest .recent-thread__avatar": avatar,
     "[data-tc-recent-list]": list,
     "[data-tc-recent-prev]": previous,
     "[data-tc-recent-next]": next,
@@ -133,7 +194,11 @@ test("recent threads show four results and the arrows navigate without wrapping"
     const link = { getAttribute: () => `?showtopic=${index + 1}`, textContent: `Topic ${index + 1}` };
     const cells = Array.from({ length: index % 2 ? 10 : 8 }, () => ({}));
     cells[2] = { querySelectorAll: () => [link] };
-    cells[cells.length - 1] = { querySelectorAll: () => [{ textContent: "Maeve" }], childNodes: [{ nodeType: 3, textContent: "Today" }] };
+    cells[cells.length - 1] = {
+      querySelectorAll: () => [{ textContent: "Maeve" }],
+      querySelector: () => ({ getAttribute: () => "?showuser=5" }),
+      childNodes: [{ nodeType: 3, textContent: "Today" }],
+    };
     return { cells };
   });
   let request;
@@ -151,8 +216,11 @@ test("recent threads show four results and the arrows navigate without wrapping"
   };
   vm.createContext(context);
   vm.runInContext(source, context);
+  let photo;
+  context.setActivityPersonalPhoto = (...args) => { photo = args; };
   context.loadRecentFooterTopic(footer);
   await new Promise(setImmediate);
+  assert.deepEqual(photo, [avatar, "?showuser=5"]);
   assert.equal(request.options.method, "POST");
   assert.equal(request.options.body.get("st_day"), "s7");
   assert.equal(request.options.body.get("end_day"), "e0");
