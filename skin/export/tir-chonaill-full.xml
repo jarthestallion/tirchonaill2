@@ -9029,9 +9029,12 @@ html.tc-pages-active #logo { display: none; }
 }
 .tc-shop-page #ucpmenu .tc-shop-brand { margin: 0 0 32px; color: #fff; font: italic 700 clamp(25px,3vw,40px)/.9 "Old Standard TT",Georgia,serif; text-transform: none; }
 .tc-shop-page #ucpmenu .tc-shop-brand span { display: block; font: normal 700 .76em/1 Georgia,serif; text-transform: uppercase; }
-.tc-shop-page .tc-native-content #ucpmenu :is(a,b,strong) { font-weight: 400; }
-.tc-shop-page .tc-native-content #ucpmenu a:is(:link,:visited) { color: #303030; }
-.tc-shop-page .tc-native-content #ucpmenu a:hover { color: #111; }
+.tc-shop-page .tc-native-content #ucpmenu p { margin: 0 0 16px; padding: 0 12px; }
+.tc-shop-page .tc-native-content #ucpmenu a:is(:link,:visited) {
+  color: #303030; font: 700 13px/1.35 "Open Sans",Arial,sans-serif; letter-spacing: .04em; text-decoration: none; text-transform: uppercase;
+}
+.tc-shop-page .tc-native-content #ucpmenu p a { display: inline-block; margin-bottom: 8px; }
+.tc-shop-page .tc-native-content #ucpmenu a:hover { color: #252525; text-decoration: underline; text-underline-offset: 3px; }
 .tc-shop-page .tc-native-content #ucpmenu :is(.maintitle,.pformstrip,.titlemedium) {
   margin: 14px 0 8px; padding: 8px 10px; border: 0; border-radius: 999px;
   background: #4a4a4a; color: #fff; font: 700 13px/1.3 "Old Standard TT",Georgia,serif;
@@ -9043,8 +9046,25 @@ html.tc-pages-active #logo { display: none; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) { background: #4a4a4a; color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent a:is(:link,:visited) { color: #fff; }
 .tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #fff !important; }
-.tc-shop-page .tc-native-content #ucpcontent .tc-shop-title { padding: 0; }
-.tc-shop-page .tc-shop-title h1 { margin: 0 0 28px; color: #fff; font: 400 clamp(30px,4vw,48px)/1.1 "Nightwatch",Georgia,serif; text-align: center; }
+.tc-shop-page .tc-native-content #ucpcontent .tc-shop-title { position: relative; isolation: isolate; padding: 0; }
+.tc-shop-page .tc-shop-title::before {
+  position: absolute; z-index: -1; top: 37px; left: 50%; width: min(170px,calc(100% - 50px)); aspect-ratio: 1;
+  border: 1px solid rgba(211,193,140,.3); border-radius: 50%; opacity: .3; transform: translateX(-50%); content: ""; pointer-events: none;
+}
+.tc-shop-page .tc-shop-title h1 {
+  position: relative; top: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; min-height: 244px; margin: 0 0 24px; padding: 44px 0 48px;
+  background: linear-gradient(rgba(211,193,140,.55),rgba(211,193,140,.55)) center 47px / 100px 1px no-repeat,
+    linear-gradient(rgba(211,193,140,.55),rgba(211,193,140,.55)) center 192px / 100px 1px no-repeat;
+  color: #fff; font: normal 700 clamp(23.75px,3.125vw,36.25px)/1.1 "Old Standard TT",Georgia,serif;
+  text-align: center; text-transform: uppercase;
+}
+.tc-shop-page .tc-shop-title__eyebrow { position: relative; top: -8px; color: #d3c18c; font: normal 400 11px/1.3 "Old Standard TT",Georgia,serif; letter-spacing: .18em; }
+.tc-shop-page .tc-shop-title__name { position: relative; top: 28px; }
+.tc-shop-page .tc-shop-title h1::after {
+  position: absolute; top: 99px; left: 50%; width: 36px; height: 36px; border-radius: 50%; transform: translateX(-50%);
+  background: url("https://raw.githubusercontent.com/jarthestallion/tirchonaill2/main/assets/images/backgrounds/mabinogi%20symbol.png") center / 28px no-repeat, #343536; content: "";
+}
 @media (max-width: 700px) {
   .tc-shop-page .tc-shop-layout > tbody > tr,
   .tc-shop-page .tc-shop-layout > tbody > tr > td { display: block; width: 100%; }
@@ -9299,7 +9319,7 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
 	<% CSS %> 
 	<% JAVASCRIPT %> 
     <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head> 
     <body>
@@ -15896,7 +15916,15 @@ function arrangeNativeSearchForm(form) {
       /^store$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea"));
     if (title) {
       title.classList.add("tc-shop-title");
-      title.replaceChildren(createForumHeading("The Site Shop"));
+      const heading = document.createElement("h1");
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "tc-shop-title__eyebrow";
+      eyebrow.textContent = "The Site";
+      const name = document.createElement("span");
+      name.className = "tc-shop-title__name";
+      name.textContent = "Shop";
+      heading.append(eyebrow, name);
+      title.replaceChildren(heading);
     } else {
       console.warn("The native shop title was not found.");
     }

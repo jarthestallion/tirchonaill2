@@ -361,7 +361,15 @@
       /^store$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea"));
     if (title) {
       title.classList.add("tc-shop-title");
-      title.replaceChildren(createForumHeading("The Site Shop"));
+      const heading = document.createElement("h1");
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "tc-shop-title__eyebrow";
+      eyebrow.textContent = "The Site";
+      const name = document.createElement("span");
+      name.className = "tc-shop-title__name";
+      name.textContent = "Shop";
+      heading.append(eyebrow, name);
+      title.replaceChildren(heading);
     } else {
       console.warn("The native shop title was not found.");
     }

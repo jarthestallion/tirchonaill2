@@ -49,10 +49,11 @@ test("shop styling preserves native controls and replaces only the plain Store t
     createTextNode: (textContent) => ({ textContent }),
   };
   vm.runInNewContext(source.slice(start, end) + "\narrangeNativeShop();", {
-    board, document, createForumHeading: (name) => ({ name }), console,
+    board, document, console,
   });
   assert.deepEqual(classNames, ["tc-shop-layout", "tc-shop-title"]);
-  assert.equal(title.heading.name, "The Site Shop");
+  assert.equal(title.heading.children[0].textContent, "The Site");
+  assert.equal(title.heading.children[1].textContent, "Shop");
   assert.equal(menu.parentElement, row);
   assert.equal(menu.brand.className, "tc-shop-brand");
   assert.equal(menu.brand.children[0].textContent, "tir chonaill");

@@ -25,6 +25,10 @@ class FullSkinTests(unittest.TestCase):
     def test_committed_download_matches_builder(self):
         self.assertEqual(EXPORT.read_text(), self.skin)
 
+    def test_shop_uses_guidebook_italic_font_and_sidebar_typography(self):
+        self.assertIn("Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700", self.skin)
+        self.assertIn('color: #303030; font: 700 13px/1.35 "Open Sans",Arial,sans-serif;', self.skin)
+
     def test_updates_card_contains_only_the_topic_title(self):
         card = re.search(r'<section class="card announcements"[^>]*>(.*?)</section>', self.skin, re.S)
         self.assertIsNotNone(card)

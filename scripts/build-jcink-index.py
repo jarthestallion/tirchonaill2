@@ -274,7 +274,7 @@ skin = replace_once(
     skin,
     "</head>",
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">\n'
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">\n'
     '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">\n'
     "</head>",
 )
