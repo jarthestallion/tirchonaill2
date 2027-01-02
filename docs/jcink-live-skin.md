@@ -38,10 +38,12 @@ their native breadcrumb name for the same O/P ornamental heading as categories.
 On forum pages only Topic Moderation Options stay visible, 8px below the topic
 panel. The bottom New Topic link, forum search, forum jump, read/subscribe links
 and cookie links are hidden there. The users-browsing summary is one line, 25%
-smaller, with a ✦ before the member list. Sort and moderation controls are flat.
+smaller, with a ✦ before the member list. Sort controls sit in a dark-grey
+pill without an inner outline; sort and moderation controls are flat.
 Forum-card last-post details are uppercase without the last-unread arrow, with
 the bold white latest-topic title above the date.
-Subforum links are light-grey pills with a yellow hover, and an unpaired final card spans both
+Subforum links are light-grey pills with a yellow hover; the five Wanted Ads
+subforum pills hover blue. An unpaired final card spans both
 columns with its label aligned to the left column. Quick login is removed.
 The profile tracker links to native member-post search rather than loading a
 third-party automatic tracker. Native calendar/shop/search-results/activity structures

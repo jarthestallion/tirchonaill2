@@ -9036,6 +9036,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links:empty { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:link,:visited) { padding: 3px 8px; border: 1px solid #c6c6c6; border-radius: 999px; color: #c6c6c6; font: 7.7px/1.4 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-decoration: none; text-transform: uppercase; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:hover,:focus-visible) { border-color: #cab771; background: #cab771; color: #343536; }
+.tc-live-content tr.forum-row--card .tc-subforum-links a.tc-subforum-link--wanted:is(:hover,:focus-visible) { border-color: #507191; background: #507191; color: #fff; }
 .tc-live-content tr.forum-row--card > td:nth-child(2):has(.tc-subforum-links:not(:empty)) { margin-bottom: -10.2px; }
 .tc-forum-page .forum-display__inner:has(.tc-forum-card-table) > .tc-forum-intro { margin-bottom: 25px; padding-bottom: 11.5px; }
 #quick-login { display: none !important; }
@@ -9089,6 +9090,9 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:is(:link,:visited) { color: #c6c6c6; text-decoration: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:hover { background: #a45b67; color: #c6c6c6; text-decoration: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
+.tc-forum-page .tc-native-content .tc-forum-sort { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 6px 14px; border-radius: 999px; background: #393b3a; }
+.tc-forum-page .tc-native-content .tc-forum-sort:empty { display: none; }
+.tc-forum-page .tc-native-content .tc-forum-sort td { padding: 4px 0; white-space: normal; }
 .tc-forum-page :is(.tc-forum-sort,.tc-forum-toolbar__group--moderation) :is(select,input,button,.button-large,.button-small) { box-shadow: none; text-shadow: none; filter: none; }
 .site-menu .site-menu__links :is(a,span) { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
@@ -15607,9 +15611,16 @@ function arrangeNativeSearchForm(form) {
 
   // Keep only the links, dropping JCink's "Subforums" label and separators.
   function arrangeSubforumPills() {
+    const wantedForums = new Set(["47", "48", "49", "50", "51"]);
     for (const list of board.querySelectorAll(".tc-subforum-links")) {
       const links = [...list.querySelectorAll("a[href*='showforum=']")].filter((link) => link.textContent.trim());
-      if (links.length) list.replaceChildren(...links);
+      if (links.length) {
+        links.forEach((link) => {
+          const id = new URL(link.href, location.href).searchParams.get("showforum");
+          link.classList.toggle("tc-subforum-link--wanted", wantedForums.has(id));
+        });
+        list.replaceChildren(...links);
+      }
     }
   }
 

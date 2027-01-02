@@ -336,9 +336,16 @@
 
   // Keep only the links, dropping JCink's "Subforums" label and separators.
   function arrangeSubforumPills() {
+    const wantedForums = new Set(["47", "48", "49", "50", "51"]);
     for (const list of board.querySelectorAll(".tc-subforum-links")) {
       const links = [...list.querySelectorAll("a[href*='showforum=']")].filter((link) => link.textContent.trim());
-      if (links.length) list.replaceChildren(...links);
+      if (links.length) {
+        links.forEach((link) => {
+          const id = new URL(link.href, location.href).searchParams.get("showforum");
+          link.classList.toggle("tc-subforum-link--wanted", wantedForums.has(id));
+        });
+        list.replaceChildren(...links);
+      }
     }
   }
 
