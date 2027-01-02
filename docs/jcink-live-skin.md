@@ -14,7 +14,7 @@ the post permalink anchor and the Quick Edit content boundary.
 
 | Area | Integration |
 | --- | --- |
-| Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. Recent character and quest cards use visible native forum rows, fetching accessible parent forums when needed. |
+| Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. Recent cards show the poster below the thread title; character and quest cards use visible native forum rows, fetching accessible parent forums when needed. |
 | Statistics footer | Shows the newest member, native hosting credits and visible forum thread counts, including listed subforums. The latest-activity panel and recent-thread carousel use the first page of JCink's active-threads search for the past week. Counts depend on the visitor's forum permissions and visible subforum listings. |
 | Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments, with 25px additional space beneath them. The last-visit banner and duplicate native statistics are hidden, while cookie/read actions use the shared action pill. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
 | Thread | Custom post cards and mini profiles, actual post content and native action buttons. |

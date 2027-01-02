@@ -9089,9 +9089,6 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
 .tc-forum-page :is(.tc-forum-sort,.tc-forum-toolbar__group--moderation) :is(select,input,button,.button-large,.button-small) { box-shadow: none; text-shadow: none; filter: none; }
 .site-menu .site-menu__links :is(a,span) { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-html.tc-index-active .recent-thread__title,
-html.tc-index-active .recent-thread__meta { display: inline; }
-html.tc-index-active .recent-thread__title { margin: 0 .4em 0 0; }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 html.tc-index-active .locations:not(.outside) .locations__thread { width: min(350px, calc(100% - 60px)); }
 html.tc-index-active .locations:not(.outside) .locations__thread .recent-thread__footer { flex-wrap: nowrap; gap: 10px; padding-left: 0; }
