@@ -30,8 +30,7 @@ the post permalink anchor and the Quick Edit content boundary.
 This is **not** yet a pixel-for-pixel conversion of every static preview.
 The hamburger menu uses vertical lines beside submenu items, including both
 columns on wide screens; standalone links have no line. Subheadings and
-submenu items share the same small font size. The four main menu groups use
-one, two or four columns as space permits.
+submenu items share the same small font size.
 Index location activity overlays fit their contents up to their available width,
 have a translucent background and a subtle inner outline open at the bottom,
 and use the latest poster's personal photo, falling back to the default image.

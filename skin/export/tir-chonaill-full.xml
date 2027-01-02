@@ -9124,22 +9124,10 @@ html.tc-pages-active #logo { display: none; }
 .site-menu .site-menu__region .site-menu__links { margin-left: 8px; border-left: 1px solid #cab771; }
 .site-menu .site-menu__links a::before,
 .site-menu .site-menu__region .site-menu__links span::before { content: none; }
-.site-menu .site-menu__columns .site-menu__group { padding: 12px; }
-.site-menu .site-menu__columns .site-menu__category > h2 { padding: 2px 4px 8px; }
-.site-menu .site-menu__columns .site-menu__subgroups { padding: 0 4px 4px; }
-.site-menu .site-menu__columns .site-menu__subgroups :is(h3,h4) { padding: 6px 4px 4px; }
-.site-menu .site-menu__columns .site-menu__links { padding-block: 0; }
-.site-menu .site-menu__columns .site-menu__links a { min-height: 28px; padding-block: 4px; }
 @media (min-width: 1000px) {
-  .site-menu .site-menu__columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .site-menu .site-menu__column:first-child > .site-menu__group,
-  .site-menu .site-menu__column:nth-child(2) > .site-menu__group { width: auto; margin-left: 0; }
   .site-menu .site-menu__columns .site-menu__subgroups > .site-menu__links > a:nth-child(even) {
     border-left: 1px solid #cab771;
   }
-}
-@media (min-width: 1450px) {
-  .site-menu .site-menu__columns { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 html.tc-index-active :is(.outside__thread,.locations__thread) {
