@@ -81,7 +81,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content .tc-forum-card-table > tbody > tr.forum-row--card:nth-child(odd of .forum-row--card):nth-last-child(1 of .forum-row--card) .forum-row__name { width: calc((50% - 37px) * .95); margin-left: calc((50% - 37px) * .025); margin-right: 0; }
 .tc-live-content tr.forum-row--card .tc-subforum-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
 .tc-live-content tr.forum-row--card .tc-subforum-links:empty { display: none; }
-.tc-live-content tr.forum-row--card .tc-subforum-links a:is(:link,:visited) { padding: 3px 8px; border: 1px solid #fff; border-radius: 999px; color: #fff; font: 7.7px/1.4 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-decoration: none; text-transform: uppercase; }
+.tc-live-content tr.forum-row--card .tc-subforum-links a:is(:link,:visited) { padding: 3px 8px; border: 1px solid #c6c6c6; border-radius: 999px; color: #c6c6c6; font: 7.7px/1.4 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-decoration: none; text-transform: uppercase; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:hover,:focus-visible) { border-color: #ac4f5f; background: #ac4f5f; color: #fff; }
 .tc-forum-page .forum-display__inner:has(.tc-forum-card-table) > .tc-forum-intro { margin-bottom: 25px; padding-bottom: 11.5px; }
 #quick-login { display: none !important; }
