@@ -25,6 +25,40 @@ test("native utility styling excludes custom forum and activity pages", () => {
   }
 });
 
+test("shop styling preserves native controls and replaces only the plain Store title", () => {
+  const start = source.indexOf("  function arrangeNativeShop() {");
+  const end = source.indexOf("\n  function arrangeNativeForumCards()", start);
+  const classNames = [];
+  const title = {
+    textContent: " Store ",
+    querySelector: () => null,
+    classList: { add: (value) => classNames.push(value) },
+    replaceChildren(node) { this.heading = node; },
+  };
+  const content = { querySelectorAll: () => [title] };
+  const table = { classList: { add: (value) => classNames.push(value) } };
+  const row = { contains: (node) => node === content, matches: () => true, closest: () => table };
+  const menu = {
+    parentElement: row,
+    querySelector: () => null,
+    prepend(node) { this.brand = node; },
+  };
+  const board = { querySelector: (selector) => selector === "#ucpmenu" ? menu : content };
+  const document = {
+    createElement: () => ({ children: [], append(...nodes) { this.children.push(...nodes); } }),
+    createTextNode: (textContent) => ({ textContent }),
+  };
+  vm.runInNewContext(source.slice(start, end) + "\narrangeNativeShop();", {
+    board, document, createForumHeading: (name) => ({ name }), console,
+  });
+  assert.deepEqual(classNames, ["tc-shop-layout", "tc-shop-title"]);
+  assert.equal(title.heading.name, "The Site Shop");
+  assert.equal(menu.parentElement, row);
+  assert.equal(menu.brand.className, "tc-shop-brand");
+  assert.equal(menu.brand.children[0].textContent, "tir chonaill");
+  assert.equal(menu.brand.children[1].textContent, "site shop");
+});
+
 test("subforum pills retain links and remove empty labels", () => {
   const start = source.indexOf("  function arrangeSubforumPills() {");
   const end = source.indexOf("\n  function arrangeNativeCategoryHeadings()", start);

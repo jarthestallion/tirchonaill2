@@ -65,6 +65,39 @@ html.tc-pages-active #logo { display: none; }
 }
 .tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #292929 !important; }
 .tc-live-content.tc-native-utility .tc-native-content :is(.maintitle,.pformstrip,.titlemedium) a:hover { color: #000 !important; }
+.tc-shop-page .tc-shop-layout {
+  width: 100%; margin: 28px 0; border: 0; border-top: 46px solid #cab771;
+  border-spacing: 0; border-radius: 48px; overflow: hidden; background: #4a4a4a;
+}
+.tc-shop-page .tc-shop-layout > tbody > tr > td { padding: 0; }
+.tc-live-content.tc-shop-page .tc-native-content #ucpmenu {
+  box-sizing: border-box; padding: 32px 18px 48px; border: 0; background: #a39f99;
+  color: #303030; font: 400 11px/1.6 "Open Sans",Arial,sans-serif; text-transform: uppercase;
+}
+.tc-shop-page #ucpmenu .tc-shop-brand { margin: 0 0 32px; color: #fff; font: italic 700 clamp(25px,3vw,40px)/.9 "Old Standard TT",Georgia,serif; text-transform: none; }
+.tc-shop-page #ucpmenu .tc-shop-brand span { display: block; font: normal 700 .76em/1 Georgia,serif; text-transform: uppercase; }
+.tc-shop-page .tc-native-content #ucpmenu :is(a,b,strong) { font-weight: 400; }
+.tc-shop-page .tc-native-content #ucpmenu a:is(:link,:visited) { color: #303030; }
+.tc-shop-page .tc-native-content #ucpmenu a:hover { color: #111; }
+.tc-shop-page .tc-native-content #ucpmenu :is(.maintitle,.pformstrip,.titlemedium) {
+  margin: 14px 0 8px; padding: 8px 10px; border: 0; border-radius: 999px;
+  background: #4a4a4a; color: #fff; font: 700 13px/1.3 "Old Standard TT",Georgia,serif;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.tc-shop-page .tc-native-content #ucpmenu :is(.maintitle,.pformstrip,.titlemedium) :is(a,b,strong) { color: #fff !important; font-weight: 700; }
+.tc-live-content.tc-shop-page .tc-native-content #ucpcontent { box-sizing: border-box; padding: 32px clamp(24px,4vw,56px) 48px; border: 0; background: #4a4a4a; color: #fff; }
+.tc-shop-page .tc-native-content #ucpcontent :is(.row1,.row2,.row3,.row4,.darkrow1,.darkrow2,.darkrow3,.tablefill,.tablepad,.plainborder,.pformleft,.pformleftw,.pformright) { color: #fff; }
+.tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) { background: #4a4a4a; color: #fff; }
+.tc-shop-page .tc-native-content #ucpcontent a:is(:link,:visited) { color: #fff; }
+.tc-shop-page .tc-native-content #ucpcontent :is(.maintitle,.pformstrip,.titlemedium) a:is(:link,:visited) { color: #fff !important; }
+.tc-shop-page .tc-native-content #ucpcontent .tc-shop-title { padding: 0; }
+.tc-shop-page .tc-shop-title h1 { margin: 0 0 28px; color: #fff; font: 400 clamp(30px,4vw,48px)/1.1 "Nightwatch",Georgia,serif; text-align: center; }
+@media (max-width: 700px) {
+  .tc-shop-page .tc-shop-layout > tbody > tr,
+  .tc-shop-page .tc-shop-layout > tbody > tr > td { display: block; width: 100%; }
+  .tc-shop-page .tc-native-content #ucpmenu,
+  .tc-shop-page .tc-native-content #ucpcontent { width: 100%; }
+}
 .tc-live-content :is(table,tr,td,th) { color: inherit; font-family: "Open Sans",Arial,sans-serif; }
 .tc-live-content table { border-spacing: 0 8px; }
 .tc-live-content td { padding: 10px; vertical-align: top; }

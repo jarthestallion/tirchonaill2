@@ -54,7 +54,7 @@
     else if (act === "members") title = params.get("sort_key") === "posts" ? "Top Posters" : "Member List";
     else if (act === "online") title = "Recent Clicks";
     else if (act === "calendar") title = "Calendar";
-    else if (act === "store") title = "Shop";
+    else if (act === "store") { title = "The Site Shop"; panel.classList.add("tc-shop-page"); }
     else if (act === "search") title = code === "getactive" ? "Active Threads" : code === "getnew" ? "Recent Topics" : "Search";
     else if (act === "stats") title = "Top Posters";
     pill.textContent = title;
@@ -90,7 +90,7 @@
         const item = document.createElement("li");
         const label = document.createElement(link ? "a" : "span");
         if (link) { seen.add(link); label.href = link.href; }
-        label.textContent = text;
+        label.textContent = act === "store" && /^store$/i.test(text) ? "The Site Shop" : text;
         item.append(label);
         list.append(item);
       }
@@ -104,6 +104,7 @@
       } else inner.append(navi);
     }
     board.classList.add("tc-native-content");
+    if (act === "store") arrangeNativeShop();
     if (searchForm && arrangeNativeSearchForm(searchForm)) {
       panel.className = "search-display tc-native-search";
       inner.className = "search-display__inner";
@@ -331,6 +332,39 @@
       heading.append(span, document.createTextNode(" "));
     }
     return heading;
+  }
+
+  function arrangeNativeShop() {
+    const menu = board.querySelector("#ucpmenu");
+    const content = board.querySelector("#ucpcontent");
+    if (!menu || !content) {
+      console.warn("The native shop menu or content was not found.");
+      return;
+    }
+    if (!menu.querySelector(".tc-shop-brand")) {
+      const brand = document.createElement("div");
+      brand.className = "tc-shop-brand";
+      const subtitle = document.createElement("span");
+      subtitle.textContent = "site shop";
+      brand.append(document.createTextNode("tir chonaill"), subtitle);
+      menu.prepend(brand);
+    }
+    let layout = menu.parentElement;
+    while (layout && layout !== board && !layout.contains(content)) layout = layout.parentElement;
+    if (layout && layout !== board) {
+      if (layout.matches("tr,tbody,thead,tfoot")) layout = layout.closest("table");
+      if (layout) layout.classList.add("tc-shop-layout");
+    } else {
+      console.warn("The native shop layout was not found.");
+    }
+    const title = [...content.querySelectorAll(".maintitle")].find((item) =>
+      /^store$/i.test(item.textContent.trim()) && !item.querySelector("a,button,input,select,textarea"));
+    if (title) {
+      title.classList.add("tc-shop-title");
+      title.replaceChildren(createForumHeading("The Site Shop"));
+    } else {
+      console.warn("The native shop title was not found.");
+    }
   }
 
   function arrangeNativeForumCards() {

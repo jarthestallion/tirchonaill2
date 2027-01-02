@@ -42,6 +42,9 @@ enabled when their native forum rows are accessible. The Updates card shows
 only the latest topic title.
 Native utility pages such as the shop and account controls use dark-grey
 content backgrounds and light-grey headers.
+The Site Shop uses the guidebook's gold top bar, light sidebar, dark content
+and ornamental heading, with a matching Tir Chonaill / Site Shop sidebar brand,
+while retaining the native shop controls.
 Category and subforum-only pages have reduced space before the footer.
 Single forum cards are centered at the usual card width on wider screens.
 Native New Poll links are hidden; poll creation must also be disabled in
