@@ -9,29 +9,19 @@ const start = source.indexOf("  function arrangeForumControls() {");
 const end = source.indexOf("\n  const groupColors", start);
 const arrange = source.slice(start, end);
 
-test("only the five wanted-ad subforum pills get the blue-hover class", () => {
+test("subforum pills retain links and remove empty labels", () => {
   const start = source.indexOf("  function arrangeSubforumPills() {");
   const end = source.indexOf("\n  function arrangeNativeCategoryHeadings()", start);
-  const links = ["47", "48", "49", "50", "51", "470"].map((id) => {
-    const classes = new Set();
-    return {
-      href: `https://example.com/index.php?showforum=${id}`,
-      textContent: id,
-      classes,
-      classList: { toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); } },
-    };
-  });
+  const links = ["Journals", "Wanted Ads", "Party", " "].map((textContent) => ({ textContent }));
   let retained;
   const list = {
     querySelectorAll: () => links,
     replaceChildren(...children) { retained = children; },
   };
   vm.runInNewContext(source.slice(start, end) + "\narrangeSubforumPills();", {
-    board: { querySelectorAll: () => [list] }, URL, location: { href: "https://example.com/" },
+    board: { querySelectorAll: () => [list] },
   });
-  assert.equal(retained.length, 6);
-  assert.deepEqual(links.map((link) => link.classes.has("tc-subforum-link--wanted")),
-    [true, true, true, true, true, false]);
+  assert.deepEqual(retained, links.slice(0, 3));
 });
 
 test("forum browsing summary uses the requested star before the member list", () => {
@@ -124,6 +114,31 @@ test("native forum cards preserve the five cells used for live counts and links"
   assert.equal(row.cells[3].textContent, "25");
 });
 
+test("cookie rows and their trailing break are hidden without hiding advertising", () => {
+  function row(advertising) {
+    const classes = new Set();
+    const breakClasses = new Set();
+    return {
+      classes, breakClasses,
+      classList: { add: (value) => classes.add(value) },
+      nextElementSibling: { tagName: "BR", classList: { add: (value) => breakClasses.add(value) } },
+      querySelector: () => advertising ? {} : null,
+      querySelectorAll: () => [],
+    };
+  }
+  const normal = row(false);
+  const ad = row(true);
+  const cookieStart = source.indexOf("  function suppressCookieRows() {");
+  const cookieEnd = source.indexOf("\n  function suppressNativeForumExtras()", cookieStart);
+  vm.runInNewContext(source.slice(cookieStart, cookieEnd) + "\nsuppressCookieRows();", {
+    document: { querySelectorAll: () => [normal, ad] }, console: { warn() {} },
+  });
+  assert.ok(normal.classes.has("tc-native-suppressed"));
+  assert.ok(normal.breakClasses.has("tc-native-suppressed"));
+  assert.equal(ad.classes.size, 0);
+  assert.equal(ad.breakClasses.size, 0);
+});
+
 test("duplicate forum extras are suppressed without hiding announcements or advertising", () => {
   function section(id, textContent, advertising = false) {
     const classes = new Set();
@@ -139,11 +154,10 @@ test("duplicate forum extras are suppressed without hiding announcements or adve
   const news = section("", "Welcome to our new village event");
   const links = section("", "The moderating team | Today's active topics | Today's top 10 posters | Overall top 10 posters");
   const ad = section("boardstats", "Board Statistics", true);
-  const cookies = section("delcookiesrow", "Delete cookies");
   const readSubscribe = section("mark-as-read-subto", "Mark this forum as read | Subscribe to this forum");
   const board = {
     querySelectorAll: () => [stats, visit, news, links, ad],
-    querySelector: (selector) => selector === "#delcookiesrow" ? cookies : readSubscribe,
+    querySelector: () => readSubscribe,
   };
   const extraStart = source.indexOf("  function suppressNativeForumExtras() {");
   const extraEnd = source.indexOf("\n  // Rebuild the native controls", extraStart);
@@ -155,7 +169,6 @@ test("duplicate forum extras are suppressed without hiding announcements or adve
   assert.equal(news.classes.size, 0);
   assert.ok(links.classes.has("tc-native-suppressed"));
   assert.equal(ad.classes.size, 0);
-  assert.ok(cookies.classes.has("tc-forum-actions"));
   assert.ok(readSubscribe.classes.has("tc-forum-actions"));
 });
 

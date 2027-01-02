@@ -16,7 +16,7 @@ the post permalink anchor and the Quick Edit content boundary.
 | --- | --- |
 | Index | Existing custom index and native forum/statistics adapter, plus real group totals when enabled. Recent cards show the poster below the thread title; character and quest cards use visible native forum rows, fetching accessible parent forums when needed. |
 | Statistics footer | Shows the newest member, native hosting credits and visible forum thread counts, including listed subforums. The latest-activity panel and recent-thread carousel use the first page of JCink's active-threads search for the past week. Counts depend on the visitor's forum permissions and visible subforum listings. |
-| Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments, with 25px additional space beneath them. The last-visit banner and duplicate native statistics are hidden, while cookie/read actions use the shared action pill. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
+| Forum/topic lists | Live forum and subforum rows use standalone rounded cards with red, italic Old Standard headers. Two-column grids center an unpaired final card; narrow screens use one column. Category headings share the forum title's O/P ornaments, with 25px additional space beneath them. The last-visit banner, duplicate native statistics and cookie/mark-all-read row are hidden. Native links, descriptions, counts, last posts and moderator controls are retained; advertising is not hidden. Sample preview forums and topics are not copied into the board. |
 | Thread | Custom post cards and mini profiles, actual post content and native action buttons. |
 | Main Profile | Custom profile layout, real character fields, writer details, talents, titles, photo, awards, contact links and native comment form. |
 | Member directory | Actual member cards; native search/group/sort/page controls remain intact. Writer alias filtering is explicitly limited to the current page. |
@@ -30,8 +30,8 @@ the post permalink anchor and the Quick Edit content boundary.
 This is **not** yet a pixel-for-pixel conversion of every static preview.
 The hamburger menu uses a continuous vertical line beside each submenu;
 subheadings are larger than their submenu items.
-The cookie/delete-and-mark-read action pill has 5px vertical margins; the
-separate forum read/subscribe pill retains its 10px margins.
+The cookie/delete-and-mark-all-read row is hidden on all pages, together with
+its trailing line break.
 Forum-page New Topic links, search/jump controls, moderation tools and
 read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
@@ -44,8 +44,7 @@ smaller, with a ✦ before the member list. Sort controls appear in uppercase
 inside a dark-grey pill without an inner outline; sort and moderation controls are flat.
 Forum-card last-post details are uppercase without the last-unread arrow, with
 the bold white latest-topic title above the date.
-Subforum links are light-grey pills with a yellow hover; the five Wanted Ads
-subforum pills hover blue. An unpaired final card spans both
+Subforum links are light-grey pills with a blue hover. An unpaired final card spans both
 columns with its label aligned to the left column. Quick login is removed.
 The profile tracker links to native member-post search rather than loading a
 third-party automatic tracker. Native calendar/shop/search-results/activity structures

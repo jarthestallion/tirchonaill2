@@ -13,6 +13,7 @@
     && ![...params.keys()].some((key) => /^show/i.test(key))
     && (!act || act === "idx");
   suppressNativeVisitBanner();
+  suppressCookieRows();
 
   if (!isIndex) {
     const searchForm = act === "search" && [...board.querySelectorAll("form")].find((form) =>
@@ -336,16 +337,9 @@
 
   // Keep only the links, dropping JCink's "Subforums" label and separators.
   function arrangeSubforumPills() {
-    const wantedForums = new Set(["47", "48", "49", "50", "51"]);
     for (const list of board.querySelectorAll(".tc-subforum-links")) {
       const links = [...list.querySelectorAll("a[href*='showforum=']")].filter((link) => link.textContent.trim());
-      if (links.length) {
-        links.forEach((link) => {
-          const id = new URL(link.href, location.href).searchParams.get("showforum");
-          link.classList.toggle("tc-subforum-link--wanted", wantedForums.has(id));
-        });
-        list.replaceChildren(...links);
-      }
+      if (links.length) list.replaceChildren(...links);
     }
   }
 
@@ -369,6 +363,18 @@
     }
   }
 
+  function suppressCookieRows() {
+    for (const row of document.querySelectorAll("#delcookiesrow")) {
+      if (row.querySelector("ins.adsbygoogle,[id*='google_ads'],iframe[src*='googlesyndication'],iframe[src*='doubleclick'],script[src*='show_ads'],script[src*='googlesyndication'],script[src*='doubleclick']")
+        || [...row.querySelectorAll("script")].some((script) => /google_ad_/.test(script.textContent))) {
+        console.warn("Kept the native cookie row visible because it contains advertising.", row);
+        continue;
+      }
+      row.classList.add("tc-native-suppressed");
+      if (row.nextElementSibling?.tagName === "BR") row.nextElementSibling.classList.add("tc-native-suppressed");
+    }
+  }
+
   function suppressNativeForumExtras() {
     for (const node of board.querySelectorAll("#boardstats,.newstext,.toplinks")) {
       const text = node.textContent.replace(/\s+/g, " ");
@@ -381,7 +387,6 @@
       }
       node.classList.add("tc-native-suppressed");
     }
-    board.querySelector("#delcookiesrow")?.classList.add("tc-forum-actions");
     board.querySelector("#mark-as-read-subto")?.classList.add("tc-forum-actions");
   }
 
@@ -542,8 +547,6 @@
     hidden.className = "tc-native-suppressed";
     if (toolbar.children.length) hidden.append(toolbar);
     if (links.length) hidden.append(actions);
-    const cookies = board.querySelector("#delcookiesrow");
-    if (cookies) hidden.append(cookies);
     board.append(hidden);
   }
 

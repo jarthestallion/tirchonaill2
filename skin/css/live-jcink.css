@@ -82,8 +82,7 @@ html.tc-pages-active #logo { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
 .tc-live-content tr.forum-row--card .tc-subforum-links:empty { display: none; }
 .tc-live-content tr.forum-row--card .tc-subforum-links a:is(:link,:visited) { padding: 3px 8px; border: 1px solid #c6c6c6; border-radius: 999px; color: #c6c6c6; font: 7.7px/1.4 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-decoration: none; text-transform: uppercase; }
-.tc-live-content tr.forum-row--card .tc-subforum-links a:is(:hover,:focus-visible) { border-color: #cab771; background: #cab771; color: #343536; }
-.tc-live-content tr.forum-row--card .tc-subforum-links a.tc-subforum-link--wanted:is(:hover,:focus-visible) { border-color: #507191; background: #507191; color: #fff; }
+.tc-live-content tr.forum-row--card .tc-subforum-links a:is(:hover,:focus-visible) { border-color: #507191; background: #507191; color: #fff; }
 .tc-live-content tr.forum-row--card > td:nth-child(2):has(.tc-subforum-links:not(:empty)) { margin-bottom: -10.2px; }
 .tc-forum-page .forum-display__inner:has(.tc-forum-card-table) > .tc-forum-intro { margin-bottom: 25px; padding-bottom: 11.5px; }
 #quick-login { display: none !important; }
@@ -155,7 +154,6 @@ html.tc-index-active .recent-threads--spacious > .recent-thread { align-content:
 .tc-forum-page .tc-forum-toolbar__group--moderation :is(form,.tc-forum-moderation-controls) { gap: 8px; }
 .tc-live-content .tc-native-content :is(.tc-forum-actions,#mark-as-read-subto.tc-forum-actions) { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 10px auto; padding: 0 12px; border: 1px solid #737570; border-radius: 999px; background: #414243 !important; color: #e3d6af; font: 10px/20px "Open Sans",Arial,sans-serif; text-align: center; }
 .tc-live-content .tc-native-content .tc-forum-actions a { padding: 0; border: 0; background: transparent !important; font: inherit; }
-.tc-live-content .tc-native-content #delcookiesrow.tc-forum-actions { float: none !important; width: fit-content !important; margin: 5px auto; }
 .tc-live-content .tc-native-content #mark-as-read-subto.tc-forum-actions { float: none !important; width: fit-content !important; }
 .tc-forum-page .tc-native-content :is(.tc-forum-toolbar,.tc-forum-actions,#mark-as-read-subto.tc-forum-actions) { color: #c6c6c6; }
 .tc-forum-page .tc-native-content :is(.tc-forum-toolbar,.tc-forum-actions,#mark-as-read-subto.tc-forum-actions) * { color: inherit !important; }
