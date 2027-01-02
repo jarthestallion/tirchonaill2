@@ -347,9 +347,13 @@
     if (!menu.querySelector(".tc-shop-brand")) {
       const brand = document.createElement("div");
       brand.className = "tc-shop-brand";
+      const name = document.createElement("span");
+      name.className = "tc-shop-brand__name";
+      name.textContent = "tir chonaill";
       const subtitle = document.createElement("span");
+      subtitle.className = "tc-shop-brand__subtitle";
       subtitle.textContent = "site shop";
-      brand.append(document.createTextNode("tir chonaill"), subtitle);
+      brand.append(name, subtitle);
       menu.prepend(brand);
     }
     let layout = menu.parentElement;

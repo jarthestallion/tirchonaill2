@@ -74,8 +74,9 @@ html.tc-pages-active #logo { display: none; }
   box-sizing: border-box; padding: 32px 18px 48px; border: 0; background: #a39f99;
   color: #303030; font: 400 11px/1.6 "Open Sans",Arial,sans-serif; text-transform: uppercase;
 }
-.tc-shop-page #ucpmenu .tc-shop-brand { margin: 0 0 32px; color: #fff; font: italic 700 clamp(25px,3vw,40px)/.9 "Old Standard TT",Georgia,serif; text-transform: none; }
-.tc-shop-page #ucpmenu .tc-shop-brand span { display: block; font: normal 700 .76em/1 Georgia,serif; text-transform: uppercase; }
+.tc-shop-page #ucpmenu .tc-shop-brand { container-type: inline-size; margin: 0 0 32px; color: #fff; text-transform: none; }
+.tc-shop-page #ucpmenu .tc-shop-brand__name { display: block; white-space: nowrap; font: italic 700 min(40px,17cqi)/.9 "Old Standard TT",Georgia,serif; }
+.tc-shop-page #ucpmenu .tc-shop-brand__subtitle { display: block; white-space: nowrap; font: normal 700 min(30.4px,12.92cqi)/1 Georgia,serif; text-transform: uppercase; }
 .tc-shop-page .tc-native-content #ucpmenu p { margin: 0 0 16px; padding: 0 12px; }
 .tc-shop-page .tc-native-content #ucpmenu a:is(:link,:visited) {
   color: #303030; font: 700 13px/1.35 "Open Sans",Arial,sans-serif; letter-spacing: .04em; text-decoration: none; text-transform: uppercase;

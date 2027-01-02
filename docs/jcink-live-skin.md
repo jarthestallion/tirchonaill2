@@ -45,6 +45,7 @@ content backgrounds and light-grey headers.
 The Site Shop uses the guidebook's gold top bar, light sidebar, dark content
 and a guidebook-style heading based on each page's native title, with a matching
 Tir Chonaill / Site Shop sidebar brand, while retaining the native shop controls.
+The brand name stays on one line as the sidebar changes width.
 Category and subforum-only pages have reduced space before the footer.
 Single forum cards are centered at the usual card width on wider screens.
 Native New Poll links are hidden; poll creation must also be disabled in
