@@ -55,7 +55,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       pages.forEach(collect);
     }
     if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
-    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
+    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
     console.warn("Could not calculate visible thread total:", error);

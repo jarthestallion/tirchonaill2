@@ -144,6 +144,16 @@ content = content.replace("Awaiting updates", "Not connected")
 content = content.replace("Name of the long thread", "Activity not connected")
 content = content.replace("By Bettlejuice", "Not connected")
 content = replace_once(content, "Recent threads will appear on the forum.", "Loading recent threads...")
+content = replace_once(
+    content,
+    'aria-label="Previous recent threads" disabled>&#8592;</button>',
+    'aria-label="Previous recent threads" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>',
+)
+content = replace_once(
+    content,
+    'aria-label="Next recent threads" disabled>&#8594;</button>',
+    'aria-label="Next recent threads" disabled><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>',
+)
 content = content.replace(
     '<img class="recent-thread__avatar" src="https://i.ibb.co/zZgr7ts/Nao-Ailionoa.jpg" alt="">',
     '<span class="recent-thread__avatar" aria-hidden="true"></span>',

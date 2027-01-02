@@ -36,6 +36,10 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("loadRecentFooterTopic(preview)", self.skin)
         self.assertIn("fillVisibleThreadTotal(board, preview)", self.skin)
         self.assertIn("data-tc-total-threads", self.skin)
+        for action, direction in (("prev", "left"), ("next", "right")):
+            button = re.search(rf'<button\b[^>]*data-tc-recent-{action}[^>]*>(.*?)</button>', self.skin, re.S)
+            self.assertIsNotNone(button)
+            self.assertEqual(button[1], f'<i class="fa-solid fa-arrow-{direction}" aria-hidden="true"></i>')
         self.assertIn('<span id="tc-newest-member"><!-- |newest_member| --></span>', self.templates["board_stats"])
         self.assertNotIn("Forum credits and hosting information", self.skin)
 

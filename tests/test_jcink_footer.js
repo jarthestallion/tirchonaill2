@@ -45,7 +45,7 @@ test("thread total includes unique listed subforums", async () => {
   const { context, footer, target } = setup({ 1: [forum("2", "3"), forum("3", "7")] });
   const index = { querySelectorAll: () => [forum("1", "12", ["2", "3"]), forum("3", "7")] };
   await context.fillVisibleThreadTotal(index, footer);
-  assert.equal(target.textContent, "22 visible threads");
+  assert.equal(target.textContent, "22 threads");
 });
 
 test("missing listed subforum counts do not produce a partial total", async () => {
@@ -59,7 +59,7 @@ test("redirect rows are not counted as forums or treated as missing counts", asy
   redirect.cells[4] = { textContent: "Redirected Hits: 3" };
   const { context, footer, target } = setup({ 1: [redirect] });
   await context.fillVisibleThreadTotal({ querySelectorAll: () => [forum("1", "12", ["2"]), redirect] }, footer);
-  assert.equal(target.textContent, "12 visible threads");
+  assert.equal(target.textContent, "12 threads");
 });
 
 test("signed-in header reveals navigation UCP and links both photos to the member profile", () => {

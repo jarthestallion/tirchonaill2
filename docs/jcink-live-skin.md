@@ -40,6 +40,7 @@ its trailing line break.
 Forum-page New Topic links, search/jump controls, moderation tools and
 read/subscribe actions use the browsing summary's light grey (`#c6c6c6`).
 The archive-search submit button matches New Topic's appearance and hover.
+Recent-thread carousel controls use the site's Font Awesome arrow icons.
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
 Forums without a topic-list header, such as a subforum-only Wanted page, use
 their native breadcrumb name for the same O/P ornamental heading as categories.

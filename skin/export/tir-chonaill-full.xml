@@ -10102,9 +10102,9 @@ html.tc-pages-active .copyright a:link, html.tc-pages-active .copyright a:visite
       </div>
       <section class="board-footer__recent" aria-labelledby="board-footer-recent-title">
         <h3 id="board-footer-recent-title">Recent threads</h3>
-        <button class="board-footer__recent-arrow" type="button" data-tc-recent-prev aria-label="Previous recent threads" disabled>&#8592;</button>
+        <button class="board-footer__recent-arrow" type="button" data-tc-recent-prev aria-label="Previous recent threads" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
         <div class="board-footer__recent-list" data-tc-recent-list aria-live="polite"><p>Loading recent threads...</p></div>
-        <button class="board-footer__recent-arrow" type="button" data-tc-recent-next aria-label="Next recent threads" disabled>&#8594;</button>
+        <button class="board-footer__recent-arrow" type="button" data-tc-recent-next aria-label="Next recent threads" disabled><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </section>
       <div class="board-footer__affiliates" role="img" aria-label="Affiliate placeholders">
         <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -10290,7 +10290,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       pages.forEach(collect);
     }
     if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
-    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
+    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
     console.warn("Could not calculate visible thread total:", error);
@@ -15023,7 +15023,7 @@ async function fillVisibleThreadTotal(indexPage, footer) {
       pages.forEach(collect);
     }
     if ([...expected].some((id) => !counts.has(id) && !redirects.has(id))) throw new Error("Some listed subforum counts could not be found.");
-    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} visible threads`;
+    target.textContent = `${[...counts.values()].reduce((sum, count) => sum + count, 0).toLocaleString()} threads`;
   } catch (error) {
     target.textContent = "Thread total unavailable";
     console.warn("Could not calculate visible thread total:", error);
