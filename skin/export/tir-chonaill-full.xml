@@ -8967,7 +8967,16 @@ html.tc-pages-active #logo { display: none; }
 .tc-native-search .tc-search-extra { display: grid; gap: 8px; margin-top: 16px; }
 .tc-native-search .tc-search-extra label { display: flex; align-items: center; gap: 8px; }
 .tc-native-search .search-display__field .tc-search-text-input { width: 100%; min-height: 39px; padding: 9px 12px; border: 1px solid #686661; border-radius: 8px; background: #303030; color: #f2f0ec; font: 12px "Open Sans",Arial,sans-serif; }
-.tc-native-search .search-display__submit-row input[type=submit] { min-height: 38px; padding: 9px 17px; border: 1px solid rgba(211,193,140,.56); border-radius: 999px; background: #4a4a4a; color: #fff; font: 700 10px "Open Sans",Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.tc-native-search .search-display__submit-row :is(input[type=submit],button[type=submit],button:not([type])) {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  align-self: flex-start; width: auto; height: 24px; min-height: 0; padding: 0 12px;
+  border: 1px solid #808080; border-radius: 999px; background: #414243; color: #c6c6c6;
+  font: 600 10px/1 "Open Sans",Arial,sans-serif; letter-spacing: .8px; text-transform: uppercase;
+  cursor: pointer; transition: none;
+}
+.tc-native-search .search-display__submit-row :is(input[type=submit],button[type=submit],button:not([type])):hover {
+  background: #a45b67; color: #c6c6c6; filter: none; transform: none;
+}
 .tc-live-content { overflow: visible; }
 .tc-category-page { padding-bottom: 18.75px; }
 .tc-forum-page:has(#subforum-list):not(:has(#topic-list)) { padding-bottom: 28.5px; }
