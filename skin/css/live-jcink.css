@@ -137,16 +137,19 @@ html.tc-pages-active #logo { display: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:is(:link,:visited) { color: #c6c6c6; text-decoration: none; }
 .tc-forum-page .tc-native-content .forum-display__new-topic:hover { background: #a45b67; color: #c6c6c6; text-decoration: none; }
 .tc-forum-page .tc-forum-toolbar .button-large { margin: 0; padding: 0; border: 0; background: none; }
-.tc-forum-page .tc-native-content .tc-forum-sort { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 6px 14px; border-radius: 999px; background: #393b3a; }
+.tc-forum-page .tc-native-content .tc-forum-sort { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 6px 14px; border-radius: 999px; background: #393b3a; text-transform: uppercase; }
 .tc-forum-page .tc-native-content .tc-forum-sort:empty { display: none; }
 .tc-forum-page .tc-native-content .tc-forum-sort td { padding: 4px 0; white-space: normal; }
+.tc-forum-page .tc-native-content .tc-forum-sort :is(select,option,input,button) { text-transform: uppercase; }
 .tc-forum-page :is(.tc-forum-sort,.tc-forum-toolbar__group--moderation) :is(select,input,button,.button-large,.button-small) { box-shadow: none; text-shadow: none; filter: none; }
 .site-menu .site-menu__subgroups :is(h3,h4),
 .site-menu .site-menu__links :is(a,span) { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.site-menu .site-menu__region h3,
-.site-menu .site-menu__region .site-menu__links span { font-size: 13.8px; font-weight: 700; text-transform: uppercase; }
+.site-menu .site-menu__region h3 { font-size: 13.8px; }
+.site-menu .site-menu__subgroups .site-menu__links a { font-size: 10px; }
+.site-menu .site-menu__region .site-menu__links span { font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.site-menu .site-menu__links { margin-left: 8px; padding-left: 4px; border-left: 1px solid #cab771; }
 .site-menu .site-menu__links a::before,
-.site-menu .site-menu__region .site-menu__links span::before { width: 1px; height: 12px; border: 0; background: #cab771; content: ""; }
+.site-menu .site-menu__region .site-menu__links span::before { content: none; }
 html.tc-index-active .recent-threads--spacious > .recent-thread { align-content: center; }
 .tc-forum-page .tc-forum-toolbar__group--moderation,
 .tc-forum-page .tc-forum-toolbar__group--moderation :is(form,.tc-forum-moderation-controls) { gap: 8px; }

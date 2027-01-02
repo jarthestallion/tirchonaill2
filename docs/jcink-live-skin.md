@@ -28,8 +28,8 @@ the post permalink anchor and the Quick Edit content boundary.
 | Relationship/claims post widgets | Existing stylesheet/scripts are bundled. Their actual post content still has to be posted on the board; a skin import cannot create topics or migrate post records. |
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
-The hamburger menu uses vertical markers for sub-items; subheadings are 15%
-larger, with matching submenu text.
+The hamburger menu uses a continuous vertical line beside each submenu;
+subheadings are larger than their submenu items.
 The cookie/delete-and-mark-read action pill has 5px vertical margins; the
 separate forum read/subscribe pill retains its 10px margins.
 Forum-page New Topic links, search/jump controls, moderation tools and
@@ -40,8 +40,8 @@ their native breadcrumb name for the same O/P ornamental heading as categories.
 On forum pages only Topic Moderation Options stay visible, 8px below the topic
 panel. The bottom New Topic link, forum search, forum jump, read/subscribe links
 and cookie links are hidden there. The users-browsing summary is one line, 25%
-smaller, with a ✦ before the member list. Sort controls sit in a dark-grey
-pill without an inner outline; sort and moderation controls are flat.
+smaller, with a ✦ before the member list. Sort controls appear in uppercase
+inside a dark-grey pill without an inner outline; sort and moderation controls are flat.
 Forum-card last-post details are uppercase without the last-unread arrow, with
 the bold white latest-topic title above the date.
 Subforum links are light-grey pills with a yellow hover; the five Wanted Ads
