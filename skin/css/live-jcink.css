@@ -10,7 +10,8 @@ html.tc-pages-active #logo { display: none; }
   content: ""; pointer-events: none;
 }
 .board-footer .board-footer__total::after { border-radius: 999px; }
-.board-footer__total i { display: inline-block; width: 14px; margin-right: 8px; color: #f0eee8; text-align: center; }
+.board-footer__total { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.board-footer__total i { flex: 0 0 14px; color: #f0eee8; text-align: center; }
 .board-footer__latest .recent-thread__avatar {
   width: 40px; height: 40px;
   background: url("../../assets/images/backgrounds/default-character-portrait-small.jpg") center 35% / cover no-repeat;

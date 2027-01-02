@@ -169,17 +169,17 @@ content = content.replace(
 content = replace_once(
     content,
     '<p class="board-footer__total">&mdash; members</p>',
-    '<p class="board-footer__total"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-tc-total-members>Member total unavailable</span></p>',
+    '<p class="board-footer__total"><span data-tc-total-members>Member total unavailable</span><i class="fa-solid fa-users" aria-hidden="true"></i></p>',
 )
 content = replace_once(
     content,
     '<p class="board-footer__total">&mdash; threads</p>',
-    '<p class="board-footer__total"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-tc-total-threads>Thread total unavailable</span></p>',
+    '<p class="board-footer__total"><span data-tc-total-threads>Thread total unavailable</span><i class="fa-solid fa-comments" aria-hidden="true"></i></p>',
 )
 content = replace_once(
     content,
     '<p class="board-footer__total">&mdash; posts</p>',
-    '<p class="board-footer__total"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-tc-total-posts>Post total unavailable</span></p>',
+    '<p class="board-footer__total"><span data-tc-total-posts>Post total unavailable</span><i class="fa-solid fa-file-lines" aria-hidden="true"></i></p>',
 )
 content = replace_once(
     content,

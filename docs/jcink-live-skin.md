@@ -50,7 +50,7 @@ The archive-search submit button matches New Topic's appearance and hover.
 Recent-thread carousel controls use the site's Font Awesome arrow icons.
 The footer's latest-activity portrait uses the latest poster's personal photo,
 falling back to the default image. Its dark-grey panels have inner outlines,
-and the member, thread and post totals each have a distinct icon.
+and the member, thread and post totals each have a distinct right-aligned icon.
 Moderation controls have 8px gaps, double the search/jump controls' spacing.
 Forums without a topic-list header, such as a subforum-only Wanted page, use
 their native breadcrumb name for the same O/P ornamental heading as categories.

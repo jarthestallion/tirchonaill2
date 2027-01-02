@@ -39,9 +39,9 @@ class FullSkinTests(unittest.TestCase):
         self.assertIn("fillVisibleThreadTotal(board, preview)", self.skin)
         self.assertIn("data-tc-total-threads", self.skin)
         for total, icon in (("members", "users"), ("threads", "comments"), ("posts", "file-lines")):
-            self.assertIn(
-                f'<i class="fa-solid fa-{icon}" aria-hidden="true"></i><span data-tc-total-{total}>',
+            self.assertRegex(
                 self.skin,
+                rf'<span data-tc-total-{total}>[^<]*</span><i class="fa-solid fa-{icon}" aria-hidden="true"></i>',
             )
         for action, direction in (("prev", "left"), ("next", "right")):
             button = re.search(rf'<button\b[^>]*data-tc-recent-{action}[^>]*>(.*?)</button>', self.skin, re.S)
