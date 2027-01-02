@@ -8,6 +8,24 @@ const source = fs.readFileSync(path.join(__dirname, "../skin/javascript/index-jc
 const start = source.indexOf("  function fillRecent(card, id) {");
 const end = source.indexOf("\n  preview.querySelectorAll", start);
 
+test("category URLs are not treated as the board index", () => {
+  const pageSource = fs.readFileSync(path.join(__dirname, "../skin/javascript/pages-jcink.js"), "utf8");
+  const indexGuard = source.slice(source.indexOf("  const params ="), source.indexOf("\n  if (!isIndex"));
+  const pageGuard = pageSource.slice(pageSource.indexOf("  const params ="), pageSource.indexOf("\n  suppressNativeVisitBanner()"));
+  for (const search of ["?c=1", "?C=1", "?act=idx&c=1", "?showforum=5"]) {
+    for (const guard of [indexGuard, pageGuard]) {
+      assert.equal(vm.runInNewContext(guard + "\nisIndex", {
+        URLSearchParams, location: { pathname: "/index.php", search },
+      }), false, search);
+    }
+  }
+  for (const guard of [indexGuard, pageGuard]) {
+    assert.equal(vm.runInNewContext(guard + "\nisIndex", {
+      URLSearchParams, location: { pathname: "/index.php", search: "?act=idx" },
+    }), true);
+  }
+});
+
 test("index cards keep the native latest-topic link, author, and counts", () => {
   const topic = { textContent: "affiliations", cloneNode: () => ({ href: "?showtopic=7", textContent: "affiliations" }) };
   const poster = { textContent: "jar" };

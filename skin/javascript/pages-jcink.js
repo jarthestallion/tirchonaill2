@@ -10,7 +10,7 @@
   const act = (params.get("act") || "").toLowerCase();
   const code = (params.get("CODE") || "").toLowerCase();
   const isIndex = /\/(?:index\.php)?$/i.test(location.pathname)
-    && ![...params.keys()].some((key) => /^show/i.test(key))
+    && ![...params.keys()].some((key) => /^show/i.test(key) || key.toLowerCase() === "c")
     && (!act || act === "idx");
   suppressNativeVisitBanner();
   suppressCookieRows();
@@ -43,6 +43,7 @@
     else if (params.has("showtopic")) { title = "Viewing Thread"; panel.classList.add("thread-display"); }
     else if (act === "post") { title = "Writing a Post"; panel.classList.add("tc-native-posting"); }
     else if (params.has("showforum")) { title = "Viewing Forum"; panel.classList.add("tc-forum-page"); }
+    else if ([...params.keys()].some((key) => key.toLowerCase() === "c")) { title = "Viewing Category"; panel.classList.add("tc-category-page"); }
     else if (act === "members") title = params.get("sort_key") === "posts" ? "Top Posters" : "Member List";
     else if (act === "online") title = "Recent Clicks";
     else if (act === "calendar") title = "Calendar";

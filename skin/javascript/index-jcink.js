@@ -4,7 +4,7 @@
   const board = document.getElementById("tc-index-board");
   const params = new URLSearchParams(location.search);
   const act = (params.get("act") || "").toLowerCase();
-  const hasContentPage = [...params.keys()].some((key) => /^show/i.test(key));
+  const hasContentPage = [...params.keys()].some((key) => /^show/i.test(key) || key.toLowerCase() === "c");
   const isIndex = /\/(?:index\.php)?$/i.test(location.pathname)
     && !hasContentPage && (!act || act === "idx");
   if (!isIndex || !preview || !board) return;

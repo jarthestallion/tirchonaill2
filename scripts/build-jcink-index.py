@@ -210,7 +210,7 @@ script = (
     "  const params = new URLSearchParams(location.search);\n"
     "  const act = (params.get('act') || '').toLowerCase();\n"
     "  if (!preview || !/\\/(?:index\\.php)?$/i.test(location.pathname)"
-    " || [...params.keys()].some((key) => /^show/i.test(key))"
+    " || [...params.keys()].some((key) => /^show/i.test(key) || key.toLowerCase() === 'c')"
     " || (act && act !== 'idx') || !document.querySelector('#tc-index-board #boardstats')) return;\n"
     + interaction
     + "\n"

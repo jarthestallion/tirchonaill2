@@ -29,7 +29,10 @@ the post permalink anchor and the Quick Edit content boundary.
 
 This is **not** yet a pixel-for-pixel conversion of every static preview.
 The hamburger menu uses a continuous vertical line beside each submenu;
-subheadings are larger than their submenu items.
+subheadings and submenu items share the same small font size.
+Index location activity overlays fit their contents up to their available width,
+retain their translucent background and have a subtle inner outline.
+Category and subforum-only pages have reduced space before the footer.
 The cookie/delete-and-mark-all-read row is hidden on all pages, together with
 its trailing line break.
 Forum-page New Topic links, search/jump controls, moderation tools and
